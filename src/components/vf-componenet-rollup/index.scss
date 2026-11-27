@@ -86,6 +86,32 @@ body:has(#kh-css-toggle:checked) {
     transform: translateX(-50%);
   }
 
+  // At the end the result is the point, so the button steps aside to the
+  // empty corner instead of washing the last frame out.
+  .kh-wireframes__cover.is-end:not([hidden]) {
+    place-content: end;
+    justify-items: end;
+    padding: 0 1rem 1rem 0;
+    background: transparent;
+    pointer-events: none;
+
+    .kh-wireframes__cover-icon {
+      width: 3rem;
+      height: 3rem;
+      pointer-events: auto;
+
+      svg {
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-left: 0;
+      }
+    }
+
+    .kh-wireframes__cover-label {
+      display: none;
+    }
+  }
+
   .kh-wireframes__cover-icon {
     display: grid;
     place-items: center;
@@ -165,31 +191,12 @@ body:has(#kh-css-toggle:checked) {
     font-weight: 600;
   }
 
-  .kh-crawl-note {
-    margin-top: .2em;
-    border-bottom: 0 !important;
-    color: #57606a;
-  }
-
-  .kh-crawl-title, .kh-crawl-time {
-    margin-top: .25em;
+  .kh-crawl-title {
+    margin-top: .3em;
+    font-family: Georgia, "Iowan Old Style", serif;
     font-size: clamp(1.15rem, 3.3vw, 1.75rem);
     line-height: 1.12;
-  }
-
-  .is-note .kh-crawl-title {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: clamp(1.05rem, 2.8vw, 1.45rem);
-  }
-
-  .kh-crawl-title.is-settled {
-    padding-bottom: .18em;
-    border-bottom: 1.5px solid #1b4d3e;
-  }
-
-  .kh-crawl-nextline {
-    margin-top: .45em;
-    min-height: 1.25em;
+    letter-spacing: -.01em;
   }
 
   .kh-crawl-caret {
@@ -200,75 +207,127 @@ body:has(#kh-css-toggle:checked) {
     vertical-align: middle;
   }
 
-  .is-flyer .kh-crawl-title {
-    font-family: Georgia, "Iowan Old Style", serif;
-    color: #1b2420;
-    letter-spacing: -.01em;
-  }
-
   .kh-crawl-mail {
     color: #1b2420;
     font-weight: 600;
   }
 
-  .kh-crawl-coffee-row td {
+  // The list starts as lines of writing partway down the page; the map
+  // later appears beside it rather than replacing it.
+  .kh-crawl-list {
+    width: fit-content;
+    margin: 2.2em 0 0 1.2em;
+    padding: 0;
+    list-style: none;
+
+    // The content styles give unclassed list items a bottom margin, which
+    // would space typed and agent-written lines differently.
+    li {
+      margin: 0 !important;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .is-dropped {
+      color: #8c959f;
+      text-decoration: line-through;
+    }
+  }
+
+  .kh-crawl-cols .kh-crawl-list {
+    margin: .2em 0 0;
+  }
+
+  .kh-crawl-stay {
+    margin-left: .5em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kh-crawl-coffee {
     color: #7a4a1e;
+  }
+
+  .kh-crawl-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: 4%;
+    align-items: start;
+    margin-top: .7em;
+  }
+
+  .kh-crawl-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #8c959f;
+    border-radius: 3px;
+  }
+
+  .kh-crawl-table {
+    width: 100%;
+    margin: 0;
+    font-size: .8em;
+    line-height: 1.25;
+    border-collapse: collapse;
+
+    th, td {
+      padding: .2em .3em;
+      border-bottom: 1px solid #e5e9ed;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: #57606a;
+      font-weight: 600;
+    }
+
+    td + td, th + th {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    // Stays the table filled in for me, as opposed to the one I typed.
+    .is-suggested {
+      color: #57606a;
+      font-style: italic;
+    }
+
+    .is-dropped td {
+      color: #8c959f;
+      text-decoration: line-through;
+    }
+
+    .kh-crawl-sum td {
+      border-bottom: 0;
+      color: #57606a;
+    }
+
+    .is-finish td {
+      border-top: 1.5px solid #1b2420;
+      color: #1b2420;
+      font-weight: 700;
+    }
+  }
+
+  .kh-crawl-meet {
+    margin-top: .8em !important;
   }
 
   .kh-crawl-dictation .is-interim {
     opacity: .45;
   }
 
-  .kh-crawl-time {
-    display: inline-block;
-    margin-top: .05em;
-    font-weight: 700;
-  }
-
-  .kh-crawl-route {
-    display: flex;
-    align-items: flex-start;
-    gap: 2.5%;
-    margin-top: .4em;
-
-    svg {
-      flex: 1;
-      min-width: 0;
-      max-height: clamp(6.8rem, 29vw, 11.2rem);
-      border: 1px solid #8c959f;
-      border-radius: 3px;
-    }
-
-    table {
-      width: auto;
-      margin: 0;
-      font-size: .74em;
-      line-height: 1.2;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: .15em .3em;
-      border-bottom: 1px solid #e5e9ed;
-      white-space: nowrap;
-    }
-  }
-
-  .is-flyer .kh-crawl-route svg {
-    max-height: clamp(6.1rem, 25vw, 9.6rem);
-  }
-
   .kh-crawl-pin-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 6.4px;
+    font-size: 6.2px;
     font-weight: 650;
     fill: #1b2420;
   }
 
-  .kh-crawl-slot {
-    padding: .3em .55em;
-    border: 1px dashed #1b4d3e;
-    font-size: .78em;
+  .kh-crawl-flag-label {
+    font-size: 5.4px;
+    fill: #fff;
   }
 
   .kh-crawl-selection {
@@ -297,37 +356,6 @@ body:has(#kh-css-toggle:checked) {
         left: 72%;
       }
     }
-
-    &[data-tool]::before {
-      content: attr(data-tool);
-      position: absolute;
-      bottom: calc(100% + 3px);
-      right: -6px;
-      z-index: 3;
-      padding: .1em .4em;
-      border-radius: 999px;
-      background: #1b4d3e;
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: .68rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    &.is-tim {
-      background: #dcebfa;
-      box-shadow: 0 0 0 1.5px #245682;
-
-      &::after,
-      &[data-tool]::before {
-        background: #245682;
-      }
-    }
-  }
-
-  .is-revoking .kh-crawl-tim {
-    text-decoration: line-through;
-    color: #b3472a;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -341,10 +369,6 @@ body:has(#kh-css-toggle:checked) {
       background: currentcolor;
     }
 
-    .is-current .kh-crawl-title.is-settled {
-      animation: crawl-settle 340ms ease-out both;
-    }
-
     .is-current .kh-crawl-caret {
       animation: crawl-blink 900ms steps(2, start) infinite;
     }
@@ -355,14 +379,6 @@ body:has(#kh-css-toggle:checked) {
 
     .is-current .kh-crawl-selection {
       animation: crawl-select 420ms step-end both;
-    }
-
-    .is-current .kh-crawl-selection[data-tool]::before {
-      animation: crawl-picked 200ms 420ms ease-out both;
-    }
-
-    .is-current .is-revoking .kh-crawl-tim {
-      animation: crawl-strike 420ms step-end both;
     }
 
     .kh-crawl-lasso, .kh-crawl-path {
@@ -417,11 +433,6 @@ body:has(#kh-css-toggle:checked) {
     to { transform: scale(1.6); opacity: 0; }
   }
 
-  @keyframes crawl-settle {
-    from { border-bottom-color: transparent; transform: translateY(-2px); }
-    to { border-bottom-color: #1b4d3e; transform: translateY(0); }
-  }
-
   @keyframes crawl-blink {
     to { opacity: 0; }
   }
@@ -439,10 +450,6 @@ body:has(#kh-css-toggle:checked) {
 
   @keyframes crawl-select {
     from { background: transparent; box-shadow: none; }
-  }
-
-  @keyframes crawl-strike {
-    from { text-decoration: none; color: inherit; }
   }
 
   @keyframes crawl-trace {
@@ -501,42 +508,19 @@ body:has(#kh-css-toggle:checked) {
       transform: rotate(45deg);
     }
 
-    &.is-at-3 {
-      margin: .55em 0 0 .35em;
+    &.is-left {
+      margin: .5em 0 0 .4em;
     }
 
-    &.is-at-5 {
-      margin: .35em 0 0 .45em;
-    }
-
-    &.is-at-7 {
+    &.is-right {
       max-width: 82%;
-      margin: .4em 0 0 33%;
-    }
-
-    &.is-at-9 {
-      margin: .45em 0 0 1.2em;
-    }
-
-    &.is-at-17 {
-      margin: .8em 1.5em 0 auto;
+      margin: .5em .3em 0 auto;
       border-radius: .75em .2em .75em .75em;
       transform-origin: top right;
 
       &::before {
         left: auto;
-        right: 18px;
-      }
-    }
-
-    &.is-at-15 {
-      margin: .35em .2em 0 auto;
-      border-radius: .75em .2em .75em .75em;
-      transform-origin: top right;
-
-      &::before {
-        left: auto;
-        right: 18px;
+        right: 22%;
       }
     }
   }

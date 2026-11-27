@@ -76,15 +76,15 @@ The [VR Mover paper](https://doi.org/10.1145/3746059.3747673) identifies Bolt’
 
 The thing I keep coming back to is a sheet of paper. I can write the names of a few pubs down one side. If Tim asks where the first one is, I can sketch the station in the space beside it and draw the walk from there. Nothing about writing the first name commits the rest of the sheet to being a list.
 
-I wonder what the equivalent on a computer would feel like. Imagine I can click anywhere on a blank page and start typing, speak, or insert something I already have. I click near the top and type “Five pubs near the station”. Halfway through, I realize I’d quite like someone to find them for me. I finish the line, select it and send it to an agent. I could just as easily have pressed Return and carried on writing my own list under that heading.
+I wonder what the equivalent on a computer would feel like. Imagine I can click anywhere on a blank page and start typing, speak, or insert something I already have. I click partway down and start listing pubs I like. Two names in, I can’t remember the rest. So I say what I half remember and let an agent finish the list where I was writing. I could just as easily have kept going on my own.
 
-Suppose a map comes back. Looking at the pins, I can see that four places are close together and one is a fair way out. I select the four and ask aloud, “Could we walk between these?” Now the agent has somewhere specific to look. When the route appears, I click beneath it and type “Meet outside the station at six.” That line is for Tim. I’d like to be able to leave it there without the computer answering me.
+Suppose I ask where they are, and a map appears beside the list, the way a sketch of the station would sit beside the names on paper. Looking at the pins, I can see that four places are close together and one is across the river. I circle the four and ask aloud, “Could we walk between these?” Now the agent has somewhere specific to look. When the route appears, I click beneath it and type “Meet outside the station at six.” That line is for Tim. I’d like to be able to leave it there without the computer answering me.
 
-Seeing the route gives me a better idea of what I want to send Tim. “Make this a flyer for Saturday. Keep the map, but give us somewhere to say where we’re meeting.” Once I see the flyer, I can tell the meeting time is too easy to miss. I select it and make the type bigger.
+Then I start noting how long we might stay at each pub, and the list turns into something closer to a spreadsheet. I didn’t have to decide that in advance. It suggests the other stays and works out when we’d finish. When it looks right, I ask for it to be tidied up and emailed to Tim. What he gets is the page itself, not an attachment made from it.
 
 I’m used to building something like that from the pieces up. Find the addresses, plot the stops, fit the map around the copy. By the time I’ve polished it enough to see the whole thing, changing my mind feels expensive. One thing I like about working with AI is how cheaply I can get a whole first draft in front of me and take it apart again. Sometimes I need to see the thing I asked for before I can tell what I actually want.
 
-If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself. A flyer that looks lovely but makes us start over to change the route would lose much of what I liked about the blank page. I get to decide what I’m making partway through making it.
+If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself. A page that looks lovely but makes us start over to change the route would lose much of what I liked about the blank page. I get to decide what I’m making partway through making it.
 
 ## One shape this could take
 
@@ -97,144 +97,188 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
     <button type="button" aria-controls="pub-crawl-frames" data-step="-1" disabled>Previous</button>
     <span class="kh-wireframes__status">
       <button type="button" aria-controls="pub-crawl-frames" data-play>Play</button>
-      <output aria-live="polite">1 of 23</output>
+      <output aria-live="polite">1 of 19</output>
     </span>
     <button type="button" aria-controls="pub-crawl-frames" data-step="1">Next</button>
   </div>
   <div class="kh-wireframes__stage">
   <div class="kh-wireframes__track" id="pub-crawl-frames" role="region" aria-label="Pub crawl wireframes" tabindex="0">
-{#- Frames alternate: an even frame shows a state; the odd frame after it shows the act that leads to the next state. -#}
+{#- Frames alternate: an even frame shows a state; the odd frame after it shows the act that leads to the next state.
+    Typing writes on the page. Speaking asks the agent for something. Captions always say which. -#}
 {% set actions = [
-  "I type “Saturday pub crawl.”",
-  "“Help me map my favourite pubs. Use my recent online check-ins.”",
-  "I circle four pins. “Take us past these four on foot.”",
-  "I point between the second and third pubs and think out loud.",
-  "“That looks good. Make this a flyer for Saturday. Keep the route.”",
+  "I click partway down the page and type the two pubs I remember.",
+  "Still on the empty line, I say what I half remember.",
+  "I select the list and say, “Where are these?”",
+  "I circle four pins and say, “Could we walk between these?”",
+  "I point between Red Lion and The Bell and think out loud.",
   "I click beneath the map and type a line for Tim.",
-  "I select the meeting time and make it bigger.",
-  "“Give me spreadsheet tools here. I want to change how long we stay.”",
-  "“Email this to Tim.”",
-  "Tim opens it and changes the meeting time to 6:15.",
-  "I remove Tim’s editing access."
+  "I type how long we might stay at Red Lion.",
+  "I say, “Tidy this up for Tim and email it to him.”",
+  "Tim opens the email and drags the finish back to The Bell."
 ] %}
-{% set spoken = {
-  "3": "Help me map my favourite pubs. Use my recent online check-ins.",
-  "5": "Take us past these four on foot.",
-  "7": "Actually, four pubs in a row is a lot. Maybe we want some food, or just a coffee somewhere in between. Can you find a coffee shop about halfway? Nowhere too busy.",
-  "9": "That looks good. Make this a flyer for Saturday. Keep the route.",
-  "15": "Give me spreadsheet tools here. I want to change how long we stay.",
-  "17": "Email this to Tim."
-} %}
 {% set results = [
   "A blank page.",
-  "The heading is on the page.",
-  "Five pubs from my check-ins appear on the map.",
-  "A walking route connects the four selected pubs.",
-  "A coffee stop appears halfway, and the route bends to meet it.",
-  "The page becomes a flyer with the route in place.",
-  "My line stays as I typed it. Nothing answers.",
-  "The meeting time stands out.",
-  "The itinerary is editable beside the map.",
-  "Tim gets this page, not a copy of it.",
-  "Tim’s edit is on the page we share.",
-  "Tim’s changes stay on the page after editing access ends."
+  "Two names in, I can’t remember the rest.",
+  "The rest of my list fills in where I was writing.",
+  "A map appears beside the list. The Swan is across the river.",
+  "A walking route joins four of them. The Swan drops off the list.",
+  "A coffee stop appears halfway, on the map and in the list.",
+  "My line stays as I typed it. Typing writes on the page; speaking asks.",
+  "The list becomes a table. It suggests the other stays and works out when we’d finish.",
+  "The page gets a title and goes to Tim as it is. He gets the page, not a copy.",
+  "The route, the list and the finish time follow his change."
 ] %}
-{% set stops = [
-  { x: 26, y: 89, name: "The Lamb", stay: 30, lx: 8, ly: 95, lw: 42 },
-  { x: 69, y: 63, name: "Red Lion", stay: 45, lx: 40, ly: 46, lw: 42 },
-  { x: 113, y: 35, name: "The Bell", stay: 30, lx: 93, ly: 18, lw: 40 },
-  { x: 151, y: 75, name: "King’s", stay: 60, lx: 132, ly: 82, lw: 38 }
-] %}
-{% set coffee = { x: 92, y: 49, name: "Moka Bar", stay: 20 } %}
-{% for i in range(0, 23) %}
+{% set spoken = {
+  "3": "What were the others I liked round here? The one by the river. And that place with the big windows, and, um, the one Tim always picks.",
+  "5": "Where are these?",
+  "7": "Could we walk between these?",
+  "9": "Actually, four pubs in a row is a lot. Maybe we want some food, or just a coffee somewhere in between. Can you find a coffee shop about halfway? Nowhere too busy.",
+  "15": "Tidy this up for Tim and email it to him."
+} %}
+{% set bubbleSide = { "3": "left", "5": "left", "7": "right", "9": "right", "15": "right" } %}
+{#- Map coordinates are in a 140 × 160 viewBox. lx/ly/lw place each label. -#}
+{% set pubs = {
+  lamb: { x: 22, y: 128, name: "The Lamb", lx: 28, ly: 127, lw: 34 },
+  lion: { x: 52, y: 96, name: "Red Lion", lx: 57, ly: 92, lw: 34 },
+  bell: { x: 92, y: 52, name: "The Bell", lx: 63, ly: 36, lw: 31 },
+  kings: { x: 110, y: 100, name: "King’s", lx: 96, ly: 106, lw: 28 },
+  swan: { x: 126, y: 20, name: "The Swan", lx: 91, ly: 5, lw: 33 }
+} %}
+{% set coffee = { x: 72, y: 74, name: "Moka Bar", lx: 33, ly: 64, lw: 34 } %}
+{% set trace = "M14 134 C4 108 40 82 66 58 C80 44 100 30 108 50 C114 66 124 92 118 108 C110 124 76 116 52 124 C36 130 22 150 14 134" %}
+{% for i in range(0, 19) %}
 {% set state = (i / 2) | round(0, "floor") %}
-{% set mode = "note" if state < 2 else ("map" if state < 5 else "flyer") %}
-{% set sent = state == 9 or state == 10 %}
+{% set mode = "note" if state < 3 else ("map" if state < 8 else "flyer") %}
 <figure>
   <div class="kh-crawl-page is-{{ mode }}">
-    {% set trace = "M18 88 C15 61 65 22 109 21 C143 17 168 46 166 73 C164 96 108 95 74 105 C38 115 15 106 18 88" %}
     <small class="kh-crawl-bar">
-      {% if state >= 9 %}<span class="kh-crawl-mail{% if i == 18 %} kh-crawl-new{% endif %}">To: Tim · Saturday pub crawl</span>{% else %}<span>Working page</span>{% endif %}
-      <span class="kh-crawl-user{% if i == 21 %} kh-crawl-selection is-revoking{% endif %}">
-        Ken{% if sent %} <span class="kh-crawl-tim">+ Tim</span>{% endif %}
-      </span>
+      {% if state >= 8 %}<span class="kh-crawl-mail{% if i == 16 %} kh-crawl-new{% endif %}">To: Tim · Saturday pub crawl</span>{% else %}<span>Working page</span>{% endif %}
+      <span class="kh-crawl-user">Ken{% if state >= 8 %} <span class="kh-crawl-tim">+ Tim</span>{% endif %}</span>
     </small>
-    {% if i >= 1 %}<strong class="kh-crawl-title{% if i == 2 %} is-settled{% endif %}"><span{% if i == 1 %} class="kh-crawl-typing" data-transcript{% elif i == 3 %} class="kh-crawl-selection"{% endif %}>Saturday pub crawl</span></strong>{% endif %}
-    {% if i == 2 %}<p class="kh-crawl-nextline" aria-hidden="true"><span class="kh-crawl-caret"></span></p>{% endif %}
-    {% if state >= 5 %}<em{% if i == 10 %} class="kh-crawl-new"{% endif %}>Four pubs and a coffee, on foot</em>{% endif %}
-    {% if state >= 2 %}
-    <div class="kh-crawl-route{% if i == 9 %} kh-crawl-selection is-card-select{% endif %}">
-      <svg viewBox="0 0 200 112" role="img" aria-label="{{ results[state] if state < 5 else 'A walking route past four pubs, with a coffee stop halfway.' }}"{% if i == 4 %} class="kh-crawl-new"{% endif %}>
-        <rect width="200" height="112" rx="3" fill="#ffffff"/>
-        <rect x="7" y="7" width="154" height="98" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width=".6"/>
-        <path d="M7 38H161M7 72H161M48 7V105M94 7V105M136 7V105" fill="none" stroke="#c8d0d8" stroke-width="5.4"/>
-        <path d="M7 38H161M7 72H161M48 7V105M94 7V105M136 7V105" fill="none" stroke="#ffffff" stroke-width="4.2"/>
-        <path d="M149 0 Q160 44 200 54" fill="none" stroke="#8ab4c9" stroke-width="12.4"/>
-        <path d="M149 0 Q160 44 200 54" fill="none" stroke="#d8ebf3" stroke-width="10.8"/>
-        <path d="M151 0 Q161 44 200 52" fill="none" stroke="#9fc3d6" stroke-width=".8" stroke-dasharray="3 3"/>
-        {% if state >= 3 %}<path d="{{ 'M26 89L69 63L92 49L113 35L151 75' if state >= 4 else 'M26 89L69 63L113 35L151 75' }}" pathLength="1" fill="none" stroke="#1b4d3e" stroke-width="2.8" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round"{% if i == 6 or i == 8 %} class="kh-crawl-path"{% endif %}/>{% endif %}
-        {% for stop in stops %}
+    {% if state >= 8 %}<strong class="kh-crawl-title{% if i == 16 %} kh-crawl-new{% endif %}">Saturday pub crawl</strong>{% endif %}
+
+    {#- The list. It is lines of writing until stay times turn it into a table. -#}
+    {% set listHtml %}
+    {% if i == 1 %}
+    <ul class="kh-crawl-list"><li class="kh-crawl-typing" data-transcript>The Lamb
+Red Lion
+</li></ul>
+    {% elif state >= 1 and state < 7 %}
+    <ul class="kh-crawl-list{% if i == 5 %} kh-crawl-selection is-card-select{% endif %}">
+      <li>The Lamb</li>
+      <li>Red Lion{% if i == 13 %} <span class="kh-crawl-stay kh-crawl-typing" data-transcript>45m</span>{% endif %}</li>
+      {% if state >= 5 %}<li class="kh-crawl-coffee{% if i == 10 %} kh-crawl-new{% endif %}">☕ {{ coffee.name }}</li>{% endif %}
+      {% if state >= 2 %}
+      <li{% if i == 4 %} class="kh-crawl-new"{% endif %}>The Bell</li>
+      <li{% if i == 4 %} class="kh-crawl-new"{% endif %}>King’s</li>
+      <li class="{{ 'kh-crawl-new' if i == 4 }}{{ ' is-dropped' if state >= 4 }}{{ ' kh-crawl-new' if i == 8 }}">The Swan</li>
+      {% else %}
+      <li aria-hidden="true"><span class="kh-crawl-caret"></span></li>
+      {% endif %}
+    </ul>
+    {% elif state >= 7 %}
+    <table class="kh-crawl-table">
+      <tr><th>Stop</th><th>Stay</th></tr>
+      <tr><td>The Lamb</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
+      <tr><td>Red Lion</td><td>45m</td></tr>
+      <tr class="kh-crawl-coffee"><td>☕ {{ coffee.name }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">20m</td></tr>
+      <tr><td>The Bell</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
+      <tr class="{{ 'is-dropped' if state >= 9 }}{{ ' kh-crawl-new' if i == 18 }}"><td>King’s</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">{{ "–" if state >= 9 else "45m" }}</td></tr>
+      <tr class="is-dropped"><td>The Swan</td><td>–</td></tr>
+      <tr class="kh-crawl-sum{{ ' kh-crawl-new' if i == 14 }}"><td>Walking</td><td{% if i == 18 %} class="kh-crawl-new"{% endif %}>{{ "30m" if state >= 9 else "40m" }}</td></tr>
+      <tr class="kh-crawl-sum is-finish{{ ' kh-crawl-new' if i == 14 }}"><td>Finish</td><td{% if i == 18 %} class="kh-crawl-new"{% endif %}>{{ "8:35 pm" if state >= 9 else "9:30 pm" }}</td></tr>
+    </table>
+    {% endif %}
+    {% endset %}
+
+    {% if state >= 3 %}
+    <div class="kh-crawl-cols">
+      <div>{{ listHtml | safe }}</div>
+      <svg class="kh-crawl-map{{ ' kh-crawl-new' if i == 6 }}" viewBox="0 0 140 160" role="img" aria-label="{{ results[state] if state < 6 else 'A walking route from the station past three pubs and a coffee stop.' }}">
+        <rect width="140" height="160" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width=".6"/>
+        <path d="M0 40H140M0 80H140M0 120H140M35 0V160M75 0V160M115 0V160" fill="none" stroke="#c8d0d8" stroke-width="5.4"/>
+        <path d="M0 40H140M0 80H140M0 120H140M35 0V160M75 0V160M115 0V160" fill="none" stroke="#ffffff" stroke-width="4.2"/>
+        <path d="M100 0 Q108 50 140 64" fill="none" stroke="#8ab4c9" stroke-width="12.4"/>
+        <path d="M100 0 Q108 50 140 64" fill="none" stroke="#d8ebf3" stroke-width="10.8"/>
+        <path d="M101.5 0 Q109.5 50 140 62" fill="none" stroke="#9fc3d6" stroke-width=".8" stroke-dasharray="3 3"/>
         <g>
-          <circle cx="{{ stop.x }}" cy="{{ stop.y }}" r="4.8" fill="#1b4d3e" stroke="#ffffff" stroke-width="1.3"/>
-          <circle cx="{{ stop.x }}" cy="{{ stop.y }}" r="1.6" fill="#ffffff"/>
-          <rect x="{{ stop.lx }}" y="{{ stop.ly }}" width="{{ stop.lw }}" height="11" rx="2" fill="#ffffff" stroke="#8c959f" stroke-width=".7"/>
-          <text x="{{ stop.lx + (stop.lw / 2) }}" y="{{ stop.ly + 8 }}" text-anchor="middle" class="kh-crawl-pin-label">{% if state >= 3 %}{{ loop.index }}. {% endif %}{{ stop.name }}</text>
+          <rect x="6" y="145" width="8" height="8" rx="1.5" fill="#1b2420"/>
+          <text x="17" y="151.5" class="kh-crawl-pin-label">Station</text>
+        </g>
+        {% if state >= 4 %}
+        {% if state >= 9 %}{% set route = "M22 128L52 96L72 74L92 52" %}{% elif state >= 5 %}{% set route = "M22 128L52 96L72 74L92 52L110 100" %}{% else %}{% set route = "M22 128L52 96L92 52L110 100" %}{% endif %}
+        <path d="{{ route }}" pathLength="1" fill="none" stroke="#1b4d3e" stroke-width="2.6" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round"{% if i == 8 or i == 10 %} class="kh-crawl-path"{% endif %}/>
+        {% endif %}
+        {% for key, pub in pubs %}
+        {% set off = (key == "swan" and state >= 4) or (key == "kings" and state >= 9) %}
+        <g{% if off %} opacity=".45"{% endif %}{% if (key == "swan" and i == 8) or (key == "kings" and i == 18) %} class="kh-crawl-new"{% endif %}>
+          <circle cx="{{ pub.x }}" cy="{{ pub.y }}" r="4.6" fill="{{ '#6e7781' if off else '#1b4d3e' }}" stroke="#ffffff" stroke-width="1.3"/>
+          <circle cx="{{ pub.x }}" cy="{{ pub.y }}" r="1.5" fill="#ffffff"/>
+          <rect x="{{ pub.lx }}" y="{{ pub.ly }}" width="{{ pub.lw }}" height="10" rx="2" fill="#ffffff" stroke="#8c959f" stroke-width=".6"/>
+          <text x="{{ pub.lx + (pub.lw / 2) }}" y="{{ pub.ly + 7.2 }}" text-anchor="middle" class="kh-crawl-pin-label">{{ pub.name }}</text>
         </g>
         {% endfor %}
-        {% if state >= 4 %}
-        <g{% if i == 8 %} class="kh-crawl-new"{% endif %}>
-          <rect x="{{ coffee.x - 4.2 }}" y="{{ coffee.y - 4.2 }}" width="8.4" height="8.4" rx="1.6" fill="#7a4a1e" stroke="#ffffff" stroke-width="1.3"/>
-          <path d="M{{ coffee.x - 1.9 }} {{ coffee.y - 1.2 }}h3.2v2a1.6 1.6 0 0 1 -3.2 0z M{{ coffee.x + 1.3 }} {{ coffee.y - 0.6 }}h.7a.8 .8 0 0 1 0 1.6h-.7" fill="none" stroke="#ffffff" stroke-width=".7"/>
-          <rect x="96" y="56" width="35" height="11" rx="2" fill="#ffffff" stroke="#7a4a1e" stroke-width=".7"/>
-          <text x="113.5" y="64" text-anchor="middle" class="kh-crawl-pin-label">{{ coffee.name }}</text>
+        {% if state >= 5 %}
+        <g{% if i == 10 %} class="kh-crawl-new"{% endif %}>
+          <rect x="{{ coffee.x - 4 }}" y="{{ coffee.y - 4 }}" width="8" height="8" rx="1.6" fill="#7a4a1e" stroke="#ffffff" stroke-width="1.2"/>
+          <rect x="{{ coffee.lx }}" y="{{ coffee.ly }}" width="{{ coffee.lw }}" height="10" rx="2" fill="#ffffff" stroke="#7a4a1e" stroke-width=".6"/>
+          <text x="{{ coffee.lx + (coffee.lw / 2) }}" y="{{ coffee.ly + 7.2 }}" text-anchor="middle" class="kh-crawl-pin-label">{{ coffee.name }}</text>
         </g>
         {% endif %}
-        {% if state == 2 or i == 5 %}
-        <g>
-          <circle cx="181" cy="18" r="4.8" fill="#1b4d3e" stroke="#ffffff" stroke-width="1.3"/>
-          <circle cx="181" cy="18" r="1.6" fill="#ffffff"/>
-          <rect x="155" y="24" width="41" height="11" rx="2" fill="#ffffff" stroke="#8c959f" stroke-width=".7"/>
-          <text x="175.5" y="32" text-anchor="middle" class="kh-crawl-pin-label">The Swan</text>
-        </g>
-        {% elif state >= 3 %}
-        <g opacity=".55">
-          <circle cx="181" cy="18" r="4" fill="#6e7781" stroke="#ffffff" stroke-width="1"/>
-          <text x="175.5" y="31" text-anchor="middle" class="kh-crawl-pin-label">The Swan</text>
+        {% if state == 8 or state == 9 %}
+        {% set flag = pubs.bell if state == 9 else pubs.kings %}
+        <g transform="translate({{ flag.x }} {{ flag.y }})"{% if i == 18 %} class="kh-crawl-new"{% endif %}>
+          <path d="M0 -3V-17" stroke="#1b2420" stroke-width="1.1"/>
+          <path d="M0 -18h25l-3 3.75 3 3.75h-25z" fill="#b3472a"/>
+          <text x="2.2" y="-12.4" class="kh-crawl-pin-label kh-crawl-flag-label">Finish</text>
+          {% if i == 17 %}
+          <animateMotion path="m0 0 l-18 -48" additive="sum" begin="indefinite" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
+          {% endif %}
         </g>
         {% endif %}
-        {% if i == 5 %}
+        {% if i == 17 %}
         <g aria-hidden="true">
-          <g class="kh-crawl-picked" fill="none" stroke="#b3472a" stroke-width="1.5" stroke-dasharray="2.5 1.5">
-            {% for stop in stops %}<circle cx="{{ stop.x }}" cy="{{ stop.y }}" r="7.8"/>{% endfor %}
-          </g>
-          <path d="{{ trace }}" pathLength="1" fill="rgba(179, 71, 42, 0.04)" stroke="#b3472a" stroke-width="1.8" stroke-dasharray="4 2.5" class="kh-crawl-lasso"/>
-          <g>
-            <path transform="translate(18 88)" d="M0 0L2 11L5 8L8 12L10 11L7 7L11 6Z" fill="#1b2420" stroke="#ffffff" stroke-width=".9">
-              <animateMotion path="m0 0 c-3 -27 47 -66 91 -67 c34 -4 59 25 57 52 c-2 23 -58 22 -92 32 c-36 10 -59 1 -56 -17" additive="replace" begin="indefinite" dur="1s" fill="freeze" calcMode="paced"/>
-            </path>
+          <path d="M{{ pubs.kings.x }} {{ pubs.kings.y }}L{{ pubs.bell.x }} {{ pubs.bell.y }}" fill="none" stroke="#245682" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <g transform="translate({{ pubs.kings.x + 2 }} {{ pubs.kings.y - 8 }})">
+            <path d="M0 0L2 11L5 8L8 12L10 11L7 7L11 6Z" fill="#245682" stroke="#ffffff" stroke-width=".9"/>
+            <rect x="9" y="10" width="15" height="8" rx="4" fill="#245682"/>
+            <text x="16.5" y="15.8" text-anchor="middle" class="kh-crawl-pin-label" fill="#ffffff" style="fill:#fff">Tim</text>
+            <animateMotion path="m0 0 l-18 -48" additive="sum" begin="indefinite" dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
           </g>
         </g>
         {% endif %}
         {% if i == 7 %}
+        <g aria-hidden="true">
+          <g class="kh-crawl-picked" fill="none" stroke="#b3472a" stroke-width="1.4" stroke-dasharray="2.5 1.5">
+            {% for key in ["lamb", "lion", "bell", "kings"] %}<circle cx="{{ pubs[key].x }}" cy="{{ pubs[key].y }}" r="7.4"/>{% endfor %}
+          </g>
+          <path d="{{ trace }}" pathLength="1" fill="rgba(179, 71, 42, 0.04)" stroke="#b3472a" stroke-width="1.6" stroke-dasharray="4 2.5" class="kh-crawl-lasso"/>
+          <path transform="translate(14 134)" d="M0 0L2 11L5 8L8 12L10 11L7 7L11 6Z" fill="#1b2420" stroke="#ffffff" stroke-width=".9">
+            <animateMotion path="m0 0 c-10 -26 26 -52 52 -76 c14 -14 34 -28 42 -8 c6 16 16 42 10 58 c-8 16 -42 8 -66 16 c-16 6 -30 26 -38 10" additive="replace" begin="indefinite" dur="1s" fill="freeze" calcMode="paced"/>
+          </path>
+        </g>
+        {% endif %}
+        {% if i == 9 %}
         <g aria-hidden="true">
           <circle cx="{{ coffee.x }}" cy="{{ coffee.y }}" r="6" fill="rgba(179, 71, 42, 0.08)" stroke="#b3472a" stroke-width="1.2" class="kh-crawl-ping"/>
           <path transform="translate({{ coffee.x }} {{ coffee.y }})" d="M0 0L2 11L5 8L8 12L10 11L7 7L11 6Z" fill="#1b2420" stroke="#ffffff" stroke-width=".9"/>
         </g>
         {% endif %}
       </svg>
-      {% if i == 15 %}<span class="kh-crawl-selection kh-crawl-slot" aria-hidden="true">Itinerary</span>{% endif %}
-      {% if state >= 8 %}<table{% if i == 16 %} class="kh-crawl-new"{% endif %}><caption>Itinerary</caption><tr><th>Stop</th><th>Stay</th></tr>{% for stop in stops %}<tr><td>{{ loop.index }}. {{ stop.name }}</td><td>{{ stop.stay }}m</td></tr>{% if loop.index == 2 %}<tr class="kh-crawl-coffee-row"><td>☕ {{ coffee.name }}</td><td>{{ coffee.stay }}m</td></tr>{% endif %}{% endfor %}</table>{% endif %}
     </div>
+    {% else %}
+    {{ listHtml | safe }}
     {% endif %}
+
     {% if i == 11 %}
-    <p class="kh-crawl-meet"><span class="kh-crawl-typing" data-transcript>Meet outside the station at 6:00 pm</span></p>
+    <p class="kh-crawl-meet"><span class="kh-crawl-typing" data-transcript>Meet outside the station at 6:00.</span></p>
     {% elif state >= 6 %}
-    <p class="kh-crawl-meet">Meet outside the station at <span class="{{ 'kh-crawl-selection ' if i == 13 or i == 19 else '' }}{{ 'is-tim ' if i == 19 else '' }}{{ 'kh-crawl-time' if state >= 7 else '' }}{{ ' kh-crawl-new' if i == 20 else '' }}"{% if i == 13 %} data-tool="A+"{% elif i == 19 %} data-tool="Tim"{% endif %}>{{ "6:15" if state >= 10 else "6:00" }} pm</span>{% if i == 12 %}<span class="kh-crawl-caret" aria-hidden="true"></span>{% endif %}</p>
+    <p class="kh-crawl-meet">Meet outside the station at 6:00.{% if i == 12 %}<span class="kh-crawl-caret" aria-hidden="true"></span>{% endif %}</p>
     {% endif %}
-    {% if state == 11 %}<small class="kh-crawl-note kh-crawl-new">Tim’s editing access removed</small>{% endif %}
+
     {% if spoken[i] %}
-    <div class="kh-crawl-speech kh-crawl-dictation is-at-{{ i }}" data-delay="{{ 1150 if i == 5 else 460 }}" aria-hidden="true">
-      <span class="kh-crawl-wave">▂▅▆▃▆▂</span> <b>Dictation</b>
+    <div class="kh-crawl-speech kh-crawl-dictation is-{{ bubbleSide[i] }}" data-delay="{{ 1150 if i == 7 else 460 }}" aria-hidden="true">
+      <span class="kh-crawl-wave">▂▅▆▃▆▂</span> <b>Speaking</b>
       <div data-transcript>{{ spoken[i] }}</div>
     </div>
     {% endif %}
@@ -266,11 +310,10 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
   let stopScene;
   function playScene(frame) {
     const cleanups = [];
-    const motion = frame.querySelector('animateMotion');
-    if (motion) {
+    frame.querySelectorAll('animateMotion').forEach(motion => {
       motion.beginElement();
       cleanups.push(() => motion.endElement?.());
-    }
+    });
     const panel = frame.querySelector('.kh-crawl-dictation');
     const transcript = frame.querySelector('[data-transcript]');
     if (transcript) {
@@ -290,7 +333,7 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
         for (let n = 0; n < words.length; n++) {
           const ch = words[n];
           const prev = words[n - 1];
-          at += 55 + ((n * 37) % 70) + (prev === ' ' ? 70 : 0) + (/[.,?]/.test(prev || '') ? 240 : 0);
+          at += 55 + ((n * 37) % 70) + (prev === ' ' ? 70 : 0) + (/[.,?]/.test(prev || '') ? 240 : 0) + (prev === '\n' ? 420 : 0);
           marks.push({ at, length: n + 1 });
           if (ch === ' ' && n % 3 === 0) at += 90;
         }
@@ -388,6 +431,7 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
   function syncCover() {
     const atEnd = activeIndex >= count - 1;
     cover.hidden = playing || !(activeIndex <= 0 || atEnd);
+    cover.classList.toggle('is-end', atEnd);
     coverLabel.textContent = atEnd ? 'Replay' : 'Play';
     cover.querySelector('path').setAttribute('d', atEnd
       ? 'M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z'
@@ -451,7 +495,9 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
     if (!entry.isIntersecting && playing) setPlaying(false);
   }, { threshold: 0.3 }).observe(track);
   track.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(track);
+  // A resize keeps the frame the reader is on instead of re-deriving it
+  // from a scroll offset that the new width has made stale.
+  new ResizeObserver(() => (activeIndex >= 0 ? goTo(activeIndex) : update())).observe(track);
   track.addEventListener('click', event => {
     if (event.target.closest('.kh-crawl-page')) toggle();
   });
