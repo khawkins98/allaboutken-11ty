@@ -94,54 +94,77 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
 
 <div class="kh-wireframes">
   <div class="kh-wireframes__controls" hidden>
-    <button type="button" aria-controls="pub-crawl-frames" disabled>Previous</button>
-    <output aria-live="polite">1 of 19</output>
-    <button type="button" aria-controls="pub-crawl-frames">Next</button>
+    <button type="button" aria-controls="pub-crawl-frames" data-step="-1" disabled>Previous</button>
+    <span class="kh-wireframes__status">
+      <button type="button" aria-controls="pub-crawl-frames" data-play>Play</button>
+      <output aria-live="polite">1 of 23</output>
+    </span>
+    <button type="button" aria-controls="pub-crawl-frames" data-step="1">Next</button>
   </div>
+  <div class="kh-wireframes__stage">
   <div class="kh-wireframes__track" id="pub-crawl-frames" role="region" aria-label="Pub crawl wireframes" tabindex="0">
+{#- Frames alternate: an even frame shows a state; the odd frame after it shows the act that leads to the next state. -#}
 {% set actions = [
   "I type “Saturday pub crawl.”",
   "“Help me map my favourite pubs. Use my recent online check-ins.”",
   "I circle four pins. “Take us past these four on foot.”",
-  "“Make this a flyer for Saturday. Keep the route.”",
-  "I drop in Tim’s email. “His train gets in at 5:52. Let’s meet at six.”",
+  "I point between the second and third pubs and think out loud.",
+  "“That looks good. Make this a flyer for Saturday. Keep the route.”",
+  "I click beneath the map and type a line for Tim.",
   "I select the meeting time and make it bigger.",
   "“Give me spreadsheet tools here. I want to change how long we stay.”",
-  "I invite Tim to edit. He changes the meeting time to 6:15.",
+  "“Email this to Tim.”",
+  "Tim opens it and changes the meeting time to 6:15.",
   "I remove Tim’s editing access."
 ] %}
 {% set spoken = {
   "3": "Help me map my favourite pubs. Use my recent online check-ins.",
   "5": "Take us past these four on foot.",
-  "7": "Make this a flyer for Saturday. Keep the route.",
-  "9": "His train gets in at 5:52. Let’s meet at six.",
-  "13": "Give me spreadsheet tools here. I want to change how long we stay."
+  "7": "Actually, four pubs in a row is a lot. Maybe we want some food, or just a coffee somewhere in between. Can you find a coffee shop about halfway? Nowhere too busy.",
+  "9": "That looks good. Make this a flyer for Saturday. Keep the route.",
+  "15": "Give me spreadsheet tools here. I want to change how long we stay.",
+  "17": "Email this to Tim."
 } %}
-{% set results = ["A blank page.", "The heading is on the page.", "Five pubs from my check-ins appear on the map.", "A walking route connects the four selected pubs.", "The page becomes a flyer with the route in place.", "The meeting details appear beneath the map.", "The meeting time stands out.", "The itinerary is editable beside the map.", "Tim’s edit is on the shared flyer.", "Tim’s changes stay on the page after editing access ends."] %}
+{% set results = [
+  "A blank page.",
+  "The heading is on the page.",
+  "Five pubs from my check-ins appear on the map.",
+  "A walking route connects the four selected pubs.",
+  "A coffee stop appears halfway, and the route bends to meet it.",
+  "The page becomes a flyer with the route in place.",
+  "My line stays as I typed it. Nothing answers.",
+  "The meeting time stands out.",
+  "The itinerary is editable beside the map.",
+  "Tim gets this page, not a copy of it.",
+  "Tim’s edit is on the page we share.",
+  "Tim’s changes stay on the page after editing access ends."
+] %}
 {% set stops = [
   { x: 26, y: 89, name: "The Lamb", stay: 30, lx: 8, ly: 95, lw: 42 },
-  { x: 69, y: 63, name: "Red Lion", stay: 45, lx: 48, ly: 46, lw: 42 },
+  { x: 69, y: 63, name: "Red Lion", stay: 45, lx: 40, ly: 46, lw: 42 },
   { x: 113, y: 35, name: "The Bell", stay: 30, lx: 93, ly: 18, lw: 40 },
   { x: 151, y: 75, name: "King’s", stay: 60, lx: 132, ly: 82, lw: 38 }
 ] %}
-{% for i in range(0, 19) %}
+{% set coffee = { x: 92, y: 49, name: "Moka Bar", stay: 20 } %}
+{% for i in range(0, 23) %}
 {% set state = (i / 2) | round(0, "floor") %}
-{% set mode = "note" if state < 2 else ("map" if state < 4 else "flyer") %}
+{% set mode = "note" if state < 2 else ("map" if state < 5 else "flyer") %}
+{% set sent = state == 9 or state == 10 %}
 <figure>
   <div class="kh-crawl-page is-{{ mode }}">
     {% set trace = "M18 88 C15 61 65 22 109 21 C143 17 168 46 166 73 C164 96 108 95 74 105 C38 115 15 106 18 88" %}
     <small class="kh-crawl-bar">
-      <span>Working page</span>
-      <span class="kh-crawl-user{% if i == 17 %} kh-crawl-selection is-revoking{% endif %}">
-        Ken{% if i == 15 or state == 8 %} <span class="kh-crawl-tim">+ Tim</span>{% endif %}
+      {% if state >= 9 %}<span class="kh-crawl-mail{% if i == 18 %} kh-crawl-new{% endif %}">To: Tim · Saturday pub crawl</span>{% else %}<span>Working page</span>{% endif %}
+      <span class="kh-crawl-user{% if i == 21 %} kh-crawl-selection is-revoking{% endif %}">
+        Ken{% if sent %} <span class="kh-crawl-tim">+ Tim</span>{% endif %}
       </span>
     </small>
     {% if i >= 1 %}<strong class="kh-crawl-title{% if i == 2 %} is-settled{% endif %}"><span{% if i == 1 %} class="kh-crawl-typing" data-transcript{% elif i == 3 %} class="kh-crawl-selection"{% endif %}>Saturday pub crawl</span></strong>{% endif %}
     {% if i == 2 %}<p class="kh-crawl-nextline" aria-hidden="true"><span class="kh-crawl-caret"></span></p>{% endif %}
-    {% if state >= 4 %}<em>Four stops on foot</em>{% endif %}
+    {% if state >= 5 %}<em{% if i == 10 %} class="kh-crawl-new"{% endif %}>Four pubs and a coffee, on foot</em>{% endif %}
     {% if state >= 2 %}
-    <div class="kh-crawl-route{% if i == 7 %} kh-crawl-selection is-card-select{% endif %}">
-      <svg viewBox="0 0 200 112" role="img" aria-label="{{ results[2 if state == 2 else 3] }}">
+    <div class="kh-crawl-route{% if i == 9 %} kh-crawl-selection is-card-select{% endif %}">
+      <svg viewBox="0 0 200 112" role="img" aria-label="{{ results[state] if state < 5 else 'A walking route past four pubs, with a coffee stop halfway.' }}"{% if i == 4 %} class="kh-crawl-new"{% endif %}>
         <rect width="200" height="112" rx="3" fill="#ffffff"/>
         <rect x="7" y="7" width="154" height="98" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width=".6"/>
         <path d="M7 38H161M7 72H161M48 7V105M94 7V105M136 7V105" fill="none" stroke="#c8d0d8" stroke-width="5.4"/>
@@ -149,7 +172,7 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
         <path d="M149 0 Q160 44 200 54" fill="none" stroke="#8ab4c9" stroke-width="12.4"/>
         <path d="M149 0 Q160 44 200 54" fill="none" stroke="#d8ebf3" stroke-width="10.8"/>
         <path d="M151 0 Q161 44 200 52" fill="none" stroke="#9fc3d6" stroke-width=".8" stroke-dasharray="3 3"/>
-        {% if state >= 3 %}<path d="M26 89L69 63L113 35L151 75" pathLength="1" fill="none" stroke="#1b4d3e" stroke-width="2.8" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round"{% if i == 6 %} class="kh-crawl-path"{% endif %}/>{% endif %}
+        {% if state >= 3 %}<path d="{{ 'M26 89L69 63L92 49L113 35L151 75' if state >= 4 else 'M26 89L69 63L113 35L151 75' }}" pathLength="1" fill="none" stroke="#1b4d3e" stroke-width="2.8" stroke-dasharray="4.5 3" stroke-linecap="round" stroke-linejoin="round"{% if i == 6 or i == 8 %} class="kh-crawl-path"{% endif %}/>{% endif %}
         {% for stop in stops %}
         <g>
           <circle cx="{{ stop.x }}" cy="{{ stop.y }}" r="4.8" fill="#1b4d3e" stroke="#ffffff" stroke-width="1.3"/>
@@ -158,6 +181,14 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
           <text x="{{ stop.lx + (stop.lw / 2) }}" y="{{ stop.ly + 8 }}" text-anchor="middle" class="kh-crawl-pin-label">{% if state >= 3 %}{{ loop.index }}. {% endif %}{{ stop.name }}</text>
         </g>
         {% endfor %}
+        {% if state >= 4 %}
+        <g{% if i == 8 %} class="kh-crawl-new"{% endif %}>
+          <rect x="{{ coffee.x - 4.2 }}" y="{{ coffee.y - 4.2 }}" width="8.4" height="8.4" rx="1.6" fill="#7a4a1e" stroke="#ffffff" stroke-width="1.3"/>
+          <path d="M{{ coffee.x - 1.9 }} {{ coffee.y - 1.2 }}h3.2v2a1.6 1.6 0 0 1 -3.2 0z M{{ coffee.x + 1.3 }} {{ coffee.y - 0.6 }}h.7a.8 .8 0 0 1 0 1.6h-.7" fill="none" stroke="#ffffff" stroke-width=".7"/>
+          <rect x="96" y="56" width="35" height="11" rx="2" fill="#ffffff" stroke="#7a4a1e" stroke-width=".7"/>
+          <text x="113.5" y="64" text-anchor="middle" class="kh-crawl-pin-label">{{ coffee.name }}</text>
+        </g>
+        {% endif %}
         {% if state == 2 or i == 5 %}
         <g>
           <circle cx="181" cy="18" r="4.8" fill="#1b4d3e" stroke="#ffffff" stroke-width="1.3"/>
@@ -184,14 +215,23 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
           </g>
         </g>
         {% endif %}
+        {% if i == 7 %}
+        <g aria-hidden="true">
+          <circle cx="{{ coffee.x }}" cy="{{ coffee.y }}" r="6" fill="rgba(179, 71, 42, 0.08)" stroke="#b3472a" stroke-width="1.2" class="kh-crawl-ping"/>
+          <path transform="translate({{ coffee.x }} {{ coffee.y }})" d="M0 0L2 11L5 8L8 12L10 11L7 7L11 6Z" fill="#1b2420" stroke="#ffffff" stroke-width=".9"/>
+        </g>
+        {% endif %}
       </svg>
-      {% if i == 13 %}<span class="kh-crawl-selection kh-crawl-slot" aria-hidden="true">Itinerary</span>{% endif %}
-      {% if state >= 7 %}<table><caption>Itinerary</caption><tr><th>Stop</th><th>Stay</th></tr>{% for stop in stops %}<tr><td>{{ loop.index }}. {{ stop.name }}</td><td>{{ stop.stay }}m</td></tr>{% endfor %}</table>{% endif %}
+      {% if i == 15 %}<span class="kh-crawl-selection kh-crawl-slot" aria-hidden="true">Itinerary</span>{% endif %}
+      {% if state >= 8 %}<table{% if i == 16 %} class="kh-crawl-new"{% endif %}><caption>Itinerary</caption><tr><th>Stop</th><th>Stay</th></tr>{% for stop in stops %}<tr><td>{{ loop.index }}. {{ stop.name }}</td><td>{{ stop.stay }}m</td></tr>{% if loop.index == 2 %}<tr class="kh-crawl-coffee-row"><td>☕ {{ coffee.name }}</td><td>{{ coffee.stay }}m</td></tr>{% endif %}{% endfor %}</table>{% endif %}
     </div>
     {% endif %}
-    {% if i == 9 %}<p class="kh-crawl-email"><span class="kh-crawl-selection">Tim · Train in at 5:52</span></p>{% endif %}
-    {% if state >= 5 %}<p class="kh-crawl-meet">Outside the station · <span class="{{ 'kh-crawl-selection ' if i == 11 or i == 15 else '' }}{{ 'is-tim ' if i == 15 else '' }}{{ 'kh-crawl-time' if state >= 6 else '' }}"{% if i == 11 %} data-tool="A+"{% elif i == 15 %} data-tool="Tim"{% endif %}>{{ "6:15" if state >= 8 else "6:00" }} pm</span></p>{% endif %}
-    {% if state == 9 %}<small class="kh-crawl-note">Tim’s editing access removed</small>{% endif %}
+    {% if i == 11 %}
+    <p class="kh-crawl-meet"><span class="kh-crawl-typing" data-transcript>Meet outside the station at 6:00 pm</span></p>
+    {% elif state >= 6 %}
+    <p class="kh-crawl-meet">Meet outside the station at <span class="{{ 'kh-crawl-selection ' if i == 13 or i == 19 else '' }}{{ 'is-tim ' if i == 19 else '' }}{{ 'kh-crawl-time' if state >= 7 else '' }}{{ ' kh-crawl-new' if i == 20 else '' }}"{% if i == 13 %} data-tool="A+"{% elif i == 19 %} data-tool="Tim"{% endif %}>{{ "6:15" if state >= 10 else "6:00" }} pm</span>{% if i == 12 %}<span class="kh-crawl-caret" aria-hidden="true"></span>{% endif %}</p>
+    {% endif %}
+    {% if state == 11 %}<small class="kh-crawl-note kh-crawl-new">Tim’s editing access removed</small>{% endif %}
     {% if spoken[i] %}
     <div class="kh-crawl-speech kh-crawl-dictation is-at-{{ i }}" data-delay="{{ 1150 if i == 5 else 460 }}" aria-hidden="true">
       <span class="kh-crawl-wave">▂▅▆▃▆▂</span> <b>Dictation</b>
@@ -203,12 +243,21 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
 </figure>
 {% endfor %}
   </div>
+  <button type="button" class="kh-wireframes__cover" aria-controls="pub-crawl-frames" hidden>
+    <span class="kh-wireframes__cover-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+    <span class="kh-wireframes__cover-label">Play</span>
+  </button>
+  </div>
 </div>
 <script>
 (() => {
   const track = document.getElementById('pub-crawl-frames');
-  const controls = track.previousElementSibling;
-  const [previous, next] = controls.querySelectorAll('button');
+  const controls = track.closest('.kh-wireframes').querySelector('.kh-wireframes__controls');
+  const previous = controls.querySelector('[data-step="-1"]');
+  const next = controls.querySelector('[data-step="1"]');
+  const play = controls.querySelector('[data-play]');
+  const cover = track.parentElement.querySelector('.kh-wireframes__cover');
+  const coverLabel = cover.querySelector('.kh-wireframes__cover-label');
   const status = controls.querySelector('output');
   const count = track.children.length;
   const current = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
@@ -226,10 +275,46 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
     const transcript = frame.querySelector('[data-transcript]');
     if (transcript) {
       const words = transcript.dataset.words || (transcript.dataset.words = transcript.textContent);
-      const delay = Number(panel?.dataset.delay || 120);
-      const pace = panel ? 36 : 44;
+      const delay = Number(panel?.dataset.delay || 280);
+      // Typing and dictation arrive differently on purpose, so a reader can
+      // tell a person's keystrokes from speech and from what the agent writes.
+      // Typed text lands a character at a time at an uneven, human pace.
+      // Dictation lands a word at a time, the newest word still tentative.
+      const marks = [];
+      if (panel) {
+        const parts = words.split(' ');
+        parts.forEach((_, n) => marks.push({ at: n * 210, length: n + 1 }));
+        transcript.dataset.parts = parts.length;
+      } else {
+        let at = 0;
+        for (let n = 0; n < words.length; n++) {
+          const ch = words[n];
+          const prev = words[n - 1];
+          at += 55 + ((n * 37) % 70) + (prev === ' ' ? 70 : 0) + (/[.,?]/.test(prev || '') ? 240 : 0);
+          marks.push({ at, length: n + 1 });
+          if (ch === ' ' && n % 3 === 0) at += 90;
+        }
+      }
       const start = performance.now();
       let playback;
+      let shown = -1;
+      function render(length) {
+        if (length === shown) return;
+        shown = length;
+        if (!panel) {
+          transcript.textContent = words.slice(0, length);
+          return;
+        }
+        const parts = words.split(' ').slice(0, length);
+        const settled = parts.slice(0, -1).join(' ');
+        transcript.textContent = settled ? settled + ' ' : '';
+        if (parts.length) {
+          const interim = document.createElement('span');
+          interim.className = length < Number(transcript.dataset.parts) ? 'is-interim' : '';
+          interim.textContent = parts[parts.length - 1];
+          transcript.append(interim);
+        }
+      }
       function type(now) {
         const elapsed = now - start - delay;
         if (panel) {
@@ -237,15 +322,18 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
           panel.style.visibility = open ? 'visible' : 'hidden';
           panel.classList.toggle('is-open', open);
         }
-        const length = Math.max(0, Math.floor(elapsed / pace));
-        transcript.textContent = words.slice(0, length);
-        if (length < words.length) {
+        let length = 0;
+        while (length < marks.length && marks[length].at <= elapsed) length++;
+        render(length);
+        if (length < marks.length) {
           playback = requestAnimationFrame(type);
         } else {
+          transcript.textContent = words;
           panel?.classList.add('is-finished');
           transcript.classList.add('is-finished');
         }
       }
+      render(0);
       type(start);
       cleanups.push(() => {
         cancelAnimationFrame(playback);
@@ -273,6 +361,7 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
         stopScene = playScene(frame);
       }
     }
+    syncCover();
     previous.disabled = index === 0;
     next.disabled = index >= count - 1;
     status.value = (index + 1) + ' of ' + count;
@@ -286,26 +375,88 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
     const base = activeIndex >= 0 ? activeIndex : current();
     goTo(base + direction);
   }
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
+  // Play steps through on its own: each frame waits for its typing or
+  // dictation to finish, then holds long enough to read the caption.
+  // Any manual move hands control back to the reader.
+  let playing = false;
+  let timer;
+  let frameStart = 0;
+  let finishedAt = 0;
+  // The big button over the square, like a paused video: it shows before
+  // playback starts and again at the end, and stays out of the way while
+  // someone steps through by hand.
+  function syncCover() {
+    const atEnd = activeIndex >= count - 1;
+    cover.hidden = playing || !(activeIndex <= 0 || atEnd);
+    coverLabel.textContent = atEnd ? 'Replay' : 'Play';
+    cover.querySelector('path').setAttribute('d', atEnd
+      ? 'M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z'
+      : 'M8 5.5v13l10.5-6.5z');
+    cover.setAttribute('aria-label', atEnd ? 'Replay the walkthrough' : 'Play the walkthrough');
+  }
+  function setPlaying(on, label) {
+    playing = on;
+    clearTimeout(timer);
+    play.textContent = on ? 'Pause' : (label || 'Play');
+    status.setAttribute('aria-live', on ? 'off' : 'polite');
+    syncCover();
+  }
+  function tick() {
+    if (!playing) return;
+    const now = performance.now();
+    const typing = activeFrame?.querySelector('[data-transcript]:not(.is-finished)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typing && !reduced) {
+      finishedAt = 0;
+    } else if (!finishedAt) {
+      finishedAt = now;
+    }
+    if (finishedAt && now - finishedAt >= 1500 && now - frameStart >= 2800) {
+      if (activeIndex >= count - 1) {
+        setPlaying(false, 'Replay');
+        return;
+      }
+      step(1);
+      frameStart = performance.now();
+      finishedAt = 0;
+    }
+    timer = setTimeout(tick, 150);
+  }
+  function startPlaying() {
+    if (activeIndex >= count - 1) goTo(0);
+    setPlaying(true);
+    frameStart = performance.now();
+    finishedAt = 0;
+    timer = setTimeout(tick, 150);
+  }
+  function manual(direction) {
+    setPlaying(false);
+    step(direction);
+  }
+  const toggle = () => (playing ? setPlaying(false) : startPlaying());
+  play.addEventListener('click', toggle);
+  cover.addEventListener('click', startPlaying);
+  previous.addEventListener('click', () => manual(-1));
+  next.addEventListener('click', () => manual(1));
   track.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      step(1);
+      manual(1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      step(-1);
+      manual(-1);
     }
   });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && playing) setPlaying(false);
+  }, { threshold: 0.3 }).observe(track);
   track.addEventListener('scroll', update, { passive: true });
   new ResizeObserver(update).observe(track);
   track.addEventListener('click', event => {
-    if (event.target.closest('.kh-crawl-page')) {
-      const base = activeIndex >= 0 ? activeIndex : current();
-      goTo((base + 1) % count);
-    }
+    if (event.target.closest('.kh-crawl-page')) toggle();
   });
   controls.hidden = false;
+  syncCover();
 })();
 </script>
 

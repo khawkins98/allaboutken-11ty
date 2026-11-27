@@ -50,6 +50,75 @@ body:has(#kh-css-toggle:checked) {
     }
   }
 
+  .kh-wireframes__status {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+
+    [data-play] {
+      min-width: 5.5rem;
+    }
+  }
+
+  .kh-wireframes__stage {
+    position: relative;
+  }
+
+  // Sits exactly over the square at the top of the current frame.
+  .kh-wireframes__cover:not([hidden]) {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 5;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .6rem;
+    width: min(100%, 29rem);
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(255, 255, 255, .55);
+    color: #1b2420;
+    font: inherit;
+    cursor: pointer;
+    transform: translateX(-50%);
+  }
+
+  .kh-wireframes__cover-icon {
+    display: grid;
+    place-items: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    border-radius: 50%;
+    background: #1b2420;
+    box-shadow: 0 6px 20px rgba(27, 36, 32, .25);
+    transition: transform 150ms ease-out, background-color 150ms ease-out;
+
+    svg {
+      width: 2.4rem;
+      height: 2.4rem;
+      margin-left: .2rem;
+      fill: #fff;
+    }
+  }
+
+  .kh-wireframes__cover-label {
+    font-weight: 600;
+  }
+
+  .kh-wireframes__cover:hover .kh-wireframes__cover-icon,
+  .kh-wireframes__cover:focus-visible .kh-wireframes__cover-icon {
+    background: #b3472a;
+    transform: scale(1.06);
+  }
+
+  .kh-wireframes__cover:focus-visible {
+    outline: 3px solid #b3472a;
+    outline-offset: 2px;
+  }
+
   .kh-crawl-page {
     position: relative;
     box-sizing: border-box;
@@ -137,14 +206,17 @@ body:has(#kh-css-toggle:checked) {
     letter-spacing: -.01em;
   }
 
-  .kh-crawl-email span {
-    display: inline-block;
-    padding: .15em .45em;
-    border: 1px solid #afb8c1;
-    border-radius: 3px;
-    background: #f6f8fa;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: .86em;
+  .kh-crawl-mail {
+    color: #1b2420;
+    font-weight: 600;
+  }
+
+  .kh-crawl-coffee-row td {
+    color: #7a4a1e;
+  }
+
+  .kh-crawl-dictation .is-interim {
+    opacity: .45;
   }
 
   .kh-crawl-time {
@@ -321,6 +393,28 @@ body:has(#kh-css-toggle:checked) {
     .is-current .kh-crawl-dictation.is-open {
       animation: crawl-pop 220ms cubic-bezier(.2, .9, .3, 1.15) both;
     }
+
+    // What the agent adds develops in place as a block, unlike typing
+    // (a character at a time, with a caret) or dictation (a word at a time).
+    .is-current .kh-crawl-new {
+      animation: crawl-develop 700ms 150ms ease-out both;
+    }
+
+    .is-current .kh-crawl-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: crawl-ping 1.1s ease-out infinite;
+    }
+  }
+
+  @keyframes crawl-develop {
+    from { opacity: 0; filter: blur(2px); }
+    to { opacity: 1; filter: none; }
+  }
+
+  @keyframes crawl-ping {
+    from { transform: scale(.6); opacity: 1; }
+    to { transform: scale(1.6); opacity: 0; }
   }
 
   @keyframes crawl-settle {
@@ -416,14 +510,26 @@ body:has(#kh-css-toggle:checked) {
     }
 
     &.is-at-7 {
-      margin: .45em 0 0 1.2em;
+      max-width: 82%;
+      margin: .4em 0 0 33%;
     }
 
     &.is-at-9 {
-      margin: .45em 0 0 .6em;
+      margin: .45em 0 0 1.2em;
     }
 
-    &.is-at-13 {
+    &.is-at-17 {
+      margin: .8em 1.5em 0 auto;
+      border-radius: .75em .2em .75em .75em;
+      transform-origin: top right;
+
+      &::before {
+        left: auto;
+        right: 18px;
+      }
+    }
+
+    &.is-at-15 {
       margin: .35em .2em 0 auto;
       border-radius: .75em .2em .75em .75em;
       transform-origin: top right;
