@@ -53,10 +53,55 @@ body:has(#kh-css-toggle:checked) {
   .kh-wireframes__status {
     display: flex;
     align-items: center;
-    gap: .75rem;
+    gap: .5rem;
 
     [data-play] {
       min-width: 5.5rem;
+    }
+  }
+
+  .kh-wireframes__controls output {
+    white-space: nowrap;
+  }
+
+  .kh-wireframes__arrow {
+    display: none;
+  }
+
+  // On a phone the step buttons shrink to arrows so the controls stay on
+  // one row; their accessible names still say Previous and Next.
+  @media (max-width: 30rem) {
+    .kh-wireframes__controls:not([hidden]) button {
+      padding-inline: .75rem;
+    }
+
+    .kh-wireframes__status [data-play] {
+      min-width: 4.25rem;
+    }
+
+    .kh-wireframes__word {
+      display: none;
+    }
+
+    .kh-wireframes__arrow {
+      display: inline;
+    }
+  }
+
+  .kh-wireframes__controls .kh-wireframes__sound {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    padding-inline: .5rem;
+
+    svg {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+    &[aria-pressed="true"] .is-off,
+    &[aria-pressed="false"] .is-on {
+      display: none;
     }
   }
 
@@ -314,6 +359,59 @@ body:has(#kh-css-toggle:checked) {
     margin-top: .8em !important;
   }
 
+  // Once the page is shared the pub names read as links. They are spans,
+  // not anchors, so the link checker has nothing to follow.
+  .kh-crawl-link {
+    color: #245682;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  // The page as a small application: a poll that the people it was sent to
+  // answer on the page itself.
+  .kh-crawl-poll {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3em .4em;
+    margin-top: .5em;
+    font-size: .8em;
+  }
+
+  .kh-crawl-poll__q {
+    margin-right: .2em;
+    font-weight: 700;
+  }
+
+  .kh-crawl-poll__option {
+    display: inline-flex;
+    align-items: center;
+    gap: .2em;
+    padding: .15em .5em;
+    border: 1px solid #afb8c1;
+    border-radius: 999px;
+    background: #fff;
+
+    &.is-winner {
+      border-color: #1b4d3e;
+      background: #d8eee6;
+      font-weight: 700;
+    }
+  }
+
+  .kh-crawl-vote {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 50%;
+    background: #245682;
+    color: #fff;
+    font-size: .78em;
+    font-weight: 700;
+    line-height: 1;
+  }
+
   .kh-crawl-dictation .is-interim {
     opacity: .45;
   }
@@ -416,11 +514,20 @@ body:has(#kh-css-toggle:checked) {
       animation: crawl-develop 700ms 150ms ease-out both;
     }
 
+    .is-current .is-voting .kh-crawl-vote {
+      animation: crawl-vote 260ms calc(400ms + var(--n) * 450ms) cubic-bezier(.2, .9, .3, 1.3) both;
+    }
+
     .is-current .kh-crawl-ping {
       transform-box: fill-box;
       transform-origin: center;
       animation: crawl-ping 1.1s ease-out infinite;
     }
+  }
+
+  @keyframes crawl-vote {
+    from { opacity: 0; transform: scale(.3); }
+    to { opacity: 1; transform: scale(1); }
   }
 
   @keyframes crawl-develop {

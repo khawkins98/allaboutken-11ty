@@ -80,7 +80,7 @@ I wonder what the equivalent on a computer would feel like. Imagine I can click 
 
 Suppose I ask where they are, and a map appears beside the list, the way a sketch of the station would sit beside the names on paper. Looking at the pins, I can see that four places are close together and one is across the river. I circle the four and ask aloud, “Could we walk between these?” Now the agent has somewhere specific to look. When the route appears, I click beneath it and type “Meet outside the station at six.” That line is for Tim. I’d like to be able to leave it there without the computer answering me.
 
-Then I start noting how long we might stay at each pub, and the list turns into something closer to a spreadsheet. I didn’t have to decide that in advance. It suggests the other stays and works out when we’d finish. When it looks right, I ask for it to be tidied up and emailed to Tim. What he gets is the page itself, not an attachment made from it.
+Then I start noting how long we might stay at each pub, and the list turns into something closer to a spreadsheet. I didn’t have to decide that in advance. It suggests the other stays and works out when we’d finish. When it looks right, I ask for each pub to be linked and for a quick poll on which way round we walk, and for the whole thing to go to our friends. What they get is the page itself, not an attachment made from it, so their votes land on the same page I’ve been working on. Somewhere along the way it stopped being clear whether I was writing a document or building a small app, and I never had to decide.
 
 I’m used to building something like that from the pieces up. Find the addresses, plot the stops, fit the map around the copy. By the time I’ve polished it enough to see the whole thing, changing my mind feels expensive. One thing I like about working with AI is how cheaply I can get a whole first draft in front of me and take it apart again. Sometimes I need to see the thing I asked for before I can tell what I actually want.
 
@@ -94,12 +94,15 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
 
 <div class="kh-wireframes">
   <div class="kh-wireframes__controls" hidden>
-    <button type="button" aria-controls="pub-crawl-frames" data-step="-1" disabled>Previous</button>
+    <button type="button" aria-controls="pub-crawl-frames" data-step="-1" aria-label="Previous" disabled><span class="kh-wireframes__arrow" aria-hidden="true">←</span><span class="kh-wireframes__word">Previous</span></button>
     <span class="kh-wireframes__status">
       <button type="button" aria-controls="pub-crawl-frames" data-play>Play</button>
-      <output aria-live="polite">1 of 19</output>
+      <button type="button" class="kh-wireframes__sound" data-sound aria-pressed="true" aria-label="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="is-on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="is-off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <output aria-live="polite">1 of 21</output>
     </span>
-    <button type="button" aria-controls="pub-crawl-frames" data-step="1">Next</button>
+    <button type="button" aria-controls="pub-crawl-frames" data-step="1" aria-label="Next"><span class="kh-wireframes__word">Next</span><span class="kh-wireframes__arrow" aria-hidden="true">→</span></button>
   </div>
   <div class="kh-wireframes__stage">
   <div class="kh-wireframes__track" id="pub-crawl-frames" role="region" aria-label="Pub crawl wireframes" tabindex="0">
@@ -113,8 +116,9 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
   "I point between Red Lion and The Bell and think out loud.",
   "I click beneath the map and type a line for Tim.",
   "I type how long we might stay at Red Lion.",
-  "I say, “Tidy this up for Tim and email it to him.”",
-  "Tim opens the email and drags the finish back to The Bell."
+  "I ask for links, a poll on which way round we go, and for the page to go to everyone.",
+  "Tim opens the email and drags the finish back to The Bell.",
+  "Six of us vote on which way round to go."
 ] %}
 {% set results = [
   "A blank page.",
@@ -125,15 +129,16 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
   "A coffee stop appears halfway, on the map and in the list.",
   "My line stays as I typed it. Typing writes on the page; speaking asks.",
   "The list becomes a table. It suggests the other stays and works out when we’d finish.",
-  "The page gets a title and goes to Tim as it is. He gets the page, not a copy.",
-  "The route, the list and the finish time follow his change."
+  "The pubs are links and the page has a poll. Everyone gets the page itself, not a copy.",
+  "The route, the list, the finish time and the poll all follow Tim’s change.",
+  "The votes land on the same page. We start at The Lamb, near the station."
 ] %}
 {% set spoken = {
   "3": "What were the others I liked round here? The one by the river. And that place with the big windows, and, um, the one Tim always picks.",
   "5": "Where are these?",
   "7": "Could we walk between these?",
   "9": "Actually, four pubs in a row is a lot. Maybe we want some food, or just a coffee somewhere in between. Can you find a coffee shop about halfway? Nowhere too busy.",
-  "15": "Tidy this up for Tim and email it to him."
+  "15": "Can you link each of these to the pub’s page? And make it a poll, so everyone can vote on which way round we do it. Then email it to the group."
 } %}
 {% set bubbleSide = { "3": "left", "5": "left", "7": "right", "9": "right", "15": "right" } %}
 {#- Map coordinates are in a 140 × 160 viewBox. lx/ly/lw place each label. -#}
@@ -146,14 +151,20 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl.
 } %}
 {% set coffee = { x: 72, y: 74, name: "Moka Bar", lx: 33, ly: 64, lw: 34 } %}
 {% set trace = "M14 134 C4 108 40 82 66 58 C80 44 100 30 108 50 C114 66 124 92 118 108 C110 124 76 116 52 124 C36 130 22 150 14 134" %}
-{% for i in range(0, 19) %}
+{% macro place(name, linked) %}{% if linked %}<span class="kh-crawl-link">{{ name }}</span>{% else %}{{ name }}{% endif %}{% endmacro %}
+{#- Six of us vote, in the order the votes arrive. -#}
+{% set votes = [
+  { who: "S", way: "out" }, { who: "A", way: "back" }, { who: "P", way: "out" },
+  { who: "T", way: "out" }, { who: "M", way: "back" }, { who: "J", way: "out" }
+] %}
+{% for i in range(0, 21) %}
 {% set state = (i / 2) | round(0, "floor") %}
 {% set mode = "note" if state < 3 else ("map" if state < 8 else "flyer") %}
-<figure>
+<figure{% if i in [1, 5, 7, 9, 11, 13, 17] %} data-sfx="click"{% endif %}{% if i == 19 %} data-hold="4600"{% endif %}>
   <div class="kh-crawl-page is-{{ mode }}">
     <small class="kh-crawl-bar">
-      {% if state >= 8 %}<span class="kh-crawl-mail{% if i == 16 %} kh-crawl-new{% endif %}">To: Tim · Saturday pub crawl</span>{% else %}<span>Working page</span>{% endif %}
-      <span class="kh-crawl-user">Ken{% if state >= 8 %} <span class="kh-crawl-tim">+ Tim</span>{% endif %}</span>
+      {% if state >= 8 %}<span class="kh-crawl-mail{% if i == 16 %} kh-crawl-new{% endif %}">To: Tim + 5 friends · Saturday pub crawl</span>{% else %}<span>Working page</span>{% endif %}
+      <span class="kh-crawl-user">Ken{% if state >= 8 %} <span class="kh-crawl-tim">+ 6</span>{% endif %}</span>
     </small>
     {% if state >= 8 %}<strong class="kh-crawl-title{% if i == 16 %} kh-crawl-new{% endif %}">Saturday pub crawl</strong>{% endif %}
 
@@ -179,11 +190,11 @@ Red Lion
     {% elif state >= 7 %}
     <table class="kh-crawl-table">
       <tr><th>Stop</th><th>Stay</th></tr>
-      <tr><td>The Lamb</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
-      <tr><td>Red Lion</td><td>45m</td></tr>
-      <tr class="kh-crawl-coffee"><td>☕ {{ coffee.name }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">20m</td></tr>
-      <tr><td>The Bell</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
-      <tr class="{{ 'is-dropped' if state >= 9 }}{{ ' kh-crawl-new' if i == 18 }}"><td>King’s</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">{{ "–" if state >= 9 else "45m" }}</td></tr>
+      <tr><td>{{ place("The Lamb", state >= 8) }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
+      <tr><td>{{ place("Red Lion", state >= 8) }}</td><td>45m</td></tr>
+      <tr class="kh-crawl-coffee"><td>☕ {{ place(coffee.name, state >= 8) }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">20m</td></tr>
+      <tr><td>{{ place("The Bell", state >= 8) }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">30m</td></tr>
+      <tr class="{{ 'is-dropped' if state >= 9 }}{{ ' kh-crawl-new' if i == 18 }}"><td>{{ place("King’s", state == 8) }}</td><td class="is-suggested{{ ' kh-crawl-new' if i == 14 }}">{{ "–" if state >= 9 else "45m" }}</td></tr>
       <tr class="is-dropped"><td>The Swan</td><td>–</td></tr>
       <tr class="kh-crawl-sum{{ ' kh-crawl-new' if i == 14 }}"><td>Walking</td><td{% if i == 18 %} class="kh-crawl-new"{% endif %}>{{ "30m" if state >= 9 else "40m" }}</td></tr>
       <tr class="kh-crawl-sum is-finish{{ ' kh-crawl-new' if i == 14 }}"><td>Finish</td><td{% if i == 18 %} class="kh-crawl-new"{% endif %}>{{ "8:35 pm" if state >= 9 else "9:30 pm" }}</td></tr>
@@ -225,8 +236,8 @@ Red Lion
           <text x="{{ coffee.lx + (coffee.lw / 2) }}" y="{{ coffee.ly + 7.2 }}" text-anchor="middle" class="kh-crawl-pin-label">{{ coffee.name }}</text>
         </g>
         {% endif %}
-        {% if state == 8 or state == 9 %}
-        {% set flag = pubs.bell if state == 9 else pubs.kings %}
+        {% if state >= 8 %}
+        {% set flag = pubs.bell if state >= 9 else pubs.kings %}
         <g transform="translate({{ flag.x }} {{ flag.y }})"{% if i == 18 %} class="kh-crawl-new"{% endif %}>
           <path d="M0 -3V-17" stroke="#1b2420" stroke-width="1.1"/>
           <path d="M0 -18h25l-3 3.75 3 3.75h-25z" fill="#b3472a"/>
@@ -276,6 +287,18 @@ Red Lion
     <p class="kh-crawl-meet">Meet outside the station at 6:00.{% if i == 12 %}<span class="kh-crawl-caret" aria-hidden="true"></span>{% endif %}</p>
     {% endif %}
 
+    {% if state >= 8 %}
+    {% set far = "The Bell" if state >= 9 else "King’s" %}
+    <div class="kh-crawl-poll{{ ' kh-crawl-new' if i == 16 }}{{ ' is-voting' if i == 19 }}">
+      <span class="kh-crawl-poll__q">Which way round?</span>
+      {% for way in ["out", "back"] %}
+      <span class="kh-crawl-poll__option{{ ' is-winner' if way == 'out' and state >= 10 }}{{ ' kh-crawl-new' if i == 18 }}">{{ ("The Lamb → " + far) if way == "out" else (far + " → The Lamb") }}
+        {%- if state >= 10 or i == 19 %}{% for vote in votes %}{% if vote.way == way %}<span class="kh-crawl-vote" style="--n: {{ loop.index0 }}" aria-hidden="true">{{ vote.who }}</span>{% endif %}{% endfor %}{% endif -%}
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     {% if spoken[i] %}
     <div class="kh-crawl-speech kh-crawl-dictation is-{{ bubbleSide[i] }}" data-delay="{{ 1150 if i == 7 else 460 }}" aria-hidden="true">
       <span class="kh-crawl-wave">▂▅▆▃▆▂</span> <b>Speaking</b>
@@ -308,8 +331,135 @@ Red Lion
   let activeIndex = -1;
   let activeFrame;
   let stopScene;
+  // Sound is synthesised, so there are no files to load. Nothing plays until
+  // the reader has pressed something (browsers require that anyway), and the
+  // mute choice is remembered.
+  const sound = (() => {
+    const button = controls.querySelector('[data-sound]');
+    let on = true;
+    let unlocked = false;
+    let ctx;
+    let master;
+    let noise;
+    try { on = localStorage.getItem('kh-crawl-sound') !== 'off'; } catch (e) {}
+    button.setAttribute('aria-pressed', String(on));
+    function audio() {
+      if (!on || !unlocked) return null;
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return null;
+      if (!ctx) {
+        ctx = new Context();
+        master = ctx.createGain();
+        master.gain.value = 0.8;
+        master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+        const data = noise.getChannelData(0);
+        for (let n = 0; n < data.length; n++) data[n] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function burst(c, at, freq, peak, length) {
+      const source = c.createBufferSource();
+      source.buffer = noise;
+      const band = c.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = freq;
+      band.Q.value = 1.4;
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(peak, at);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+      source.connect(band).connect(gain).connect(master);
+      source.start(at);
+      source.stop(at + length + 0.01);
+    }
+    button.addEventListener('click', () => {
+      on = !on;
+      button.setAttribute('aria-pressed', String(on));
+      try { localStorage.setItem('kh-crawl-sound', on ? 'on' : 'off'); } catch (e) {}
+      if (!on) ctx?.suspend();
+    });
+    return {
+      unlock() { unlocked = true; },
+      // Someone else's vote arriving: a small, soft blip.
+      vote() {
+        const c = audio();
+        if (!c) return;
+        const t = c.currentTime;
+        const tone = c.createOscillator();
+        tone.type = 'sine';
+        tone.frequency.setValueAtTime(660, t);
+        tone.frequency.exponentialRampToValueAtTime(990, t + 0.06);
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.07, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        tone.connect(gain).connect(master);
+        tone.start(t);
+        tone.stop(t + 0.1);
+      },
+      // A mouse button: press, then release.
+      click() {
+        const c = audio();
+        if (!c) return;
+        const t = c.currentTime;
+        burst(c, t, 1900, 0.35, 0.018);
+        burst(c, t + 0.075, 2700, 0.18, 0.014);
+      },
+      // A key. Space and Return are the larger, lower keys.
+      key(ch) {
+        const c = audio();
+        if (!c) return;
+        const big = ch === ' ' || ch === '\n';
+        burst(c, c.currentTime, big ? 800 : 2000 + Math.random() * 1600, big ? 0.3 : 0.2, big ? 0.05 : 0.028);
+      },
+      // One muffled "wom" per spoken word, like a muted trombone: you can
+      // hear that someone is talking without hearing what they say. A
+      // triangle wave through a gentle filter keeps it round, not buzzy.
+      word(text) {
+        const c = audio();
+        if (!c) return;
+        const t = c.currentTime;
+        const length = Math.min(0.19, 0.1 + text.length * 0.018);
+        const seed = [...text].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+        const pitch = 135 + (seed % 7) * 11;
+        const end = /\?$/.test(text) ? pitch * 1.35 : /[.!]$/.test(text) ? pitch * 0.78 : pitch * (0.94 + (seed % 3) * 0.05);
+        const voice = c.createOscillator();
+        voice.type = 'triangle';
+        voice.frequency.setValueAtTime(pitch, t);
+        voice.frequency.linearRampToValueAtTime(end, t + length);
+        const wobble = c.createOscillator();
+        wobble.frequency.value = 6;
+        const depth = c.createGain();
+        depth.gain.value = 3;
+        wobble.connect(depth).connect(voice.frequency);
+        const mute = c.createBiquadFilter();
+        mute.type = 'lowpass';
+        mute.Q.value = 2;
+        mute.frequency.setValueAtTime(300, t);
+        mute.frequency.linearRampToValueAtTime(720, t + length * 0.35);
+        mute.frequency.linearRampToValueAtTime(360, t + length);
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.08, t + 0.03);
+        gain.gain.setValueAtTime(0.08, t + length - 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+        voice.connect(mute).connect(gain).connect(master);
+        voice.start(t);
+        wobble.start(t);
+        voice.stop(t + length + 0.02);
+        wobble.stop(t + length + 0.02);
+      }
+    };
+  })();
   function playScene(frame) {
     const cleanups = [];
+    if (frame.dataset.sfx === 'click') sound.click();
+    // Votes appear on a CSS schedule (see .kh-crawl-vote); the blips follow it.
+    frame.querySelectorAll('.is-voting .kh-crawl-vote').forEach(vote => {
+      const timer = setTimeout(() => sound.vote(), 400 + Number(vote.style.getPropertyValue('--n')) * 450);
+      cleanups.push(() => clearTimeout(timer));
+    });
     frame.querySelectorAll('animateMotion').forEach(motion => {
       motion.beginElement();
       cleanups.push(() => motion.endElement?.());
@@ -343,6 +493,10 @@ Red Lion
       let shown = -1;
       function render(length) {
         if (length === shown) return;
+        if (length > shown && shown >= 0) {
+          if (panel) sound.word(words.split(' ')[length - 1]);
+          else sound.key(words[length - 1]);
+        }
         shown = length;
         if (!panel) {
           transcript.textContent = words.slice(0, length);
@@ -455,7 +609,7 @@ Red Lion
     } else if (!finishedAt) {
       finishedAt = now;
     }
-    if (finishedAt && now - finishedAt >= 1500 && now - frameStart >= 2800) {
+    if (finishedAt && now - finishedAt >= 1500 && now - frameStart >= Number(activeFrame?.dataset.hold || 2800)) {
       if (activeIndex >= count - 1) {
         setPlaying(false, 'Replay');
         return;
@@ -478,6 +632,8 @@ Red Lion
     step(direction);
   }
   const toggle = () => (playing ? setPlaying(false) : startPlaying());
+  controls.closest('.kh-wireframes').addEventListener('pointerdown', () => sound.unlock(), true);
+  controls.closest('.kh-wireframes').addEventListener('keydown', () => sound.unlock(), true);
   play.addEventListener('click', toggle);
   cover.addEventListener('click', startPlaying);
   previous.addEventListener('click', () => manual(-1));
@@ -508,11 +664,22 @@ Red Lion
 
 {% markdown %}
 
+## What Camelot left out
+
+The poll is the part I keep coming back to. The closest thing most of us have to a document that does something is a PDF form. You download it, fill it in, often print it, sign it, scan it and email it back, and then someone copies your answers into whatever system actually needed them. Six friends voting on which way round to walk would mean six attachments in my inbox. On the page I’ve imagined, the votes land where the question is.
+
+It isn’t a new wish. PostScript described a page as a program, which is why the same file could print the same way almost anywhere. When John Warnock proposed what became PDF in his 1991 [Camelot memo](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf), he cut PostScript down to something simpler and more predictable to exchange, leaving out most of what made a page a program. The interactivity came back later. PDF picked up fill-in forms in 1996, but the forms never quite left paper behind: plenty still end up printed, signed, scanned and sent back. The web took the other route. HTML started as a plain way to mark up a page, and JavaScript gradually turned it into somewhere applications could live.
+
+{% marginnote %}The document-as-application idea has been tried head-on. Apple’s [OpenDoc](https://en.wikipedia.org/wiki/OpenDoc) built documents from nestable parts, so a spreadsheet could sit inside a letter; Apple stopped developing it in 1997. Sun’s [NeWS](https://en.wikipedia.org/wiki/NeWS) window system, from the mid-1980s, ran PostScript programs inside the display server, a little like JavaScript running in a browser today.{% endmarginnote %}
+
+What AI adds is the piece in between. The web already lets a page be a document and an application at once. What it hasn’t done is let me say what I want the page to become while I’m in the middle of writing it. Together, they might finally give us the page PostScript and PDF were reaching for: one I can start as a list, turn into a map or a poll when I need it, and send to friends as itself. If you’ve seen tools heading this way, or think I’ve got the history wrong, I’d like to hear about it.
+
 ## References
 
 - Ken Hawkins, [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/) (April 20, 2026).
 - Lucas Fernandes da Costa, [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) (August 5, 2018).
 - Don Gentner and Jakob Nielsen, [The Anti-Mac Interface](https://www.nngroup.com/articles/anti-mac-interface/) (August 1996).
+- John Warnock, [The Camelot Project](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf) (1991).
 - David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank, and Eric Harslem, [Designing the Star User Interface](https://guidebookgallery.org/articles/designingthestaruserinterface/) (April 1982).
 - Richard A. Bolt, [“Put-that-there”: Voice and gesture at the graphics interface](https://www.media.mit.edu/speech/papers/1980/bolt_SIGGRAPH80_put-that-there.pdf) (SIGGRAPH 1980).
 - Katy Carlson, [How Prosody Influences Sentence Comprehension](https://doi.org/10.1111/j.1749-818X.2009.00150.x) (September 10, 2009).
