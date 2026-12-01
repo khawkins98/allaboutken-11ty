@@ -1,7 +1,7 @@
 ---
 title: "Text gave way to the GUI. What comes next?"
 layout: layouts/post.njk
-teaser: "For years, learning to use a computer meant learning what to type. Then we learned to point and click. Now that I can ask for almost anything in a chat box, is text the future again?"
+teaser: "Chat brought back the text box. What I’d like instead is a page I can type, talk or point at, that becomes a list, a map or a small app while I’m still working on it."
 date: 2026-12-02
 tags:
   - posts
@@ -27,13 +27,11 @@ The Xerox Star team described a different bargain in 1982 as [“seeing and poin
 
 That question isn’t new. In [*The Anti-Mac Interface*](https://www.nngroup.com/articles/anti-mac-interface/), from 1996, Don Gentner and Jakob Nielsen ask what Apple’s interface guidelines leave out. Near the end they give Unix and the Macintosh their due in consecutive paragraphs. A programmer working with text can string Unix commands together to do something nobody thought to put on a menu. Someone working with a handful of graphical documents can see them on a Mac desktop and move them around. Each makes sense for the work people have in front of them.
 
-{% marginnote %}Lucas F. Costa’s 2018 essay [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) gets at what I’ve always liked about the shell. Each program writes text the next one can read, so once I know the tools I can ask a question nobody designed a screen for. I wrote about a related shift in [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/), where I could describe what I wanted in text and use the project files and diffs to see what the agent had actually done.{% endmarginnote %}
+{% marginnote %}Lucas F. Costa’s 2018 essay [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) gets at what I’ve always liked about the shell. Each program writes text the next one can read, so once I know the tools I can ask a question nobody designed a screen for. I wrote about a related shift in [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/), where I could describe what I wanted in text and use the project files and their line-by-line changes to see what the agent had actually done.{% endmarginnote %}
 
 Gentner and Nielsen picture a computer you can instruct with language, examples, and pointing together. Everyday conversation seems out of reach to them, so they imagine a more limited language.
 
 Speech and pointing have been tried together before. In [Richard Bolt’s *Put-That-There*](https://doi.org/10.1145/800250.807503), from 1980, people speak and point to move shapes on a display. The words can stay simple because the gesture gives the system a way to resolve what the person means.
-
-{% marginnote %}A transcript can also miss [what a speaker emphasizes](https://doi.org/10.1111/j.1749-818X.2009.00150.x). “Move the *heading*” and “*Move* the heading” contain the same words, and the emphasis can help a listener tell what’s being corrected.{% endmarginnote %}
 
 A chat with a language model can look like a Unix terminal. I type a line and something comes back. With a shell command, I generally know which operation I want. In chat I can ask for a brief for people who missed a meeting and work out what belongs in it as we go. [In a 2023 piece on generative AI, Nielsen](https://www.nngroup.com/articles/ai-paradigm/) expects people to describe outcomes and still use graphical controls to work out the details. That combination is turning up in a few different forms today.
 
@@ -41,7 +39,7 @@ A chat with a language model can look like a Unix terminal. I type a line and so
 
 In [Microsoft 365 Copilot in Microsoft Word](https://support.microsoft.com/en-us/word/copilot/chat-with-copilot-about-your-word-document), the document stays in front of you. Select a paragraph and you can ask about that paragraph in the side pane. Selection has become part of how you phrase the question. You don’t have to tell the assistant where on the page to look.
 
-{% marginnote %}Highlight “by Friday” and the bold button appears right where I’m looking. Select a heading and I might want to change its level. A selection already tells the editor a lot about what I’m trying to do. In [DirectGPT](https://arxiv.org/abs/2310.03691), a research prototype presented at CHI 2024, you can type “add a line from here to there” and drag two points from the drawing onto the words “here” and “there.” The sentence tells the system what to do. The canvas gives you a way to say exactly where.{% endmarginnote %}
+{% marginnote %}Highlight “by Friday” and the bold button appears right where I’m looking. Select a heading and I might want to change its level. A selection already tells the editor a lot about what I’m trying to do. In [DirectGPT](https://arxiv.org/abs/2310.03691), a research prototype presented at CHI 2024, a conference on human-computer interaction, you can type “add a line from here to there” and drag two points from the drawing onto the words “here” and “there.” The sentence tells the system what to do. The canvas gives you a way to say exactly where.{% endmarginnote %}
 
 <figure>
   <img src="/images/blog/after-chat-copilot-in-word.png" width="1038" height="979" loading="lazy" alt="An earlier draft of this post in Microsoft Word, with the Copilot chat pane and suggested questions on the right.">
@@ -85,11 +83,9 @@ I’m used to building something like that from the pieces up. Find the addresse
 
 If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself. I’d want the controls to turn up where he’s looking: select the route and a handle appears on it, click into the table and adding a row suddenly makes sense. A page that looks lovely but makes us start over to change the route would lose much of what I like about the blank page. I get to decide what I’m making partway through making it.
 
-{% marginnote %}I can imagine a photo editor built around the same idea. I’d type “Cool the colors and bring out the clouds a little” and see how it looks, then pull a crop handle and see the effect as I move it. I’d have a hard time describing where that edge should be before I saw it.{% endmarginnote %}
-
 ## One shape this could take
 
-Here’s how I imagine the page changing as Tim and I plan our pub crawl. It skips the hard parts on purpose: who can change what, what happens when two people edit at once, and how I undo the agent when it guesses wrong.
+Here’s how I imagine the page changing as Tim and I plan our pub crawl. It skips the hard parts on purpose: who can change what, what the agent is allowed to look at, what happens when two people edit at once, and how I undo the agent when it guesses wrong.
 
 {% endmarkdown %}
 
@@ -111,13 +107,15 @@ Here’s how I imagine the page changing as Tim and I plan our pub crawl. It ski
 
 Camelot is the 1991 memo that led to PDF, and what it left out is the part of that sketch I can’t get from Word.
 
-Word with Copilot could get me surprisingly far: the list, the table, even the map pasted beside it. Where it stops is the poll. With everyone editing one shared file, a Word table can hold the votes, but it can’t run the poll; someone still has to count. Microsoft’s own answer is a Loop voting table, and [Word no longer lets me insert Loop components](https://support.microsoft.com/office/use-loop-components-in-word-for-the-web-645cc20d-5c98-4bdb-b559-380c5a27c5e5); they live in Teams, Outlook and the Loop app instead. Sharing one live page is a solved problem in tools like Loop and Notion. What I haven’t seen is a shared page that changes what it is when I ask.
+Word with Copilot could get me surprisingly far: the list, the table, even the map pasted beside it. Where it stops is the poll. With everyone editing one shared file, a Word table can hold the votes, but it can’t run the poll; someone still has to count. Microsoft’s own answer is a Loop voting table, and [Word no longer lets me insert Loop components](https://support.microsoft.com/office/use-loop-components-in-word-for-the-web-645cc20d-5c98-4bdb-b559-380c5a27c5e5); they live in Teams, Outlook and the Loop app instead.
 
-It isn’t a new wish. PostScript describes a page as a program, which is why the same file prints the same way almost anywhere. In the [Camelot memo](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf), John Warnock cut PostScript down to something simpler and more predictable to exchange, leaving out most of what made a page a program. The interactivity came back later. PDF picked up fill-in forms in 1996, but they never quite left paper behind. The web took the other route. HTML started as a plain way to mark up a page, and JavaScript gradually turned it into somewhere applications could live.
+Sharing one live page is a solved problem in tools like Loop and Notion, and they keep getting closer: [Notion’s AI can build a database on a page I already share](https://www.notion.com/help/autofill), and [Claude can publish what it makes as a page other people open](https://support.claude.com/en/articles/9547008). What I haven’t seen yet is all of it in one place: a page I start by typing, speaking or pointing, that changes what it is when I ask, and that the people I share it with keep working on.
+
+It isn’t a new wish. PostScript describes a page as a program. In the [Camelot memo](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf), John Warnock cut it down to something predictable to exchange, leaving most of the program out. PDF picked up fill-in forms in 1996, but they never quite left paper behind. The web took the other route, and JavaScript turned the page into somewhere applications could live.
 
 {% marginnote %}The document-as-application idea has been tried head-on. The best-loved attempt was [HyperCard](https://en.wikipedia.org/wiki/HyperCard), which came free with new Macs from 1987: stacks of cards that people who weren’t programmers turned into address books, games and small databases. Apple’s [OpenDoc](https://en.wikipedia.org/wiki/OpenDoc) built documents from nestable parts, so a spreadsheet could sit inside a letter; Apple stopped developing it in 1997. Sun’s [NeWS](https://en.wikipedia.org/wiki/NeWS) window system, from the mid-1980s, ran PostScript programs inside the display server, a little like JavaScript running in a browser today.{% endmarginnote %}
 
-The web already lets a page be a document and an application at once. What it hasn’t done is let me say what I want the page to become while I’m in the middle of writing it. That’s the piece AI adds. Together, they might finally give us something like the programmable page PostScript made possible and PDF set aside: one I can start as a list, turn into a map or a poll when I need it, and send to friends as itself. If you’ve seen tools heading this way, or think I’ve got the history wrong, I’d like to hear about it.
+The web already lets a page be a document and an application at once. What it hasn’t done is let me say what I want the page to become while I’m in the middle of writing it. That’s the piece AI adds. Together, they might finally give us something like the programmable page PostScript made possible and PDF set aside: one I can start as a list, turn into a map or a poll when I need it, and send to friends as itself. So what comes after the chat box isn’t text or the GUI. It’s both, turning up where I’m working, on a page that doesn’t make me decide what it is first. If you’ve seen tools heading this way, or think I’ve got the history wrong, I’d like to hear about it.
 
 ## References
 
@@ -125,7 +123,6 @@ The web already lets a page be a document and an application at once. What it ha
 - John Warnock, [The Camelot Project](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf) (1991).
 - David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank, and Eric Harslem, [Designing the Star User Interface](https://guidebookgallery.org/articles/designingthestaruserinterface/) (April 1982).
 - Richard A. Bolt, [“Put-that-there”: Voice and gesture at the graphics interface](https://www.media.mit.edu/speech/papers/1980/bolt_SIGGRAPH80_put-that-there.pdf) (SIGGRAPH 1980).
-- Katy Carlson, [How Prosody Influences Sentence Comprehension](https://doi.org/10.1111/j.1749-818X.2009.00150.x) (September 10, 2009).
 - Jakob Nielsen, [AI: First New UI Paradigm in 60 Years](https://www.nngroup.com/articles/ai-paradigm/) (June 18, 2023).
 - Lucas Fernandes da Costa, [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) (August 5, 2018).
 - Ken Hawkins, [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/) (April 20, 2026).
