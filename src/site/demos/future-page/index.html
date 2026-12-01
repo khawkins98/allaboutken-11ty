@@ -353,6 +353,7 @@ button, input { font: inherit; color: inherit; }
 #bSound[aria-pressed="true"] .off, #bSound[aria-pressed="false"] .wav { display: none; }
 @container (max-width: 620px) { .kind { min-height: 2.8em; } }
 @container (max-width: 380px) {
+  .caption { min-height: 9em; }
   .kind { min-height: 4.2em; }
   .controls { gap: .25rem; }
   .controls button { width: 2.5rem; }
@@ -505,7 +506,7 @@ const LAST = 16;
 const CAPTIONS = [
   ['A desk and a pad of blank sheets.', 'Nothing asks what I’m making.'],
   ['I take a sheet, click partway down it and type the two pubs I remember.', 'Then I run out.'],
-  ['I say what I half remember: the one by the river, the big windows, the one Tim always picks.', 'The agent proposes four, each with where the guess came from.', 'I drop one and keep the rest.'],
+  ['I say what I half remember: by the river, big windows, the one Tim always picks.', 'The agent proposes four, each with where the guess came from.', 'I drop one and keep the rest.'],
   ['I drag the sheet wider.', 'I select the list and ask, “Where are these?”', 'A map appears beside it. The Swan is across the river.'],
   ['I circle four pins and ask, “Could we walk between these?”', 'A route joins them. The Swan is left off: it’s across the river.'],
   ['I point between two pubs and think out loud about food, or maybe a coffee, halfway.', 'The agent proposes a place.', 'I click Add and it joins the map and the list.'],
@@ -771,7 +772,7 @@ const Wp = (fx, fy) => ({ x: fx * Wd(), y: fy * Hd() });
 // the part of the desk the camera can see
 const view = () => { const k = zoom(), hw = .5 * stage.clientWidth / k, hh = .5 * stage.clientHeight / k; return { l: cam.x * Wd() - hw, r: cam.x * Wd() + hw, t: cam.y * Hd() - hh, b: cam.y * Hd() + hh }; };
 function rel(el) {
-  const p = page.getBoundingClientRect(), r = el.getBoundingClientRect(), k = zoom();
+  const p = world.getBoundingClientRect(), r = el.getBoundingClientRect(), k = zoom();
   return { left: (r.left - p.left) / k, top: (r.top - p.top) / k, right: (r.right - p.left) / k, bottom: (r.bottom - p.top) / k, width: r.width / k, height: r.height / k };
 }
 function P(el, fx = .5, fy = .5, dx = 0, dy = 0) { const r = rel(el), e = em(); return { x: r.left + r.width * fx + dx * e, y: r.top + r.height * fy + dy * e }; }
@@ -807,12 +808,15 @@ async function type(target, text) {
   }
 }
 function caretIn(target) { target.appendChild(caret); }
-async function toButton(ms) {
+async function toButton(ms, fromAbove) {
   const e = em(), b = P(noteEl.querySelector('.nbtn'), .8, .75), n = rel(noteEl);
-  const way = { x: n.right + 1.2 * e, y: b.y + .4 * e };
-  if (!K.el.classList.contains('on')) curShow(K, { x: way.x + 2 * e, y: way.y + 2 * e });
-  await curTo(K, way, ms * .6);
-  await curTo(K, b, ms * .5);
+  if (!K.el.classList.contains('on')) curShow(K, { x: b.x + 3 * e, y: n.bottom + 2.5 * e });
+  if (fromAbove) {
+    const side = { x: n.left - .9 * e, y: b.y - .3 * e };
+    const a = { ...K.pos };
+    // one smooth curve down the note's left edge, then across to the button
+    await tween(ms, t => { const u = 1 - t; curSet(K, { x: u * u * a.x + 2 * u * t * side.x + t * t * b.x, y: u * u * a.y + 2 * u * t * side.y + t * t * b.y }); });
+  } else await curTo(K, b, ms);
 }
 
 // a person's speech: a word at a time, the newest still tentative
@@ -874,6 +878,7 @@ function placeNoteAt(html, at) {
     x = r.right + .8 * e; w = Math.min(15 * e, size.w - x - .6 * e);
     noteEl.style.width = 'auto'; noteEl.style.maxWidth = w + 'px';
     y = r.top + r.height / 2 - noteEl.offsetHeight / 2;
+    if (at === 'date') y = r.top - .2 * e;
     if (at === 'title') { x = r.left - .5 * e; noteEl.style.maxWidth = 20 * e + 'px'; y = r.bottom + .1 * e; }
   }
   noteEl.style.left = x + 'px'; noteEl.style.top = y + 'px';
@@ -1064,7 +1069,7 @@ function settle(n) {
   XP.forEach(x => x.classList.toggle('on', n >= 15));
   placeNote(n);
   // where a person last pointed stays visible in the still frame
-  if (n === 4) curShow(K, M(10, 136));
+  if (n === 4) curShow(K, M(3, 119));
   if (n === 10) curShow(T, M(PINS.bell.x + 20, PINS.bell.y + 9));
   actor({ 1: 'type', 2: 'point', 3: 'agent', 4: 'agent', 5: 'point', 6: 'type', 7: 'agent', 8: 'agent', 9: 'agent', 10: 'other', 11: 'other', 12: 'point', 13: 'agent', 14: 'point', 15: 'other' }[n] || '');
 }
@@ -1083,7 +1088,11 @@ const BEATS = {
     await click(K);
     const pr = rel(pad);
     sheet.classList.add('on');
-    await Promise.all([camTo(CAM(1), 1000), tween(800, t => { sheet.style.transform = `translate(${pr.left * (1 - t)}px,${pr.top * (1 - t)}px) scale(${.28 + .72 * t})`; })]);
+    const grab = { ...K.pos }, drop = Wp(.33, .34);
+    await Promise.all([camTo(CAM(1), 1000), tween(800, t => {
+      sheet.style.transform = `translate(${pr.left * (1 - t)}px,${pr.top * (1 - t)}px) scale(${.28 + .72 * t})`;
+      curSet(K, { x: grab.x + (drop.x - grab.x) * t, y: grab.y + (drop.y - grab.y) * t });
+    })]);
     sheet.style.transform = '';
     await sleep(300);
     await curTo(K, P(R.lamb.nmT, 0, .5, .15, 0), 800);
@@ -1139,13 +1148,16 @@ const BEATS = {
     await click(K);
     R.anchor.row.classList.add('rej');
     await sleep(1400);
-    await curTo(K, { x: rel(noteEl).right + 1.2 * e2, y: K.pos.y }, 300);
-    await tween(350, t => { R.anchor.row.style.height = (1.72 * (1 - t)) + 'em'; noteEl.style.top = (rel(R.anchor.row).bottom + .35 * e2) + 'px'; });
+    // the row closes up while the cursor heads for where Keep will be, so the note never slides under it
+    const keep = P(noteEl.querySelector('.nbtn'), .8, .75);
+    await Promise.all([
+      curTo(K, { x: keep.x, y: keep.y - 1.72 * e2 }, 650),
+      tween(350, t => { R.anchor.row.style.height = (1.72 * (1 - t)) + 'em'; noteEl.style.top = (rel(R.anchor.row).bottom + .35 * e2) + 'px'; })
+    ]);
     R.anchor.row.classList.remove('on', 'prop', 'rej');
     R.anchor.row.style.height = '';
     noteEl.style.top = (rel(R.swan.row).bottom + .35 * e2) + 'px';
-    await sleep(300);
-    await toButton(650);
+    await curTo(K, P(noteEl.querySelector('.nbtn'), .8, .75), 120);
     await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     await click(K);
@@ -1206,6 +1218,7 @@ const BEATS = {
     });
     K.el.classList.remove('down');
     ['lamb', 'lion', 'bell', 'kings'].forEach(k => pinEl(k).classList.add('picked'));
+    await curTo(K, M(3, 119), 300);
     actor('speak');
     await say(SPOKEN[4], belowMap());
     await Promise.all([thinkAt(M(70, 92), 800), hush()]);
@@ -1228,7 +1241,7 @@ const BEATS = {
     lasso.classList.remove('on');
     Object.keys(PINS).forEach(k => pinEl(k).classList.remove('picked'));
     actor('point');
-    curShow(K, M(10, 136));
+    curShow(K, M(3, 119));
     await curTo(K, M(COFFEE.x, COFFEE.y), 800);
     await click(K);
     ping.classList.add('on');
@@ -1246,7 +1259,7 @@ const BEATS = {
     restart(noteEl, 'dev');
     await sleep(1800);
     actor('point');
-    await toButton(850);
+    await toButton(850, true);
     await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     more();
@@ -1709,11 +1722,16 @@ function postHeight(force) {
   lastH = height;
   try { window.parent.postMessage({ type: 'future-page-demo:height', height }, '*'); } catch (e) {}
 }
-let resizeTimer;
+let resizeTimer, lastStageW = stage.clientWidth;
 window.addEventListener('resize', () => {
   postHeight(true);
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (!busy) { settle(cur); ui(); } }, 120);
+  resizeTimer = setTimeout(() => {
+    const w = stage.clientWidth;
+    if (w === lastStageW) return; // height-only changes (address bar, our own iframe growing) need nothing
+    lastStageW = w;
+    if (busy || playing) stepTo(cur, false); else { settle(cur); ui(); }
+  }, 120);
 });
 window.addEventListener('load', () => postHeight(true));
 if ('ResizeObserver' in window) new ResizeObserver(() => postHeight(false)).observe(document.documentElement);
