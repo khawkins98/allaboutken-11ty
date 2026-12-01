@@ -18,14 +18,33 @@ In the early days of computing and even in many instances today, a keyboard and 
 
 The Xerox Star team described a different bargain in 1982 as [“seeing and pointing versus remembering and typing”](https://guidebookgallery.org/articles/designingthestaruserinterface/). Put a document on the screen and I can recognize it. Put a printer there too and I can point to where I want the document to go. It’s easy to see why this caught on. Decades later, here I am typing into a box again, this time because I can describe what I want in my own words to a large language model. Does that make text the future again? I doubt it.
 
+While writing this, I sketched what I’d like instead: my friend Tim and I planning a pub crawl on one page. It skips the hard parts on purpose: who can change what, what the agent is allowed to look at, what happens when two people edit at once, and how I undo the agent when it guesses wrong. The rest of this post is how I got here.
+
+{% endmarkdown %}
+
+<iframe class="kh-demo-frame" id="future-page-demo" src="/demos/future-page/" title="Interactive sketch: planning a pub crawl on one page" loading="lazy"></iframe>
+<p class="kh-demo-frame__link"><a href="/demos/future-page/">Open the sketch on its own page</a></p>
+<script>
+  // The demo reports its height so the frame fits it without a scrollbar.
+  addEventListener('message', event => {
+    const frame = document.getElementById('future-page-demo');
+    if (frame && event.source === frame.contentWindow && event.data?.type === 'future-page-demo:height') {
+      frame.style.height = event.data.height + 'px';
+    }
+  });
+</script>
+
+{% markdown %}
+
+
+## What Unix and the Mac each get right
+
 <figure>
   <img src="/images/blog/xerox-star-faire-2019.jpg" width="1045" height="1558" loading="lazy" alt="A Xerox Star monitor above its keyboard. On screen, a drawing window filled with shapes overlaps other windows beside a column of desktop icons.">
   <figcaption class="kh-figure__caption">A Xerox Star at the Vintage Computer Faire West in 2019. <a href="https://commons.wikimedia.org/wiki/File:Xerox_Star_on_a_Vintage_Computer_Faire_West_2019.jpg">Photograph by leighklotz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
 </figure>
 
-## What Unix and the Mac each get right
-
-That question isn’t new. In [*The Anti-Mac Interface*](https://www.nngroup.com/articles/anti-mac-interface/), from 1996, Don Gentner and Jakob Nielsen ask what Apple’s interface guidelines leave out. Near the end they give Unix and the Macintosh their due in consecutive paragraphs. A programmer working with text can string Unix commands together to do something nobody thought to put on a menu. Someone working with a handful of graphical documents can see them on a Mac desktop and move them around. Each makes sense for the work people have in front of them.
+Whether text is the future isn’t a new question. In [*The Anti-Mac Interface*](https://www.nngroup.com/articles/anti-mac-interface/), from 1996, Don Gentner and Jakob Nielsen ask what Apple’s interface guidelines leave out. Near the end they give Unix and the Macintosh their due in consecutive paragraphs. A programmer working with text can string Unix commands together to do something nobody thought to put on a menu. Someone working with a handful of graphical documents can see them on a Mac desktop and move them around. Each makes sense for the work people have in front of them.
 
 {% marginnote %}Lucas F. Costa’s 2018 essay [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) gets at what I’ve always liked about the shell. Each program writes text the next one can read, so once I know the tools I can ask a question nobody designed a screen for. I wrote about a related shift in [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/), where I could describe what I wanted in text and use the project files and their line-by-line changes to see what the agent had actually done.{% endmarginnote %}
 
@@ -71,41 +90,17 @@ The sketch can say where the table should go, and the voice can say what it shou
 
 ## What if I could start anywhere on the page?
 
-The thing I keep coming back to is a sheet of paper. I can write the names of a few pubs down one side. If my friend Tim asks where the first one is, I can sketch the station in the space beside it and draw the walk from there. Nothing about writing the first name commits the rest of the sheet to being a list.
+The thing I keep coming back to is a sheet of paper. I can write the names of a few pubs down one side. If Tim asks where the first one is, I can sketch the station in the space beside it and draw the walk from there. Nothing about writing the first name commits the rest of the sheet to being a list.
 
-Now picture that on a computer. I can click anywhere on a blank page and start typing, speak, or drop in something I already have. I click partway down and start listing pubs I like. Two names in, I can’t remember the rest. So I say what I half remember and let an AI agent finish the list where I’m writing. I could just as easily keep going on my own.
-
-I ask where they are, and a map appears beside the list, the way a sketch of the station would sit beside the names on paper. From the pins I can see that four places are close together and one is across the river. I circle the four and ask aloud, “Could we walk between these?” Now the agent has somewhere specific to look. When the route appears, I click beneath it and type “Meet outside the station at six.” That line is for Tim, and I’d like to leave it there without the computer answering me.
-
-Then I start noting how long we might stay at each pub, and the list turns into something closer to a spreadsheet. I didn’t set out to make one. The agent suggests the other stays and works out when we’d finish. When it looks right, I ask it to link each pub, add a quick poll on which way round we walk, and send the whole thing to our friends. What they get is the page itself, not an attachment made from it, so their votes land on the same page I’ve been working on. Later the same page tidies itself into a flier for the group chat. The morning after, my photos from the night land on it too; I share the best one and tear the rest off, because those are only for me. Somewhere along the way it stops being clear whether I’m writing a document or building a small app, and nothing makes me choose.
+The sketch at the top is my attempt at that on a computer. I type two pub names partway down a blank page, and when I run out I say what I half remember and let an AI agent finish the list where I’m writing. A map appears beside the list, the way a sketch of the station would sit beside the names on paper. When I type a line for Tim, nothing answers; that line is for him. When I start noting how long we might stay at each pub, the list turns into something closer to a spreadsheet, though I never set out to make one. Then the page goes to our friends as itself, not as an attachment made from it, so their votes land on the same page I’ve been working on. Somewhere along the way it stops being clear whether I’m writing a document or building a small app, and nothing makes me choose.
 
 I’m used to building something like that from the pieces up. Find the addresses, plot the stops, fit the map around the copy. By the time I’ve polished it enough to see the whole thing, changing my mind feels expensive. What I like about working with AI is how cheaply I can get a whole first draft in front of me and take it apart again. Sometimes I need to see the thing I asked for before I can tell what I actually want.
 
-If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself. I’d want the controls to turn up where he’s looking: select the route and a handle appears on it, click into the table and adding a row suddenly makes sense. A page that looks lovely but makes us start over to change the route would lose much of what I like about the blank page. I get to decide what I’m making partway through making it.
-
-## One shape this could take
-
-Here’s how I imagine the page changing as Tim and I plan our pub crawl. It skips the hard parts on purpose: who can change what, what the agent is allowed to look at, what happens when two people edit at once, and how I undo the agent when it guesses wrong.
-
-{% endmarkdown %}
-
-<iframe class="kh-demo-frame" id="future-page-demo" src="/demos/future-page/" title="Interactive sketch: planning a pub crawl on one page" loading="lazy"></iframe>
-<p class="kh-demo-frame__link"><a href="/demos/future-page/">Open the sketch on its own page</a></p>
-<script>
-  // The demo reports its height so the frame fits it without a scrollbar.
-  addEventListener('message', event => {
-    const frame = document.getElementById('future-page-demo');
-    if (frame && event.source === frame.contentWindow && event.data?.type === 'future-page-demo:height') {
-      frame.style.height = event.data.height + 'px';
-    }
-  });
-</script>
-
-{% markdown %}
+If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself, the way he does in the sketch. I’d want the controls to turn up where he’s looking: select the route and a handle appears on it, click into the table and adding a row suddenly makes sense. A page that looks lovely but makes us start over to change the route would lose much of what I like about the blank page. I get to decide what I’m making partway through making it.
 
 ## What Camelot left out
 
-Camelot is the 1991 memo that led to PDF, and what it left out is the part of that sketch I can’t get from Word.
+Camelot is the 1991 memo that led to PDF, and what it left out is the part of my sketch I can’t get from Word.
 
 Word with Copilot could get me surprisingly far: the list, the table, even the map pasted beside it. Where it stops is the poll. With everyone editing one shared file, a Word table can hold the votes, but it can’t run the poll; someone still has to count. Microsoft’s own answer is a Loop voting table, and [Word no longer lets me insert Loop components](https://support.microsoft.com/office/use-loop-components-in-word-for-the-web-645cc20d-5c98-4bdb-b559-380c5a27c5e5); they live in Teams, Outlook and the Loop app instead.
 
