@@ -103,6 +103,7 @@ button, input { font: inherit; color: inherit; }
   .em { font-size: 3.3333cqw; }
   .page { height: 133.333cqw; padding: 1em 1.1em 1.2em 1.4em; --colh: 17.2em; }
   .tools { right: 1.1em; }
+  .shared { right: 1.1em; }
   .people { right: 1.1em !important; }
   .av { margin-left: -.55em; }
 }
@@ -133,6 +134,16 @@ button, input { font: inherit; color: inherit; }
 .cal.on { display: inline-block !important; }
 .nbtn { display: inline-block; margin-left: .5em; padding: .12em .6em; border: 1px solid var(--agent); border-radius: 1em; font-weight: 600; }
 .nbtn.hit { background: var(--agent); color: #fff; }
+/* the button sits on its own last line, so the cursor that clicks it never covers the words */
+.note.ask .nbtn { display: table; margin: .4em 0 .15em; }
+.note.ask.inl .nbtn { display: inline-block; margin: 0 0 0 .5em; }
+.list.propT .st.sug, .list.propT .row.sum .st { color: var(--agent); text-decoration: underline dashed 1px; text-underline-offset: .2em; }
+.list.propT .row.head, .list.propT .row.sum { color: var(--agent); }
+.list.propT.table .row.on:not(.head) { border-top: 1px dashed var(--agent); }
+.shared { position: absolute; right: 2em; bottom: 1.5em; display: none; font: 600 1.05em/1 var(--sans); color: var(--tim); }
+.world.joined .shared, .world.torn .shared { display: block; }
+.world.joined .mine { display: flex; }
+.file b span { text-decoration: underline dashed 1px; text-underline-offset: .22em; }
 
 /* the flier: the same elements, set out differently */
 .page.live .title > span { transition: font-size .5s ease; }
@@ -159,6 +170,8 @@ button, input { font: inherit; color: inherit; }
 .row { position: relative; display: grid; grid-template-columns: 1em minmax(0, 1fr) 3.7em; height: 1.72em; line-height: 1.72em; visibility: hidden; }
 .row.on { visibility: visible; }
 .row.moka, .row.anchor { display: none; overflow: hidden; }
+.row.anchor { overflow: visible; }
+.row.anchor.rej { overflow: hidden; }
 .row.moka.on, .row.anchor.on { display: grid; }
 .row.prop .hint::after { content: "✕"; display: inline-block; width: 1.5em; height: 1.5em; margin-left: .7em; line-height: 1.45em; text-align: center; border: 1px solid var(--rule); border-radius: 50%; color: var(--mute); font-size: .85em; }
 .row.rej .nmT, .row.rej .hint { color: #9aa1a9; text-decoration: line-through; }
@@ -354,8 +367,8 @@ button, input { font: inherit; color: inherit; }
 .legend svg { width: .9rem; height: .9rem; }
 .legend li.now { color: var(--ink); font-weight: 600; border-bottom-color: currentColor; }
 .caption { min-height: 3em; margin: .5rem 0 0; font: 1rem/1.5 var(--serif); }
-.caption #capB { transition: opacity .5s; }
-.caption.part #capB { opacity: 0; }
+.caption .cp { transition: opacity .5s; }
+.caption .cp.hid { opacity: 0; }
 @container (max-width: 620px) { .caption { min-height: 4.5em; } }
 @container (max-width: 480px) { .caption { min-height: 7.5em; } }
 .transcript { margin-top: .25rem; font-size: .875rem; }
@@ -388,6 +401,7 @@ button, input { font: inherit; color: inherit; }
         <span class="tool" title="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>
       </div>
       <span class="people" id="people"></span>
+      <span class="shared">Tim + 5 can see this</span>
       <div class="thead"><div class="title gut" id="title" data-by="agent"><span id="titleT">Saturday pub crawl</span></div><div class="when gut" id="when" data-by="agent"><span id="whenT">Sat 5 Dec · 6:00 pm · <a class="ics" id="ics" tabindex="-1" download="saturday-pub-crawl.ics">Calendar file</a></span><span class="cal" id="cal">✓ In my calendar</span></div></div>
       <div class="cols">
         <div class="list" id="list">
@@ -436,7 +450,7 @@ button, input { font: inherit; color: inherit; }
     </button>
   </div>
 
-  <p class="caption" id="caption" aria-live="polite"><span id="capA"></span> <span id="capB"></span></p>
+  <p class="caption" id="caption" aria-live="polite"></p>
 
   <div class="controls" role="group" aria-label="Playback">
     <button type="button" id="bPrev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -491,20 +505,20 @@ const LAST = 16;
 const CAPTIONS = [
   ['A desk and a pad of blank sheets.', 'Nothing asks what I’m making.'],
   ['I take a sheet, click partway down it and type the two pubs I remember.', 'Then I run out.'],
-  ['I say what I half remember: the one by the river, the big windows, the one Tim always picks.', 'The agent proposes four, each with where the guess came from. I drop one and keep the rest.'],
-  ['I drag the sheet wider, select the list and ask, “Where are these?”', 'A map appears beside it. The Swan is across the river.'],
+  ['I say what I half remember: the one by the river, the big windows, the one Tim always picks.', 'The agent proposes four, each with where the guess came from.', 'I drop one and keep the rest.'],
+  ['I drag the sheet wider.', 'I select the list and ask, “Where are these?”', 'A map appears beside it. The Swan is across the river.'],
   ['I circle four pins and ask, “Could we walk between these?”', 'A route joins them. The Swan is left off: it’s across the river.'],
-  ['I point between two pubs and think out loud about food, or maybe a coffee, halfway.', 'The agent proposes a place. I click Add and it joins the map and the list.'],
+  ['I point between two pubs and think out loud about food, or maybe a coffee, halfway.', 'The agent proposes a place.', 'I click Add and it joins the map and the list.'],
   ['I pull the sheet longer and type a line for Tim.', 'Nothing answers. Typing just writes on the page.'],
-  ['I type how long we might stay at Red Lion.', 'The list becomes a table, suggests the other stays and works out when we’d finish.'],
-  ['I type a question, then ask that everyone can vote on it.', 'My line becomes a poll, and the pub names become links.'],
+  ['I type how long we might stay at Red Lion.', 'The agent proposes a table, with the other stays and a finish time.', 'I click Keep.'],
+  ['I type a question.', 'I ask that everyone can vote on it.', 'My line becomes a poll, and the pub names become links.'],
   ['I click Share on the sheet and say who.', 'They get the page itself, not a copy of it.'],
   ['Tim opens it and drags the finish back to The Bell.', 'The route, the table, the finish time and the poll all follow.'],
   ['My friends start to vote.', 'Six votes land on the same page I’ve been working on.'],
-  ['With the vote in, I ask for something fit for the group chat.', 'The page becomes a flier with a real calendar file. The agent offers to add it to my calendar; I click Add.'],
-  ['Sunday morning. I pull the sheet longer and ask for last night’s photos.', 'I pick five by hand and they sort themselves by pub.'],
+  ['With the vote in, I ask for something fit for the group chat.', 'The page becomes a flier with a real calendar file.', 'The agent offers to add it to my calendar and I click Add.'],
+  ['Sunday morning. I pull the sheet longer and ask for last night’s photos, sorted by pub.', 'I pick five by hand.', 'They sort themselves by where each was taken.'],
   ['The top of the sheet is the page my friends have. I drag the best photo up for them.', 'Then I tear the rest off along the dotted line. Those are only mine.'],
-  ['I close my photos. They settle on the desk under a name the agent gives them.', 'On the shared page, three friends like the photo and two add their own.'],
+  ['I close my photos. They settle on the desk under a name the agent suggests.', 'On the shared page, three friends like the photo and two add their own.'],
   ['It began as two names. It was a list, a map, a spreadsheet, a small app, a flier and an album, and I never had to choose.', 'They’re just pages. What they become is up to whoever writes on them.']
 ];
 const KIND = [null, 'note', 'list', 'map', 'route', 'route', 'route', 'table', 'poll', 'invite', 'app', 'app', 'flier', 'album', 'album', 'scrapbook', 'page'];
@@ -516,20 +530,20 @@ const SPOKEN = {
   8: 'Can everyone vote on that? And link each pub to its own page.',
   9: 'Tim, and the rest of the group.',
   12: 'Right, that’s settled. Could this look more like something I’d drop in the group chat? When, where, what time we get to each one.',
-  13: 'Can you get my photos from last night?'
+  13: 'Can you get my photos from last night? Sort the ones I pick by pub.'
 };
 const NOTES = {
+  2: { t: 'Kept three. Dropped The Anchor.', at: 'prop' },
   3: { t: 'The Swan is across the river.', at: 'map' },
   4: { t: 'Left The Swan off: it’s across the river. <span class="undo">Undo</span>', at: 'map' },
   5: { t: 'Added to the route and the list.', at: 'map' },
-  7: { t: 'Suggested the other stays. <span class="undo">Undo</span>', at: 'list' },
+  7: { t: 'Table kept. <span class="undo">Undo</span>', at: 'list' },
   8: { t: 'Anyone with the page can vote. <span class="undo">Undo</span>', at: 'q' },
   9: { t: 'Shared with Tim + 5. Same page, not a copy.', at: 'title' },
   10: { t: '<b style="color:var(--tim)">Tim moved the finish.</b> Route, times and poll updated.', at: 'map' },
   11: { t: '4 to 2. Start at The Lamb.', at: 'q' },
   12: { t: 'Set out as a flier. <span class="undo">Undo</span>', at: 'list' },
-  13: { t: 'Sorted by where each was taken.', at: 'tray' },
-  14: { t: 'Tim + 5 can see this one.', at: 'list' }
+  13: { t: 'Sorted by where each was taken. <span class="undo">Undo</span>', at: 'tray' }
 };
 const TIMES = { lamb: '6:05', lion: '6:45', moka: '7:35', bell: '8:05' };
 // Sketched "photos": drawn, not image files. pub = where the agent places it; null = left in the tray.
@@ -793,6 +807,13 @@ async function type(target, text) {
   }
 }
 function caretIn(target) { target.appendChild(caret); }
+async function toButton(ms) {
+  const e = em(), b = P(noteEl.querySelector('.nbtn'), .8, .75), n = rel(noteEl);
+  const way = { x: n.right + 1.2 * e, y: b.y + .4 * e };
+  if (!K.el.classList.contains('on')) curShow(K, { x: way.x + 2 * e, y: way.y + 2 * e });
+  await curTo(K, way, ms * .6);
+  await curTo(K, b, ms * .5);
+}
 
 // a person's speech: a word at a time, the newest still tentative
 function placeSay(text, pos) {
@@ -831,7 +852,7 @@ async function thinkAt(p, ms) {
 }
 function placeNoteAt(html, at) {
   const e = em(), size = { w: view().r };
-  noteEl.classList.remove('dev', 'ask');
+  noteEl.classList.remove('dev', 'ask', 'inl');
   noteEl.innerHTML = html;
   noteEl.classList.add('on');
   noteEl.style.maxWidth = '';
@@ -859,7 +880,7 @@ function placeNoteAt(html, at) {
 }
 function placeNote(n) {
   const d = NOTES[n];
-  noteEl.classList.remove('on', 'dev', 'ask');
+  noteEl.classList.remove('on', 'dev', 'ask', 'inl');
   noteEl.classList.toggle('big', n >= 13);
   if (d) placeNoteAt(d.t, d.at);
 }
@@ -871,8 +892,13 @@ function kindHtml(n) {
   return seq.map((w, i) => (i < seq.length - 1 ? `<s>${w}</s>` : `<b>${w}</b>`)).join(' ');
 }
 // the second half of a caption appears when the thing it describes starts to happen
-function more() { caption.classList.remove('part'); }
-function kind(n) { more(); const html = kindHtml(n); if (trail.innerHTML === html) return; trail.innerHTML = html; restart(trail.lastElementChild, 'dev'); }
+let capN = 99, capStep = -1;
+function showCaption() {
+  if (capStep !== cur) { capStep = cur; caption.innerHTML = CAPTIONS[cur].map(t => `<span class="cp">${t}</span>`).join(' '); }
+  [...caption.children].forEach((el, i) => el.classList.toggle('hid', i >= capN));
+}
+function more() { capN++; showCaption(); }
+function kind(n) { const html = kindHtml(n); if (trail.innerHTML === html) return; trail.innerHTML = html; restart(trail.lastElementChild, 'dev'); }
 function setRoute(d, frac) {
   [route, routeCase].forEach(el => { if (d) el.setAttribute('d', d); el.style.strokeDasharray = frac == null ? '' : `${frac} 2`; });
 }
@@ -925,7 +951,7 @@ function setTorn(on) {
   $('zigB').firstElementChild.setAttribute('d', d(b));
 }
 const CAM = n => (n === 0 ? { x: .05, y: .3, s: 1.15 } : n <= 2 ? { x: .36, y: .3, s: 1.3 } : n <= 12 ? { x: .5, y: .5, s: .94 } : n === 13 ? { x: .5, y: .84, s: .8 } : n === 14 ? { x: .45, y: .73, s: .66 } : { x: .36, y: .5, s: .74 });
-const SIZE = n => (n <= 2 ? [66, 56] : n <= 5 ? [100, 70] : [100, 100]);
+const SIZE = n => (n <= 2 ? [66, 60] : n <= 5 ? [100, 70] : [100, 100]);
 function sheetSize([w, h]) { sheet.style.width = w + '%'; sheet.style.height = h + '%'; }
 
 /* ------------------------------------------------------------------ state *//* ------------------------------------------------------------------ state */
@@ -934,7 +960,7 @@ function sheetSize([w, h]) { sheet.style.width = w + '%'; sheet.style.height = h
 let cur = 0, playing = false, busy = false;
 function settle(n) {
   cur = n; busy = false;
-  caption.classList.remove('part');
+  capN = 99;
   world.querySelectorAll('.dev').forEach(el => el.classList.remove('dev'));
   cam = CAM(n); applyCam();
   sheet.classList.toggle('on', n >= 1);
@@ -958,7 +984,7 @@ function settle(n) {
   ripple.classList.remove('go');
   caret.remove();
   curHide(K); curHide(T);
-  list.classList.remove('tabling');
+  list.classList.remove('tabling', 'propT');
   page.classList.remove('live');
   page.classList.toggle('flier', n >= 12);
   trail.innerHTML = kindHtml(n);
@@ -1086,6 +1112,7 @@ const BEATS = {
     await say(SPOKEN[2], { x: listX() + .6 * e, y: r.bottom + .5 * e, w: 15.5 });
     await Promise.all([thinkAt(P(R.bell.nmT, 0, .5, .4, 0), 800), hush()]);
     caret.remove();
+    more();
     kind(2);
     for (const k of ['bell', 'kings', 'swan', 'anchor']) {
       const row = R[k];
@@ -1103,42 +1130,43 @@ const BEATS = {
     placeNoteAt('Proposed, from check-ins and photos you’ve shared with me. <span class="nbtn">Keep</span>', 'prop');
     noteEl.classList.add('ask');
     restart(noteEl, 'dev');
-    await sleep(1500);
+    await sleep(2300);
     actor('point');
     const e2 = em();
     curShow(K, P(R.lion.row, 1, .5, 5, 0));
     await curTo(K, P(R.anchor.hintEl, 1, .5, -.6, 0), 750);
+    more();
     await click(K);
     R.anchor.row.classList.add('rej');
-    await sleep(650);
+    await sleep(1400);
+    await curTo(K, { x: rel(noteEl).right + 1.2 * e2, y: K.pos.y }, 300);
     await tween(350, t => { R.anchor.row.style.height = (1.72 * (1 - t)) + 'em'; noteEl.style.top = (rel(R.anchor.row).bottom + .35 * e2) + 'px'; });
     R.anchor.row.classList.remove('on', 'prop', 'rej');
     R.anchor.row.style.height = '';
     noteEl.style.top = (rel(R.swan.row).bottom + .35 * e2) + 'px';
-    await sleep(350);
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 650);
+    await sleep(300);
+    await toButton(650);
     await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     await click(K);
     await sleep(700);
     ['bell', 'kings', 'swan'].forEach(k => R[k].row.classList.remove('prop'));
-    placeNoteAt('✓ Kept three', 'prop');
+    placeNoteAt('Kept three. Dropped The Anchor.', 'prop');
     await sleep(600);
     curHide(K);
-    await sleep(600);
-    noteEl.classList.remove('on');
-    await sleep(250);
+    await sleep(900);
   },
   async 3() {
     fade();
     actor('point');
     curShow(K, P(R.lion.row, 1, .5));
-    await curTo(K, Wp(.66, .56), 650);
+    await curTo(K, Wp(.66, .6), 650);
     snd.click(); K.el.classList.add('down');
     await sleep(200);
-    await Promise.all([camTo(CAM(3), 1100), tween(1100, t => { const w = 66 + 34 * t, h = 56 + 14 * t; sheetSize([w, h]); curSet(K, Wp(w / 100, h / 100)); })]);
+    await Promise.all([camTo(CAM(3), 1100), tween(1100, t => { const w = 66 + 34 * t, h = 60 + 10 * t; sheetSize([w, h]); curSet(K, Wp(w / 100, h / 100)); })]);
     K.el.classList.remove('down'); snd.click();
     await sleep(300);
+    more();
     const e = em(), a = P(R.lamb.row, 0, 0, .5, .1), b = P(R.swan.row, 0, 1, 7.5, -.1);
     await curTo(K, a, 800);
     snd.click(); K.el.classList.add('down');
@@ -1149,6 +1177,7 @@ const BEATS = {
     const c = { x: rel(mapEl).left + rel(mapEl).width / 2, y: rel(mapEl).top + rel(mapEl).height / 2 };
     await Promise.all([thinkAt(c, 800), hush()]);
     curHide(K);
+    more();
     kind(3);
     dev(mapEl);
     snd.bloom();
@@ -1180,6 +1209,7 @@ const BEATS = {
     actor('speak');
     await say(SPOKEN[4], belowMap());
     await Promise.all([thinkAt(M(70, 92), 800), hush()]);
+    more();
     kind(4);
     setRoute(ROUTE_A, 0);
     [route, routeCase].forEach(el => el.classList.add('on'));
@@ -1216,9 +1246,10 @@ const BEATS = {
     restart(noteEl, 'dev');
     await sleep(1800);
     actor('point');
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 850);
+    await toButton(850);
     await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
+    more();
     await click(K);
     await sleep(750);
     coffee.classList.remove('prop');
@@ -1264,23 +1295,38 @@ const BEATS = {
     curHide(K);
     actor('type');
     await type(R.lion.st, '45m');
-    await sleep(700);
-    await thinkAt(P(R.lion.st, 1, .5, .6, 0), 700);
+    await sleep(600);
+    await thinkAt(P(R.lion.st, 1, .5, .6, 0), 600);
     caret.remove();
-    kind(7);
-    list.classList.add('table', 'tabling');
+    // volunteered, so it arrives as a proposal: dashed, in the agent's green, until he keeps it
+    more();
+    list.classList.add('table', 'tabling', 'propT');
     rHead.classList.add('on');
     snd.bloom();
-    await sleep(450);
-    for (const k of ['lamb', 'moka', 'bell', 'kings', 'swan']) { R[k].st.textContent = R[k].stay; dev(R[k].st); snd.tick(); await sleep(170); }
+    await sleep(350);
+    for (const k of ['lamb', 'moka', 'bell', 'kings', 'swan']) { R[k].st.textContent = R[k].stay; dev(R[k].st); snd.tick(); await sleep(140); }
     rWalk.classList.add('on'); rFin.classList.add('on');
     dev(vWalk, vFin);
-    await sleep(350);
+    await sleep(300);
+    placeNoteAt('Proposed: a table, with the other stays. <span class="nbtn">Keep</span>', 'list');
+    noteEl.classList.add('ask');
+    restart(noteEl, 'dev');
+    await sleep(1800);
+    actor('point');
+    await toButton(800);
+    await sleep(250);
+    noteEl.querySelector('.nbtn').classList.add('hit');
+    more();
+    await click(K);
+    await sleep(700);
+    list.classList.remove('propT');
+    kind(7);
     dev(flag);
     snd.tick();
-    await sleep(400);
     note(7);
     await sleep(600);
+    curHide(K);
+    await sleep(800);
   },
   async 8() {
     fade();
@@ -1295,11 +1341,13 @@ const BEATS = {
     actor('type');
     await type(qT, 'Which way round?');
     await sleep(650);
+    more();
     actor('speak');
     const r = rel(qT), e = em();
     await say(SPOKEN[8], { x: r.right + 1.2 * e, y: r.top - 1.2 * e, w: 15 });
     await Promise.all([thinkAt(P(optOut, 0, .5, .9, 0), 800), hush()]);
     caret.remove();
+    more();
     kind(8);
     snd.bloom();
     for (const o of [optOut, optBack]) { dev(o); await sleep(260); }
@@ -1323,6 +1371,7 @@ const BEATS = {
     await Promise.all([thinkAt(P(titleEl, 0, .5, .5, 0), 800), hush()]);
     curHide(K);
     tShare.classList.remove('hit');
+    more();
     kind(9);
     dev(titleEl, titleT);
     snd.bloom();
@@ -1354,6 +1403,7 @@ const BEATS = {
     T.el.classList.remove('down');
     snd.click(true);
     await thinkAt(M(101, 76), 650);
+    more();
     kind(10);
     snd.bloom();
     await tween(700, t => setRoute(null, 1 - (1 - ROUTE_C_FRAC) * t));
@@ -1400,6 +1450,7 @@ const BEATS = {
     actor('speak');
     await say(SPOKEN[12], belowMap());
     await Promise.all([thinkAt(P(titleEl, 0, .5, 2, 0), 800), hush()]);
+    more();
     kind(12);
     page.classList.add('flier');
     snd.bloom();
@@ -1414,15 +1465,15 @@ const BEATS = {
     await thinkAt(P(whenT, 1, .5, .9, 0), 600);
     placeNoteAt('Add to calendar? <span class="nbtn">Add</span>', 'date');
     noteEl.style.whiteSpace = 'nowrap';
-    noteEl.classList.add('ask');
+    noteEl.classList.add('ask', 'inl');
     restart(noteEl, 'dev');
     snd.bloom();
     await sleep(1500);
     actor('point');
-    curShow(K, P(mapEl, .3, .35));
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 850);
+    await toButton(850);
     await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
+    more();
     await click(K);
     await sleep(700);
     noteEl.classList.remove('on');
@@ -1453,10 +1504,11 @@ const BEATS = {
     const r = rel(sunday);
     await say(SPOKEN[13], { x: r.left + 2 * e, y: r.bottom + 1.6 * e, w: 15 });
     await Promise.all([thinkAt({ x: r.left + e, y: r.bottom + 3 * e }, 450), hush()]);
+    kind(13);
     snd.bloom();
     for (let i = 0; i < PH.length; i++) { dev(PH[i]); await sleep(70); }
     await sleep(350);
-    kind(13);
+    more();
     actor('point');
     curShow(K, P(sunday, .8, 3));
     for (const i of SELECTED) {
@@ -1467,6 +1519,7 @@ const BEATS = {
     await sleep(300);
     curHide(K);
     actor('agent');
+    more();
     snd.bloom();
     await Promise.all(PH.map((ph, i) => sleep(i * 60).then(() => {
       const a = TRAY(i), b = GROUP[i];
@@ -1494,9 +1547,7 @@ const BEATS = {
       curSet(K, { x: x + src.width / 2, y: yy + src.height / 2 });
     });
     K.el.classList.remove('down'); snd.click();
-    note(14);
-    snd.bloom();
-    await sleep(900);
+    await sleep(700);
     // the rest are his: tear along the line where Sunday starts
     more();
     await curTo(K, P(tTear, .5, .6), 650);
@@ -1545,6 +1596,7 @@ const BEATS = {
     // meanwhile, on the page his friends have
     await camTo(CAM(15), 900);
     actor('other');
+    more();
     kind(15);
     likes.classList.add('on');
     for (let i = 0; i < LK.length; i++) { dev(LK[i]); snd.blip(i); await sleep(300); }
@@ -1556,6 +1608,7 @@ const BEATS = {
     fade();
     actor('');
     await sleep(500);
+    more();
     kind(16);
     snd.bloom();
     await sleep(900);
@@ -1567,7 +1620,7 @@ async function perform(n) {
   settle(n - 1);
   noteEl.classList.remove('on');
   cur = n; busy = true;
-  if (!reduced.matches) caption.classList.add('part');
+  if (!reduced.matches) capN = 1;
   page.classList.add('live');
   ui();
   if (reduced.matches) { settle(n); ui(); await sleep(4200); return; }
@@ -1614,7 +1667,7 @@ function ui() {
   scrub.value = cur;
   scrub.setAttribute('aria-valuetext', `Step ${cur} of ${LAST}. ${CAPTIONS[cur].join(' ')}`);
   count.textContent = `${cur} / ${LAST}`;
-  if ($('capA').textContent !== CAPTIONS[cur][0]) { $('capA').textContent = CAPTIONS[cur][0]; $('capB').textContent = CAPTIONS[cur][1]; }
+  showCaption();
   caption.setAttribute('aria-live', going ? 'off' : 'polite');
   cover.hidden = !(cur === 0 && !playing && !busy);
   [...$('chapters').children].forEach(b => b.setAttribute('aria-current', String(cur >= +b.dataset.from && cur <= +b.dataset.to)));
