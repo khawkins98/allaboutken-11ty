@@ -34,10 +34,10 @@ button, input { font: inherit; color: inherit; }
 .fp { width: 100%; max-width: 720px; margin: 0 auto; container-type: inline-size; }
 
 /* ---------- the stage and the page ---------- */
-.stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #f1f2f4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.stage { position: relative; aspect-ratio: 7 / 6; overflow: hidden; background: #f1f2f4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: 15; border: 1px solid var(--rule); border-radius: 2px; pointer-events: none; }
 /* Everything on the desk lives in .world; the camera is a transform on it. */
-.world { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.world { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqw; transform-origin: 0 0; will-change: transform; }
 .desk { position: absolute; left: -200%; top: -200%; width: 500%; height: 500%; background-image: radial-gradient(#cfd4da 1px, transparent 1.3px); background-size: 3.2cqw 3.2cqw; }
 .em { font: 2.5cqw/1.3 var(--serif); user-select: none; -webkit-user-select: none; }
 .pad { position: absolute; left: -26%; top: 10%; width: 14%; aspect-ratio: 4 / 5; }
@@ -99,6 +99,7 @@ button, input { font: inherit; color: inherit; }
 .glabel::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .4em; border-radius: 50% 50% 50% 0; background: var(--pin); transform: rotate(-45deg); }
 @container (max-width: 480px) {
   .stage { aspect-ratio: 3 / 4; }
+  .world { height: 133.333cqw; }
   .em { font-size: 3.3333cqw; }
   .page { height: 133.333cqw; padding: 1em 1.1em 1.2em 1.4em; --colh: 17.2em; }
   .tools { right: 1.1em; }
@@ -106,7 +107,7 @@ button, input { font: inherit; color: inherit; }
   .av { margin-left: -.55em; }
 }
 
-.kind { margin: .5rem 0 0; min-height: 2.8em; font: .75rem/1.4 var(--mono); color: var(--mute); }
+.kind { margin: 0 0 .375rem; min-height: 1.4em; font: .75rem/1.4 var(--mono); color: var(--mute); }
 .kind s { color: #9aa1a9; margin-right: .1em; }
 .kind b { color: var(--ink); font-weight: 600; display: inline-block; }
 .people { position: absolute; right: 2em; top: 1.75em; display: flex; }
@@ -176,7 +177,7 @@ button, input { font: inherit; color: inherit; }
 .hint.on { opacity: 1; }
 /* a proposal the person has not accepted yet */
 .nmT { transition: color .4s; }
-.row.prop .nmT { color: var(--agent); }
+.row.prop .nmT { color: var(--agent); text-decoration: underline dashed 1px; text-underline-offset: .22em; }
 .row.prop .mk { border-style: dashed !important; }
 #coffee.prop circle { stroke-dasharray: 1.7 1.3; }
 #perf { position: absolute; left: 0; width: 100%; height: 0; border-top: 1.5px dashed var(--mute); display: none; }
@@ -258,6 +259,7 @@ button, input { font: inherit; color: inherit; }
 .wave i:nth-child(4) { animation-delay: -.1s !important; }
 @keyframes wave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 
+.note.ask { outline: 1px dashed var(--agent); }
 .note {
   position: absolute; left: 0; top: 0; z-index: 5; display: none;
   padding: .25em .5em .3em 1.5em; font: .7em/1.32 var(--sans); color: var(--agent);
@@ -330,6 +332,7 @@ button, input { font: inherit; color: inherit; }
 .controls input[type="range"] { flex: 1; min-width: 2.5rem; height: 2.75rem; margin: 0 .25rem; accent-color: var(--ink); cursor: pointer; }
 .controls output { flex: none; min-width: 3.1rem; text-align: center; font: .8125rem var(--mono); color: var(--mute); white-space: nowrap; }
 #bSound[aria-pressed="true"] .off, #bSound[aria-pressed="false"] .wav { display: none; }
+@container (max-width: 620px) { .kind { min-height: 2.8em; } }
 @container (max-width: 380px) {
   .kind { min-height: 4.2em; }
   .controls { gap: .25rem; }
@@ -344,7 +347,10 @@ button, input { font: inherit; color: inherit; }
 .legend li { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem 0; border-bottom: 2px solid transparent; }
 .legend svg { width: .9rem; height: .9rem; }
 .legend li.now { color: var(--ink); font-weight: 600; border-bottom-color: currentColor; }
-.caption { min-height: 4.5em; margin: .5rem 0 0; font: 1rem/1.5 var(--serif); }
+.caption { min-height: 3em; margin: .5rem 0 0; font: 1rem/1.5 var(--serif); }
+.caption #capB { transition: opacity .5s; }
+.caption.part #capB { opacity: 0; }
+@container (max-width: 620px) { .caption { min-height: 4.5em; } }
 @container (max-width: 480px) { .caption { min-height: 7.5em; } }
 .transcript { margin-top: .25rem; font-size: .875rem; }
 .transcript summary { cursor: pointer; padding: .5rem 0; color: var(--mute); }
@@ -361,6 +367,7 @@ button, input { font: inherit; color: inherit; }
 <main class="fp" id="fp">
   <h1 class="vh">A page you can start anywhere: a sketch of planning a pub crawl</h1>
 
+  <p class="kind" aria-hidden="true">This is a <span id="trail"></span></p>
   <div class="stage" id="stage" role="group" aria-label="Animated sketch of sheets of paper on a desk. The caption below describes each step.">
     <div class="world" id="world" aria-hidden="true">
     <div class="desk"></div>
@@ -423,7 +430,7 @@ button, input { font: inherit; color: inherit; }
     </button>
   </div>
 
-  <p class="kind" aria-hidden="true">This is a <span id="trail"></span></p>
+  <p class="caption" id="caption" aria-live="polite"><span id="capA"></span> <span id="capB"></span></p>
 
   <div class="controls" role="group" aria-label="Playback">
     <button type="button" id="bPrev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -449,7 +456,6 @@ button, input { font: inherit; color: inherit; }
     <li data-a="other"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#2a5db0"/></svg>Someone else</li>
   </ul>
 
-  <p class="caption" id="caption" aria-live="polite"></p>
 
   <details class="transcript" id="transcript">
     <summary>Read the whole sequence as text</summary>
@@ -476,23 +482,23 @@ const LAST = 16;
 
 /* ------------------------------------------------------------------ content */
 const CAPTIONS = [
-  'A desk and a pad of blank sheets. Nothing asks what I’m making.',
-  'I take a sheet, click partway down it and type the two pubs I remember. Then I run out.',
-  'So I say what I half remember: the one by the river, the place with the big windows, the one Tim always picks. The agent proposes three and shows where each guess came from. I click Keep.',
-  'I drag the sheet wider, select the list and ask, “Where are these?” A map appears beside it. The Swan is across the river.',
-  'I circle four pins and ask, “Could we walk between these?” A route joins them and The Swan drops out.',
-  'I point between two pubs and think out loud about food, or maybe a coffee, halfway. The agent suggests a place; I click Add and it joins the map and the list.',
-  'I pull the sheet longer and type a line for Tim. Nothing answers. Typing just writes on the page.',
-  'I type how long we might stay at Red Lion. The list becomes a table, suggests the other stays and works out when we’d finish.',
-  'I type a question, then ask that everyone can vote on it. My line becomes a poll, and the pub names become links.',
-  'I click Share on the sheet and say who. They get the page itself, not a copy of it.',
-  'Tim opens it and drags the finish back to The Bell. The route, the table, the finish time and the poll all follow.',
-  'Six friends vote. Their votes land on the same page I’ve been working on.',
-  'With the vote in, I say it should look like something for the group chat. The same page sets itself out as a flier with a real calendar file. The agent offers to put it in my calendar; I click Add.',
-  'Sunday morning. I pull the sheet longer and ask for last night’s photos. I pick five by hand and they sort themselves by pub.',
-  'The top of the sheet is the page my friends have. I drag the best photo up for them, then tear the rest off along the dotted line. Those are only mine.',
-  'I close my photos and they settle on the desk under a name the agent gives them. On the shared page, three friends like the photo and two add their own.',
-  'It began as two names. It was a list, a map, a spreadsheet, a small app, a flier and an album, and I never had to choose. They’re just pages. What they become is up to whoever writes on them.'
+  ['A desk and a pad of blank sheets.', 'Nothing asks what I’m making.'],
+  ['I take a sheet, click partway down it and type the two pubs I remember.', 'Then I run out.'],
+  ['I say what I half remember: the one by the river, the big windows, the one Tim always picks.', 'The agent proposes three, each with where the guess came from. I click Keep.'],
+  ['I drag the sheet wider, select the list and ask, “Where are these?”', 'A map appears beside it. The Swan is across the river.'],
+  ['I circle four pins and ask, “Could we walk between these?”', 'A route joins them and The Swan drops out.'],
+  ['I point between two pubs and think out loud about food, or maybe a coffee, halfway.', 'The agent proposes a place. I click Add and it joins the map and the list.'],
+  ['I pull the sheet longer and type a line for Tim.', 'Nothing answers. Typing just writes on the page.'],
+  ['I type how long we might stay at Red Lion.', 'The list becomes a table, suggests the other stays and works out when we’d finish.'],
+  ['I type a question, then ask that everyone can vote on it.', 'My line becomes a poll, and the pub names become links.'],
+  ['I click Share on the sheet and say who.', 'They get the page itself, not a copy of it.'],
+  ['Tim opens it and drags the finish back to The Bell.', 'The route, the table, the finish time and the poll all follow.'],
+  ['My friends start to vote.', 'Six votes land on the same page I’ve been working on.'],
+  ['With the vote in, I ask for something fit for the group chat.', 'The page becomes a flier with a real calendar file. The agent offers to add it to my calendar; I click Add.'],
+  ['Sunday morning. I pull the sheet longer and ask for last night’s photos.', 'I pick five by hand and they sort themselves by pub.'],
+  ['The top of the sheet is the page my friends have. I drag the best photo up for them.', 'Then I tear the rest off along the dotted line. Those are only mine.'],
+  ['I close my photos. They settle on the desk under a name the agent gives them.', 'On the shared page, three friends like the photo and two add their own.'],
+  ['It began as two names. It was a list, a map, a spreadsheet, a small app, a flier and an album, and I never had to choose.', 'They’re just pages. What they become is up to whoever writes on them.']
 ];
 const KIND = [null, 'note', 'list', 'map', 'route', 'route', 'route', 'table', 'poll', 'invite', 'app', 'app', 'flier', 'album', 'album', 'scrapbook', 'page'];
 const SPOKEN = {
@@ -503,7 +509,7 @@ const SPOKEN = {
   8: 'Can everyone vote on that? And link each pub to its own page.',
   9: 'Tim, and the rest of the group.',
   12: 'Right, that’s settled. Could this look more like something I’d drop in the group chat? When, where, what time we get to each one.',
-  13: 'What a night. Can you get my photos from last night? I’ll pick the good ones.'
+  13: 'Can you get my photos from last night?'
 };
 const NOTES = {
   3: { t: 'The Swan is across the river.', at: 'map' },
@@ -512,7 +518,7 @@ const NOTES = {
   7: { t: 'Suggested the other stays.', at: 'list' },
   8: { t: 'Anyone with the page can vote.', at: 'q' },
   9: { t: 'Shared with Tim + 5. Same page, not a copy.', at: 'title' },
-  10: { t: 'Route, stays, finish time and poll updated.', at: 'map' },
+  10: { t: '<b style="color:var(--tim)">Tim moved the finish.</b> Route, times and poll updated.', at: 'map' },
   11: { t: '4 to 2. Start at The Lamb.', at: 'q' },
   13: { t: 'Sorted by where each was taken.', at: 'tray' },
   14: { t: 'Tim + 5 can see this one.', at: 'list' }
@@ -585,7 +591,7 @@ const av = p => people.querySelector(`[data-p="${p}"]`);
 const optOut = $('optOut'), optBack = $('optBack');
 const caret = document.createElement('span');
 caret.className = 'caret';
-$('steps').innerHTML = CAPTIONS.slice(1).map(c => `<li>${c}</li>`).join('');
+$('steps').innerHTML = CAPTIONS.slice(1).map(c => `<li>${c.join(' ')}</li>`).join('');
 photosEl.innerHTML = PHOTOS.map(p => `<div class="ph"><svg viewBox="0 0 40 32" preserveAspectRatio="none">${p.svg}</svg></div>`).join('');
 const PH = [...photosEl.children];
 const GL = [...sheetB.querySelectorAll('.glabel')];
@@ -733,14 +739,16 @@ function setPaused(v) { paused = v; stage.classList.toggle('is-paused', v); }
 const em = () => parseFloat(getComputedStyle(page).fontSize);
 // Positions are in the sheet's own pixels, whatever the camera is doing.
 let cam = { x: .5, y: .5, s: 1 };
-const Wd = () => stage.clientWidth, Hd = () => stage.clientHeight;
-function applyCam() { world.style.transform = `translate(${Wd() * (.5 - cam.x * cam.s)}px,${Hd() * (.5 - cam.y * cam.s)}px) scale(${cam.s})`; }
+const Wd = () => world.offsetWidth, Hd = () => world.offsetHeight;
+// cam.s = 1 shows one full sheet-height, whatever shape the stage is
+const zoom = () => cam.s * stage.clientHeight / Hd();
+function applyCam() { const k = zoom(); world.style.transform = `translate(${stage.clientWidth * .5 - cam.x * Wd() * k}px,${stage.clientHeight * .5 - cam.y * Hd() * k}px) scale(${k})`; }
 function camTo(c, ms) { const a = { ...cam }; return tween(ms, t => { cam = { x: a.x + (c.x - a.x) * t, y: a.y + (c.y - a.y) * t, s: a.s + (c.s - a.s) * t }; applyCam(); }); }
 const Wp = (fx, fy) => ({ x: fx * Wd(), y: fy * Hd() });
 // the part of the desk the camera can see
-const view = () => ({ l: (cam.x - .5 / cam.s) * Wd(), r: (cam.x + .5 / cam.s) * Wd(), t: (cam.y - .5 / cam.s) * Hd(), b: (cam.y + .5 / cam.s) * Hd() });
+const view = () => { const k = zoom(), hw = .5 * stage.clientWidth / k, hh = .5 * stage.clientHeight / k; return { l: cam.x * Wd() - hw, r: cam.x * Wd() + hw, t: cam.y * Hd() - hh, b: cam.y * Hd() + hh }; };
 function rel(el) {
-  const p = page.getBoundingClientRect(), r = el.getBoundingClientRect(), k = cam.s;
+  const p = page.getBoundingClientRect(), r = el.getBoundingClientRect(), k = zoom();
   return { left: (r.left - p.left) / k, top: (r.top - p.top) / k, right: (r.right - p.left) / k, bottom: (r.bottom - p.top) / k, width: r.width / k, height: r.height / k };
 }
 function P(el, fx = .5, fy = .5, dx = 0, dy = 0) { const r = rel(el), e = em(); return { x: r.left + r.width * fx + dx * e, y: r.top + r.height * fy + dy * e }; }
@@ -819,7 +827,7 @@ async function thinkAt(p, ms) {
 }
 function placeNoteAt(html, at) {
   const e = em(), size = { w: view().r };
-  noteEl.classList.remove('dev');
+  noteEl.classList.remove('dev', 'ask');
   noteEl.innerHTML = html;
   noteEl.classList.add('on');
   noteEl.style.maxWidth = '';
@@ -847,7 +855,7 @@ function placeNoteAt(html, at) {
 }
 function placeNote(n) {
   const d = NOTES[n];
-  noteEl.classList.remove('on', 'dev');
+  noteEl.classList.remove('on', 'dev', 'ask');
   if (d) placeNoteAt(d.t, d.at);
 }
 function note(n) { placeNote(n); restart(noteEl, 'dev'); }
@@ -857,7 +865,9 @@ function kindHtml(n) {
   for (let i = 1; i <= n; i++) if (seq[seq.length - 1] !== KIND[i]) seq.push(KIND[i]);
   return seq.map((w, i) => (i < seq.length - 1 ? `<s>${w}</s>` : `<b>${w}</b>`)).join(' ');
 }
-function kind(n) { const html = kindHtml(n); if (trail.innerHTML === html) return; trail.innerHTML = html; restart(trail.lastElementChild, 'dev'); }
+// the second half of a caption appears when the thing it describes starts to happen
+function more() { caption.classList.remove('part'); }
+function kind(n) { more(); const html = kindHtml(n); if (trail.innerHTML === html) return; trail.innerHTML = html; restart(trail.lastElementChild, 'dev'); }
 function setRoute(d, frac) {
   [route, routeCase].forEach(el => { if (d) el.setAttribute('d', d); el.style.strokeDasharray = frac == null ? '' : `${frac} 2`; });
 }
@@ -909,7 +919,7 @@ function setTorn(on) {
   $('zigA').firstElementChild.setAttribute('d', d(a));
   $('zigB').firstElementChild.setAttribute('d', d(b));
 }
-const CAM = n => (n === 0 ? { x: .05, y: .3, s: 1.15 } : n <= 2 ? { x: .31, y: .29, s: 1.3 } : n <= 12 || n === 15 ? { x: .5, y: .5, s: .94 } : n === 13 ? { x: .5, y: .84, s: .8 } : n === 14 ? { x: .47, y: .73, s: .66 } : { x: .4, y: .5, s: .74 });
+const CAM = n => (n === 0 ? { x: .05, y: .3, s: 1.15 } : n <= 2 ? { x: .34, y: .29, s: 1.3 } : n <= 12 || n === 15 ? { x: .5, y: .5, s: .94 } : n === 13 ? { x: .5, y: .84, s: .8 } : n === 14 ? { x: .47, y: .73, s: .66 } : { x: .4, y: .5, s: .74 });
 const SIZE = n => (n <= 2 ? [60, 52] : n <= 5 ? [100, 70] : [100, 100]);
 function sheetSize([w, h]) { sheet.style.width = w + '%'; sheet.style.height = h + '%'; }
 
@@ -919,6 +929,7 @@ function sheetSize([w, h]) { sheet.style.width = w + '%'; sheet.style.height = h
 let cur = 0, playing = false, busy = false;
 function settle(n) {
   cur = n; busy = false;
+  caption.classList.remove('part');
   world.querySelectorAll('.dev').forEach(el => el.classList.remove('dev'));
   cam = CAM(n); applyCam();
   sheet.classList.toggle('on', n >= 1);
@@ -1061,6 +1072,7 @@ const BEATS = {
     await sleep(300); snd.key('\n');
     R.bell.row.classList.add('on', 'empty');
     caretIn(R.bell.nmT);
+    more();
     await sleep(1500);
   },
   async 2() {
@@ -1083,20 +1095,24 @@ const BEATS = {
     }
     // proposals, not facts: they stay tinted until he keeps them
     await sleep(350);
-    placeNoteAt('Three guesses. <span class="nbtn">Keep</span>', 'prop');
+    placeNoteAt('Proposed: three guesses. <span class="nbtn">Keep</span>', 'prop');
+    noteEl.classList.add('ask');
     restart(noteEl, 'dev');
-    await sleep(700);
+    await sleep(1600);
     actor('point');
     curShow(K, P(R.swan.row, 1, 2.6));
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 750);
+    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 850);
+    await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     await click(K);
-    await sleep(300);
-    noteEl.classList.remove('on');
+    await sleep(750);
     ['bell', 'kings', 'swan'].forEach(k => R[k].row.classList.remove('prop'));
-    await sleep(500);
+    placeNoteAt('✓ Kept', 'prop');
+    await sleep(700);
     curHide(K);
-    await sleep(500);
+    await sleep(700);
+    noteEl.classList.remove('on');
+    await sleep(300);
   },
   async 3() {
     fade();
@@ -1175,26 +1191,29 @@ const BEATS = {
     await say(SPOKEN[5], belowMap());
     await Promise.all([thinkAt(M(COFFEE.x, COFFEE.y - 12), 900), hush()]);
     ping.classList.remove('on');
+    more();
     coffee.classList.add('prop');
     dev(coffee);
     snd.bloom();
     await sleep(300);
-    placeNoteAt('Moka Bar: halfway, quiet on Saturdays. <span class="nbtn">Add</span>', 'map');
+    placeNoteAt('Proposed: Moka Bar. Halfway, quiet on Saturdays. <span class="nbtn">Add</span>', 'map');
+    noteEl.classList.add('ask');
     restart(noteEl, 'dev');
-    await sleep(900);
+    await sleep(1800);
     actor('point');
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 750);
+    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 850);
+    await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     await click(K);
-    await sleep(300);
+    await sleep(750);
     coffee.classList.remove('prop');
     R.moka.nmT.textContent = R.moka.name;
     dev(R.moka.row);
     snd.tick();
     note(5);
-    await sleep(500);
+    await sleep(700);
     curHide(K);
-    await sleep(600);
+    await sleep(900);
   },
   async 6() {
     fade();
@@ -1215,6 +1234,8 @@ const BEATS = {
     curHide(K);
     actor('type');
     await type(meetT, 'Meet outside the station at 6:00.');
+    await sleep(500);
+    more();
     await sleep(2000);
   },
   async 7() {
@@ -1349,6 +1370,7 @@ const BEATS = {
       const way = VOTES[i - 1][1] === 'out' ? optOut : optBack;
       restart(way.querySelector('.chips').lastElementChild, 'dev');
       snd.blip(i);
+      if (i === 3) more();
       await sleep(480);
     }
     await sleep(250);
@@ -1375,15 +1397,17 @@ const BEATS = {
     await thinkAt(P(whenT, 1, .5, .9, 0), 600);
     placeNoteAt('Add to calendar? <span class="nbtn">Add</span>', 'date');
     noteEl.style.whiteSpace = 'nowrap';
+    noteEl.classList.add('ask');
     restart(noteEl, 'dev');
     snd.bloom();
-    await sleep(800);
+    await sleep(1500);
     actor('point');
     curShow(K, P(mapEl, .3, .35));
-    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 800);
+    await curTo(K, P(noteEl.querySelector('.nbtn'), .5, .6), 850);
+    await sleep(250);
     noteEl.querySelector('.nbtn').classList.add('hit');
     await click(K);
-    await sleep(400);
+    await sleep(700);
     noteEl.classList.remove('on');
     dev(cal);
     snd.blip(1);
@@ -1394,108 +1418,102 @@ const BEATS = {
   async 13() {
     fade();
     actor('point');
-    await camTo(CAM(13), 1100);
-    curShow(K, Wp(.7, .9));
-    await curTo(K, Wp(.5, 1), 600);
+    await camTo(CAM(13), 900);
+    curShow(K, Wp(.6, .93));
+    await curTo(K, Wp(.5, 1), 450);
     snd.click(); K.el.classList.add('down');
-    await sleep(200);
     sheetB.classList.add('on');
     world.classList.add('joined');
     const e = em();
     PH.forEach((ph, i) => { ph.classList.remove('on', 'dim'); phAt(i, TRAY(i)); });
     GL.forEach(g => g.classList.remove('on'));
-    await tween(1000, t => { sheetB.style.height = (15.2 * t) + 'em'; curSet(K, { x: .5 * Wd(), y: Hd() + 15.2 * t * e }); });
+    await tween(800, t => { sheetB.style.height = (15.2 * t) + 'em'; curSet(K, { x: .5 * Wd(), y: Hd() + 15.2 * t * e }); });
     K.el.classList.remove('down'); snd.click();
-    await sleep(250);
     curHide(K);
     dev(sunday);
-    snd.tick();
-    await sleep(1000);
+    await sleep(350);
     actor('speak');
     const r = rel(sunday);
     await say(SPOKEN[13], { x: r.left + 2 * e, y: r.bottom + 1.6 * e, w: 15 });
-    await Promise.all([thinkAt({ x: r.left + e, y: r.bottom + 3 * e }, 700), hush()]);
-    kind(13);
+    await Promise.all([thinkAt({ x: r.left + e, y: r.bottom + 3 * e }, 450), hush()]);
     snd.bloom();
-    for (let i = 0; i < PH.length; i++) { dev(PH[i]); snd.tick(); await sleep(120); }
-    await sleep(400);
+    for (let i = 0; i < PH.length; i++) { dev(PH[i]); await sleep(70); }
+    await sleep(350);
+    kind(13);
     actor('point');
     curShow(K, P(sunday, .8, 3));
     for (const i of SELECTED) {
-      await curTo(K, P(PH[i], .55, .6), 340);
+      await curTo(K, P(PH[i], .55, .6), 260);
       await click(K);
       PH[i].classList.add('sel');
-      await sleep(90);
     }
-    await sleep(250);
-    await thinkAt({ x: r.left + 9 * e, y: r.bottom + 2 * e }, 700);
-    curHide(K);
-    snd.bloom();
-    await Promise.all(PH.map((ph, i) => sleep(i * 100).then(() => {
-      const a = TRAY(i), b = GROUP[i];
-      return tween(700, t => phAt(i, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])).then(() => { ph.classList.remove('sel'); ph.classList.toggle('dim', !PHOTOS[i].pub); });
-    })));
-    for (const g of GL) { dev(g); snd.tick(); await sleep(150); }
     await sleep(300);
+    curHide(K);
+    actor('agent');
+    snd.bloom();
+    await Promise.all(PH.map((ph, i) => sleep(i * 60).then(() => {
+      const a = TRAY(i), b = GROUP[i];
+      return tween(600, t => phAt(i, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])).then(() => { ph.classList.remove('sel'); ph.classList.toggle('dim', !PHOTOS[i].pub); });
+    })));
+    GL.forEach(g => dev(g));
     note(13);
     await sleep(900);
   },
   async 14() {
     fade();
     actor('point');
-    await camTo(CAM(14), 1100);
+    await camTo(CAM(14), 900);
     const e = em(), W = Wd(), y = Hd();
     // one photo for everyone: it goes up onto the part his friends have
     const src = rel(PH[MOVED]);
-    curShow(K, { x: src.left + 9 * e, y: src.top + 6 * e });
-    await curTo(K, { x: src.left + src.width / 2, y: src.top + src.height / 2 }, 750);
+    curShow(K, { x: src.left + 7 * e, y: src.top + 5 * e });
+    await curTo(K, { x: src.left + src.width / 2, y: src.top + src.height / 2 }, 550);
     snd.click(); K.el.classList.add('down');
     over.appendChild(PH[MOVED]);
     const to = photoTarget();
-    await tween(1100, t => {
+    await tween(900, t => {
       const x = src.left + (to.x - src.left) * t, yy = src.top + (to.y - src.top) * t;
       PH[MOVED].style.left = x + 'px'; PH[MOVED].style.top = yy + 'px';
       curSet(K, { x: x + src.width / 2, y: yy + src.height / 2 });
     });
     K.el.classList.remove('down'); snd.click();
-    await sleep(300);
     note(14);
     snd.bloom();
     await sleep(900);
     // the rest are his: tear along the line where Sunday starts
-    await curTo(K, P(tTear, .5, .6), 800);
+    more();
+    await curTo(K, P(tTear, .5, .6), 650);
     await click(K);
     tTear.classList.add('hit');
     const perf = $('perf');
     perf.style.top = y + 'px'; perf.classList.add('on');
-    await sleep(600);
-    await curTo(K, { x: -.03 * W, y }, 850);
+    await sleep(450);
+    await curTo(K, { x: -.03 * W, y }, 650);
     snd.click(); K.el.classList.add('down');
     rip.style.top = y + 'px'; rip.style.width = '0'; rip.classList.add('on');
-    snd.rip(1300 / SPEED);
-    await tween(1300, t => { curSet(K, { x: (-.03 + 1.06 * t) * W, y: y + Math.sin(t * 16) * .18 * e }); rip.style.width = Math.min(W, Math.max(0, (-.03 + 1.06 * t) * W)) + 'px'; }, t => t);
+    snd.rip(1100 / SPEED);
+    await tween(1100, t => { curSet(K, { x: (-.03 + 1.06 * t) * W, y: y + Math.sin(t * 16) * .18 * e }); rip.style.width = Math.min(W, Math.max(0, (-.03 + 1.06 * t) * W)) + 'px'; }, t => t);
     K.el.classList.remove('down');
     rip.classList.remove('on'); perf.classList.remove('on');
     tTear.classList.remove('hit');
     world.classList.remove('joined');
     setTorn(true);
     sheetB.style.transform = '';
-    await tween(650, t => { sheetB.style.transform = `translate(${1.4 * t}em, ${2.2 * t}em)`; });
-    await sleep(400);
+    await tween(550, t => { sheetB.style.transform = `translate(${1.4 * t}em, ${2.2 * t}em)`; });
     curHide(K);
-    await sleep(700);
+    await sleep(900);
   },
   async 15() {
     fade();
     actor('point');
     curShow(K, P(sunday, .5, 6));
-    await curTo(K, P(tCloseB, .5, .6), 850);
+    await curTo(K, P(tCloseB, .5, .6), 650);
     await click(K);
     tCloseB.classList.add('hit');
-    await sleep(300);
+    await sleep(200);
     const e = em(), to = rel(fileIcon), k = to.width / Wd();
     const from = { x: 1.4 * e, y: 2.2 * e }, end = { x: to.left, y: to.top - Hd() };
-    await tween(850, t => {
+    await tween(700, t => {
       sheetB.style.transform = `translate(${from.x + (end.x - from.x) * t}px,${from.y + (end.y - from.y) * t}px) scale(${1 + (k - 1) * t})`;
       sheetB.style.opacity = t > .8 ? String(1 - (t - .8) * 5) : '';
     });
@@ -1503,20 +1521,19 @@ const BEATS = {
     dev(fileEl);
     snd.tick();
     curHide(K);
-    await sleep(350);
-    await thinkAt(P(fileIcon, .5, 1, 0, 1), 700);
+    await thinkAt(P(fileIcon, .5, 1, 0, 1), 500);
     dev(fileName);
     snd.bloom();
-    await sleep(1200);
+    await sleep(900);
     // meanwhile, on the page his friends have
-    await camTo(CAM(15), 1000);
+    await camTo(CAM(15), 900);
     actor('other');
     kind(15);
     likes.classList.add('on');
-    for (let i = 0; i < LK.length; i++) { dev(LK[i]); snd.blip(i); await sleep(400); }
-    await sleep(300);
-    for (let i = 0; i < XP.length; i++) { dev(XP[i]); snd.blip(i + 1); await sleep(600); }
-    await sleep(900);
+    for (let i = 0; i < LK.length; i++) { dev(LK[i]); snd.blip(i); await sleep(300); }
+    await sleep(200);
+    for (let i = 0; i < XP.length; i++) { dev(XP[i]); snd.blip(i + 1); await sleep(450); }
+    await sleep(800);
   },
   async 16() {
     fade();
@@ -1534,6 +1551,7 @@ async function perform(n) {
   settle(n - 1);
   noteEl.classList.remove('on');
   cur = n; busy = true;
+  if (!reduced.matches) caption.classList.add('part');
   page.classList.add('live');
   ui();
   if (reduced.matches) { settle(n); ui(); await sleep(4200); return; }
@@ -1578,9 +1596,9 @@ function ui() {
   bPrev.disabled = cur === 0;
   bNext.disabled = cur >= LAST;
   scrub.value = cur;
-  scrub.setAttribute('aria-valuetext', `Step ${cur} of ${LAST}. ${CAPTIONS[cur]}`);
+  scrub.setAttribute('aria-valuetext', `Step ${cur} of ${LAST}. ${CAPTIONS[cur].join(' ')}`);
   count.textContent = `${cur} / ${LAST}`;
-  caption.textContent = CAPTIONS[cur];
+  if ($('capA').textContent !== CAPTIONS[cur][0]) { $('capA').textContent = CAPTIONS[cur][0]; $('capB').textContent = CAPTIONS[cur][1]; }
   caption.setAttribute('aria-live', going ? 'off' : 'polite');
   cover.hidden = !(cur === 0 && !playing && !busy);
   [...$('chapters').children].forEach(b => b.setAttribute('aria-current', String(cur >= +b.dataset.from && cur <= +b.dataset.to)));
