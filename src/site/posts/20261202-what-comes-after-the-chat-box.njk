@@ -1,0 +1,145 @@
+---
+title: "Text gave way to the GUI. What comes next?"
+layout: layouts/post.njk
+teaser: "Chat brought back the text box. What I’d like instead is a page I can type, talk or point at, that becomes a list, a map or a small app while I’m still working on it."
+date: 2026-12-02
+tags:
+  - posts
+topics:
+  - UX design
+  - AI
+via: 'https://www.nngroup.com/articles/anti-mac-interface/'
+kens_status: ready_for_publication
+image: /blog/graph-paper-pad.jpg
+image_meta:
+  text: 'A blank pad can become anything or any mix of things.'
+  credit: 'Image credit: <a href="https://www.flickr.com/photos/josecamoessilva/16645340674/">Jose Camões Silva</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped'
+  altext: 'A blank graph paper pad and a black pen on a wooden desk, on top of loose graph paper sheets with handwritten notes, numbers and a small diagram.'
+---
+
+{% markdown %}
+
+In the early days of computing, and often still today, a keyboard and a line of text are a great way to communicate with a computer. A terminal can print a reply. If I know the command, I can ask for a list of files or send one to the printer. Knowing what to type is part of knowing how to use the machine.
+
+The Xerox Star team described a different bargain in 1982 as [“seeing and pointing versus remembering and typing”](https://guidebookgallery.org/articles/designingthestaruserinterface/). Put a document on the screen and I can recognize it. Put a printer there too and I can point to where I want the document to go. It’s easy to see why this caught on. Decades later, here I am typing into a box again, this time because I can describe what I want in my own words to a large language model. Does that make text the future again? I doubt it.
+
+While writing this, I sketched what I’d like instead: my friend Tim and I planning a pub crawl on one page. The sketch deliberately skips the hard parts, such as who can change what, what the AI is allowed to look at, and what happens when two people edit at once. The rest of this post is how I got here.
+
+{% endmarkdown %}
+
+<iframe class="kh-demo-frame" id="future-page-demo" src="/demos/future-page/" title="Interactive sketch: planning a pub crawl on one page" loading="lazy"></iframe>
+<p class="kh-demo-frame__link"><a href="/demos/future-page/">Open the sketch on its own page</a></p>
+<script>
+  // The demo reports its height so the frame fits it without a scrollbar.
+  addEventListener('message', event => {
+    const frame = document.getElementById('future-page-demo');
+    if (frame && event.source === frame.contentWindow && event.data?.type === 'future-page-demo:height') {
+      frame.style.height = event.data.height + 'px';
+    }
+  });
+</script>
+
+{% markdown %}
+
+Why a page, and not a better chat box? The argument is older than AI.
+
+## What Unix and the Mac each get right
+
+<figure>
+  <img src="/images/blog/xerox-star-faire-2019.jpg" width="1045" height="1558" loading="lazy" alt="A Xerox Star monitor above its keyboard. On screen, a drawing window filled with shapes overlaps other windows beside a column of desktop icons.">
+  <figcaption class="kh-figure__caption">A Xerox Star at the Vintage Computer Faire West in 2019. <a href="https://commons.wikimedia.org/wiki/File:Xerox_Star_on_a_Vintage_Computer_Faire_West_2019.jpg">Photograph by leighklotz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+</figure>
+
+In [*The Anti-Mac Interface*](https://www.nngroup.com/articles/anti-mac-interface/), from 1996, Don Gentner and Jakob Nielsen ask what Apple’s interface guidelines leave out. A programmer working with text can string Unix commands together to do something nobody thought to put on a menu, while someone working with a handful of graphical documents can see them on a Mac desktop and move them around. Each makes sense for the work people have in front of them.
+
+{% marginnote %}Lucas F. Costa’s 2018 essay [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) gets at what I’ve always liked about the shell. Each program writes text the next one can read, so once I know the tools I can ask a question nobody designed a screen for. I wrote about a related shift in [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/), where I could describe what I wanted in text and use the project files and their line-by-line changes to see what the agent had done.{% endmarginnote %}
+
+Gentner and Nielsen picture a computer you can instruct with language, examples, and pointing together. Everyday conversation seems out of reach to them, so they imagine a more limited language.
+
+Speech and pointing have been tried together before. In [Richard Bolt’s *Put-That-There*](https://doi.org/10.1145/800250.807503), from 1980, people speak and point to move shapes on a display. The words can stay simple because the gesture gives the system a way to resolve what the person means.
+
+A chat with a language model can look like a Unix terminal. I type a line and something comes back. With a shell command, I generally know which operation I want. In chat I can ask for a brief for people who missed a meeting and work out what belongs in it as we go. [In a 2023 piece on generative AI, Nielsen](https://www.nngroup.com/articles/ai-paradigm/) expects people to describe outcomes and still use graphical controls to work out the details. That combination already exists in a few forms.
+
+## Word and Copilot give a split start
+
+In [Microsoft 365 Copilot in Microsoft Word](https://support.microsoft.com/en-us/word/copilot/chat-with-copilot-about-your-word-document), the document stays in front of you. Select a paragraph and you can ask about that paragraph in the side pane. Selection has become part of how you phrase the question. You don’t have to tell the assistant where on the page to look.
+
+{% marginnote %}A selection tells the editor a lot about what I’m trying to do: highlight “by Friday” and the bold button appears right where I’m looking. [DirectGPT](https://arxiv.org/abs/2310.03691), a research prototype presented at CHI 2024, a conference on human-computer interaction, goes further. You type “add a line from here to there” and drag two points from the drawing onto the words: the sentence says what, the drag says where.{% endmarginnote %}
+
+<figure>
+  <img src="/images/blog/after-chat-copilot-in-word.png" width="1038" height="979" loading="lazy" alt="An earlier draft of this post in Microsoft Word, with the Copilot chat pane and suggested questions on the right.">
+  <figcaption class="kh-figure__caption">An earlier draft of this post open in Microsoft Word with the Copilot pane beside it. Used with permission from Microsoft.</figcaption>
+</figure>
+
+In the separate [Microsoft 365 Copilot app](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/4572226), which opens Office documents alongside the chat, you can go the other way. Start with a request in chat, then click into the Word document it opens and edit it yourself. That reversal interests me because sometimes I only find out what I’m making once I’ve started.
+
+Word has always been good at giving me room for that. I can start with a few names, put prices beside them, and make a table when the columns get hard to follow. A few more rows and I find myself wanting to sort by price and work out a total. By then my Word file has become a spreadsheet. On another day I might draw the seating plan beside the names and find that the drawing is the part I want to keep.
+
+Word only stretches so far, though. Halfway through, the table starts to want formulas, or the outline starts to want to be slides. Then I have a choice. I can keep it in Word and put up with a spreadsheet or a deck Word doesn’t do well, or I can move it into Excel or PowerPoint and lose what was useful about the Word file. AI makes the move much cheaper; [Copilot can turn a Word document into a draft deck](https://support.microsoft.com/en-us/office/create-a-new-presentation-with-copilot-in-powerpoint-3222ee03-f5a4-4d27-8642-9c387ab4854d). But I still end up with a new file, and the old one is either abandoned or left to drift out of step. And that’s before the more interesting cases: something interactive I want to share with colleagues, notes that really want to be a database, or documents that should link to each other.
+
+I’d like Word’s early latitude in an AI interface, without the ceiling. Opening Word makes a small bet that I’m making a document. Opening a chat makes one too: that the first thing I type is addressed to someone. Sometimes I just want to put a few words down and see where they take me.
+
+## Speech and sketches in the same workspace
+
+In [SketchGPT](https://zaynehuang.github.io/SketchGPT/), a research prototype presented at UIST 2025, a conference on user interfaces, you can draw directly over an app while speaking. In the paper’s travel example, someone traces the route they have in mind and sketches a table for the itinerary, explaining aloud what should go in it. The system turns the request into a list of proposed actions for the person to check before it takes them.
+
+<figure>
+  <a href="/images/blog/after-chat-sketchgpt.webp"><img src="/images/blog/after-chat-sketchgpt.webp" width="1200" height="369" loading="lazy" alt="SketchGPT overview showing a spoken request and a red sketch over a map and document, followed by a checklist of proposed actions and the resulting route and itinerary."></a>
+  <figcaption class="kh-figure__caption">SketchGPT combines a spoken request, map markings, and a hand-drawn table, then shows its proposed actions for confirmation. Figure 1 by Huang et al., <a href="https://doi.org/10.1145/3746059.3747598">UIST 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+
+The drawing can say where the table should go, and the voice can say what it should contain. I can imagine getting there faster by doing both at once. The confirmation step also gives me somewhere to look if the system mistakes a rough mark for something I wanted it to draw.
+
+## What if I could start anywhere on the page?
+
+But why does this need to be more complicated than a new document, a new piece of paper? On paper, I can write the names of a few pubs down one side. If Tim asks where the first one is, I can sketch the station in the space beside it and draw the walk from there. Nothing about writing the first name commits the rest of the sheet to being a list.
+
+The sketch at the top is my attempt at that on a computer. The list turns into something closer to a spreadsheet without me deciding it should, and the page goes to our friends as itself, not as an attachment made from it. At some point it stops being clear whether I’m writing a document or building a small app, and nothing makes me choose.
+
+I’m used to building something like that from the pieces up. Find the addresses, plot the stops, fit the map around the copy. By the time I’ve polished it enough to see the whole thing, changing my mind feels expensive. What I like about working with AI is how cheaply I can get a whole first draft in front of me and take it apart again. Often I have to see what I asked for before I know what I want.
+
+If Tim says we should skip the last pub, I’d like him to be able to move the finish on the map himself, the way he does in the sketch. The controls should turn up where he’s looking: select the route and a handle appears on it, click into the table and adding a row suddenly makes sense. A page that looks lovely but makes us start over to change the route would lose much of what I like about the sheet of paper. I get to decide what I’m making partway through making it.
+
+## Where Word stops
+
+Word with Copilot could get me surprisingly far through my sketch: the list, the table, even the map pasted beside it. Where it stops is the poll. With everyone editing one shared file, a Word table can hold the votes, but it can’t run the poll; someone still has to count. Microsoft’s own answer is a Loop voting table, and [Word no longer lets me insert Loop components](https://support.microsoft.com/office/use-loop-components-in-word-for-the-web-645cc20d-5c98-4bdb-b559-380c5a27c5e5); they live in Teams, Outlook and the Loop app instead.
+
+Loop and Notion have already solved sharing one live page, and the pieces keep getting closer: [Notion’s AI can build a database on a page I already share](https://www.notion.com/help/autofill), and [Claude can publish what it makes as a page other people can open](https://support.claude.com/en/articles/9547008). What I haven’t seen yet is all of it in one place: a page I start by typing, speaking or pointing, that changes what it is when I ask, and that the people I share it with keep working on.
+
+Under the hood, I don’t think it needs to be one enormous file that knows how to be everything. It could be several small documents or services wired together: the list, the map, the poll and the photos each with their own address, assembled into the page I’m looking at and linked rather than copied. That’s the web’s oldest idea, [the link](https://www.w3.org/History/1989/proposal.html), and it keeps each part to one job. Separate, real parts also help [the other audience my pages have now](/posts/20260808-making-information-actionable-for-24-years/). A poll that is actually a poll, and a route that is actually a route, are far easier for a search engine or an AI to read than a picture of one in a flier.
+
+The web already lets a page be a document and an application at once. What it hasn’t done is let me say what I want the page to become while I’m in the middle of writing it. That’s the piece AI adds. Together, they could give us the page I’ve been describing. So what comes after the chat box isn’t text or the GUI. It’s both, turning up where I’m working, on a page that doesn’t make me decide what it is first.
+
+None of this is a new wish, and the appendix below has some of its history. If you’ve seen tools heading this way, or think I’ve got the history wrong, I’d like to hear about it.
+
+## Appendix
+
+### What Camelot left out
+
+PostScript describes a page as a program. In the 1991 [Camelot memo](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf) that led to PDF, John Warnock cut it down to something predictable to exchange, leaving most of the program out. PDF picked up fill-in forms in 1996, but they never quite left paper behind. The web took the other route, and JavaScript turned the page into somewhere applications could live. Together with AI, the web might finally give us something like the programmable page PostScript made possible and PDF set aside.
+
+The document-as-application idea has been tried head-on. The best-loved attempt was [HyperCard](https://en.wikipedia.org/wiki/HyperCard), which came free with new Macs from 1987: stacks of cards that people who weren’t programmers turned into address books, games and small databases. Apple’s [OpenDoc](https://en.wikipedia.org/wiki/OpenDoc) built documents from nestable parts, so a spreadsheet could sit inside a letter; Apple stopped developing it in 1997. Sun’s [NeWS](https://en.wikipedia.org/wiki/NeWS) window system, from the mid-1980s, ran PostScript programs inside the display server, a little like JavaScript running in a browser today.
+
+### More on speaking and pointing
+
+[VR Mover](https://doi.org/10.1145/3746059.3747673), another UIST 2025 prototype, names Bolt’s *Put-That-There* as its closest precedent. Its researchers report that participants liked speech and pointing for broad moves, such as sending [three chairs to three spots](https://vr-mover.github.io/) in a virtual room, and still reached for handles or their own hands for the fine adjustments.
+
+Amelia Wattenberger draws on Sketchpad, VisiCalc, and Xerox Star in [*Chat is AI’s command line*](https://wattenberger.com/thoughts/ai-is-still-in-its-terminal-era/). In her trip-planning demo, you can drag lunch around on a timeline and see what that does to the rest of the day.
+
+## References
+
+- Don Gentner and Jakob Nielsen, [The Anti-Mac Interface](https://www.nngroup.com/articles/anti-mac-interface/) (August 1996).
+- John Warnock, [The Camelot Project](https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/warnock_camelot1991.pdf) (1991).
+- David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank, and Eric Harslem, [Designing the Star User Interface](https://guidebookgallery.org/articles/designingthestaruserinterface/) (April 1982).
+- Richard A. Bolt, [“Put-that-there”: Voice and gesture at the graphics interface](https://www.media.mit.edu/speech/papers/1980/bolt_SIGGRAPH80_put-that-there.pdf) (SIGGRAPH 1980).
+- Jakob Nielsen, [AI: First New UI Paradigm in 60 Years](https://www.nngroup.com/articles/ai-paradigm/) (June 18, 2023).
+- Lucas Fernandes da Costa, [In Praise of Plain Text](https://www.lucasfcosta.com/blog/In-Praise-of-Plaintext) (August 5, 2018).
+- Ken Hawkins, [Let AI worry about the code, you worry about the work](/posts/20260420-let-ai-worry-about-the-code/) (April 20, 2026).
+- Microsoft Support, [Chat with Copilot about your Word document](https://support.microsoft.com/en-us/word/copilot/chat-with-copilot-about-your-word-document).
+- Damien Masson, Sylvain Malacria, Géry Casiez, and Daniel Vogel, [DirectGPT: A Direct Manipulation Interface to Interact with Large Language Models](https://arxiv.org/abs/2310.03691) (CHI 2024).
+- Sumit Chauhan, [Office at Ignite 2026: From apps to agentic system of work](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/4572226) (November 17, 2026).
+- Zeyuan Huang et al., [SketchGPT: A Sketch-based Multimodal Interface for Application-Agnostic LLM Interaction](https://doi.org/10.1145/3746059.3747598) (UIST 2025).
+- Xiangzhi Eric Wang, Zackary P. T. Sin, Ye Jia, Daniel Archer, Wynonna H. Y. Fong, Qing Li, and Chen Li, [Can You Move These Over There? Exploring an LLM-based VR Mover to Support Natural Multi-object Manipulation](https://doi.org/10.1145/3746059.3747673) (UIST 2025).
+- Amelia Wattenberger, [Chat is AI’s command line](https://wattenberger.com/thoughts/ai-is-still-in-its-terminal-era/).
+
+{% endmarkdown %}
