@@ -26,6 +26,8 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); }
+.back { margin: 0 0 .6rem; font-size: .9rem; }
+.back a { color: var(--ink); }
 body { margin: 0; padding: 2px; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--tim); outline-offset: 2px; }
@@ -385,6 +387,11 @@ button, input { font: inherit; color: inherit; }
 </head>
 <body>
 <main class="fp" id="fp">
+  <p class="back" id="back" hidden><a href="/posts/20261202-what-comes-after-the-chat-box/">← Read the essay this sketch belongs to</a></p>
+  <script>
+    // Only when opened on its own page; inside the essay's embed the link would point at itself.
+    if (window.top === window) document.getElementById('back').hidden = false;
+  </script>
   <h1 class="vh">A page you can start anywhere: a sketch of planning a pub crawl</h1>
 
   <p class="kind" aria-hidden="true">This is a <span id="trail"></span></p>
