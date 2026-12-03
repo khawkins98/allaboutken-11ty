@@ -48,6 +48,10 @@ templateEngineOverride: njk
   </div>
 </article>
 
+{% if tags and 'digesting' in tags %}
+{% include "partials/article-schema.njk" %}
+{% endif %}
+
 {#- The same closing block as a full entry: byline, related entries
     and the sequence rail. These pages used to carry the byline alone, so
     arriving on a digesting note from a link was a dead end -- nothing related,

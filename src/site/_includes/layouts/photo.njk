@@ -12,7 +12,16 @@ templateEngineOverride: njk
 {%- set pulseCurrentKey = date | dateDisplay('yyyy-LL') %}
 
 
-<article class="kh-u-margin__top--1200">
+<article class="kh-u-margin__top--1200" itemscope itemtype="https://schema.org/ImageObject">
+  <link itemprop="mainEntityOfPage" href="{{ siteConfig.siteInformation.url }}{{ page.url }}">
+  {% set ownWork = image_meta.credit == 'Own work.' %}
+  {% if ownWork %}
+  <span hidden itemprop="creator" itemscope itemtype="https://schema.org/Person" itemid="{{ authorProfile['@id'] }}">
+    <meta itemprop="name" content="{{ authorProfile.name }}">
+    <link itemprop="url" href="{{ authorProfile.url }}">
+  </span>
+  <meta itemprop="creditText" content="{{ authorProfile.name }}">
+  {% endif %}
   {#- The photograph is the content, not an illustration of it, so the figure
       sits outside the reading column below, spanning the full grid the way
       post.njk's hero does not. Sizing lives in _kh-photos.scss. -#}
@@ -20,7 +29,7 @@ templateEngineOverride: njk
     {#- The transform stamps the intrinsic width/height itself, so the
         browser reserves space without them being hardcoded here. A `width`
         attribute would also pin the transform to that single output width. -#}
-    <img class="kh-photo__img" src="/images{{ image | url }}"
+    <img itemprop="contentUrl" class="kh-photo__img" src="/images{{ image | url }}"
          alt="{{ image_meta.altext or image_meta.alt or '' }}"
          eleventy:widths="600,900,1280,1600,2000"
          sizes="(min-width: 81.25em) 1300px, 100vw"
@@ -37,13 +46,13 @@ templateEngineOverride: njk
     <div></div>
     <div class="kh-content">
     <p class="kh-breadcrumb" data-pagefind-ignore><a href="/photos/">← Photos</a></p>
-    <h1 class="kh-font-headline kh-text-heading--1">{{ title }}</h1>
+    <h1 itemprop="name" class="kh-font-headline kh-text-heading--1">{{ title }}</h1>
     {#- Parents only, and linked when a topic page exists, matching
         digesting.njk. Without this a topic page would list the photograph
         while the photograph never linked back. -#}
     <p class="kh-meta" data-pagefind-ignore>
       <time datetime="{{ date | dateDisplay('yyyy-MM-dd') }}">{{ date | dateDisplay }}</time>
-      {%- if photo_meta and photo_meta.place %} &middot; {{ photo_meta.place }}{% endif %}
+      {%- if photo_meta and photo_meta.place %} &middot; <span itemprop="contentLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">{{ photo_meta.place }}</span></span>{% endif %}
       {%- if topics %} &middot; Filed in:
         {%- for parent in topics | topicParents %}
         {%- set topicSlug = collections.topics | topicPageSlug(parent) %}
@@ -52,13 +61,13 @@ templateEngineOverride: njk
       {%- endif %}
     </p>
     {% if image_meta and image_meta.text %}
-    <p>{{ image_meta.text | safe }}</p>
+    <p itemprop="caption">{{ image_meta.text | safe }}</p>
     {% endif %}
     <!-- kh-entry-content:start -->{{ content | safe }}<!-- kh-entry-content:end -->
     {#- Apparatus, not content: the credit and the exposure line would otherwise
         be indexed as body text and surface as search excerpts. -#}
     <p class="kh-meta kh-photo__tech" data-pagefind-ignore>
-      {%- if image_meta and image_meta.credit %}{{ image_meta.credit | safe }}{% endif %}
+      {%- if image_meta.credit %}<span{% if not ownWork %} itemprop="creditText"{% endif %}>{{ image_meta.credit | safe }}</span>{% endif %}
       {%- if photo_meta and photo_meta.camera %} {{ photo_meta.camera | safe }}{% endif %}
       {%- if photo_meta and photo_meta.taken %} &middot; {{ photo_meta.taken }}{% endif %}
       {#- Latitude and longitude are two frontmatter fields rather than one
