@@ -42,11 +42,10 @@ module.exports = function registerCollections(config) {
 
   config.addCollection('blogPosts', (collectionApi) => {
     try {
-      return published(collectionApi.getAll())
+      return published(collectionApi.getFilteredByTag('posts'))
         .filter((item) => {
           const tags = getTagArray(item);
-          return tags.includes('posts')
-            && !tags.includes('case-studies')
+          return !tags.includes('case-studies')
             && !tags.includes('impact-stories');
         })
         .sort((a, b) => b.date - a.date);
@@ -164,11 +163,10 @@ module.exports = function registerCollections(config) {
 
   config.addCollection('allContent', (collectionApi) => {
     try {
-      return published(collectionApi.getAll())
-        .filter((item) => {
-          const tags = getTagArray(item);
-          return tags.includes('posts') || tags.includes('digesting') || tags.includes('photos');
-        })
+      // Preserve the archive’s order when notes and posts share a publication date.
+      const entries = ['digesting', 'posts', 'photos']
+        .flatMap((tag) => collectionApi.getFilteredByTag(tag));
+      return published([...new Set(entries)])
         .sort((a, b) => b.date - a.date);
     } catch (e) {
       return [];

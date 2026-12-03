@@ -1,11 +1,9 @@
 /**
  * Derive corpus statistics from the rendered bootstrap HTML.
  *
- * Eleventy 4 can render a collection consumer before every collection item's
- * `templateContent` is ready. Reading that property in a Nunjucks filter is
- * therefore render-order dependent. The production build already has two
- * Eleventy passes, so compute these figures between them from explicit markers
- * around each entry's rendered body.
+ * Eleventy 4.0.0-alpha.11 fixed the Nunjucks retry that originally prompted
+ * this change. Semantic search still needs the bootstrap HTML, so use its
+ * entry-body markers to measure the same rendered text for corpus statistics.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'fs';
