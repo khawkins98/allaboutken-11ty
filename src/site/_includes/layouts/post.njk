@@ -134,7 +134,8 @@ templateEngineOverride: njk
   "dateModified": {{ (updated or date) | dump | safe }},
   "author": {
     "@type": "Person",
-    "name": {{ siteConfig.siteInformation.author | dump | safe }}
+    "name": {{ siteConfig.siteInformation.author | dump | safe }},
+    "url": "{{ siteConfig.siteInformation.url }}/cv/"
   },
   {% if image -%}
   "image": ["https://www.allaboutken.com/images{{ image | url }}"],

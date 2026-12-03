@@ -12,8 +12,14 @@ permalink: sitemap.xml
   {%- if page.data.layout and not page.data.noindex and not (page.data.kens_status in ['draft', 'final_draft']) %}
   <url>
     <loc>{{ siteConfig.url }}{{ page.url }}</loc>
-    {%- if page.date %}
-    <lastmod>{{ page.date | dateDisplay('yyyy-MM-dd') }}</lastmod>
+    {#- An entry's publication date is meaningful until its first revision.
+        Listing and utility pages need an explicit revision date. -#}
+    {%- set lastmod = page.data.updated or page.data.lastUpdated %}
+    {%- if not lastmod and page in collections.allContent %}
+      {%- set lastmod = page.data.date %}
+    {%- endif %}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod | dateDisplay('yyyy-MM-dd') }}</lastmod>
     {%- endif %}
     <changefreq>{% if page.url == '/' %}weekly{% else %}monthly{% endif %}</changefreq>
     <priority>{% if page.url == '/' %}1.0{% elif '/posts/' in page.url %}0.7{% else %}0.5{% endif %}</priority>
