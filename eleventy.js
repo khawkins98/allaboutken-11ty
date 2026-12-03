@@ -61,6 +61,9 @@ module.exports = function(config) {
     }).toFormat(format);
   });
 
+  // JSON-LD is raw script text in HTML. Escape "<" so content cannot close the element.
+  config.addFilter("jsonScript", (value) => JSON.stringify(value).replace(/</g, "\\u003c"));
+
   // Return the first N items of an array (more specific name to avoid collisions)
   config.addFilter("limitItems", (array, n) => {
     if (!Array.isArray(array)) return array;

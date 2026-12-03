@@ -1,0 +1,23 @@
+{%- set site = siteConfig.siteInformation -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ (site.url ~ page.url) | jsonScript | safe }}
+  },
+  "headline": {{ title | jsonScript | safe }},
+  "description": {{ (teaser or site.short_description) | striptags | jsonScript | safe }},
+  "datePublished": {{ date | jsonScript | safe }},
+  "dateModified": {{ (updated or lastUpdated or date) | jsonScript | safe }},
+  {% if image -%}
+  "image": [{{ (site.url ~ "/images" ~ (image | url)) | jsonScript | safe }}],
+  {%- endif %}
+  {% if digest_link -%}
+  "citation": {{ { "@type": "CreativeWork", "url": digest_link } | jsonScript | safe }},
+  {%- endif %}
+  "author": {{ authorProfile | jsonScript | safe }},
+  "publisher": {{ { "@type": "Person", "@id": authorProfile['@id'], "name": authorProfile.name } | jsonScript | safe }}
+}
+</script>

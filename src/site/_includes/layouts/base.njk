@@ -87,7 +87,7 @@ cartridgeTheme: page
     <meta name="dcterms.type" content="Text" />
     <meta name="dcterms.identifier" content="https://www.allaboutken.com{{page.url | url }}" />
     <meta name="dcterms.format" content="text/html" />
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="https://www.allaboutken.com/rss.xml">
+    <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://www.allaboutken.com/rss.xml">
     <meta name="generator" content="{{ eleventy.generator }}">
     {%- if page.url == '/' %}
     <script type="application/ld+json">
@@ -102,6 +102,10 @@ cartridgeTheme: page
         "query-input": "required name=search_term_string"
       }
     }
+    </script>
+    {% elif page.url == '/cv/' %}
+    <script type="application/ld+json">
+    {{ { "@context": "https://schema.org", "@type": "ProfilePage", "url": authorProfile.url, "mainEntity": authorProfile } | jsonScript | safe }}
     </script>
     {% endif %}
   </head>
