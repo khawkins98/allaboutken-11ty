@@ -15,6 +15,7 @@ Use this page as the entry point for repository documentation. It maps each doc 
 | [`SEARCH.md`](SEARCH.md) | Keyword and semantic search architecture | Contributors touching search/indexing | You are changing Pagefind, embeddings, or search UI |
 | [`CSS_ARCHITECTURE.md`](CSS_ARCHITECTURE.md) | Sass structure and CSS toggle constraints | Contributors editing styles | You are adding or refactoring SCSS |
 | [`IMAGE_GENERATION.md`](IMAGE_GENERATION.md) | Hero image workflow and attribution rules | Content authors/editors | You are creating or updating post hero art |
+| [`MEDIA_HOSTING.md`](MEDIA_HOSTING.md) | Putting clips and shared screenshots on media.allaboutken.com, the agent rules, and embedding them | Content authors and assistants | A post needs a video clip, or an asset also used outside the site |
 | [`PUBLISHING_WORKFLOW.md`](PUBLISHING_WORKFLOW.md) | Editorial stages, handoffs, and quality gates | Editorial roles and maintainers | You are moving a draft toward publication |
 | [`STYLE_REVIEW_PROCESS.md`](STYLE_REVIEW_PROCESS.md) | Editorial style review process | Editorial reviewers | You are running a focused style pass |
 | [`ROLE_TECHNICAL_REVIEWER.md`](ROLE_TECHNICAL_REVIEWER.md) | Technical reviewer role brief | Technical reviewers | You are doing technical correctness review |
