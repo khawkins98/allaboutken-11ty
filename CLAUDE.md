@@ -77,6 +77,9 @@ it the feature does not work. The symptom is easy to misread: it surfaced as
 381 "broken internal links" in `yarn lint:links`, all pointing at
 `/.11ty/image/`, which looks like a link problem and is not.
 
+### Clips, GIFs and shared screenshots go on `media.allaboutken.com`
+Post images still live in `src/site/images/blog/`. Short videos, animated GIFs and assets also used outside the site go on Ken's media host, uploaded with his private `media-upload` command. Run `command -v media-upload` first: if it's missing, stop and ask Ken, and never upload another way. Every `<img>` pointing there needs `eleventy:ignore`. Usage, naming and embedding markup: `docs/MEDIA_HOSTING.md`.
+
 ### `.kh-cluster` is now plain flex; it used to fight you
 It is `display: flex; flex-wrap: wrap; gap`, plus `> * { margin: 0 }` so an
 item's own outer margin (`.kh-button` has one) does not add to the gap. Nothing
@@ -292,6 +295,7 @@ linked.
 - `src/site/` -- Templates, posts, data, includes
 - `scripts/generate-embeddings.mjs` -- Build-time vector embeddings
 - `docs/IMAGE_GENERATION.md` -- Image generation guide (setup, prompts, credits)
+- `docs/MEDIA_HOSTING.md` -- Hosting clips, GIFs and shared screenshots on media.allaboutken.com
 - `docs/` -- Publishing workflow, reviewer roles
 
 ## Editorial system
