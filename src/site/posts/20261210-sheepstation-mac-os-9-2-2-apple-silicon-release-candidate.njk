@@ -1,0 +1,149 @@
+---
+title: 'SheepStation: Mac OS 9.2.2 faster than it ever was on Apple silicon'
+layout: layouts/post.njk
+teaser: 'A 25-year itch, scratched: this hard fork of SheepShaver does things Mac OS 9 never did, modern SSL included.'
+date: 2026-12-10
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - open source
+  - AI
+kens_status: ready_for_publication
+image: /blog/sheepstation-rocket-sheep-departure.webp
+image_meta:
+  text: "The SheepStation mascot: a pixel-art sheep in rocket boots and a bubble helmet, leaving the launch pad."
+  credit: "SheepStation project artwork, made with image generation."
+  altext: "Illustration of a yellow and pink pixel-art sheep wearing a glass bubble helmet and grey rocket boots with flames, flying low over a pale lunar surface with craters. A silver rocket with a blue checkered nose stands on a launch pad to the right, under a clear blue sky."
+---
+
+{% markdown %}
+
+In August I wrote that [a fork of SheepShaver could finally boot Mac OS 9.2](/posts/20260810-newsheep-sheepshaver-mac-os-9-2-apple-silicon-jit/) on Apple silicon. That project was called NewSheep, and it was a research deep dive with a launcher bolted on.
+
+Almost six months after I started digging into emulator architecture, NewSheep has a new name and a release candidate: [SheepStation](https://khawkins98.github.io/SheepStation/). It's open source, and it is the most polished Mac OS 9.2 experience I have used, real hardware included.
+
+> **tl;dr**
+>
+> - SheepStation is a hard fork of SheepShaver that runs Mac OS 9.2.2 on Apple silicon Macs (ARM Linux later)
+> - Bring your 9.2.2 installer disc image
+> - Mostly two to three times as fast as QEMU and UTM; think of it as a top-end G4 Power Mac
+> - A PowerPC-to-ARM64 <abbr title="Just-In-Time compilation">JIT</abbr>, AltiVec on NEON, Virtual Memory, sound, modern HTTPS for Netscape and Internet Explorer, shared clipboard and files
+> - More stable than the original: it works around Mac OS 9's own bugs, from an installer that can hang forever to a Shut Down that doesn't
+> - The question behind it: what if Mac OS 9 had a Parallels-style home on modern hardware, and how far could it go?
+> - `v1.0.0-rc.1` is on [GitHub](https://github.com/khawkins98/SheepStation); expect a `rc.2` soon
+
+## What if Mac OS 9 and its hardware had kept going?
+
+There's no single driving reason for this project. Mac OS 9 has been frozen for 25 years, and I have always been curious what it would feel like if it had been allowed to carry on: on fast hardware, talking to the modern web, living beside the rest of my desktop the way a Windows guest does in [Parallels](https://www.parallels.com/).
+
+Apple did build something like that: the [Classic Environment](https://en.wikipedia.org/wiki/Classic_(Mac_OS_X)) in Mac OS X ran OS 9 apps in seamless windows, but with no Finder desktop and no direct hardware access. Many games meant rebooting into OS 9. SheepStation is my answer to the same question on a Mac from this decade.
+
+This is an experiment in how far I could get with a lot of AI help, in the [working pattern I wrote about earlier this year](/posts/20260420-let-ai-worry-about-the-code/). I've gotten quite far, it turns out. I learned a great deal along the way and had fun doing it, which was most of the point.
+
+## What it does
+
+<figure class="kh-figure">
+  <video src="https://media.allaboutken.com/n/blog/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/sheepstation-tour.mp4" width="640" height="480" style="max-width:100%;height:auto" controls muted playsinline preload="metadata">
+    <a href="https://media.allaboutken.com/n/blog/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/sheepstation-tour.mp4">Download the clip</a>
+  </video>
+  <figcaption class="kh-figure__caption">A 27-second tour of Mac OS 9.2.2 under SheepStation, one screen every few seconds: About This Computer with 256 MB of RAM and Virtual Memory on; Netscape 4 and Internet Explorer 5 loading example.com over HTTPS through SheepSSL; Photoshop 7's Unsharp Mask and the filtered image; iTunes 2 converting a track to MP3; iMovie 2 playing a clip; CINEBENCH 2003 finishing its render at 184 CB-CPU; Fractal Carbon drawing its set in 2.2 seconds at 6,090 MegaFlops; Glider PRO; and Escape Velocity Override's main menu. Own work.</figcaption>
+</figure>
+
+The [SheepStation site](https://khawkins98.github.io/SheepStation/product.html) has the full tour, so here is the short version.
+
+- **Setup from one disc.** Point the New Mac assistant at a universal Mac OS 9.2.2 installer ISO, choose a disk size, and install. The matching `v02.28` ROM is read straight off the disc, so there's no ROM hunt. (Avoid the 2013 "MacOS9Lives" edition; it carries a different ROM. The [installer media guide](https://github.com/khawkins98/SheepStation/blob/main/docs/INSTALLER-MEDIA.md) explains.)
+- **It gets along with your Mac.** Command-Tab to it, drag files onto it, copy and paste text both ways, take screenshots.
+- **It behaves like a period Power Mac.** Virtual Memory works from Mac OS's own Memory control panel ([what a nightmare that was](#the-virtual-memory-nightmare)). Special → Restart restarts in place. PRAM settings survive.
+- **The web, sort of.** SheepSSL bridges modern HTTPS for Netscape 4.77 and Internet Explorer 5, and Guest Tools installs the certificate and sets the clock for you.
+- **Sound and graphics.** Mac OS sound plays through your Mac, a custom startup chime included. An emulated ATI Rage 128 Pro follows the window size, with experimental 3D.
+- **Files and backups.** A Work Disk moves classic apps and documents across with their resource forks intact, and system disks can be backed up from the app.
+
+<figure class="kh-figure">
+  <img class="kh-figure__image" src="/images/blog/sheepstation-escape-velocity-override.webp" alt="A SheepStation window titled Mac OS 9.2.2, Dogfood Setup, with a compact SheepStation toolbar showing power, disc, lock, an 800 by 600 display setting, volume, mouse, CPU 15% and Library controls. Inside, the Escape Velocity Override main menu: a green metallic title above six buttons for New Pilot, Open Pilot, Quit EV, Enter Ship, Set Prefs and About EV." />
+  <figcaption class="kh-figure__caption">Escape Velocity Override running in SheepStation.</figcaption>
+</figure>
+
+## How fast is it?
+
+<figure class="kh-figure">
+  <img class="kh-figure__image" src="/images/blog/sheepstation-sheep-chip.webp" alt="Illustration of a plum-coloured processor package with a navy centre bearing a gold pixel-art sheep in rocket boots, sitting on a copper ribbon that winds through giant sculpted ones and zeros." />
+  <figcaption class="kh-figure__caption">The CD art from the SheepStation site: a G4 with a sheep for a die. Project artwork, made with image generation.</figcaption>
+</figure>
+
+In short: mostly two to three times as fast as QEMU and UTM, and roughly a top-end G4 Power Mac. On one emulated processor it outruns every single-processor G4 in the published benchmarks, and gets to within about 80% of the dual 1.25 GHz "Mirrored Drive Doors" tower, the fastest G4 that boots Mac OS 9.
+
+QEMU is the engine inside [UTM](https://mac.getutm.app/) (and I owe huge gratitude to QEMU, which was an indispensable diagnostic reference for correct boot behaviour). Each workload ran on the same Apple M5, from clones of the same disk image, as Mac OS 9.2.2 with 256 MB of RAM and Virtual Memory on, against QEMU 11.0.2 emulating a G4.
+
+| Workload | SheepStation | QEMU 11.0.2 | Speed-up |
+|---|---:|---:|---:|
+| Cold start to Finder desktop | 14.4–14.7 s | 30.2–31.0 s | 2.1× |
+| Duplicate the System Folder (1,855 items) | 8.6 s | 18.7 s | 2.2× |
+| iTunes 2.0.4, encode 30 s of audio to MP3 | 3.7–4.4 s | 11.3–11.7 s | 2.7× |
+| CINEBENCH 2003, one-CPU render | 148 s | 479 s | 3.2× |
+| Photoshop 7.0.1, Unsharp Mask on 4096 × 4096 | 2.9–3.1 s | 5.0 s | 1.7× |
+| Fractal Carbon 1.3 (AltiVec) | 2.2 s | 34.8 s | 15.8× |
+
+On AltiVec, the G4's vector unit, SheepStation translates most of its instructions straight into the equivalent ARM NEON instructions, so vector-heavy code gets the biggest win.
+
+QEMU isn't behind everywhere. It still edges ahead on Speedometer's short CPU test and on some 8- and 16-bit colour drawing. Against real hardware, SheepStation's CINEBENCH 2003 score of 184 beats every published single-CPU G4 result (the 1.42 GHz Mac mini tops that list at 128), and its cold start is about three times quicker than a dual 1.0 GHz G4 tower's, though the real Mac is also running its power-on hardware checks. The full set, with method and caveats, is on the [comparison page](https://khawkins98.github.io/SheepStation/compare.html#performance). I'm still finalising a few of these numbers, and I expect performance to improve significantly from here.
+
+The speed comes from what I always loved about SheepShaver: not emulating most of the machine. QEMU models a whole Power Mac motherboard, every chip, and does it well. SheepShaver's trick, which SheepStation keeps, is to give the guest just enough hardware to believe in and let everything else cooperate with the host. That thin integration also leaves lots of space for fun tricks.
+
+## The Frankenstein underneath
+
+I always knew Mac OS 9 was held together with tape. Building this, I now feel that sticky awful mess.
+
+Here's what's running when you look at that Finder desktop. A PowerPC kernel, the NanoKernel, hosts one main task. Inside that task runs a 68k emulator, because large parts of Mac OS 9 are still 68000 code from the 1980s. But why have just one 68k emulator? The ROM actually ships *two* 68k engines: an interpreter signed "680x0 Emulation written by Gary Davidian", and a dynamic recompiler credited "by Eric Traut, tuned by Bob Abeles, hacked by Murph". Native PowerPC code and 68k code call back and forth through Mixed Mode, constantly.
+
+Every one of those layers made sense when Apple added it, to keep 1984's software running on 1994's chips. But stacked up over the years, they make a system where one misplaced interrupt in the 68k layer can stall a boot for reasons that take days to see. Having spent months inside that stack, I understand properly now why Apple wanted off it so badly, and why [Copland](https://en.wikipedia.org/wiki/Copland_(operating_system)) was meant to replace it.
+
+## The Virtual Memory nightmare
+
+You can run SheepStation with Virtual Memory off, and you probably should. Only a few applications check for it and complain. But supporting Virtual Memory was never really the point. It was the hardest test of something 9.2 needs anyway.
+
+Classic SheepShaver has no memory management unit (<abbr title="Memory Management Unit">MMU</abbr>) at all. Guest memory is a block of host memory, and a Mac address is just an offset into it. That's a big part of why it's fast, and the main reason it stops at Mac OS 9.0.4. Booting 9.2 from its own ROM means running Apple's real NanoKernel, and the NanoKernel expects to manage real address translation: page tables, page faults, the lot. Virtual Memory is simply the configuration that leans on it hardest.
+
+My first solution, which I dubbed "Routed Memory", kept SheepShaver's flat model and patched over each place where Mac OS disagreed with it. Every patch fixed one boot and revealed the next mismatch: aliases, a split kernel window, shadow copies of the page map. But it was huge, complicated and slow, taking multiple minutes just to boot.
+
+The fix was to stop arguing with Mac OS. My second approach, "Coherent Memory", is one software translation layer that follows the guest's own page tables, so the emulator and Mac OS agree about every page. Mac OS's own fault handling does the rest. It costs about 11% more host instructions when Virtual Memory is on, and it let me delete Routed Memory, roughly 6,700 lines of patches. A cold start with Virtual Memory on now reaches the Finder in about 15 seconds.
+
+It's also what makes Special → Restart work in place. The lesson I keep relearning: when you're patching the same kind of mismatch for the tenth time, the model is wrong, not the patches.
+
+## More stable than Mac OS 9 was
+
+The upside of sitting underneath all that is that SheepStation can quietly fix things Apple never did. Some of the bugs it works around aren't emulator bugs at all. They're Mac OS 9's own.
+
+- **The installer that waits forever.** At "Updating Apple hard disk drivers", Apple's installer launches a helper program and waits for it to finish. If the helper is already done by the time the installer checks, it waits forever. No Mac in 2001 was fast enough to lose that race. SheepStation and QEMU lose it in more than half of installs, so SheepStation corrects those 17 instructions of the installer as the JIT compiles them, and the install carries on.
+- **The Shut Down that doesn't.** Out of the box, 9.2.2 schedules a weekly Software Update check against servers that went away long ago, and its background run can dismiss the Shut Down dialog without shutting down. SheepStation turns that schedule off; you can switch it back on in the Software Update control panel.
+- **Disk First Aid after a crash.** Mac OS 9 crashed; that was part of the deal. After an unclean shutdown, the next startup runs Disk First Aid and then waits for you to click OK. SheepStation reads the dialog and confirms it, but only once it says the repairs completed successfully. It never dismisses a repair in progress.
+
+It doesn't add memory protection: one badly behaved app can still take the whole system down. But the failures that were the system's own fault, rather than an app's, are disappearing one by one.
+
+The web is the same idea: Netscape 4.77's encryption can't talk to any modern website, and nobody should want it to. With SheepSSL the old browser only has to reach the emulator. The real connection out to the internet is made by macOS, using modern TLS and macOS's own certificate checks.
+
+## What's still missing
+
+Right now I don't know of many specific bugs, but that isn't the same as there being none. There are things I haven't tested yet, it needs proper stress testing by people who aren't me, and I have a long list of ideas and polish. But it feels stable in daily use, and that's why this is release candidate one rather than another alpha.
+
+The known edges:
+
+- **3D** is experimental and varies by game. It's the biggest piece of unfinished work.
+- **Some compressed QuickTime audio** (QDM2) plays silently, and there's no sound recording yet.
+- **Apple silicon only.** Packaged builds need macOS Tahoe 26.2 or later. ARM Linux is plausible but not yet supported (I intentionally stuck with Tauri and SDL3 for possible Linux support).
+- **Not notarised yet.** Pre-release bundles need a one-time "Open Anyway" in Privacy & Security. Proper Apple signing and notarisation is coming soon; I just have to dig out the credit card for a developer account.
+- **One focus.** It targets 9.2.2. Older systems are available under Advanced on a best-effort basis; for breadth, QEMU is still the right tool.
+
+The [release notes](https://github.com/khawkins98/SheepStation/blob/main/docs/ALPHA-RELEASE-NOTES.md) have the full list. If you find something that isn't on it, please [open an issue](https://github.com/khawkins98/SheepStation/issues). Bug reports are the most useful thing anyone can send me at this stage.
+
+## Where it could go next
+
+The near-term list is live shared folders, the missing audio codecs, sturdier networking, and more JIT work. Further out are the ideas that started the whole thing, the ones a 2001 OS never got: a [PDF printer](https://github.com/khawkins98/SheepStation/issues/13) that turns guest print jobs into files on your Mac, a [PowerBook profile with a battery](https://github.com/khawkins98/SheepStation/issues/10), and, for no defensible reason, [webcam passthrough](https://github.com/khawkins98/SheepStation/issues/11). And, yes, I still haven't got to [Final Cut Pro 3](/posts/20260626-down-the-stack/).
+
+## Try it
+
+[Download the release candidate](https://khawkins98.github.io/SheepStation/download.html), bring your own 9.2.2 disc, and follow the [setup guide](https://khawkins98.github.io/SheepStation/setup.html). If something breaks, the app can build a bug-report bundle; please [open an issue](https://github.com/khawkins98/SheepStation/issues) with it attached. There are a handful of [good first issues](https://github.com/khawkins98/SheepStation/labels/good%20first%20issue) too, all workable without any Apple ROMs or media.
+
+SheepStation stands on decades of other people's work: Christian Bauer and Gwenolé Beauchesne's SheepShaver, kanjitalk755's macemu, and Rui Carmo's macemu-jit. I hope it carries their spirit forward. It's a passion project, and I would love to hear if it's useful for you.
+
+{% endmarkdown %}
