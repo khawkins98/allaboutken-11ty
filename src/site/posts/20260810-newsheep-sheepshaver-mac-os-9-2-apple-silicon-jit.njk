@@ -1,7 +1,7 @@
 ---
-title: 'NewSheep: forking SheepShaver to boot New World Mac OS 9.2 on Apple Silicon + JIT'
+title: 'NewSheep: forking SheepShaver to boot New World Mac OS 9.2 on Apple silicon + JIT'
 layout: layouts/post.njk
-teaser: 'A fork of SheepShaver itself, not QEMU, reaches a Mac OS 9.2 desktop on Apple Silicon through the New World path, with a native JIT.'
+teaser: 'A fork of SheepShaver itself, not QEMU, reaches a Mac OS 9.2 desktop on Apple silicon through the New World path, with a native JIT.'
 date: 2026-08-10
 tags:
   - posts
@@ -19,7 +19,9 @@ image_meta:
 
 {% markdown %}
 
-Six weeks ago I wrote [a note about going down the stack](/posts/20260626-down-the-stack/): SheepShaver booted Mac OS 9.0.4 on Apple Silicon with a native <abbr title="Just-In-Time compilation">JIT</abbr>, and 9.2 was the thing I still could not do. That post ended with "I think I could crack 9.2, too."
+> **Update, 10 December 2026:** NewSheep has grown up. After almost six months of work it is now [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/), an open-source release candidate that runs Mac OS 9.2.2 on Apple silicon. The rest of this post is the August snapshot, and the call for testers below has been superseded: the code is public now.
+
+Six weeks ago I wrote [a note about going down the stack](/posts/20260626-down-the-stack/): SheepShaver booted Mac OS 9.0.4 on Apple silicon with a native <abbr title="Just-In-Time compilation">JIT</abbr>, and 9.2 was the thing I still could not do. That post ended with "I think I could crack 9.2, too."
 
 It boots.
 
@@ -35,7 +37,7 @@ It boots.
 
 In the end I've made a hybrid between QEMU and SheepShaver, hopefully landing the best of both worlds and not the worst of both. I think it is a good foundation to build on.
 
-Running Mac OS 9.2 on an Apple Silicon Mac is not itself news. [UTM](https://mac.getutm.app/) has done it for a while, and if you just want 9.2 today, that is still the sensible route. But QEMU underneath UTM simulates a whole Macintosh, every chip the original had, which is why it feels like a 300 MHz G3. NewSheep preserves SheepShaver's method: patch the ROM, run guest threads as host threads, treat guest memory as pointer arithmetic into the host's address space. It is much faster and much less general. NewSheep's new thing is to provide a "just enough" hardware layer.
+Running Mac OS 9.2 on an Apple silicon Mac is not itself news. [UTM](https://mac.getutm.app/) has done it for a while, and if you just want 9.2 today, that is still the sensible route. But QEMU underneath UTM simulates a whole Macintosh, every chip the original had, which is why it feels like a 300 MHz G3. NewSheep preserves SheepShaver's method: patch the ROM, run guest threads as host threads, treat guest memory as pointer arithmetic into the host's address space. It is much faster and much less general. NewSheep's new thing is to provide a "just enough" hardware layer.
 
 ## What's done so far
 
@@ -71,7 +73,7 @@ Sound, networking and printing are there, and buggy. I have not got to Final Cut
 
 I am one person, one machine, one way of using it. I develop on an M5 MacBook Air with 32 GB, and I test the paths I already know about. My use case is almost certainly missing something, and I have no way of finding out what from where I am sitting.
 
-So if you have an Apple Silicon Mac, any interest in classic Mac OS, and you read the above with some enthusiasm, I would like to hear from you. (This could be made to work on ARM Linux, but I'm not ready to pivot to that yet.)
+So if you have an Apple silicon Mac, any interest in classic Mac OS, and you read the above with some enthusiasm, I would like to hear from you. (This could be made to work on ARM Linux, but I'm not ready to pivot to that yet.)
 
 Two practical notes. You would be building from source, so this is an evening rather than a download. And a lot of this was built with AI partners, in the [working pattern I wrote about earlier this year](/posts/20260420-let-ai-worry-about-the-code/), which is not to everyone's taste and worth knowing before you spend that evening on it.
 

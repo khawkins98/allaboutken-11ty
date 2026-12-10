@@ -1,7 +1,7 @@
 ---
-title: 'Field notes on Mac OS 9.2, New World ROMs, and Apple Silicon'
+title: 'Field notes on Mac OS 9.2, New World ROMs, and Apple silicon'
 layout: layouts/post.njk
-teaser: 'SheepShaver boots Mac OS 9 with a native JIT. Getting it on Apple Silicon? That took work. Full native 9.2? Even harder.'
+teaser: 'SheepShaver boots Mac OS 9 with a native JIT. Getting it on Apple silicon? That took work. Full native 9.2? Even harder.'
 date: 2026-06-26
 tags:
   - posts
@@ -18,11 +18,13 @@ image_meta:
 
 {% markdown %}
 
+> **Update, 10 December 2026:** I did crack 9.2. The work carried on through [NewSheep in August](/posts/20260810-newsheep-sheepshaver-mac-os-9-2-apple-silicon-jit/) and, almost six months after this note, became [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/): an open-source release candidate that runs Mac OS 9.2.2 on Apple silicon. Final Cut Pro 3 is still on the list.
+
 [SheepShaver](https://en.wikipedia.org/wiki/SheepShaver) is a legendary Mac OS emulator (fast, compatible, beloved), but it cannot boot Mac OS 9.2. Iirc, you can coax it to run 9.2 through [hacks](https://web.archive.org/web/20160311205107/http://www.xlr8yourmac.com/OS9/os_9_2_1_install_mods.html), but you still won't get all the features.
 
 I really wanted SheepShaver + 9.2 back in the early 2000s.
 
-Twenty-five years on, it is still a nope. You can use QEMU (on Apple Silicon, [UTM](https://mac.getutm.app/) is the best practical option for 9.2.2 today), but that is not SheepShaver, and you can feel it when using it.
+Twenty-five years on, it is still a nope. You can use QEMU (on Apple silicon, [UTM](https://mac.getutm.app/) is the best practical option for 9.2.2 today), but that is not SheepShaver, and you can feel it when using it.
 
 What I still want is SheepShaver's particular trick running classic Mac OS: a thin emulation layer with a <abbr title="Just-In-Time compilation">JIT</abbr>. The JIT was only part of why it is fast, translating PowerPC instructions to native at runtime, but the bigger idea SheepShaver offered was what it declines to emulate. Rather than simulating a whole Macintosh, SheepShaver emulates the PowerPC CPU and patches the Mac <abbr title="Read-Only Memory">ROM</abbr> to route everything else (I/O, memory, threads) straight to the host.
 
@@ -30,7 +32,7 @@ Guest memory is just a region of the host's address space at a fixed offset, so 
 
 QEMU JIT-translates PowerPC too: its [TCG engine](https://www.qemu.org/docs/master/devel/tcg.html) dynamically recompiles guest code to native ARM64. So the gap is not really JIT versus interpreter. It is everything around the CPU. QEMU simulates every piece of hardware the original Mac would have seen (the <abbr title="Versatile Interface Adapter">VIA</abbr> chips that handle timers and interrupts, the <abbr title="Apple Desktop Bus">ADB</abbr> controller behind the keyboard and mouse, the <abbr title="Small Computer System Interface">SCSI</abbr> bus that talks to disks, the whole stack) rather than patching the OS to use host services directly. That means translating every guest memory address in software (a <abbr title="Translation Lookaside Buffer">TLB</abbr> lookup) and calling out to C helper routines for low-level system instructions. Community benchmarks put SheepShaver at roughly 5× QEMU's overall score on comparable hardware, with the floating-point gap closer to 10×.
 
-<aside class="kh-marginnote"><a href="https://www.emaculation.com/forum/viewtopic.php?f=34&t=8998">E-Maculation MacBench 5.0 benchmarks</a>: SheepShaver Floating Point 1955 vs QEMU 204; overall SpeedRun score 1283 vs 263. Tested on x86 hardware; Apple Silicon results follow the same pattern.</aside>
+<aside class="kh-marginnote"><a href="https://www.emaculation.com/forum/viewtopic.php?f=34&t=8998">E-Maculation MacBench 5.0 benchmarks</a>: SheepShaver Floating Point 1955 vs QEMU 204; overall SpeedRun score 1283 vs 263. Tested on x86 hardware; Apple silicon results follow the same pattern.</aside>
 
 In practice QEMU/UTM on classic Mac workloads feels like running on a ~300 MHz G3: usable and stable, but noticeably slower than SheepShaver at 9.0.4. SheepShaver avoids most of that overhead because it was never a full-system emulator: it runs guest threads as real host threads and uses a JIT that skips supervisor-mode emulation entirely. That architecture is also why it tops out at 9.0.4: the New World ROM that 9.2 requires actually needs the hardware emulation layer SheepShaver has always refused to implement.
 
@@ -51,7 +53,7 @@ Over the past year that has meant several experiments at once. [Classic-vibe-mac
   If you want to run the majority of classic Mac software, SheepShaver at 9.0.4 is faster. If you specifically need 9.2.x (for Final Cut Pro 3, late-era OpenGL games, or completeness), UTM/QEMU is the only real route today. Slower, but stable and perfectly functional for everyday use.
 </aside>
 
-## The detour to Apple Silicon, and then 9.2
+## The detour to Apple silicon, and then 9.2
 
 SheepShaver for ARM carries a fork chain:
 
@@ -59,7 +61,7 @@ SheepShaver for ARM carries a fork chain:
 2. community-maintained by [kanjitalk755](https://github.com/kanjitalk755/macemu),
 3. then an ARM64 JIT backend by [rcarmo](https://github.com/rcarmo/macemu-jit) targeting Linux ARM boards.
 
-Nobody had yet taken it to macOS Apple Silicon. Getting there first meant porting that JIT backend to a platform with tighter constraints: MAP_JIT for executable pages, Mach exception handling instead of POSIX signals, address space limits that interact with SheepShaver's unusual architecture in specific ways.
+Nobody had yet taken it to macOS Apple silicon. Getting there first meant porting that JIT backend to a platform with tighter constraints: MAP_JIT for executable pages, Mach exception handling instead of POSIX signals, address space limits that interact with SheepShaver's unusual architecture in specific ways.
 
 SheepShaver was designed in the late 1990s to run native PowerPC Mac code on native PowerPC Linux. There was originally nothing to emulate at all, just the Mac-specific hardware. That cooperative design is still baked in everywhere, and a lot of its assumptions about address space and memory layout needed rethinking for a modern macOS host.
 
@@ -75,7 +77,7 @@ I'm still not yet there for 9.2 support, but I am getting incrementally closer. 
 
 ## What is next
 
-The Apple Silicon JIT work was the prerequisite. Mac OS 9.2 is the actual goal. It is worth being honest about why 9.2 specifically: the features it adds over 9.0 (preemptive multitasking, proper memory protection, 128-bit file encryption) are not things I actually need. Nobody is running production workloads on a classic Mac. But most ambitious hobby projects do not have a compelling real-world justification; that is more or less what makes them hobby projects. The point is getting the thing right. That said, if this all comes together, [Final Cut Pro 3](https://support.apple.com/en-us/112424) on SheepShaver becomes possible. Which is entirely unnecessary and, I think, quite cool.
+The Apple silicon JIT work was the prerequisite. Mac OS 9.2 is the actual goal. It is worth being honest about why 9.2 specifically: the features it adds over 9.0 (preemptive multitasking, proper memory protection, 128-bit file encryption) are not things I actually need. Nobody is running production workloads on a classic Mac. But most ambitious hobby projects do not have a compelling real-world justification; that is more or less what makes them hobby projects. The point is getting the thing right. That said, if this all comes together, [Final Cut Pro 3](https://support.apple.com/en-us/112424) on SheepShaver becomes possible. Which is entirely unnecessary and, I think, quite cool.
 
 Running alongside it: SiliconSheep, a native macOS launcher for SheepShaver that makes the day-to-day experience less of a configuration exercise.
 
