@@ -22,13 +22,10 @@ metadata:
     <name>{{ siteConfig.author }}</name>
     <email>{{ siteConfig.email }}</email>
   </author>
-  {#- A merged collection of blog posts, photographs and digesting notes, sorted
-      newest first in collections.js, rather than the raw `posts` tag.
-      No `reverse` here: unlike Eleventy's tag collections, feedEntries is
-      already newest-first. Drafts are filtered in the collection, before this
-      slice rather than after, so an unfinished entry cannot push a published
-      one out of the ten. -#}
-  {%- for post in collections.feedEntries | limitItems(10) %}
+  {#- feedEntries (collections.js) is already newest-first, so no `reverse`.
+      Drafts are filtered there, before this slice, so an unfinished entry
+      cannot push a published one out of the fifteen. -#}
+  {%- for post in collections.feedEntries | limitItems(15) %}
   {%- set absolutePostUrl %}{{ metadata.id }}{{ post.url }}{% endset %}
   <entry>
     <title>{{ post.data.title }}</title>
@@ -57,11 +54,8 @@ metadata:
     {% endif %}
     <summary type="html">{{ ((post.data.teaser | striptags) or (post.templateContent | striptags)) | escape }}</summary>
     {#- A photograph's image is frontmatter rendered by the layout, so it is
-        absent from `templateContent`. Without this block the feed carries an
-        entry about a picture with no picture in it. Scoped to photo entries so
-        that what existing subscribers receive for a blog post is unchanged --
-        widening it to every entry's hero image is a separate decision about
-        other people's inboxes, not a detail of this change. -#}
+        absent from `templateContent`; add it here. Photo entries only: blog
+        post hero images are deliberately left out of the feed. -#}
     {%- set photoBody %}
       {%- if post.data.image and 'photos' in post.data.tags %}
       {%- set photoAlt = (post.data.image_meta.altext or post.data.image_meta.alt) if post.data.image_meta else '' %}

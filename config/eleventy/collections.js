@@ -67,11 +67,8 @@ module.exports = function registerCollections(config) {
     }
   });
 
-  // The feed used to iterate `collections.posts`, Eleventy's own tag
-  // collection, which is why digesting notes were left out for years: nobody
-  // decided it, the tag did. The feed now reads this explicit merged collection
-  // of blog posts, photographs and digesting notes. Adding a content type to
-  // the feed is a one-line change here.
+  // Everything the RSS feed carries: blog posts, photographs and digesting
+  // notes, newest first. To add a content type to the feed, add its tag here.
   config.addCollection('feedEntries', (collectionApi) => {
     try {
       return published(collectionApi.getAll())
