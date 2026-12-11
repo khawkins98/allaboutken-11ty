@@ -227,10 +227,10 @@ Two consequences that are easy to miss:
 
 ### The feed reads a merged collection, not the `posts` tag
 `feed.njk` used to iterate `collections.posts`, Eleventy's own tag collection.
-That is why digesting notes have never appeared in RSS: nobody decided it, the
-tag decided it. Photographs were meant to go out to subscribers and are not
-blog posts, so the feed now reads `collections.feedEntries`, an explicit merged
-collection of `posts` plus `photos` registered in `config/eleventy/collections.js`.
+That is why digesting notes were missing from RSS for years: nobody decided it,
+the tag decided it. The feed now reads `collections.feedEntries`, an explicit
+merged collection of `posts`, `photos` and `digesting` registered in
+`config/eleventy/collections.js`.
 
 Two consequences. Adding a content type to the feed is now a one-line change in
 one place, which is the point. And `feedEntries` is sorted newest-first at
@@ -247,8 +247,12 @@ see. `feed.njk` therefore splices the image and caption in itself, in a
 `photoBody` block gated on `'photos' in post.data.tags`, re-reading
 `post.data.image` and `image_meta` by hand.
 
-So `feedEntries` decides *whether* an entry is in the feed; that hardcoded tag
-check decides whether its image is. Rename the `photos` tag, add a fifth content
+Digesting notes have the same shape of problem: their source link is
+`digest_link` frontmatter rendered by the layout, so `feed.njk` appends it in a
+`digestSource` block gated on `'digesting' in post.data.tags`.
+
+So `feedEntries` decides *whether* an entry is in the feed; those hardcoded tag
+checks decide whether its image or source link is. Rename the `photos` tag, add a fifth content
 type whose image lives in frontmatter, or refactor how membership is computed,
 and the two drift apart. Nothing errors when they do -- the entry still ships,
 just silently text-only. Blog posts do not hit this because the images in their

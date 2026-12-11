@@ -68,16 +68,16 @@ module.exports = function registerCollections(config) {
   });
 
   // The feed used to iterate `collections.posts`, Eleventy's own tag
-  // collection, which is why digesting notes have never been in it. Photographs
-  // are meant to go out to subscribers but are not blog posts, so the feed now
-  // reads from an explicit merged collection instead of from a raw tag. If you
-  // later want digests in the feed, this is the one place to add them.
+  // collection, which is why digesting notes were left out for years: nobody
+  // decided it, the tag did. The feed now reads this explicit merged collection
+  // of blog posts, photographs and digesting notes. Adding a content type to
+  // the feed is a one-line change here.
   config.addCollection('feedEntries', (collectionApi) => {
     try {
       return published(collectionApi.getAll())
         .filter((item) => {
           const tags = getTagArray(item);
-          return tags.includes('posts') || tags.includes('photos');
+          return tags.includes('posts') || tags.includes('photos') || tags.includes('digesting');
         })
         .sort((a, b) => b.date - a.date);
     } catch (e) {
