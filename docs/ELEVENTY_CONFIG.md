@@ -383,7 +383,17 @@ All pages tagged `posts` that are **not** tagged `case-studies` or `impact-stori
 config.addCollection('allContent', ...);
 ```
 
-All pages tagged `posts` or `digesting`, sorted newest-first. Used for the combined content stream, RSS feeds, and semantic search indexing.
+All pages tagged `posts` or `digesting`, sorted newest-first. Used for the combined content stream, and semantic search indexing.
+
+---
+
+### `feedEntries`
+
+```js
+config.addCollection('feedEntries', ...);
+```
+
+Published pages tagged `posts`, `photos` or `digesting`, sorted newest-first. The RSS feed (`feed.njk`) reads it and emits the 15 newest.
 
 ---
 
