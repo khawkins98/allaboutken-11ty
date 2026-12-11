@@ -97,9 +97,9 @@ tags: posts
 - Controls which Eleventy collections include the page:
   | Tag value | Collection(s) | Effect |
   | --- | --- | --- |
-  | `posts` | `blogPosts`, `allContent` | Included in blog; sets `og:type` to `article` |
+  | `posts` | `blogPosts`, `allContent`, `feedEntries` | Included in blog; sets `og:type` to `article` |
   | `impact-stories` | `impactStories` | Breadcrumb becomes `← Work`; excluded from `blogPosts` |
-  | `digesting` | `allContent` | Included in all-content stream |
+  | `digesting` | `allContent`, `feedEntries` | Included in the all-content stream and the RSS feed |
   | `case-studies` | neither `blogPosts` nor `impactStories` | Excluded from the main blog listing |
   | `note` | — | Shows a "short-form note" banner in the post body |
   | `photos` | `photos`, `allContent`, `feedEntries`, `topics` | A photograph; uses `layouts/photo.njk`, listed at `/photos/`, excluded from the blog listing |
