@@ -91,7 +91,7 @@ the moment the post goes live. See [`docs/FRONTMATTER.md`](docs/FRONTMATTER.md#k
 
 ## Merging
 
-Always merge through a PR, even for solo work. Don't push directly to `main`. Regular merge commits by default; squash only when a branch has noisy WIP commits not worth preserving.
+Always merge through a PR, even for solo work. Don't push directly to `main`. Squash-merge: the repository allows only squash and rebase merges, and the squash commit takes the PR title as its subject, so the PR title must follow the commit format in [`docs/GIT_HOOKS.md`](docs/GIT_HOOKS.md).
 
 ## References
 
