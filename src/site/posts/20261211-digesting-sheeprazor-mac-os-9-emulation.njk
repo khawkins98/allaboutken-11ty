@@ -12,6 +12,8 @@ kens_status: ready_for_publication
 
 {% markdown %}
 
+**December 12 update.** I took another look and added quite a few more projects to the roundup.
+
 The same day I published [SheepStation's release candidate](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/), [SheepRazor](https://github.com/ibraud/SheepRazor) popped up: another fork of SheepShaver, also built for Apple silicon. [Ptolemy](https://github.com/dadanobel/ptolemy) added Mac OS 9.2.2 support the same day.
 
 This got me looking at how much is happening around an operating system Apple last updated in 2001.
@@ -22,6 +24,11 @@ Quite a lot, and each project picks a different way in:
 - **[SheepRazor](https://github.com/ibraud/SheepRazor)** goes for the tight window integration: guest windows that sit among your Mac's windows, and 3D drawn on the host GPU. Its [9.2 support](https://github.com/ibraud/SheepRazor/pull/7) is under way.
 - **[Ptolemy](https://github.com/dadanobel/ptolemy)** runs PowerPC code on the Mac's own cores through Apple's hypervisor, and boots Mac OS 9.2.2 and Mac OS X up to Leopard with GPU-drawn 3D.
 - **[ShapeShiftShaver](https://github.com/alollini/ShapeShiftShaver)** is a SheepShaver fork that runs Mac OS 9.0.4 and checks its PowerPC emulation against a real Mac mini G4, down to the results of individual AltiVec instructions.
+- **[RetroBoot](https://github.com/amcchord/RetroBoot)** turns a spare PC or Raspberry Pi 4 or 5 into a machine that boots straight into Mac OS 9.2.2. Debian and QEMU handle things like Wi-Fi and printing underneath. [ClassicMac](https://github.com/amcchord/ClassicMac) brings the same stack to a desktop app.
+- **[Okapia](https://github.com/jpep-in/okapia/blob/main/docs/topics/engine-powerpc.md#status)** gets to the 9.2.2 Finder with Apple's own NanoKernel 2 on Apple silicon and with its Raspberry Pi build under QEMU. That boot path still needs testing on a physical Pi. [BMMacintosh](https://github.com/jhonnaker1/bmmacintosh/releases) already runs 9.0.4 on a Pi 5 without Linux.
+- **[Blue](https://github.com/mcbridet/Blue#what-blue-is)** runs Mac OS 8.5 through 9.2.2 with a native replacement for the NanoKernel. **[Systemless](https://github.com/benletchford/systemless)** goes further up the stack, reimplementing the Mac Toolbox so individual 68k and PowerPC apps can run without an Apple ROM or System Folder.
+- **[Darling](https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9/#powerpc-and-mac-os-9)** already runs some Mac OS X apps on Linux. Its roadmap calls for emulating PowerPC on x86 and loading classic Code Fragment Manager (CFM) executables, both steps toward running Mac OS 9 apps directly on Linux.
+- **[OpenPowerMac](https://github.com/codingncaffeine/OpenPowerMac/releases/tag/v0.0.3)** models a Sawtooth Power Mac G4 on Linux, down to the Rage 128 Pro that Apple's drivers use for accelerated 3D. [Livadix](https://github.com/md0-code/Livadix) and [RustyPPC](https://github.com/rickgcn/rustyppc) are also working on beige G3 emulation.
 - **[macemu-jit](https://github.com/rcarmo/macemu-jit)**, Rui Carmo's ARM64 JIT for SheepShaver, is the shared ancestor of SheepStation and SheepRazor, and carries on for Linux and the Raspberry Pi.
 - **[macemu-cat7](https://github.com/cat7/macemu-cat7)** boots 9.1 and 9.2 on the usual ROM and adds USB pass-through, MIDI, GPU-drawn RAVE and host printing, on Windows too.
 - **[sheepforce](https://github.com/billcavalieri/macemu/tree/sheepforce)** is another 9.2.1 effort with its own ARM64 JIT.
@@ -29,18 +36,22 @@ Quite a lot, and each project picks a different way in:
 
 Then there are the side quests. [os9-enforcer](https://github.com/matjam/os9-enforcer) patches the 9.2.2 kernel to add the memory protection and preemption Apple never shipped. [Copland-Revamped](https://github.com/SamwiseMerriadoc/Copland-Revamped) has Apple's cancelled Copland booting to the Finder on emulated Power Macs, nearly 30 years late.
 
+On real hardware, [Rairii got 9.2.2 to the Finder on a Nintendo Wii](https://virtuallyfun.com/2026/10/29/my-favourite-powermac-is-a-nintendo-wii/) with Open Transport disabled. It's an unreleased prototype, and Rairii says they did the coding, reverse engineering and debugging without AI (one of the only I saw that seems to use no AI). Back on an iBook G4, an experimental [AirPort Extreme driver](https://forums.macrumors.com/threads/airport-extreme-driver-for-mac-os-9-2-2.2494456/) brings WPA2 to 9.2.2.
+
 It isn't only emulators, either. People are writing new web browsers for Mac OS 9 itself: [MacSurf](https://github.com/ptrickyy/macsurf) brings real CSS, modern JavaScript and HTTPS to Mac OS 8.6 and up, and [Aura](https://github.com/matjam/aura) is a browser engine written from scratch with 9.2.2 as its first platform. MacSurf is also how this started for me: it's built in CodeWarrior inside Mac OS 9, and this summer I was sure we could compile it faster on Apple silicon. Six months later, here we are.
+
+[Classic Media Center](https://github.com/smithwicks-red/classic-media-center) streams YouTube and Internet Archive video into QuickTime 6. And an Australian exhibition uses an emulated Mac to let you [open Troy Innocent's *IDEA_ON&gt;!*](https://1990s-cdrom-art.au/idea_on.html), a CD-ROM artwork from 1994.
 
 They build on projects that have been carrying the torch for years:
 
-- **[Infinite Mac](https://infinitemac.org/)** puts classic Mac OS in a browser tab, with nothing to install.
+- **[Infinite Mac](https://infinitemac.org/)** puts classic Mac OS in a browser tab, with nothing to install. Mihai Parparita [launched it in 2022](https://blog.persistent.info/2022/03/blog-post.html).
 - **[DingusPPC](https://github.com/dingusdev/dingusppc)** models the Power Mac hardware itself, low level and experimental; Copland-Revamped runs on it.
 - **[UTM](https://mac.getutm.app/)** wraps QEMU's full Power Mac model, the broadest route.
-- **[kanjitalk755's macemu](https://github.com/kanjitalk755/macemu)** keeps SheepShaver itself maintained, and [Alexei Svitkine](https://github.com/asvitkine/macemu), its most prolific contributor, is still landing Mac OS 9 fixes upstream.
+- **[kanjitalk755's macemu](https://github.com/kanjitalk755/macemu)** keeps SheepShaver itself maintained, and [Alexei Svitkine](https://github.com/asvitkine/macemu), its most prolific contributor, is still landing Mac OS 9 fixes upstream. [SheepShaver first ran on BeOS in 1998](https://sheepshaver.cebix.net/#faq).
 
-What I like most is that they learn from each other. SheepRazor's 9.2 work follows SheepStation's pseudo-kernel design; SheepStation trialled Ptolemy's CPU core. This week the same Apple silicon threading bug turned up in several forks at once, and [SheepStation's fix](https://github.com/khawkins98/SheepStation/pull/51) credits two of the others.
+I'm enjoying the cross-polination of these efforts, one example: this week the same Apple silicon threading bug turned up in several forks at once, and [SheepStation's fix](https://github.com/khawkins98/SheepStation/pull/51) credits two of the others.
 
-Why now? I suspect AI. Emulators used to need someone with years to give. That bar has dropped, and Mac OS 9 is one of the beneficiaries.
+Why now? AI helped me get SheepStation this far, and [RetroBoot's author describes using it too](https://www.reddit.com/r/VintageApple/comments/1y5meda/retroboot_turn_any_old_computer_or_raspberrypi/). The [H.264 decoder for QuickTime 6 credits Claude](https://github.com/smithwicks-red/h264-classic/releases/tag/v1.1), as do individual commits in [Ptolemy](https://github.com/dadanobel/ptolemy/commit/283491433b6f2c8469b5310148badcb111d8bb32), [ShapeShiftShaver](https://github.com/alollini/ShapeShiftShaver/commit/d0448135caa6c38ce8aaf0d5af1bcc17e6925c58), [OpenPowerMac](https://github.com/codingncaffeine/OpenPowerMac/commit/381c5d9b0a47ac4341aaefb994c34e99c1bb9277), [Systemless](https://github.com/benletchford/systemless/commit/29ca85dea00054589bd0040c9836a8d486341591), and the [AirPort Extreme driver](https://github.com/SimoSbara/airport-extreme-macos9/commit/ac89708b945096e684e6cf5fe13414043ae236aa).
 
 This community is putting forth a lot of great ideas, and I look forward to sharing more of them.
 
