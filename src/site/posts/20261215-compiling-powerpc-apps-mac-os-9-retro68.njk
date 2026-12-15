@@ -219,3 +219,39 @@ For now, I'll go with Retro68 for everyday work, Code Beige for experimenting wi
 To automate builds and launch apps, I also looked at <a href="https://github.com/burgerbecky/cmdide">cmdide</a>, <a href="https://github.com/LoetLuemmel/AppleBridge">AppleBridge</a>, <a href="https://github.com/autc04/Retro68#launchappl-and-the-test-suite">LaunchAPPL</a> and <a href="https://github.com/mathieutozer/classic-sdk/blob/main/Link/PROTOCOL.md">Beige Link</a>. I had my own way of getting builds into SheepStation by then. I generated the resources as part of the build, so I didn’t need a separate editor like <a href="https://github.com/andrews05/ResForge">ResForge</a>. I wanted to see the results in the Mac OS 9 Finder, so I left <a href="https://github.com/benletchford/systemless">Systemless</a> for another day.
 
 {% endmarkdown %}
+
+<details class="kh-details" id="getting-platinum-right">
+<summary><h3>Want to build your own? Some notes on getting Platinum right</h3></summary>
+{% markdown %}
+
+One surprisingly good way to find out how native your Mac application is? Install Kaleidoscope and see what breaks.
+
+I'd start with a window, one button and a fairly outrageous color scheme. It's a lot easier to sort out why one button has stayed gray than to go back and replace a windowful of them.
+
+#### Give the Mac a button to draw
+
+Here's the Rescan button from ForkScope, with the control ID spelled out. At this point I've created the window, set its drawing port and worked out its width.
+
+```c
+Rect r;
+ControlHandle rescan;
+
+SetRect(&r, width - 101, 18, width - 16, 40);
+rescan = NewControl(win, &r, (ConstStr255Param)"\006Rescan",
+                    true, 0, 0, 1, pushButProc, 0);
+```
+
+That odd little `\006` is the length of “Rescan”. The Toolbox expects a Pascal string. The interesting bit is `pushButProc`, which tells [NewControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-324.html) to make a standard push button.
+
+Check that you got a handle back. In ForkScope I call `DrawControls` after painting the contents of the window. On a mouse click I convert the coordinates to the window's local coordinates, use `FindControl` to see what was hit and let `TrackControl` follow the mouse. Try pressing Rescan, dragging off it and letting go. The folder shouldn't rescan.
+
+#### A few things I'd do again
+
+- **Retro68.** I linked the catalog against `AppearanceLib` and `NavigationLib`. I registered the app with the Appearance Manager, asked it for the window background and text colors, and used Navigation Services for Save. Try changing the highlight color, too. Can you still read the selected row?
+- **CodeWarrior.** Check which libraries the project template actually links. In PowerPlant I'd start with `LStdButton`, the class I used for Rescan. Save the layout in Constructor, close it and reopen it. I lost an edit before I discovered that Save As worked in my setup.
+- **Code Beige.** Put your longest real filenames into the preview early. Shrink the window. If you want the buttons to follow the system appearance, try replacing one ClassicUI button with a native control before committing to the rest of the layout.
+
+I'd happily draw the pie chart myself again. I'd leave the Save dialog to the Mac.
+
+{% endmarkdown %}
+</details>
