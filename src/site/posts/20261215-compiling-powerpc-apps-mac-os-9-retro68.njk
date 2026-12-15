@@ -241,17 +241,9 @@ rescan = NewControl(win, &r, (ConstStr255Param)"\006Rescan",
                     true, 0, 0, 1, pushButProc, 0);
 ```
 
-That odd little `\006` is the length of “Rescan”. The Toolbox expects a Pascal string. The interesting bit is `pushButProc`, which tells [NewControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-324.html) to make a standard push button.
+That odd little `\006` is the length of “Rescan”. The Toolbox expects a Pascal string. `pushButProc` tells [NewControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-324.html) to make a standard push button.
 
 Check that you got a handle back. In ForkScope I call `DrawControls` after painting the contents of the window. On a mouse click I convert the coordinates to the window's local coordinates, use `FindControl` to see what was hit and let `TrackControl` follow the mouse. Try pressing Rescan, dragging off it and letting go. The folder shouldn't rescan.
-
-#### A few things I'd do again
-
-- **Retro68.** I linked the catalog against `AppearanceLib` and `NavigationLib`. I registered the app with the Appearance Manager, asked it for the window background and text colors, and used Navigation Services for Save. Try changing the highlight color, too. Can you still read the selected row?
-- **CodeWarrior.** Check which libraries the project template actually links. In PowerPlant I'd start with `LStdButton`, the class I used for Rescan. Save the layout in Constructor, close it and reopen it. I lost an edit before I discovered that Save As worked in my setup.
-- **Code Beige.** Put your longest real filenames into the preview early. Shrink the window. If you want the buttons to follow the system appearance, try replacing one ClassicUI button with a native control before committing to the rest of the layout.
-
-I'd happily draw the pie chart myself again. I'd leave the Save dialog to the Mac.
 
 {% endmarkdown %}
 </details>
