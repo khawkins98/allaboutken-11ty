@@ -1,0 +1,221 @@
+---
+title: 'Compiling authentic PowerPC apps for Mac OS 9 on Apple silicon'
+layout: layouts/post.njk
+teaser: 'I built the same Mac OS 9 Platinum app with Retro68, CodeWarrior and Code Beige. Here’s how each version looked before and after a little fiddling.'
+date: 2026-12-15
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - open source
+kens_status: draft
+---
+
+{% markdown %}
+
+One of the sillier things about [writing a Franken-Mac OS 9 emulator](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) is that I've now got a very fast Power Mac and an itch to see how far I can push the software to match.
+
+What software would people have written for it over the past two decades?
+
+Is it possible to sit here on my Apple silicon Mac, compile a PowerPC application and double-click it in the Mac OS 9 Finder? I started with [Retro68](https://github.com/autc04/Retro68). Despite the name, it'll happily compile for PowerPC.
+
+## Could I make something I’d have kept in my Utilities folder?
+
+With some AI help, I built the same little disk utility three ways. I called it ForkScope. It shows you where the space goes in a folder.
+
+The first time I got the Code Beige version running, I thought it looked awfully bare. Was I already up against the limits of the tools, or had I just designed a fairly boring window?
+
+So I went back and gave each version another go. Here's what I could do with plain old C and the Mac Toolbox.
+
+<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-first.png"><img eleventy:ignore width="566" height="394" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-first.png" alt="The first ForkScope window lists file names, data bytes and resource bytes." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Retro68 + Toolbox, first pass. One bar for the folder.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-slate.png"><img eleventy:ignore width="676" height="448" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-slate.png" alt="ForkScope sorted by resource size with a bar on each row and Invoice selected." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Retro68 + Toolbox, second pass. Sort by size and inspect a file.</figcaption>
+  </figure>
+</div>
+
+I made the column headings clickable, drew a little bar for each file and added an inspector for the selected row. Both screenshots are from Retro68 builds.
+
+Here's how the **first round of ForkScope builds** went on my Mac. Difficulty and finish are my impressions. The prettier versions came later.
+
+<div role="region" aria-label="ForkScope build comparison" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">What I used</th><th scope="col">Setup</th><th scope="col">Warm rebuild</th><th scope="col">App size</th><th scope="col">First impression</th></tr></thead>
+<tbody>
+<tr><th scope="row">Retro68 + Toolbox C</th><td>Easy</td><td>1.65 s</td><td>53,886 B</td><td>Compact, feels at home</td></tr>
+<tr><th scope="row">CodeWarrior Pro 8 + Toolbox C</th><td>Fiddly</td><td>0.45 s</td><td>27,124 B</td><td>Same interface, quick edits</td></tr>
+<tr><th scope="row">Code Beige + ClassicUI C++ via Retro68</th><td>Moderate</td><td>5.90 s</td><td>605,660 B</td><td>Plain, initially quite brittle</td></tr>
+<tr><th scope="row">macMAKE 0.1.1</th><td>Separate libraries required</td><td>0.55 s to object only</td><td>No linked app</td><td>Precise compiler errors, interface untested</td></tr>
+</tbody>
+</table>
+</div>
+
+I timed three warm builds per setup and took the median, excluding launch. CodeWarrior started with a saved edit in an open project. My two Retro68 builds included starting Docker and packaging the app as MacBinary. I timed the six-row C++ version and measured the size of the revised seven-row version. App sizes include both the data and resource forks. The libraries and build settings differed too, so I wouldn’t use these numbers to rank the compilers.
+
+- **[Retro68](https://github.com/autc04/Retro68)** let me keep my editor, CMake and scripted builds on the modern Mac. I did have to fix a header.
+- **[CodeWarrior](https://en.wikipedia.org/wiki/CodeWarrior)** was surprisingly quick inside SheepStation. With edits coming from the host via a shared folder, Compile followed by Make took 0.79 seconds. I had to explicitly compile the changed file because Make alone sometimes reused the previous build.
+- **[Code Beige](https://github.com/mathieutozer/codebeige)** gave me a visual editor on modern macOS. I used the [Classic SDK](https://github.com/mathieutozer/classic-sdk) tools to convert the design and Retro68 to compile it.
+- **[macMAKE](https://github.com/ptrickyy/macMAKE)** compiled ForkScope, but linking the app called for [additional Apple and Metrowerks files](https://github.com/ptrickyy/macMAKE/releases/tag/v0.1.1). With two working compilers already, I couldn't see enough benefit in chasing those down for this test.
+
+## What about that bare window?
+
+<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-classicui.png"><img eleventy:ignore width="416" height="334" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-classicui.png" alt="Seven plain text rows with a single Rescan button." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">ClassicUI + Retro68, first pass. A stack of text fields.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-mercury.png"><img eleventy:ignore width="676" height="456" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-mercury.png" alt="A sortable list above a file inspector with separate meters for both forks." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">ClassicUI + Retro68, revised. A sortable list that adapts to the window.</figcaption>
+  </figure>
+</div>
+
+It turns out quite a bit of that was my fault. I tweaked how the SDK drew the controls and set the minimum window size. That did the trick.
+
+Next I tried a little software catalog.
+
+<figure class="kh-bleed-out">
+  <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-code-beige-editor.jpg"><img eleventy:ignore width="1157" height="750" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-code-beige-editor.jpg" alt="Code Beige on macOS, with the Enamel project outline on the left and the Library heading selected in a classic Mac window with Browse, Favorites and Details tabs." loading="lazy"></a>
+  <figcaption class="kh-figure__caption">Designing the catalog in <a href="https://codebeige.mathieutozer.com/">Code Beige</a> on my modern Mac. The toolbar says 68K. I used the editor to change the heading and window height, then built the PowerPC app separately with Retro68. Own screenshot.</figcaption>
+</figure>
+
+What I particularly like about Code Beige is that I can click on “Library” in a Mac OS 9 window and edit it in a native macOS app. The trouble with those neat little rows of sample data is that “Row 1” fits just about anywhere.
+
+### Code Beige
+
+<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-clipped.png"><img eleventy:ignore width="578" height="482" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-clipped.png" alt="Five different application names all appear as Sheep followed by an ellipsis." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Code Beige + Retro68, before. Five sheep, take your pick.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-code-beige.png"><img eleventy:ignore width="588" height="489" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-code-beige.png" alt="The narrower catalog shows five distinct Sheep names and drops the compiler column." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Code Beige + Retro68, after. A narrower window with room for every name.</figcaption>
+  </figure>
+</div>
+
+All five of my Sheep applications had acquired the same name, “Sheep...”. Setting the “Built with” column to zero width just printed its contents over the next column. I had to remove the heading **and** the cells, leaving the information in Details.
+
+I also tried CodeWarrior’s C++ framework, PowerPlant, for the catalog. I started with [a window and a Rescan button in Constructor](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-constructor.png) and drew the [tabs and table in the running app](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) myself with QuickDraw.
+
+### CodeWarrior Pro 8
+
+Back to ForkScope. Here are the same two stages of the design, this time compiled inside Mac OS 9 with CodeWarrior Pro 8.
+
+<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-codewarrior-first.png"><img eleventy:ignore width="566" height="394" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-codewarrior-first.png" alt="ForkScope lists seven files with a single blue and orange bar above the list." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">CodeWarrior Pro 8, first pass. One bar for the whole folder.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-codewarrior.png"><img eleventy:ignore width="672" height="444" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-codewarrior.png" alt="ForkScope sorted by resource size with file icons, individual bars and an inspector for Invoice." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">CodeWarrior Pro 8, second pass. Sortable columns, icons and a file inspector.</figcaption>
+  </figure>
+</div>
+
+If you’re wondering whether I’ve put the same screenshots in twice, have a look at the size of ForkScope itself. It counts its own file. The first CodeWarrior build has 26,541 bytes in its data fork, against 53,458 for Retro68. The buttons look identical because both versions ask the Mac Toolbox to draw them.
+
+CodeWarrior was indispensable when I was tracking down a crash in my text editor. The [Multiversal definition of TEGetPoint](https://github.com/autc04/multiversal/blob/9249fbaa8692df8ab2079fb66dd7fac90c4572cc/defs/TextEdit.yaml#L736-L746) gave me a long integer where CodeWarrior expected a QuickDraw `Point`. Both occupy four bytes. How PowerPC returns those four bytes matters. I corrected the declaration locally and got the same coordinates as CodeWarrior at all three text positions I tried.
+
+## Does it still look like a Mac if I change what a Mac looks like?
+
+Naturally, I installed Kaleidoscope. Here’s the software catalog in all three versions. Drag each divider or use the arrow keys to compare Apple's Platinum appearance with the Onyx scheme.
+
+<figure style="margin:0">
+  <div class="kh-compare" style="--kh-compare-split:50%">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-retro68.png" alt="Platinum software catalog with rounded tabs, buttons and a checkbox." loading="lazy">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img kh-compare__img--after" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-onyx.png" alt="Onyx darkens the tabs, buttons and window background around the light file list." loading="lazy">
+    <span class="kh-compare__label kh-compare__label--before" aria-hidden="true">Platinum</span>
+    <span class="kh-compare__label kh-compare__label--after" aria-hidden="true">Onyx</span>
+    <span class="kh-compare__handle" aria-hidden="true"></span>
+    <input class="kh-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare Platinum and Onyx in the Toolbox catalog" aria-describedby="tooltheme">
+  </div>
+  <figcaption class="kh-figure__caption" id="tooltheme">Retro68 and native Toolbox controls. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-retro68.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-onyx.png">Onyx</a> at full size.</figcaption>
+</figure>
+
+<figure style="margin:0">
+  <div class="kh-compare" style="--kh-compare-split:50%">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-enamel.png" alt="ClassicUI catalog with a light gray header and blue selection." loading="lazy">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img kh-compare__img--after" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-enamel-onyx.png" alt="Onyx turns the title bar and buttons black. The ClassicUI tabs and window interior stay light." loading="lazy">
+    <span class="kh-compare__label kh-compare__label--before" aria-hidden="true">Platinum</span>
+    <span class="kh-compare__label kh-compare__label--after" aria-hidden="true">Onyx</span>
+    <span class="kh-compare__handle" aria-hidden="true"></span>
+    <input class="kh-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare Platinum and Onyx in the ClassicUI catalog" aria-describedby="beigetheme">
+  </div>
+  <figcaption class="kh-figure__caption" id="beigetheme">Code Beige and ClassicUI, compiled with Retro68. I swapped in four native buttons. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-enamel.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-enamel-onyx.png">Onyx</a> at full size.</figcaption>
+</figure>
+
+<figure style="margin:0">
+  <div class="kh-compare" style="--kh-compare-split:50%">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-platinum.png" alt="CodeWarrior build under Platinum with native tabs, gray buttons and SheepCommander marked as a favorite." loading="lazy">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img kh-compare__img--after" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-onyx.png" alt="Onyx darkens the native tabs, buttons, checkbox and window background. The custom list stays light." loading="lazy">
+    <span class="kh-compare__label kh-compare__label--before" aria-hidden="true">Platinum</span>
+    <span class="kh-compare__label kh-compare__label--after" aria-hidden="true">Onyx</span>
+    <span class="kh-compare__handle" aria-hidden="true"></span>
+    <input class="kh-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare Platinum and Onyx in the CodeWarrior Toolbox catalog" aria-describedby="cwtheme">
+  </div>
+  <figcaption class="kh-figure__caption" id="cwtheme">CodeWarrior Pro 8 and the same Toolbox controls as the first example. The “Built with” column describes the apps in the list. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-platinum.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-onyx.png">Onyx</a> at full size.</figcaption>
+</figure>
+
+<script>
+document.querySelectorAll('.kh-compare__range').forEach(function (range) {
+  function update() {
+    range.parentElement.style.setProperty('--kh-compare-split', range.value + '%');
+    range.setAttribute('aria-valuetext', range.value + '% Platinum, ' + (100 - range.value) + '% Onyx');
+  }
+  range.addEventListener('input', update);
+  update();
+});
+</script>
+
+If the first and third examples look identical, good. I checked the 660 × 475 pixels inside the window. Retro68 and CodeWarrior matched pixel for pixel under Platinum. They matched again under Onyx.
+
+### How hard was it to make an app skinnable?
+
+Getting a button to *look* like Platinum was easy. Getting it to stop looking like Platinum when I changed the theme was the more interesting test.
+
+- **Retro68 and the Toolbox came easiest.** I already had a little C library that asked the Mac to draw the tabs, buttons and checkbox. Kaleidoscope took care of those. The list I drew myself stayed stubbornly light.
+- **CodeWarrior took more work to set up.** I adapted the headers and loaded Appearance and Navigation Services from the system because my starter project didn't link them. Once that worked, I could use the same controls. Even the Save dialog picked up Onyx.
+- **Code Beige and ClassicUI took the most work to skin.** The visual editor got me to a convincing Platinum window quickly. ClassicUI paints its own controls, though. I replaced four buttons with native ones. The tabs and table still kept their own colors.
+
+I nearly gave CodeWarrior a bad mark here. In my first PowerPlant attempt, I used a standard button for Rescan but drew a rectangle and some text for Export report. Compare [Platinum](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) with [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-onyx.png). Only Rescan changed. That was my doing. ForkScope’s native button and scroll bar also followed [BeBox](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-bebox.png) and [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-onyx.png).
+
+## How about no Platinum at all?
+
+I drew the whole chart in QuickDraw. Click a slice and the matching file lights up. Switch to resource forks and the folder icon suddenly accounts for most of the pie.
+
+<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 15rem),1fr));gap:1rem">
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-toolbox.png"><img eleventy:ignore width="720" height="446" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-toolbox.png" alt="A dark blue ring chart highlights Chapter 1 at 23 percent of all bytes." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Toolbox + Retro68. Chapter 1 takes up 23% of the folder.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-codewarrior.png"><img eleventy:ignore width="720" height="443" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-codewarrior.png" alt="ForkScope in Data mode with Archive.sit highlighted in turquoise at 57.2 percent." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">Toolbox + CodeWarrior Pro 8. Archive.sit accounts for 57.2% of the data bytes.</figcaption>
+  </figure>
+  <figure style="margin:0;min-width:0">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-resources.png"><img eleventy:ignore width="724" height="450" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-resources.png" alt="A turquoise slice dominates the chart. Invoice accounts for 640 of 5,592 resource bytes." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">ClassicUI + Retro68. Resource forks only, after adding 12 files with empty resource forks.</figcaption>
+  </figure>
+</div>
+
+
+I used the same drawing code in all three builds. The screenshots show different filters, so I also tried selecting “Chapter 1” with the “All” filter in each build. The charts matched.
+
+For now, I'll go with Retro68 for everyday work, Code Beige for experimenting with layouts and CodeWarrior for the days I need a reference. So far, I've run these on Mac OS 9.2.2 in SheepStation. I still plan to try the same apps on a real Power Mac G4.
+
+### Other routes I considered
+
+- [Macintosh Programmer's Workshop](https://wiki.freepascal.org/MPW) was another way to build inside the Mac. I already had CodeWarrior doing that job.
+- [REALbasic](https://mac-classic.com/articles/an-introduction-to-realbasic/), [FutureBASIC](https://www.mactech.com/2000/01/18/staz-software-inc-releases-futurebasic3/) and [Free Pascal](https://www.freepascal.org/fpcmac.html) would mean rewriting the test program. I'd quite like to try REALbasic's visual editor next.
+- [MacPython's CodeWarrior bindings](https://github.com/python/cpython/blob/v2.3.5/Lib/plat-mac/lib-scriptpackages/CodeWarrior/CodeWarrior_suite.py) could drive the IDE. [macQJS](https://github.com/ptrickyy/macQJS) could put JavaScript inside an application. I stuck with Apple Events and a shared folder.
+
+### A few more tools I bookmarked along the way
+
+To automate builds and launch apps, I also looked at <a href="https://github.com/burgerbecky/cmdide">cmdide</a>, <a href="https://github.com/LoetLuemmel/AppleBridge">AppleBridge</a>, <a href="https://github.com/autc04/Retro68#launchappl-and-the-test-suite">LaunchAPPL</a> and <a href="https://github.com/mathieutozer/classic-sdk/blob/main/Link/PROTOCOL.md">Beige Link</a>. I had my own way of getting builds into SheepStation by then. I generated the resources as part of the build, so I didn’t need a separate editor like <a href="https://github.com/andrews05/ResForge">ResForge</a>. I wanted to see the results in the Mac OS 9 Finder, so I left <a href="https://github.com/benletchford/systemless">Systemless</a> for another day.
+
+{% endmarkdown %}
