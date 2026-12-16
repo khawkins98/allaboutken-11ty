@@ -59,7 +59,7 @@ I timed three warm builds per setup and took the median, excluding launch. CodeW
 - **[Retro68](https://github.com/autc04/Retro68)** let me keep my editor, CMake and scripted builds on the modern Mac. I did have to fix a header.
 - **[CodeWarrior](https://en.wikipedia.org/wiki/CodeWarrior)** was surprisingly quick inside SheepStation. With edits coming from the host via a shared folder, Compile followed by Make took 0.79 seconds. I had to explicitly compile the changed file because Make alone sometimes reused the previous build.
 - **[Code Beige](https://github.com/mathieutozer/codebeige)** gave me a visual editor on modern macOS. I used the [Classic SDK](https://github.com/mathieutozer/classic-sdk) tools to convert the design and Retro68 to compile it.
-- **[macMAKE](https://github.com/ptrickyy/macMAKE)** compiled ForkScope, but linking the app called for [additional Apple and Metrowerks files](https://github.com/ptrickyy/macMAKE/releases/tag/v0.1.1). With two working compilers already, I couldn't see enough benefit in chasing those down for this test.
+- **[macMAKE](https://github.com/ptrickyy/macMAKE)** compiled ForkScope, but linking the app called for [additional Apple and Metrowerks files](https://github.com/ptrickyy/macMAKE/releases/tag/v0.1.1). I stopped there. [Another tester got the bundled C example to build](https://tinkerdifferent.com/threads/create-classic-mac-apps-with-macmake.5689/) after fetching the minimal SDK.
 
 ## What about that bare window?
 
@@ -182,7 +182,9 @@ Getting a button to *look* like Platinum was easy. Getting it to stop looking li
 - **CodeWarrior took more work to set up.** I adapted the headers and loaded Appearance and Navigation Services from the system because my starter project didn't link them. Once that worked, I could use the same controls. Even the Save dialog picked up Onyx.
 - **Code Beige and ClassicUI took the most work to skin.** The visual editor got me to a convincing Platinum window quickly. ClassicUI paints its own controls, though. I replaced four buttons with native ones. The tabs and table still kept their own colors.
 
-I nearly gave CodeWarrior a bad mark here. In my first PowerPlant attempt, I used a standard button for Rescan but drew a rectangle and some text for Export report. Compare [Platinum](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) with [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-onyx.png). Only Rescan changed. That was my doing. ForkScope’s native button and scroll bar also followed [BeBox](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-bebox.png) and [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-onyx.png).
+I nearly gave CodeWarrior a bad mark here. In my first PowerPlant attempt, I used a standard button for Rescan but drew a rectangle and some text for Export report. Compare [Platinum](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) with [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-onyx.png). Only Rescan changed. That was my doing. I could have saved myself some head-scratching by reading [Avi Rappoport’s advice in MacTech](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) in 1998.
+
+ForkScope’s native button and scroll bar also followed [BeBox](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-bebox.png) and [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-onyx.png).
 
 ## How about no Platinum at all?
 
@@ -206,17 +208,26 @@ I drew the whole chart in QuickDraw. Click a slice and the matching file lights 
 
 I used the same drawing code in all three builds. The screenshots show different filters, so I also tried selecting “Chapter 1” with the “All” filter in each build. The charts matched.
 
+How much of that pie would I have to redraw when you clicked a slice? Cam Henlin [ported Nuklear to QuickDraw](https://henlin.net/2021/12/21/Introducing-Nuklear-for-Macintosh/) on an 8 MHz Mac. One of his tricks was to compare drawing commands between frames and skip the ones that hadn’t changed.
+
 For now, I'll go with Retro68 for everyday work, Code Beige for experimenting with layouts and CodeWarrior for the days I need a reference. So far, I've run these on Mac OS 9.2.2 in SheepStation. I still plan to try the same apps on a real Power Mac G4.
 
 ### Other routes I considered
 
-- [Macintosh Programmer's Workshop](https://wiki.freepascal.org/MPW) was another way to build inside the Mac. I already had CodeWarrior doing that job.
+- [Macintosh Programmer's Workshop](https://wiki.freepascal.org/MPW) can run inside the Mac, but there’s a neat way to [run Apple’s MPW tools from OS X](https://orangejuiceliberationfront.com/cross-compiling-classic-code-on-osx/). One Makefile builds Apple’s SillyBalls demo for both 68K and PowerPC.
+- Jordan Rose got [a Swift paint program running on a Power Mac G4](https://belkadan.com/blog/2020/04/Swift-on-Mac-OS-9/). Wesley Moore used Retro68 to [build a weather app in Rust and C](https://www.wezm.net/v2/posts/2023/rust-classic-mac-os-app/).
 - [REALbasic](https://mac-classic.com/articles/an-introduction-to-realbasic/), [FutureBASIC](https://www.mactech.com/2000/01/18/staz-software-inc-releases-futurebasic3/) and [Free Pascal](https://www.freepascal.org/fpcmac.html) would mean rewriting the test program. I'd quite like to try REALbasic's visual editor next.
 - [MacPython's CodeWarrior bindings](https://github.com/python/cpython/blob/v2.3.5/Lib/plat-mac/lib-scriptpackages/CodeWarrior/CodeWarrior_suite.py) could drive the IDE. [macQJS](https://github.com/ptrickyy/macQJS) could put JavaScript inside an application. I stuck with Apple Events and a shared folder.
 
 ### A few more tools I bookmarked along the way
 
 To automate builds and launch apps, I also looked at <a href="https://github.com/burgerbecky/cmdide">cmdide</a>, <a href="https://github.com/LoetLuemmel/AppleBridge">AppleBridge</a>, <a href="https://github.com/autc04/Retro68#launchappl-and-the-test-suite">LaunchAPPL</a> and <a href="https://github.com/mathieutozer/classic-sdk/blob/main/Link/PROTOCOL.md">Beige Link</a>. I had my own way of getting builds into SheepStation by then. I generated the resources as part of the build, so I didn’t need a separate editor like <a href="https://github.com/andrews05/ResForge">ResForge</a>. I wanted to see the results in the Mac OS 9 Finder, so I left <a href="https://github.com/benletchford/systemless">Systemless</a> for another day.
+
+### Further reading
+
+If you’ve got a 68K Mac in mind, Cam Henlin [walks through building and running your first Retro68 app](https://henlin.net/2021/12/03/a-simplified-guide-to-development-using-retro68-and-pce-macplus/) on an emulated Mac Plus. I particularly like the trick of watching the Mac’s serial output in a Linux terminal.
+
+And just how much of a Mac do you need to run CodeWarrior? [Ninji emulated enough to get the Metrowerks compiler to spit out object files](https://wuffs.org/blog/emulating-mac-compilers).
 
 {% endmarkdown %}
 
