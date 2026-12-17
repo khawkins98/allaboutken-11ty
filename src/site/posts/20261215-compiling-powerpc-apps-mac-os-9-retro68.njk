@@ -201,8 +201,8 @@ I nearly gave CodeWarrior a bad mark here. In my first PowerPlant attempt, I use
 A button can look right and still behave oddly. What happens if I change my mind halfway through a click? I paused SheepMonitor so I could watch the sample number.
 
 <figure class="kh-figure kh-bleed-out" id="refresh-test">
-  <video src="/images/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4" width="1272" height="396" style="max-width:100%;height:auto" controls muted playsinline preload="metadata">
-    <a href="/images/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4">Download the eight-second clip</a>
+  <video src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4" width="1272" height="396" style="max-width:100%;height:auto" controls muted playsinline preload="metadata">
+    <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4">Download the eight-second clip</a>
   </video>
   <figcaption class="kh-figure__caption">Platinum above, Onyx below. I press Refresh, drag off the button and let go. Both counters stay at 1. A regular click takes them to 2. Own work.</figcaption>
 </figure>
@@ -285,6 +285,11 @@ LaunchAPPL -e shared --shared-directory /exchange -t 45 /apps/MonitorLive.bin
 
 Up came **SheepMonitor / P042**. I quit, sent a copy without the marker and got **SheepMonitor / missing TEST**. Both runs reported success. Only the title told me which copy I’d launched. (Quit within 45 seconds if you want to see the result in the terminal.)
 
+<figure class="kh-figure">
+  <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/launchappl-build-marker.png"><img eleventy:ignore loading="lazy" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/launchappl-build-marker.png" width="640" height="118" style="max-width:100%;height:auto" alt="Both application menus say Retro68App. The first window title ends in P042 and the second in missing TEST."></a>
+  <figcaption class="kh-figure__caption">Both menus say Retro68App. The window title tells me which build I launched. Own work.</figcaption>
+</figure>
+
 I could even check the marker before booting Mac OS 9. On my modern Mac I put the MacBinary file in an empty directory and ran these two commands.
 
 ```sh
@@ -312,6 +317,11 @@ MsgBox f.AbsolutePath
 My first attempt at squeezing the check onto one line, `If f = Nil Then Return`, earned me a “Missing End If”. With the version above, I could press Return to open the chooser, press Escape to cancel and try again. Choosing the Players folder gave me `untitled:Desktop Folder:Show:Players:`. Even the Desktop has a folder name.
 
 Under **File > Build Application** I picked **Macintosh** and **PowerPC Code**. I quit REALbasic and ran the little app from the Finder. When I switched to Onyx, both the button and the folder picker changed with the theme. My demo build quits after five minutes and expires after 30 days.
+
+<figure class="kh-figure">
+  <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/folder-picker-platinum-onyx.png"><img eleventy:ignore loading="lazy" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/folder-picker-platinum-onyx.png" width="870" height="288" style="max-width:100%;height:auto" alt="The Choose a Folder dialog in Platinum on the left and the same dialog with a black title bar and yellow selection accents in Onyx on the right."></a>
+  <figcaption class="kh-figure__caption">The same REALbasic folder picker under Platinum (left) and Onyx (right). Own work.</figcaption>
+</figure>
 
 With a folder picker I was halfway back to ForkScope. I added up `child.Length` and `child.ResourceForkLength` for the four files in Players. One odd reading in the IDE had me wondering whether I could trust the second number.
 
