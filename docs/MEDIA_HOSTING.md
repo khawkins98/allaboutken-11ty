@@ -28,7 +28,7 @@ Use `media.allaboutken.com` for:
 
 Don't use it for:
 
-- **Hero images.** The frontmatter `image` field expects a local `/blog/…` path.
+- **New hero images.** Prefer a local `/blog/…` path for responsive sizes. A blog post can reuse an existing screenshot on the media host with [its full URL and dimensions](FRONTMATTER.md#image).
 - **Anything not meant to be public yet, including assets for draft posts.**
   An upload is publicly reachable the moment it lands, `/n/` names can be
   guessed, and only Ken can delete files.

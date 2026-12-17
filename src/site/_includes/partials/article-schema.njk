@@ -12,7 +12,7 @@
   "datePublished": {{ date | jsonScript | safe }},
   "dateModified": {{ (updated or lastUpdated or date) | jsonScript | safe }},
   {% if image -%}
-  "image": [{{ (site.url ~ "/images" ~ (image | url)) | jsonScript | safe }}],
+  "image": [{{ (image if image.startsWith("https://media.allaboutken.com/") else site.url ~ "/images" ~ (image | url)) | jsonScript | safe }}],
   {%- endif %}
   {% if digest_link -%}
   "citation": {{ { "@type": "CreativeWork", "url": digest_link } | jsonScript | safe }},

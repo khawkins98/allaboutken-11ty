@@ -132,6 +132,7 @@ image: /blog/my-hero.jpg
   - Write: `image: /blog/my-hero.jpg`
   - Rendered src: `/images/blog/my-hero.jpg`
   - Source file location: `src/site/images/blog/my-hero.jpg`
+- For a blog post with an existing screenshot on `https://media.allaboutken.com/`, use the full URL and set `image_meta.width` and `image_meta.height` in pixels. The post and its list thumbnail use the original file directly, without generating responsive copies.
 - The post layout wraps it in a `<figure>` with optional caption and credit from `image_meta`.
 - The `eleventyImageTransformPlugin` generates responsive `<picture>` sets at build time.
 - Used in Schema.org `BlogPosting.image` (`og:image` is **not** derived from this field — see [`og_image`](#og_image)).

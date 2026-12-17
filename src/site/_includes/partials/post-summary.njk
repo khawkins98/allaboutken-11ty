@@ -22,7 +22,7 @@
   <div class="kh-summary__media">
     {%- if (not isNote) and (not isDigesting) and post.data.image -%}
       <a href="{{ post.url }}" class="kh-summary__image">
-        <img width="300" class="kh-summary__image" src="/images{{ post.data.image }}" alt="{{ post.data.title }}">
+        <img width="300" class="kh-summary__image" {% if post.data.image.startsWith("https://media.allaboutken.com/") %}eleventy:ignore src="{{ post.data.image }}"{% else %}src="/images{{ post.data.image }}"{% endif %} alt="{{ post.data.title }}">
       </a>
     {%- endif -%}
   </div>
