@@ -12,6 +12,8 @@ kens_status: ready_for_publication
 
 {% markdown %}
 
+**December 17 update.** Six days in and I'm still finding emulators. I didn't expect to find two different ways to put a classic Mac menu bar on a Retina display.
+
 **December 12 update.** I took another look and added quite a few more projects to the roundup.
 
 The same day I published [SheepStation's release candidate](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/), [SheepRazor](https://github.com/ibraud/SheepRazor) popped up: another fork of SheepShaver, also built for Apple silicon. [Ptolemy](https://github.com/dadanobel/ptolemy) added Mac OS 9.2.2 support the same day.
@@ -21,20 +23,27 @@ This got me looking at how much is happening around an operating system Apple la
 Quite a lot, and each project picks a different way in:
 
 - **[SheepStation](https://khawkins98.github.io/SheepStation/)**, my project, goes all in on 9.2, running Apple's real New World ROM with deep host integration for a Parallels-like experience.
-- **[SheepRazor](https://github.com/ibraud/SheepRazor)** goes for the tight window integration: guest windows that sit among your Mac's windows, and 3D drawn on the host GPU. Its [9.2 support](https://github.com/ibraud/SheepRazor/pull/7) is under way.
-- **[Ptolemy](https://github.com/dadanobel/ptolemy)** runs PowerPC code on the Mac's own cores through Apple's hypervisor, and boots Mac OS 9.2.2 and Mac OS X up to Leopard with GPU-drawn 3D.
+- **[SheepRazor](https://github.com/ibraud/SheepRazor)** goes for the tight window integration: guest windows that sit among your Mac's windows, and 3D drawn on the host GPU. The [work in progress on 9.2](https://github.com/ibraud/SheepRazor/pull/7) now gets 9.2.2 to the Finder.
+- **[Ptolemy](https://github.com/dadanobel/ptolemy)** translates PowerPC code to ARM64 and runs it under Apple's hypervisor. It boots Mac OS 9.2.2 and Mac OS X up to Leopard with GPU-drawn 3D. [Version 1.0](https://github.com/dadanobel/ptolemy/releases/tag/v1.0-gold) adds a speed slider for old games. You can even install a [Mac OS X-style Dock](https://github.com/dadanobel/ptolemy-dock/releases/tag/v1.0) built for 9.2.2 with [Retro68](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/).
 - **[ShapeShiftShaver](https://github.com/alollini/ShapeShiftShaver)** is a SheepShaver fork that runs Mac OS 9.0.4 and checks its PowerPC emulation against a real Mac mini G4, down to the results of individual AltiVec instructions.
 - **[RetroBoot](https://github.com/amcchord/RetroBoot)** turns a spare PC or Raspberry Pi 4 or 5 into a machine that boots straight into Mac OS 9.2.2. Debian and QEMU handle things like Wi-Fi and printing underneath. [ClassicMac](https://github.com/amcchord/ClassicMac) brings the same stack to a desktop app.
 - **[Okapia](https://github.com/jpep-in/okapia/blob/main/docs/topics/engine-powerpc.md#status)** gets to the 9.2.2 Finder with Apple's own NanoKernel 2 on Apple silicon and with its Raspberry Pi build under QEMU. That boot path still needs testing on a physical Pi. [BMMacintosh](https://github.com/jhonnaker1/bmmacintosh/releases) already runs 9.0.4 on a Pi 5 without Linux.
 - **[Blue](https://github.com/mcbridet/Blue#what-blue-is)** runs Mac OS 8.5 through 9.2.2 with a native replacement for the NanoKernel. **[Systemless](https://github.com/benletchford/systemless)** goes further up the stack, reimplementing the Mac Toolbox so individual 68k and PowerPC apps can run without an Apple ROM or System Folder.
+- **[macos9.sh](https://github.com/rainygirl/macos9-sh)** patches QEMU so Mac OS 9.2.2 fills a MacBook display at exactly 2×, right up into the space on either side of the notch.
+- **[MacPhoenix](https://github.com/sirmick/mac-phoenix)** boots Mac OS 9.0.4 on an emulated Power Mac G3. What caught my eye is its revival of Executor, which runs Mac apps without a Mac ROM. In the [side-by-side comparison](https://github.com/sirmick/mac-phoenix#high-dpi-for-classic-mac), the Mac OS 8.6 Finder thinks it has a 640 × 480 screen. Executor's [QuickDraw implementation](https://github.com/sirmick/mac-phoenix/blob/main/docs/executor/HiDPI.md) draws the menus, window controls and labels at 1280 × 960. The type gets sharper and you still click in exactly the same place.
+- **[ROMAW](https://www.emaculation.com/forum/viewtopic.php?t=12841)** also revives Executor. You can launch a 68k Mac application from the Windows command line without booting Mac OS.
 - **[Darling](https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9/#powerpc-and-mac-os-9)** already runs some Mac OS X apps on Linux. Its roadmap calls for emulating PowerPC on x86 and loading classic Code Fragment Manager (CFM) executables, both steps toward running Mac OS 9 apps directly on Linux.
 - **[OpenPowerMac](https://github.com/codingncaffeine/OpenPowerMac/releases/tag/v0.0.3)** models a Sawtooth Power Mac G4 on Linux, down to the Rage 128 Pro that Apple's drivers use for accelerated 3D. [Livadix](https://github.com/md0-code/Livadix) and [RustyPPC](https://github.com/rickgcn/rustyppc) are also working on beige G3 emulation.
+- **[BeigeBox](https://github.com/AgentiLoop/BeigeBox)** models a beige G3 in Swift on Apple silicon. Here's [MacSurf browsing the web in 9.2.1](https://github.com/AgentiLoop/BeigeBox#mac-os-921).
+- **[Granny Smith](https://github.com/pappadf/granny-smith)** runs up to Mac OS 9.2.1 in a browser tab. It even puts a virtual LaserWriter on the AppleTalk network and turns print jobs into PDFs.
 - **[macemu-jit](https://github.com/rcarmo/macemu-jit)**, Rui Carmo's ARM64 JIT for SheepShaver, is the shared ancestor of SheepStation and SheepRazor, and carries on for Linux and the Raspberry Pi.
 - **[macemu-cat7](https://github.com/cat7/macemu-cat7)** boots 9.1 and 9.2 on the usual ROM and adds USB pass-through, MIDI, GPU-drawn RAVE and host printing, on Windows too.
 - **[sheepforce](https://github.com/billcavalieri/macemu/tree/sheepforce)** is another 9.2.1 effort with its own ARM64 JIT.
-- **[PocketShaver](https://github.com/carbjo/PocketShaver)** puts SheepShaver on the iPhone and iPad.
+- **[PocketShaver](https://github.com/carbjo/PocketShaver)** puts SheepShaver on the iPhone and iPad. The [December 12 beta](https://www.emaculation.com/forum/viewtopic.php?t=12860) adds two ways to scale pixel art in old games. You can even adjust CD-ROM playback speed.
 
 Then there are the side quests. [os9-enforcer](https://github.com/matjam/os9-enforcer) patches the 9.2.2 kernel to add the memory protection and preemption Apple never shipped. [Copland-Revamped](https://github.com/SamwiseMerriadoc/Copland-Revamped) has Apple's cancelled Copland booting to the Finder on emulated Power Macs, nearly 30 years late.
+
+[ZacOS 9](https://sourceforge.net/projects/zac-os-9/) recreates the Platinum desktop on Debian, right down to spring-loaded folders in its file manager, Sniffer. Supply a ROM and you can launch the real Mac OS from the lookalike with the built-in copy of SheepShaver.
 
 On real hardware, [Rairii got 9.2.2 to the Finder on a Nintendo Wii](https://virtuallyfun.com/2026/10/29/my-favourite-powermac-is-a-nintendo-wii/) with Open Transport disabled. It's an unreleased prototype, and Rairii says they did the coding, reverse engineering and debugging without AI (one of the only I saw that seems to use no AI). Back on an iBook G4, an experimental [AirPort Extreme driver](https://forums.macrumors.com/threads/airport-extreme-driver-for-mac-os-9-2-2.2494456/) brings WPA2 to 9.2.2.
 
@@ -44,13 +53,16 @@ It isn't only emulators, either. People are writing new web browsers for Mac OS 
 
 They build on projects that have been carrying the torch for years:
 
-- **[Infinite Mac](https://infinitemac.org/)** puts classic Mac OS in a browser tab, with nothing to install. Mihai Parparita [launched it in 2022](https://blog.persistent.info/2022/03/blog-post.html).
+- **[Infinite Mac](https://infinitemac.org/)** puts classic Mac OS in a browser tab, with nothing to install. Mihai Parparita [launched it in 2022](https://blog.persistent.info/2022/03/blog-post.html). In October he got [BeOS running in that tab](https://blog.persistent.info/2026/10/infinite-mac-beos.html), then ran SheepShaver inside BeOS. There's a screenshot of Speedometer benchmarking the Mac running 7.6.1 inside all that.
+- **[MacintoshPi](https://jm.iq.pl/macintoshpi-mac-os-7-8-9-dla-raspberry-pi/)** runs Mac OS 9 in SheepShaver on a Raspberry Pi. Jaromaz put his Pi 3B+ in a Macintosh Classic II case and even emulated a modem so you can dial up a bulletin board over Telnet.
 - **[DingusPPC](https://github.com/dingusdev/dingusppc)** models the Power Mac hardware itself, low level and experimental; Copland-Revamped runs on it.
 - **[UTM](https://mac.getutm.app/)** wraps QEMU's full Power Mac model, the broadest route.
 - **[kanjitalk755's macemu](https://github.com/kanjitalk755/macemu)** keeps SheepShaver itself maintained, and [Alexei Svitkine](https://github.com/asvitkine/macemu), its most prolific contributor, is still landing Mac OS 9 fixes upstream. [SheepShaver first ran on BeOS in 1998](https://sheepshaver.cebix.net/#faq).
-- **[Edward Mendelson's Mac OS 9 for macOS](https://mendelson.org/macos9osx.html)** bundles Mac OS 9.0.4 and SheepShaver for Intel and Apple silicon Macs. It adds drag-and-drop file transfer and lets classic apps print to a macOS printer or save a PDF to the host desktop. A separate build includes the outSPOKEN screen reader.
+- **[Edward Mendelson's Mac OS 9 for macOS](https://mendelson.org/macos9osx.html)** bundles Mac OS 9.0.4 and SheepShaver for Intel and Apple silicon Macs. It adds drag-and-drop file transfer and lets classic apps print to a macOS printer or save a PDF to the host desktop. A separate build includes the outSPOKEN screen reader. His [Windows version](https://mendelson.org/macos9win.html) adds a printer called “PDF to Windows Desktop”.
 
-I'm enjoying the cross-polination of these efforts, one example: this week the same Apple silicon threading bug turned up in several forks at once, and [SheepStation's fix](https://github.com/khawkins98/SheepStation/pull/51) credits two of the others.
+I'm clearly not the only one losing count. On E-Maculation, adespoton's [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) goes all the way back to the earliest compact Macs.
+
+I'm enjoying the cross-pollination between these projects. This week the same Apple silicon threading bug turned up in several forks at once, and [SheepStation's fix](https://github.com/khawkins98/SheepStation/pull/51) credits two of the others.
 
 Why now? AI helped me get SheepStation this far, and [RetroBoot's author describes using it too](https://www.reddit.com/r/VintageApple/comments/1y5meda/retroboot_turn_any_old_computer_or_raspberrypi/). The [H.264 decoder for QuickTime 6 credits Claude](https://github.com/smithwicks-red/h264-classic/releases/tag/v1.1), as do individual commits in [Ptolemy](https://github.com/dadanobel/ptolemy/commit/283491433b6f2c8469b5310148badcb111d8bb32), [ShapeShiftShaver](https://github.com/alollini/ShapeShiftShaver/commit/d0448135caa6c38ce8aaf0d5af1bcc17e6925c58), [OpenPowerMac](https://github.com/codingncaffeine/OpenPowerMac/commit/381c5d9b0a47ac4341aaefb994c34e99c1bb9277), [Systemless](https://github.com/benletchford/systemless/commit/29ca85dea00054589bd0040c9836a8d486341591), and the [AirPort Extreme driver](https://github.com/SimoSbara/airport-extreme-macos9/commit/ac89708b945096e684e6cf5fe13414043ae236aa).
 
