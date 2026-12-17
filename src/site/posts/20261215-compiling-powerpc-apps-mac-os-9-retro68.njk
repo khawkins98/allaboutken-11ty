@@ -214,6 +214,8 @@ A button can look right and still behave oddly. What happens if I change my mind
   <figcaption class="kh-figure__caption">Platinum above, Onyx below. I press Refresh, drag off the button and let go. Both counters stay at 1. A regular click takes them to 2. Own work.</figcaption>
 </figure>
 
+How long is a click? In [Pit’s experiment with a virtual mouse and Illustrator 8](https://td5.390er.de/applebridge/virtual-mouse-power-mac-g4-illustrator-8/) on a real Power Mac G4 running Mac OS 9.2.2, three ticks on a colour slider did nothing. Holding the button down for 12 to 20 ticks worked. While you drag, Illustrator keeps asking where the mouse is and whether the button is still down.
+
 ## How about no Platinum at all?
 
 I drew the whole chart in QuickDraw. Click a slice and the matching file lights up. Switch to resource forks and the folder icon suddenly accounts for most of the pie.
@@ -261,6 +263,8 @@ There’s a catch. Cover half of ForkScope’s pie chart with another window and
 SheepMonitor caught me out another way. The largest memory partition sets the scale for every bar. Quit the program with that partition and the whole chart needs redrawing, even if you’d scrolled past it.
 
 I paused SheepMonitor, took one more sample and grabbed a screenshot. Sorting the list and then switching back forced a full redraw of the same data. The partial and full redraws matched pixel for pixel under Platinum and again under Onyx.
+
+There’s a lovely trick in Pit’s [QuickDraw tutorial](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-16-quickdraw-shapes-regions-offscreen/). In Basilisk II the redraw was too quick to see any flicker. So he added a four-tick pause between erasing the window and drawing the next frame. Draw into an offscreen buffer (a `GWorld`) and copy the finished picture to the window, and the pause is still there but the white flash is gone.
 
 ### Did I just launch yesterday’s build?
 
@@ -334,6 +338,12 @@ With a folder picker I was halfway back to ForkScope. I added up `child.Length` 
 
 So I picked the same folder 16 more times across three fresh copies of the Mac OS 9 disk. Eight times in the REALbasic IDE and eight in the compiled PowerPC app launched from the Finder. Every time I got 278,929 bytes in the data forks and 13,948 in the resource forks. Both totals matched the disk image. I still don’t know what happened that first time.
 
+### Can I record a window drag?
+
+I’d quite like to be able to press Record in Script Editor, pick a folder in ForkScope and have a script I could use again tomorrow.
+
+Pit shows [how to make a THINK C application recordable](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-14-recordable-splashdemo/) on System 7.6.1. Drag a window across the screen and his application sends itself an Apple Event when you let go. What ends up in Script Editor is a single instruction to set the window’s bounds. You can take as wobbly a route as you like.
+
 ### Other routes I considered
 
 - [Macintosh Programmer's Workshop](https://wiki.freepascal.org/MPW) can run inside the Mac, but there’s a neat way to [run Apple’s MPW tools from OS X](https://orangejuiceliberationfront.com/cross-compiling-classic-code-on-osx/). One Makefile builds Apple’s SillyBalls demo for both 68K and PowerPC.
@@ -343,7 +353,9 @@ So I picked the same folder 16 more times across three fresh copies of the Mac O
 
 ### Further reading
 
-[cmdide](https://github.com/burgerbecky/cmdide) shows how to send build commands to CodeWarrior from Mac OS X. [AppleBridge](https://github.com/LoetLuemmel/AppleBridge) helps with the step before that. Which Apple Events does the application understand? [Systemless](https://github.com/benletchford/systemless) takes another approach to running classic programs by implementing Toolbox calls on a modern computer.
+[cmdide](https://github.com/burgerbecky/cmdide) shows how to send build commands to CodeWarrior from Mac OS X. [AppleBridge](https://github.com/LoetLuemmel/AppleBridge) can tell you which Apple Events an application understands. I particularly liked how Pit [drove Symantec’s Visual Architect](https://td5.390er.de/macintosh-c-programming-best-practise/visual-architect-remote-controlled-sayhello/) and checked the generated files after each run.
+
+[Systemless](https://github.com/benletchford/systemless) takes another approach to running classic programs by implementing Toolbox calls on a modern computer.
 
 If you’ve got a 68K Mac in mind, Cam Henlin [walks through building and running your first Retro68 app](https://henlin.net/2021/12/03/a-simplified-guide-to-development-using-retro68-and-pce-macplus/) on an emulated Mac Plus. I particularly like the trick of watching the Mac’s serial output in a Linux terminal.
 
