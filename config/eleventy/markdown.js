@@ -90,8 +90,24 @@ module.exports = function registerMarkdown(config) {
   // {% pullquote %}A short phrase lifted verbatim from the paragraph.{% endpullquote %}
   // Pull-quotes repeat body text, so they are hidden from assistive tech and
   // the search index; never put content in one that exists nowhere else.
-  config.addPairedShortcode('pullquote', (content) => (
-    `<aside class="kh-pullquote" aria-hidden="true" data-pagefind-ignore>${md.renderInline(String(content || '').trim())}</aside>`
+  // Someone else's words take their name as the argument:
+  // {% pullquote "[Ruth Schwartz Cowan](https://…)" %}"Drudgery had disappeared, but the laundry hadn't."{% endpullquote %}
+  config.addPairedShortcode('pullquote', (content, source) => {
+    const quote = md.renderInline(String(content || '').trim());
+    const credit = source
+      ? `<span class="kh-pullquote__source">${md.renderInline(String(source).trim())}</span>`
+      : '';
+    // The aside is aria-hidden, so its links leave the tab order too; the
+    // paragraph it repeats carries the same link for keyboard and AT users.
+    const html = `${quote}${credit}`.replace(/<a /g, '<a tabindex="-1" ');
+    return `<aside class="kh-pullquote" aria-hidden="true" data-pagefind-ignore>${html}</aside>`;
+  });
+
+  // {% standout %}One sentence of the author's own, set large.{% endstandout %}
+  // Unlike a pull-quote this IS the body text, shown once: it stays in the
+  // accessibility tree and the search index, and carries no "Quote" label.
+  config.addPairedShortcode('standout', (content) => (
+    `<p class="kh-standout">${md.renderInline(String(content || '').trim())}</p>`
   ));
 
   // Paired shortcode: render escaped code and a live demo from the same HTML snippet

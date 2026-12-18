@@ -248,9 +248,9 @@ Author using paired shortcodes inside a Markdown block. They render inline Markd
 {% pullquote %}Keep the evidence near the claim.{% endpullquote %}{% endraw %}
 ```
 
-A margin note is additional content: it stays in the accessibility tree and search. A pull-quote repeats a phrase from the body: the shortcode adds `aria-hidden="true"` and `data-pagefind-ignore`. **Unique information must never exist only in a pull-quote.**
+A margin note is additional content: it stays in the accessibility tree and search. When a pull-quote is someone else's words, name them as the shortcode's argument, `{% raw %}{% pullquote "Name, [source](https://example.org/)" %}{% endraw %}`, and it prints beneath the quote. For a sentence of your own, use `{% raw %}{% standout %}…{% endstandout %}{% endraw %}` instead: it sets the sentence large in place, once, with no label, and stays readable to assistive tech and search. A pull-quote repeats a phrase from the body: the shortcode adds `aria-hidden="true"` and `data-pagefind-ignore`. **Unique information must never exist only in a pull-quote.**
 
-At 1300px and above, article notes float into the right margin and the reading measure adjusts. Below that and in print they return to the flow. The reference previews below deliberately show the in-flow form; inspect an article with notes to verify the wide-margin behaviour.
+At 1300px and above, article notes float into the right margin and the reading measure adjusts. Pull-quotes stay in the main column at every width. Below that and in print they return to the flow. The reference previews below deliberately show the in-flow form; inspect an article with notes to verify the wide-margin behaviour.
 {% endmarkdown %}
 {% codeAndDemo 'html' %}
 <div class="kh-reference-asides">

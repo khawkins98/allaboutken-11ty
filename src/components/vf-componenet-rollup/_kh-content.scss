@@ -26,7 +26,7 @@
        for a comfortable note column (see .kh-marginnote below --
        its breakpoint and gutter math must match this block). */
     @media screen and (min-width: $kh-breakpoint--xl) {
-      &:has(.kh-marginnote, .kh-pullquote) {
+      &:has(.kh-marginnote) {
         max-width: 58ch;
       }
     }
@@ -332,7 +332,7 @@
     }
   }
 
-  /* Margin apparatus: notes and pull-quotes in the right gutter.
+  /* Margin apparatus: notes in the right gutter; pull-quotes stay in the column.
      The left rail carries the document's index (masthead + contents);
      annotations take the opposite margin, beside the paragraph they
      support, so the two systems never contest the same column and the
@@ -341,32 +341,13 @@
      Below xl (and in print): block-level asides within the flow, set as
      hairline panels in the datasheet register.
      Desktop (xl+): floated into the right gutter beside the 58ch post body.
+     Pull-quotes share the in-flow base here and never float.
      Authoring: {% marginnote %} / {% pullquote %} paired shortcodes
      (markdown supported); raw <aside class="kh-marginnote"> still works. */
   .kh-marginnote,
   .kh-pullquote {
     display: block;
     margin: 0.5rem 0 1rem;
-
-    /* Float into the right gutter only when the post body leaves room.
-       The post body narrows to 58ch when notes are present (see
-       .kh-post-body above), opening a ~230px gutter for a 200px note.
-       Invariant: margin-right must equal -(width + margin-left) so the
-       float's net horizontal footprint is zero and pre blocks, images,
-       and line boxes inside the body are never shortened.
-       `screen and` keeps print on the in-flow rendering even on paper
-       wide enough to match the breakpoint. */
-    @media screen and (min-width: $kh-breakpoint--xl) {
-      float: right;
-      clear: right;
-      width: 200px;
-      margin-right: -224px;
-      margin-left: 1.5rem;
-      margin-top: 0.15rem;
-      margin-bottom: 0.75rem;
-      z-index: 1;
-      position: relative;
-    }
 
     a {
       color: var(--kh-color--blue);
@@ -398,6 +379,26 @@
       content: 'Note';
     }
 
+    /* Float into the right gutter only when the post body leaves room.
+       The post body narrows to 58ch when notes are present (see
+       .kh-post-body above), opening a ~230px gutter for a 200px note.
+       Invariant: margin-right must equal -(width + margin-left) so the
+       float's net horizontal footprint is zero and pre blocks, images,
+       and line boxes inside the body are never shortened.
+       `screen and` keeps print on the in-flow rendering even on paper
+       wide enough to match the breakpoint. */
+    @media screen and (min-width: $kh-breakpoint--xl) {
+      float: right;
+      clear: right;
+      width: 200px;
+      margin-right: -224px;
+      margin-left: 1.5rem;
+      margin-top: 0.15rem;
+      margin-bottom: 0.75rem;
+      z-index: 1;
+      position: relative;
+    }
+
     @media screen and (min-width: $kh-breakpoint--xl) {
       background: none;
       border: 0;
@@ -406,35 +407,37 @@
     }
   }
 
-  /* Pull-quote: a phrase lifted from the paragraph beside it, set a step
-     up from the note register. Hidden from assistive tech and search by
-     the shortcode, since it repeats body copy. */
-  .kh-pullquote {
-    color: #222;
-    font-size: 1.05em;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-    padding: 1rem 0;
+  /* Pull-quote: a phrase lifted from the body, set large in the main
+     column at every width. Hidden from assistive tech and search by the
+     shortcode, since it repeats body copy.
+     Standout: one sentence of the author's own in the same setting, shown
+     once as part of the narrative, so it is unlabelled and not hidden. */
+  .kh-pullquote,
+  .kh-standout {
     border-bottom: 1px solid var(--kh-rule--strong);
     border-top: 1px solid var(--kh-rule--strong);
-    margin: 1.5rem 0;
+    color: #222;
+    font-size: 1.4em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
     text-wrap: balance;
+  }
 
-    &::before {
-      content: 'Quote';
-    }
+  .kh-pullquote::before {
+    content: 'Quote';
+  }
 
-    @media screen and (min-width: $kh-breakpoint--xl) {
-      border-bottom: 0;
-      font-size: 1em;
-      padding-bottom: 0;
-
-      /* Re-assert the float geometry: the `margin` shorthand above would
-         otherwise cancel the shared negative margin-right at this width. */
-      margin: 0.15rem 1.5rem 1rem;
-      margin-right: -224px;
-    }
+  /* Who said it, when the words are not the author's own. */
+  .kh-pullquote__source {
+    color: var(--kh-color--grey--darkest);
+    display: block;
+    font-size: 0.6em;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-top: 0.6rem;
   }
 
   /* Code + live demo container (codeAndDemo shortcode).
