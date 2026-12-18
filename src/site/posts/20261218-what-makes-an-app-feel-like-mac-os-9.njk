@@ -1,0 +1,101 @@
+---
+title: 'What makes an application feel like Mac OS 9?'
+layout: layouts/post.njk
+teaser: 'I spent a surprising amount of time looking at three letters in a text editor. Eight things I now try when building software for the classic Mac.'
+date: 2026-12-18
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+kens_status: draft
+---
+
+{% markdown %}
+
+On line four of a file called Sample I had the words `log 3`. I selected `log`, chose **Clear** from the Edit menu and then **Undo**.
+
+Three letters came back. Lovely.
+
+What I was actually looking at was the little black rectangle behind them. The word was selected again. Down at the bottom of the window, SheepEdit had gone back to saying “No changes”.
+
+When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering what happens if I press the Delete key immediately after an Undo.
+
+I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. Some of these are still on my list of things to fix.
+
+## 1. Change the appearance to something fairly outrageous
+
+I rather like Apple’s Platinum. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
+
+Install Kaleidoscope, switch to Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
+
+In SheepEdit the scroll bar went dark and the blue ring around the Find field turned yellow. The page stayed white, which suited me just fine. In CueSheet, a little application for playing sound cues, I also had a white patch around the **Hold cue** checkbox. That one I could have done without.
+
+I now let the Appearance Manager draw the frame and focus ring around a text field. There’s still plenty for me to draw. For a start I’ve got a waveform.
+
+## 2. Find out where Return goes
+
+Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder. I’ve spotted a typo in the note attached to the thunder and I’m halfway through correcting it.
+
+Would you press Return?
+
+In CueSheet, Return finishes editing the note. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
+
+Try switching to the Finder and back halfway through the correction. Where’s the insertion point? Is that where the next letter goes?
+
+## 3. Try the greyed-out command
+
+SheepCommander has two panes for copying files between folders. Point both of them at the same folder and there’s very little point in offering to copy a file from one to the other.
+
+It’s quite easy to dim a button. Now try **Copy File** in the File menu. Then try Command-K.
+
+I’d much sooner have one bit of code decide whether I can make the copy and let all three ask it. I still have to check the destination again when I go to write the file. Quite a lot can happen to a removable disk while I’m making up my mind.
+
+## 4. Cancel twice
+
+Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
+
+I’d like to be asked again.
+
+In SheepEdit I’d been keeping a copy of the last saved text around anyway. That’s how I knew those three letters had put the document back exactly as I’d found it. Choosing a filename is a bit early to replace that copy. I still have to write the file.
+
+## 5. Have a look at the Edit menu
+
+Where do you put Find? I rather like the level of detail in [Apple’s 1992 Macintosh Human Interface Guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=134). Figures 4-72 and 4-73 even show how to add your own commands to the standard Edit menu.
+
+There’s a nice little test you can do with **Clear**. Copy one word, select a different word and clear it. Undo, then paste into the Find field. Which word do you get?
+
+It ought to be the first one. If I’d wanted the second one on the Clipboard I’d have chosen **Cut**.
+
+I use the Macintosh TextEdit Manager for the field. I still have to decide what to do about Undo while you’re in there. In this version of SheepEdit I dim it. I’d hate to be fiddling with a search term and quietly undoing changes to the document behind it.
+
+## 6. Give the Mac a turn
+
+I’d assumed that if I could edit a note while a sound was playing I ought to be able to save it as well.
+
+When streaming a sound from disk, CueSheet needs to keep topping up a buffer with sound data. The bit of my program that does that gets a turn each time round the event loop. Open a file dialog and I can spend an awfully long time in somebody else’s event loop.
+
+For the moment I let you edit the note and stop the sound. Save has to wait. It’s a fairly good incentive to keep the sound effects short.
+
+The same question comes up when counting files on a disk. If I put another window over the count and then move it away, will the number come back? Can I still click Stop?
+
+## 7. Drop the same file twice
+
+Once on the open window. Once on the application icon in the Finder.
+
+I’d got as far as dropping a text file into SheepEdit’s window. That told me precisely nothing about whether the Finder would let me drop it on the icon. The first involved the Drag Manager. For the second I needed the Finder to know which documents the application could open and the application to handle the request.
+
+There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
+
+A rather mean variation is to give a binary file the Finder type `TEXT`. SheepEdit can highlight the drop area on the strength of those four letters. When I tried it, the editor took a look at the contents and declined to open the file. My document was still there.
+
+That’s also why, when testing a file copier, I check the Finder type and creator, compare both the data and resource forks and then try opening the copy.
+
+## 8. Ask Script Editor what I just did
+
+CueSheet has a checkbox labelled **Hold cue**. Imagine I’m recording an AppleScript and I tick it. What would I like to see in the script? And what happens the second time I run it?
+
+I’ve got a working example of this in an experimental version of SheepMonitor. The button says **Pause / Live**. When I pause it, Script Editor records `pause sampling`. Run that twice and it’s still paused.
+
+I think I’d like the same arrangement for the thunder.
+
+{% endmarkdown %}
