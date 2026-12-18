@@ -106,8 +106,29 @@ That sixth session had the five-line skill. So did two of the others. I wouldn�
 
 SheepMonitor, my little process viewer, can also answer a status enquiry. I’ve since tried the same trick on its reply in a test build. The new test checks which Apple Event gets the answer, which parameter it goes into, the type, the length and the bytes. Substitute `wrong` and it fails.
 
-I’m still curious whether putting a link to the guide near the top of `AGENTS.md`, the file Codex reads when it starts work, would have done just as well. That’s the experiment I’d try next.
+## Could I get away with a link?
 
-In the meantime, the next time I change the instructions for counting sheep, I’ve only got one copy to edit.
+I put a link to the recording exercise near the top of `AGENTS.md`, the file Codex reads when it starts work. Then I asked a fresh session to let me slow SheepMonitor down from one sample a second to one every five seconds. I wanted to be able to record the change in Script Editor.
+
+I didn’t mention the guide. There was no `SKILL.md` in the project.
+
+The first command looked for a skills directory. The second opened the guide.
+
+Here’s what Script Editor recorded when I tried the experimental build on Mac OS 9.2.2, slowed it down, pressed **Pause / Live** and clicked **Refresh**.
+
+```applescript
+tell application "SheepMonitor"
+    activate
+    sample every five seconds
+    pause sampling
+    sample processes
+end tell
+```
+
+I put the interval back to one second and left SheepMonitor paused at sample 24. I ran the script twice. The interval went back to five seconds and the sample number went up to 25, then 26.
+
+Have another look at that **Pause / Live** button. It does exactly what I was worried about with the sheep. Click it twice and you’re back where you started. Script Editor sent `pause sampling` both times I ran the script, so SheepMonitor stayed paused. Only the explicit request for a sample moved the counter along.
+
+That’s one go at a different job, with a working example already in the project. I still don’t know whether the link works as well as a skill. For now I’m keeping the link.
 
 {% endmarkdown %}
