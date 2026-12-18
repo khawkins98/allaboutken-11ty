@@ -407,5 +407,19 @@ if (FindControl(p, win, &h) && h == rescan) {
 
 Press **Rescan**, drag off the button and let go. ForkScope should leave the folder alone. [Watch the same test in SheepMonitor](#refresh-test), where every refresh gets a number.
 
+#### What happens if I copy the search term?
+
+In Scout, my little file finder, try a search that turns up half a dozen files. Click the third one. Now select the text in the search box and press Command-C. Which file is highlighted?
+
+Every time I filter the list I select the first result. So after an Edit menu command I compare the text in the field with the last search. If they’re the same I leave the list alone. You should still be on file number three.
+
+#### How long does “Don’t Save” last?
+
+Here’s a slightly mean test for a text editor. Type a few words, choose **Open** and click **Don’t Save**. When the file picker appears, press Escape. Now close the window.
+
+I’d be quite cross if those words disappeared. I never did open another file.
+
+In SheepEdit I use `NavAskSaveChanges` to ask the question. Clicking **Don’t Save** lets me go ahead with that one Open command. I keep the edited text marked as unsaved until I’ve read the new file successfully. Cancel the picker and the Mac should ask me all over again when I close the window.
+
 {% endmarkdown %}
 </details>
