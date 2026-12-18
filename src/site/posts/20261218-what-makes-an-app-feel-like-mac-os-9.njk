@@ -18,7 +18,7 @@ Three letters came back. Lovely.
 
 What I was actually looking at was the little black rectangle behind them. The word was selected again. Down at the bottom of the window, SheepEdit had gone back to saying “No changes”.
 
-When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering what happens if I press the Delete key immediately after an Undo.
+When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work.
 
 I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. Some of these are still on my list of things to fix.
 
@@ -29,6 +29,8 @@ I rather like Apple’s Platinum. Unfortunately, this makes me quite good at pic
 Install Kaleidoscope, switch to Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
 
 In SheepEdit the scroll bar went dark and the blue ring around the Find field turned yellow. The page stayed white, which suited me just fine. In CueSheet, a little application for playing sound cues, I also had a white patch around the **Hold cue** checkbox. That one I could have done without.
+
+I launched the applications separately under each scheme. Another test I’ve yet to try is to change the appearance with the document open and those three letters still selected.
 
 I now let the Appearance Manager draw the frame and focus ring around a text field. There’s still plenty for me to draw. For a start I’ve got a waveform.
 
@@ -54,7 +56,7 @@ I’d much sooner have one bit of code decide whether I can make the copy and le
 
 Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
 
-I’d like to be asked again.
+I tried that in SheepEdit. It asked again.
 
 In SheepEdit I’d been keeping a copy of the last saved text around anyway. That’s how I knew those three letters had put the document back exactly as I’d found it. Choosing a filename is a bit early to replace that copy. I still have to write the file.
 
@@ -64,7 +66,7 @@ Where do you put Find? I rather like the level of detail in [Apple’s 1992 Maci
 
 There’s a nice little test you can do with **Clear**. Copy one word, select a different word and clear it. Undo, then paste into the Find field. Which word do you get?
 
-It ought to be the first one. If I’d wanted the second one on the Clipboard I’d have chosen **Cut**.
+I copied `ram`, cleared `log` and got `ram` back when I pasted. If I’d wanted `log` on the Clipboard I’d have chosen **Cut**.
 
 I use the Macintosh TextEdit Manager for the field. I still have to decide what to do about Undo while you’re in there. In this version of SheepEdit I dim it. I’d hate to be fiddling with a search term and quietly undoing changes to the document behind it.
 
@@ -74,7 +76,7 @@ I’d assumed that if I could edit a note while a sound was playing I ought to b
 
 When streaming a sound from disk, CueSheet needs to keep topping up a buffer with sound data. The bit of my program that does that gets a turn each time round the event loop. Open a file dialog and I can spend an awfully long time in somebody else’s event loop.
 
-For the moment I let you edit the note and stop the sound. Save has to wait. It’s a fairly good incentive to keep the sound effects short.
+My eight-second rehearsal clips fit comfortably in memory. I’d need a longer recording to hear whether opening a dialog actually interrupted the sound. For the moment CueSheet lets me edit the note during playback but makes me stop the sound before I can save, even for the doorbell.
 
 The same question comes up when counting files on a disk. If I put another window over the count and then move it away, will the number come back? Can I still click Stop?
 
@@ -108,17 +110,35 @@ Some of the advice I wanted was tucked away in the technical notes. [The one for
 
 And 9.2? The most recent system overview I could find in [Apple’s index of classic Mac technical notes](https://leopard-adc.pepas.com/technicalnotes/LegacyTechnologies/idxMacOS9Earlier-date.html) covered 9.1. *Macworld* covered [9.2 and 9.2.1](https://www.macworld.com/article/151803/05macos9_2_1.html) and [9.2.2](https://www.macworld.com/article/164032/922.html) at the time. Much of the news was about running old applications in Classic under Mac OS X. I haven’t found a separate 9.2 interface guide.
 
-I did find out that [Apple had to fix the Forward Delete key in Sherlock](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo). I feel a bit better about the time I spent on those three letters.
-
 ## Learning to write Macintosh software, circa 1999
 
-I wish I’d found [Apple’s four before-and-after examples](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.17.html) a bit earlier. Guess what they picked for [the first one](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.18.html)? The rectangle around a text field.
+I wish I’d found [Apple’s four before-and-after examples](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.17.html) a bit earlier. Apple went to the trouble of showing four ways of drawing the same rectangle. The one around a text field.
 
-There’s the QuickDraw version, with the colour carefully chosen by the programmer, and there’s `DrawThemeEditTextFrame`, which lets the Mac work out what to draw for the current theme and whether the window is active. It’s the same call I’m using around SheepEdit’s Find field. The 1999 edition of *Programming With the Appearance Manager* also has [a handy checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) for the rest of the window.
+In [the QuickDraw example](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.18.html) the programmer picks the colour. With `DrawThemeEditTextFrame` I tell the Mac whether the window is active and it draws the frame to suit the current theme. It’s the same call I’m using around SheepEdit’s Find field. The 1999 edition of *Programming With the Appearance Manager* also has [a handy checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) for the rest of the window.
 
 Two other things I enjoyed finding in the *MacTech* archives.
 
 - Avi Rappoport sat down to review Apple’s guidelines and got rather sidetracked working out what adopting Appearance actually involved. The result was [Designing Appearance-savvy Applications](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) (January 1998).
 - For tabs, progress bars and a generous helping of C, try [chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). Have a look at the tabs in Figure 3.
+
+## About those three letters
+
+Buried in [Apple’s notes for Mac OS 9.1](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo) is a little item about fixing the Forward Delete key in Sherlock. I was rather amused by that.
+
+Then I tried it in SheepEdit.
+
+This time I used a fresh build of SheepEdit under QEMU, with Mac OS 9.2.2 and Onyx. I opened an untitled document, typed `log`, selected all three letters and pressed Forward Delete.
+
+Nothing. Backspace removed them. Undo brought them back, selection and all.
+
+I typed `log` in the Find field, selected it and pressed the very same Forward Delete key. Gone.
+
+[Apple had explained what to do on page 285](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=309). I’d got it right in the Find field. Here’s what I’d written for the document.
+
+```c
+if(c==127)return;
+```
+
+127 is Forward Delete.
 
 {% endmarkdown %}

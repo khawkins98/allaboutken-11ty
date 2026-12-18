@@ -88,7 +88,7 @@ Once all six passed, I changed one line in the shared code. Whatever the program
 
 Five of the six programs still passed their own tests.
 
-I’d written four checks of my own to run against each submission. All 24 passed.
+I ran the same four checks of my own against each of the six submissions. All 24 passed.
 
 My own test asked for the score after just one click on **Count**, with the step set to seven. Here’s the line that passed every time.
 
@@ -104,7 +104,11 @@ That sixth session had the five-line skill. So did two of the others. I wouldn�
 
 ## What I changed in SheepMonitor
 
-SheepMonitor, my little process viewer, can also answer a status enquiry. I’ve since tried the same trick on its reply in a test build. The new test checks which Apple Event gets the answer, which parameter it goes into, the type, the length and the bytes. Substitute `wrong` and it fails.
+SheepMonitor, my little process viewer, can also answer a status enquiry. This time I wanted to know whether the test would notice if I sent back the right number of characters and got just one of them wrong.
+
+In a test build I changed the first letter of `Paused` to an X. The test failed on `Xaused`. It also caught four other mistakes, tried one at a time. I put the answer in the wrong Apple Event, used the wrong parameter, labelled the text as a number and chopped a byte off the end.
+
+All five checks used SheepMonitor’s own code on my modern Mac, with a stand-in for `AEPutParamPtr`. I still wanted to see what happened when Script Editor was at the other end.
 
 ## Could I get away with a link?
 
@@ -125,7 +129,7 @@ tell application "SheepMonitor"
 end tell
 ```
 
-I put the interval back to one second and left SheepMonitor paused at sample 24. I ran the script twice. The interval went back to five seconds and the sample number went up to 25, then 26.
+I put the interval back to one second. A separate status enquiry in Script Editor confirmed that SheepMonitor was paused at sample 24 with a one-second interval. I ran the script twice. The interval went back to five seconds and the sample number went up to 25, then 26.
 
 Have another look at that **Pause / Live** button. It does exactly what I was worried about with the sheep. Click it twice and you’re back where you started. Script Editor sent `pause sampling` both times I ran the script, so SheepMonitor stayed paused. Only the explicit request for a sample moved the counter along.
 

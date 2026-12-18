@@ -244,7 +244,7 @@ I used the same drawing code in all three builds. The screenshots show different
 
 That Utilities folder is filling up. ForkScope now has a text editor, a process viewer, a WAV player and a little command shell for company. I even have a Software Update application.
 
-I built the standalone apps twice with Retro68, each time from a clean checkout, without opening CodeWarrior. For each app I compared the data fork, the resource fork and the Finder metadata. All three matched across builds.
+On 15 December I built all 14 apps in that day’s default set twice with Retro68, from two clean checkouts of the same revision (`2ebf9c88`). I didn’t open CodeWarrior. For each application the checksums of both forks matched across builds, as did the file type, creator code and Finder flags.
 
 So I’m sticking with Retro68 for everyday work. I like Code Beige for trying out layouts and I’m keeping CodeWarrior handy for the next time we disagree over four bytes.
 
@@ -313,6 +313,8 @@ DeRez -only TEST MonitorLive
 `macbinary` warned me about the version fields but verified the checksum in the header. `DeRez` printed `5030 3432` and, helpfully, `P042` alongside it. If you prefer a window, try [inspecting the resources in ResForge](https://github.com/andrews05/ResForge).
 
 The [Beige Link protocol](https://github.com/mathieutozer/classic-sdk/blob/96da8abfb813b0a7795904da242f70b2dea5b753/Link/PROTOCOL.md) can report a checksum for *each fork*. I tried its checksum code on both copies. All 80,431 bytes of the data forks matched, but the resource forks gave me `4ba34b1f` with the marker and `ad64c630` without it.
+
+That was exactly what I wanted for this test. Seeing **P042** told me which resource the app had read. To check a change to the C code I’d look for a change in the data fork and try the new behaviour.
 
 [Retro68’s own instructions for testing 68K apps](https://github.com/autc04/Retro68/blob/195f854709fe44307f64953c79a9d30bebcdc0ac/.agents/skills/retro68-launchapp-test-apps/SKILL.md) gave me another way to check. Have the app append its answer to a file called `out` before it quits. LaunchAPPL reads it back. I tried this with a PowerPC audio decoder and gave each run a fresh identifier. Both runs returned the same six sample values. Swapping the answers round made both checks fail, exactly as I’d hoped.
 
