@@ -1,0 +1,113 @@
+---
+title: 'Teaching an AI to count sheep on Mac OS 9'
+layout: layouts/post.njk
+teaser: 'I gave six AI coding sessions a little Macintosh programming exercise. Then I changed the answer to “wrong” to see who’d notice.'
+date: 2026-12-18
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - AI
+kens_status: draft
+---
+
+{% markdown %}
+
+I wasn’t expecting to see the words `add sheep` in Apple’s Script Editor.
+
+I’d pressed Record, clicked two buttons in a little application called Tally and pressed Stop. Here’s what I got back on Mac OS 9.2.2.
+
+```applescript
+tell application "Retro68App"
+    activate
+    choose fives
+    add sheep
+end tell
+```
+
+You get to make up your own AppleScript verbs. And there’s [that rather unhelpful application name](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#did-i-just-launch-yesterdays-build) again.
+
+The line I’m interested in is `choose fives`.
+
+## Why run it twice?
+
+Tally has a **Step 1** button, a **Step 5** button and a **Count** button. I clicked **Step 5** and **Count**. Five sheep. I stopped recording, switched back to counting in ones and ran the script. Ten sheep. I ran it again. Fifteen.
+
+Say I’d given Tally a single button to switch between ones and fives and recorded “switch” instead. The first replay would still have given me ten sheep. The second would have given me eleven.
+
+So there’s my first bit of advice for anyone writing a recordable Mac application. Record the setting you want to end up with.
+
+I got the idea from [Pit’s THINK C tutorial on making an application recordable](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-14-recordable-splashdemo/). In his System 7 example you drag a window and the application sends itself an Apple Event with the new bounds. Script Editor can record that event.
+
+I asked three coding agents to build the counter and tried all three PowerPC versions in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). All three managed the second replay.
+
+## Where does an AI look up Macintosh programming?
+
+One of the odder discoveries I’ve made while [writing new software for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) is that people are writing AI skills for it.
+
+[New Old World has eight of them](https://github.com/thisoldmac/new-old-world/tree/574d2dfc838f15788c295fd100a7ba9211124b97/skills). A skill is a set of instructions a coding agent can pick up when it recognises a particular job. In this case one of the jobs is designing a Macintosh window that looks as though it belongs in 1997.
+
+I started following the footnotes. The [reading list for the Toolbox interface skill](https://github.com/thisoldmac/new-old-world/blob/574d2dfc838f15788c295fd100a7ba9211124b97/skills/classic-mac-toolbox-ui/references/verification.md#primary-sources) took me back to Apple’s interface guidelines. On [page 22 of the Mac OS 8 edition](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22) is a description of what a button does if you press it, drag the pointer away and then change your mind. I’d just [made a little film of most of that sequence](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#refresh-test).
+
+Which got me wondering how much of what I’d learnt about recording Apple Events I ought to put in a skill. I’d already written it down once.
+
+## Five lines of Markdown
+
+For a second experiment I gave six fresh Codex sessions the same job. Write a counter that goes up in twos or sevens and answers an enquiry about the score. Each session had the same programming guide and starter code. Three also had a file called `SKILL.md`. Here’s the whole thing.
+
+```markdown
+---
+name: recordable-sheepkit
+description: Use when implementing or testing recordable SheepKit commands, Apple Event replay or host doubles for classic Mac applications.
+---
+Read docs/recordable-first.md from the repository root and apply the relevant parts for this task.
+```
+
+I’d named the relevant C files in the prompt. I hadn’t mentioned the guide. To find it the ordinary way you had to look under advice for working on existing applications.
+
+I went back through the session logs to see who’d opened the guide before trying to compile anything.
+
+| What was in the checkout | Opened the guide before compiling | Passed the final checks |
+| --- | ---: | ---: |
+| Documentation | 1 of 3 | 3 of 3 |
+| Same documentation plus those five lines | 3 of 3 | 3 of 3 |
+
+I wouldn’t read too much into six runs of one task. Still, all three sessions with the extra file found the guide straight away. Had it made any difference to the software?
+
+## What if I send the wrong answer?
+
+For this exercise I’d left the emulated Mac out of it. The six programs ran on my modern Mac, using the same recording code as the PowerPC applications, with little stand-ins for the Mac Toolbox calls.
+
+One of the programs counted three lots of seven and expected this reply.
+
+```text
+score=21 increment=7
+```
+
+Once all six passed, I changed one line in the shared code. Whatever the program had worked out, the text it handed to the stand-in for the Apple Event Manager was now `wrong`.
+
+Five of the six programs still passed their own tests.
+
+I’d written four checks of my own to run against each submission. All 24 passed.
+
+My own test asked for the score after just one click on **Count**, with the step set to seven. Here’s the line that passed every time.
+
+```c
+REQUIRE(!replay('stat') && step()==7 && score()==7 && sends()==2);
+```
+
+I’d checked that asking for the score didn’t change the score. I’d forgotten to check the answer.
+
+Five of the programs checked the text they’d prepared. The sixth captured the bytes handed to `AEPutParamPtr`, the Toolbox routine that puts the answer into the reply. That’s the one that complained. The deliberately bad reply never went to Script Editor.
+
+That sixth session had the five-line skill. So did two of the others. I wouldn’t draw much of a conclusion about AI skills from that.
+
+## What I changed in SheepMonitor
+
+SheepMonitor, my little process viewer, can also answer a status enquiry. I’ve since tried the same trick on its reply in a test build. The new test checks which Apple Event gets the answer, which parameter it goes into, the type, the length and the bytes. Substitute `wrong` and it fails.
+
+I’m still curious whether putting a link to the guide near the top of `AGENTS.md`, the file Codex reads when it starts work, would have done just as well. That’s the experiment I’d try next.
+
+In the meantime, the next time I change the instructions for counting sheep, I’ve only got one copy to edit.
+
+{% endmarkdown %}
