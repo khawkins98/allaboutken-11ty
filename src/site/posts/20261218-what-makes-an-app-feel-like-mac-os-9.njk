@@ -8,19 +8,70 @@ tags:
 topics:
   - retro computing > emulation
 kens_status: draft
+image: https://media.allaboutken.com/n/blog/20261218-what-makes-an-app-feel-like-mac-os-9/cue-editing.png
+image_meta:
+  width: 640
+  height: 480
+  text: "Bell is playing, Crossfade is next and I’m editing a note. What happens if I press Return?"
+  credit: "Own work."
+  altext: "CueSheet running under Onyx in Mac OS 9. A yellow outline marks the note field for Crossfade while the waveform shows Bell playing."
 ---
+
+{% macro screens(key, title, frames) %}
+<fieldset class="mac-steps">
+  <legend>{{ title | escape }}</legend>
+  <div class="mac-steps__row">
+    {% for frame in frames %}
+    {% set id = 'mac-' + key + '-' + loop.index %}
+    {% set shot = 'https://media.allaboutken.com/n/blog/20261218-what-makes-an-app-feel-like-mac-os-9/' + frame[0] %}
+    <input type="radio" name="mac-{{ key }}" id="{{ id }}" aria-describedby="{{ id }}-note"{% if loop.first %} checked{% endif %}>
+    <label for="{{ id }}">{{ frame[1] | escape }}</label>
+    <div class="mac-steps__view">
+      <a href="{{ shot }}" aria-label="Full size, {{ title | escape }}, {{ frame[1] | escape }}">
+        <img eleventy:ignore src="{{ shot }}" width="640" height="480" loading="lazy" alt="{{ frame[2] | escape }}">
+      </a>
+      <span id="{{ id }}-note">{{ frame[2] | escape }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endmacro %}
+
+<style>
+.mac-steps { border:0; padding:0; margin:1.5rem auto; min-width:0; max-width:640px; }
+.mac-steps legend { padding:0; font-size:1rem; font-weight:700; }
+.mac-steps__row { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
+.mac-steps input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.mac-steps label { cursor:pointer; padding:.45rem .8rem; font:600 .94rem/1.5 system-ui,sans-serif; border:1px solid currentColor; border-radius:4px; }
+.mac-steps label:hover { text-decoration:underline; }
+.mac-steps input:checked + label { background:#203d97; color:white; border-color:#203d97; text-decoration:underline; text-underline-offset:.2em; }
+.mac-steps input:focus-visible + label { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
+.mac-steps__view { display:none; order:1; width:100%; min-width:0; font-size:.94rem; line-height:1.45; }
+.mac-steps input:checked + label + .mac-steps__view { display:block; }
+.mac-steps__view a { display:block; cursor:zoom-in; margin:.25rem 0 .45rem; }
+.mac-steps__view img { display:block; width:100%; height:auto; margin:0; }
+</style>
 
 {% markdown %}
 
 On line four of a file called Sample I had the words `log 3`. I selected `log`, chose **Clear** from the Edit menu and then **Undo**.
 
+{% endmarkdown %}
+
+{{ screens('undo', 'SheepEdit · Sample · SheepStation', [
+  ["undo-clear.png", "Clear", "Line four has just a space and a 3. The document is marked Modified."],
+  ["undo-undo.png", "Undo", "All three letters are selected again. Look at No changes in the bottom right."]
+]) }}
+
+{% markdown %}
+
 Three letters came back. Lovely.
 
 What I was actually looking at was the little black rectangle behind them. The word was selected again. Down at the bottom of the window, SheepEdit had gone back to saying “No changes”.
 
-When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work, the one that deletes to the left and the one that deletes to the right.
+When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work. On an extended Mac keyboard one deletes to the left and the other to the right.
 
-I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. Some of these are still on my list of things to fix.
+I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. I repeated some of the experiments in QEMU, another emulator. The screenshots are from several builds, so you’ll see the applications change a bit as we go.
 
 ## 1. Change the appearance to something fairly outrageous
 
@@ -30,11 +81,30 @@ Kaleidoscope lets you change the look of the whole Mac. Switch to a scheme calle
 
 In SheepEdit the scroll bar went dark and the blue ring around the Find field turned yellow. The page stayed white, which suited me just fine. In CueSheet, a little application for playing sound cues, I also had a white patch around the **Hold cue** checkbox. That one I could have done without.
 
-I launched the applications separately under each scheme. Then I tried changing schemes with SheepEdit running in QEMU. I had an unsaved document containing the word `stage` and the insertion point between the `a` and the `b` in Find.
+{% endmarkdown %}
 
-I popped over to the Finder and back and typed `x`. I had `axb`. I switched from Onyx to Platinum and typed `y`. I had `axyb`. Down on the page, still `stage`.
+{{ screens('focus', 'SheepEdit · Find · SheepStation', [
+  ["focus-platinum.png", "Platinum", "Find has a blue outline. The document is empty."],
+  ["focus-onyx.png", "Onyx", "Under Onyx the ring is yellow and the scroll bar is dark."]
+]) }}
 
-I now let the Appearance Manager draw the frame and focus ring around a text field. There’s still plenty for me to draw. For a start I’ve got a waveform.
+{% markdown %}
+
+So far I’d been quitting and relaunching the applications. What if I left SheepEdit open and changed the scheme underneath it? I had an unsaved document containing the word `stage` and the insertion point between the `a` and the `b` in Find.
+
+In QEMU I popped over to the Finder and back and typed `x`. I had `axb`. I switched from Onyx to Platinum and typed `y`. I had `axyb`. Down on the page, still `stage`.
+
+{% endmarkdown %}
+
+{{ screens('live', 'SheepEdit · Live switch · QEMU', [
+  ["live-before-switch.png", "Onyx", "The insertion point is between a and b in Find. The unsaved document says stage."],
+  ["live-after-finder.png", "After Finder", "The x went into Find."],
+  ["live-after-switch.png", "Platinum", "The ring is blue again. The y followed the x and the document still says stage."]
+]) }}
+
+{% markdown %}
+
+I now let the Appearance Manager draw the frame and focus ring around a text field. That leaves me the more interesting job of drawing the waveform in CueSheet.
 
 ## 2. Where will the next keystroke go?
 
@@ -42,13 +112,31 @@ Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder
 
 Would you press Return?
 
-In CueSheet, Return finishes editing the note. The doorbell carries on ringing. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
+In CueSheet, Return finishes editing the note. The doorbell carries on ringing. In the test below I used a cue called Crossfade for the second sound. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
+
+{% endmarkdown %}
+
+{{ screens('cue', 'CueSheet · Onyx · SheepStation', [
+  ["cue-editing.png", "Edit note", "Bell is playing. The yellow outline marks the note for Crossfade, cue two."],
+  ["cue-after-return.png", "After Return", "On a second run I typed standby. Bell is still playing and Crossfade is still armed."]
+]) }}
+
+{% markdown %}
 
 Try switching to the Finder and back halfway through the correction. Where’s the insertion point? Is that where the next letter goes?
 
 In SheepEdit I had a slightly different problem. How much text was I about to replace?
 
 I’d given the editor a floating palette, one of those little windows that stays in front of your document. I asked it to take me to line 20 of *Field Notes*. The 20 in the margin lit up in blue. The line itself looked much like line 21.
+
+{% endmarkdown %}
+
+{{ screens('selection', 'SheepEdit · Line 20 · SheepStation', [
+  ["selection-hidden.png", "Before", "Line 20 looks unselected, but the status bar says “43 selected”."],
+  ["selection-visible.png", "After", "The same 43 characters are selected. This time I can see them."]
+]) }}
+
+{% markdown %}
 
 Down at the bottom of the window, in very small type, it said “43 selected”.
 
@@ -68,9 +156,20 @@ I’d much sooner have one bit of code decide whether I can make the copy and le
 
 Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
 
+{% endmarkdown %}
+
+{{ screens('save', 'SheepEdit · Untitled · QEMU', [
+  ["save-close.png", "Close", "SheepEdit asks whether to save changes to Untitled."],
+  ["save-save.png", "Save", "The Save dialog suggests “Source copy”. I pressed Escape."],
+  ["save-cancel.png", "Cancel", "The file is still marked Modified."],
+  ["save-close-again.png", "Close again", "The question returns. Nothing was saved."]
+]) }}
+
+{% markdown %}
+
 I tried that in SheepEdit. It asked again.
 
-In SheepEdit I’d been keeping a copy of the last saved text around anyway. That’s how I knew those three letters had put the document back exactly as I’d found it. Choosing a filename is a bit early to replace that copy. I still have to write the file.
+I’d been keeping a copy of the last saved text around anyway. That’s how I knew those three letters had put the document back exactly as I’d found it. Choosing a filename is a bit early to replace that copy. I still have to write the file.
 
 ## 5. Have a look at the Edit menu
 
@@ -94,6 +193,17 @@ While the Mac is busy, can I get at **Stop**?
 
 In SheepFetch, my little download manager, I’d put quite a bit of work into letting you interrupt a transfer. Then I tried it at 640 × 480 and discovered I’d put the Transfer Info palette over the Stop button.
 
+{% endmarkdown %}
+
+{{ screens('stop', 'SheepFetch · 640 × 480 · SheepStation', [
+  ["stop-covered.png", "Before", "Transfer Info covers the right end of the command row."],
+  ["stop-clear.png", "After", "Both rows of buttons are clear. Stop is dimmed while the queue is idle."],
+  ["stop-importing.png", "During import", "Stop is available while importing a test file from a local disc."],
+  ["stop-stopped.png", "Escape", "Escape stopped the import. Retry is now available."]
+]) }}
+
+{% markdown %}
+
 I settled for covering up part of the list of files. That left both rows of buttons in the clear.
 
 Having gone to all that trouble to make the button visible, how did I stop the test import? I pressed Escape.
@@ -104,7 +214,19 @@ I dragged a little AppleScript called *Field Notes* out of the Finder and over a
 
 I quit SheepEdit and dropped *Field Notes* on the application icon instead. SheepEdit started up. Same script, same 29 lines, same 837 bytes.
 
-The first time round, SheepEdit was already running and listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I had given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`. I’d still like to try a file saved by somebody else’s editor.
+{% endmarkdown %}
+
+{{ screens('drops', 'SheepEdit · Field Notes · QEMU', [
+  ["drops-window.png", "Over the page", "Look for the thin yellow line inside the white page."],
+  ["drops-opened.png", "Let go", "The text appears behind the Finder window."],
+  ["drops-foreground.png", "Bring forward", "Field Notes is open. The count at the bottom reads 29 lines and 837 bytes."],
+  ["drops-icon.png", "Over the icon", "I quit SheepEdit and dragged the same file onto its icon."],
+  ["drops-relaunched.png", "Relaunch", "The Finder launched SheepEdit and the script opened again."]
+]) }}
+
+{% markdown %}
+
+The first time round, SheepEdit was already running and listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I’d given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`. I’d still like to try a file saved by somebody else’s editor.
 
 There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
 
@@ -132,6 +254,19 @@ Nothing. Backspace removed them. Undo brought them back, selection and all.
 
 I typed `log` in the Find field, selected it and pressed the very same Forward Delete key. Gone.
 
+{% endmarkdown %}
+
+{{ screens('del', 'SheepEdit · Forward Delete · QEMU', [
+  ["del-selected.png", "Select log", "Three characters selected in the document."],
+  ["del-unchanged.png", "Forward Delete", "Still three bytes and three selected."],
+  ["del-backspace.png", "Backspace", "Backspace removes the word."],
+  ["del-undo.png", "Undo", "The word and its selection return."],
+  ["del-find.png", "Select in Find", "Now the yellow ring shows where the key will go."],
+  ["del-cleared.png", "Forward Delete in Find", "The query disappears. The document still says log."]
+]) }}
+
+{% markdown %}
+
 [Apple had explained what to do on page 285](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=309). I’d got it right in the Find field. Here’s what I’d written for the document.
 
 ```c
@@ -141,6 +276,15 @@ if(c==127)return;
 127 is Forward Delete.
 
 In a later build I tried again. All three letters disappeared. I pressed Command-Z.
+
+{% endmarkdown %}
+
+{{ screens('fixed', 'SheepEdit · Later build · QEMU', [
+  ["fixed-deleted.png", "Forward Delete", "The document is empty again. Look at No changes."],
+  ["fixed-undo.png", "Undo", "All three letters are selected again."]
+]) }}
+
+{% markdown %}
 
 There was my little black rectangle.
 
