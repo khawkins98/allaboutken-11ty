@@ -1,7 +1,7 @@
 ---
 title: 'What makes an application feel like Mac OS 9?'
 layout: layouts/post.njk
-teaser: 'I spent a surprising amount of time looking at three letters in a text editor. Eight things I now try when building software for the classic Mac.'
+teaser: 'I gave my download manager a lovely little floating window. Then I tried it at 640 × 480. Some notes on designing software for Mac OS 9.'
 date: 2026-12-18
 tags:
   - posts
@@ -54,80 +54,64 @@ image_meta:
 
 {% markdown %}
 
-On line four of a file called Sample I had the words `log 3`. I selected `log`, chose **Clear** from the Edit menu and then **Undo**.
+I’d been rather pleased with the Stop button in my little download manager. I could interrupt a transfer, throw away the part of the file I’d received and have another go.
+
+Then I switched the Mac to 640 × 480.
+
+See if you can find the Stop button.
 
 {% endmarkdown %}
 
-{{ screens('undo', 'SheepEdit · Sample · SheepStation', [
-  ["undo-clear.png", "Clear", "Line four has just a space and a 3. The document is marked Modified."],
-  ["undo-undo.png", "Undo", "All three letters are selected again. Look at No changes in the bottom right."]
+{{ screens('stop', 'SheepFetch · 640 × 480 · SheepStation', [
+  ["stop-covered.png", "Before", "Transfer Info covers the right end of the command row."],
+  ["stop-clear.png", "After", "Both rows of buttons are clear. Stop is dimmed while the queue is idle."],
+  ["stop-importing.png", "During import", "Stop is available while importing a test file from a local disc."],
+  ["stop-stopped.png", "Escape", "Escape stopped the import. Retry is now available."]
 ]) }}
 
 {% markdown %}
 
-Three letters came back. Lovely.
+I’d put a window over it.
 
-What I was actually looking at was the little black rectangle behind them. The word was selected again. Down at the bottom of the window, SheepEdit had gone back to saying “No changes”.
+When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I wanted to know how to get a proper Mac button. A few applications later I was wondering where on earth to put it.
 
-When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work. On an extended Mac keyboard one deletes to the left and the other to the right.
+I’ve been trying out these designs on Mac OS 9.2.2 in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) and QEMU. The pictures are from several builds. You can click any of them to see it at full size.
 
-I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. I repeated some of the experiments in QEMU, another emulator. The screenshots are from several builds, so you’ll see the applications change a bit as we go.
+## How much of the application do I need to see?
 
-## 1. Change the appearance to something fairly outrageous
+At 1024 × 768 I had room for the list of files in SheepFetch, a little graph showing how fast things were coming in and a window called Transfer Info. All very civilised.
 
-I rather like Platinum, Apple’s standard grey appearance for Mac OS 9. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
+Now try **After** in the pictures above. I moved the list up, tucked the graph underneath it and let Transfer Info cover the right-hand ends of the rows. I can still read the filenames. Both rows of buttons are clear. I can move the little window if I want to see the figures underneath it.
 
-Kaleidoscope lets you change the look of the whole Mac. Switch to a scheme called Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
+I’d already made a similar decision about [a software catalogue](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#code-beige). In the first version there was room to tell you which compiler I’d used for every application. Five of the applications were called “Sheep…”. I moved the compiler into Details.
 
-In SheepEdit the scroll bar went dark and the blue ring around the Find field turned yellow. The page stayed white, which suited me just fine. In CueSheet, a little application for playing sound cues, I also had a white patch around the **Hold cue** checkbox. That one I could have done without.
+I now start with a fairly unkind test. Put the longest filename I’ve got in the list, open all the extra windows and try to do the one thing I wrote the application for.
 
-{% endmarkdown %}
+## Draw the icon twice
 
-{{ screens('focus', 'SheepEdit · Find · SheepStation', [
-  ["focus-platinum.png", "Platinum", "Find has a blue outline. The document is empty."],
-  ["focus-onyx.png", "Onyx", "Under Onyx the ring is yellow and the scroll bar is dark."]
-]) }}
+I’d given myself a small problem by starting so many application names with the same five letters. Fortunately the Finder was quite happy to let me draw pictures.
 
-{% markdown %}
+SheepFetch has an arrow landing in a tray. SheepArchive has a zip fastener. SheepCommander has two little windows with an arrow between them. I wanted to be able to pick out the file copier in a folder full of utilities without having to read down the list.
 
-So far I’d been quitting and relaunching the applications. What if I left SheepEdit open and changed the scheme underneath it? I had an unsaved document containing the word `stage` and the insertion point between the `a` and the `b` in Find.
+In icon view I had 32 × 32 pixels to play with. In list view I had 16 × 16. That’s a quarter of the dots. Have a go at getting a zip fastener into that.
 
-In QEMU I popped over to the Finder and back and typed `x`. I had `axb`. I switched from Onyx to Platinum and typed `y`. I had `axyb`. Down on the page, still `stage`.
+I drew the two sizes separately and looked at each on a light and a dark background, then in black and white. One little trap here. A white pixel and a transparent one can have exactly the same number in the colour image. There’s a separate mask that tells the Finder which bits of the desktop to let through.
 
-{% endmarkdown %}
+The family resemblance came from quite small things. A grey case, a dark outline and a little light catching the top left edge. I borrowed the small Finder icon for the heading inside several of the applications. Next to it went the name in Geneva. How much room have I got for the name? That depends where the first button starts.
 
-{{ screens('live', 'SheepEdit · Live switch · QEMU', [
-  ["live-before-switch.png", "Onyx", "The insertion point is between a and b in Find. The unsaved document says stage."],
-  ["live-after-finder.png", "After Finder", "The x went into Find."],
-  ["live-after-switch.png", "Platinum", "The ring is blue again. The y followed the x and the document still says stage."]
-]) }}
+## Does this deserve a window of its own?
 
-{% markdown %}
+I made three versions of SheepDisk, a utility for finding out what’s taking up space on a disk. One put everything in the list. One had a floating Inspector. In the third I could pull the summary out of the main window and put it back again.
 
-I now let the Appearance Manager draw the frame and focus ring around a text field. That leaves me the more interesting job of drawing the waveform in CueSheet.
+I thought I’d prefer the last one. On a small screen I could leave the summary attached. On a big screen I could have it alongside the list.
 
-## 2. Where will the next keystroke go?
+I ended up preferring the second one. Take a file called *Type Library* in my test folder. It accounts for 15% of the space. I can see that in the list. If I’m curious about the resource fork, where a classic Mac file can keep things like icons and menus, I can open the Inspector. Of the file’s 450,000 bytes, 419,000 are in there.
 
-Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder. I’ve spotted a typo in the note attached to the thunder and I’m halfway through correcting it.
+I could close the Inspector and still see the name, a bar showing the relative size and the percentage. I could carry on looking for the culprit.
 
-Would you press Return?
+“Floating” took a bit of doing. In one version the application was quite certain the Inspector was visible. It was behind the document. I also tried moving it, quitting and starting up again. Then I closed it and repeated the exercise. At the same screen resolution it remembered where I’d put the thing. Better still, it remembered when I’d put it away.
 
-In CueSheet, Return finishes editing the note. The doorbell carries on ringing. In the test below I used a cue called Crossfade for the second sound. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
-
-{% endmarkdown %}
-
-{{ screens('cue', 'CueSheet · Onyx · SheepStation', [
-  ["cue-editing.png", "Edit note", "Bell is playing. The yellow outline marks the note for Crossfade, cue two."],
-  ["cue-after-return.png", "After Return", "On a second run I typed standby. Bell is still playing and Crossfade is still armed."]
-]) }}
-
-{% markdown %}
-
-Try switching to the Finder and back halfway through the correction. Where’s the insertion point? Is that where the next letter goes?
-
-In SheepEdit I had a slightly different problem. How much text was I about to replace?
-
-I’d given the editor a floating palette, one of those little windows that stays in front of your document. I asked it to take me to line 20 of *Field Notes*. The 20 in the margin lit up in blue. The line itself looked much like line 21.
+There was a more alarming variation in SheepEdit. I asked the floating Find & Line window to take me to line 20.
 
 {% endmarkdown %}
 
@@ -138,13 +122,53 @@ I’d given the editor a floating palette, one of those little windows that stay
 
 {% markdown %}
 
-Down at the bottom of the window, in very small type, it said “43 selected”.
+The status bar said “43 selected”. One keystroke could have replaced the entire line. My editor had hidden the highlight because its own little window was in front. I had to keep track of two things separately. Was I still working in SheepEdit? Where would the next letter go?
 
-One keystroke could have replaced all 43 characters. I’d taught SheepEdit to hide the selection when the document window was inactive. My own palette was enough to do it.
+## How much grey should I draw?
 
-I now treat the document and its palettes as a group and keep track of which one gets the next keystroke. There’s my black rectangle again.
+I rather like Platinum, Apple’s standard grey appearance for Mac OS 9. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
 
-## 3. Try the greyed-out command
+Kaleidoscope lets you change the look of the whole Mac. Switch to a scheme called Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
+
+{% endmarkdown %}
+
+{{ screens('focus', 'SheepEdit · Find · SheepStation', [
+  ["focus-platinum.png", "Platinum", "Find has a blue outline. The document is empty."],
+  ["focus-onyx.png", "Onyx", "Under Onyx the ring is yellow and the scroll bar is dark."]
+]) }}
+
+{% markdown %}
+
+In SheepEdit the scroll bar went dark and the blue ring around Find turned yellow. The page stayed white, which suited me just fine. A white patch around a checkbox in my sound player was rather less convincing.
+
+I now let the Appearance Manager draw the frame and focus ring. I have plenty of other things to draw. For a start I’ve got a waveform.
+
+## Which sound is playing?
+
+Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder. I’ve spotted a typo in the note attached to the thunder and I’m halfway through correcting it.
+
+Would you press Return?
+
+{% endmarkdown %}
+
+{{ screens('cue', 'CueSheet · Onyx · SheepStation', [
+  ["cue-editing.png", "Edit note", "Bell is playing. The yellow outline marks the note for Crossfade, cue two."],
+  ["cue-after-return.png", "After Return", "On a second run I typed standby. Bell is still playing and Crossfade is still armed."]
+]) }}
+
+{% markdown %}
+
+In CueSheet, Return finishes editing the note. The doorbell carries on ringing. In this rehearsal the two sounds were Bell and Crossfade. Look at the top of the window. The left side tells me what I’ll get if I press Go. The right side tells me what I’ll get if I press Stop.
+
+Now suppose I’m the person doing the lighting. I’ve got rather more interest in “House lights to half” than in what you’re planning to play next.
+
+In a later version I gave CueSheet a separate Stage Monitor. While Bell plays, the monitor shows Bell’s stage direction and an estimate of the time remaining. I can spend the whole eight seconds fiddling with Crossfade in the main window. The lighting instructions stay put.
+
+In SheepDisk I’d gone to some trouble to make the Inspector follow whichever row I clicked on. Imagine applying that rather sensible rule to the lights.
+
+At 640 × 480 I leave the Stage Monitor closed the first time you open the application. I’ve learnt something from SheepFetch.
+
+## What happens if I do it another way?
 
 SheepCommander has two panes for copying files between folders. Point both of them at the same folder and there’s very little point in offering to copy a file from one to the other.
 
@@ -152,7 +176,25 @@ It’s quite easy to dim a button. Now try **Copy File** in the File menu. Then 
 
 I’d much sooner have one bit of code decide whether I can make the copy and let all three ask it. I still have to check the destination again when I go to write the file. Quite a lot can happen to a removable disk while I’m making up my mind.
 
-## 4. Will it ask me again?
+Here’s another pair I’d been treating as one operation. I dragged a little AppleScript called *Field Notes* into a blank SheepEdit window. Then I quit SheepEdit and dropped the file on the application icon in the Finder.
+
+{% endmarkdown %}
+
+{{ screens('drops', 'SheepEdit · Field Notes · QEMU', [
+  ["drops-window.png", "Over the page", "Look for the thin yellow line inside the white page."],
+  ["drops-opened.png", "Let go", "The text appears behind the Finder window."],
+  ["drops-foreground.png", "Bring forward", "Field Notes is open. The count at the bottom reads 29 lines and 837 bytes."],
+  ["drops-icon.png", "Over the icon", "I quit SheepEdit and dragged the same file onto its icon."],
+  ["drops-relaunched.png", "Relaunch", "The Finder launched SheepEdit and the script opened again."]
+]) }}
+
+{% markdown %}
+
+Same script, same 29 lines, same 837 bytes. The first time, SheepEdit was listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I’d given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`.
+
+There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
+
+## What should the Mac remember?
 
 Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
 
@@ -167,128 +209,19 @@ Make a change to a document. Close the window, choose **Save**, then cancel when
 
 {% markdown %}
 
-I tried that in SheepEdit. It asked again.
+SheepEdit asked again. I’d chosen to save the file. I hadn’t saved it.
 
-I’d been keeping a copy of the last saved text around anyway. That’s how I knew those three letters had put the document back exactly as I’d found it. Choosing a filename is a bit early to replace that copy. I still have to write the file.
+I tried a slightly different sort of remembering with Script Editor. In an experimental build of SheepMonitor I clicked **Pause / Live** while recording an AppleScript. What should the script say? If it says “click that button” and I run it twice, I’m back where I started.
 
-## 5. Have a look at the Edit menu
+Script Editor recorded `pause sampling`. Run that twice and it’s still paused. I’d quite like the same arrangement for **Hold cue** in CueSheet.
 
-Where do you put Find? I rather like the level of detail in [Apple’s 1992 Macintosh Human Interface Guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=134). Figures 4-72 and 4-73 even show how to add your own commands to the standard Edit menu.
+I went back to the log of the SheepFetch trial to see how I’d got on with my newly accessible Stop button.
 
-There’s a nice little test you can do with **Clear**. Copy one word, select a different word and clear it. Undo, then paste into the Find field. Which word do you get?
-
-I copied `ram`, cleared `log` and got `ram` back when I pasted. If I’d wanted `log` on the Clipboard I’d have chosen **Cut**.
-
-I use the Macintosh TextEdit Manager for the field. I still have to decide what to do about Undo while you’re in there. In this version of SheepEdit I dim it. I’d hate to be fiddling with a search term and quietly undoing changes to the document behind it.
-
-## 6. Give the Mac a turn
-
-I’d assumed that if I could edit a note while a sound was playing I ought to be able to save it as well.
-
-When streaming a sound from disk, CueSheet needs to keep topping up a buffer with sound data. The bit of my program that does that gets a turn each time round the event loop. Open a file dialog and I can spend an awfully long time in somebody else’s event loop.
-
-My eight-second rehearsal clips fit comfortably in memory. I’d need a longer recording to hear whether opening a dialog actually interrupted the sound. For the moment CueSheet lets me edit the note during playback but makes me stop the sound before I can save, even for the doorbell.
-
-While the Mac is busy, can I get at **Stop**?
-
-In SheepFetch, my little download manager, I’d put quite a bit of work into letting you interrupt a transfer. Then I tried it at 640 × 480 and discovered I’d put the Transfer Info palette over the Stop button.
-
-{% endmarkdown %}
-
-{{ screens('stop', 'SheepFetch · 640 × 480 · SheepStation', [
-  ["stop-covered.png", "Before", "Transfer Info covers the right end of the command row."],
-  ["stop-clear.png", "After", "Both rows of buttons are clear. Stop is dimmed while the queue is idle."],
-  ["stop-importing.png", "During import", "Stop is available while importing a test file from a local disc."],
-  ["stop-stopped.png", "Escape", "Escape stopped the import. Retry is now available."]
-]) }}
-
-{% markdown %}
-
-I settled for covering up part of the list of files. That left both rows of buttons in the clear.
-
-Having gone to all that trouble to make the button visible, how did I stop the test import? I pressed Escape.
-
-## 7. Drop the same file twice
-
-I dragged a little AppleScript called *Field Notes* out of the Finder and over a blank page in SheepEdit. A thin yellow line appeared just inside the page. I let go. There was my script, all 29 lines and 837 bytes of it.
-
-I quit SheepEdit and dropped *Field Notes* on the application icon instead. SheepEdit started up. Same script, same 29 lines, same 837 bytes.
-
-{% endmarkdown %}
-
-{{ screens('drops', 'SheepEdit · Field Notes · QEMU', [
-  ["drops-window.png", "Over the page", "Look for the thin yellow line inside the white page."],
-  ["drops-opened.png", "Let go", "The text appears behind the Finder window."],
-  ["drops-foreground.png", "Bring forward", "Field Notes is open. The count at the bottom reads 29 lines and 837 bytes."],
-  ["drops-icon.png", "Over the icon", "I quit SheepEdit and dragged the same file onto its icon."],
-  ["drops-relaunched.png", "Relaunch", "The Finder launched SheepEdit and the script opened again."]
-]) }}
-
-{% markdown %}
-
-The first time round, SheepEdit was already running and listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I’d given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`. I’d still like to try a file saved by somebody else’s editor.
-
-There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
-
-A rather mean variation is to give a binary file the Finder type `TEXT`. SheepEdit can highlight the drop area on the strength of those four letters. When I tried it, the editor took a look at the contents and declined to open the file. My document was still there.
-
-That’s also why, when testing a file copier, I check the Finder type and creator, compare both the data and resource forks and then try opening the copy.
-
-## 8. Ask Script Editor what I just did
-
-CueSheet has a checkbox labelled **Hold cue**. Imagine I’m recording an AppleScript and I tick it. What would I like to see in the script? And what happens the second time I run it?
-
-I’ve got a working example of this in an experimental version of SheepMonitor. The button says **Pause / Live**. When I pause it, Script Editor records `pause sampling`. Run that twice and it’s still paused.
-
-I think I’d like the same arrangement for the thunder.
-
-## About those three letters
-
-Buried in [Apple’s notes for Mac OS 9.1](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo) is a little item about fixing the Forward Delete key in Sherlock. I was rather amused by that.
-
-Then I tried it in SheepEdit.
-
-For this one I ran an early build in QEMU with Mac OS 9.2.2 and Onyx. I opened an untitled document, typed `log`, selected all three letters and pressed Forward Delete.
-
-Nothing. Backspace removed them. Undo brought them back, selection and all.
-
-I typed `log` in the Find field, selected it and pressed the very same Forward Delete key. Gone.
-
-{% endmarkdown %}
-
-{{ screens('del', 'SheepEdit · Forward Delete · QEMU', [
-  ["del-selected.png", "Select log", "Three characters selected in the document."],
-  ["del-unchanged.png", "Forward Delete", "Still three bytes and three selected."],
-  ["del-backspace.png", "Backspace", "Backspace removes the word."],
-  ["del-undo.png", "Undo", "The word and its selection return."],
-  ["del-find.png", "Select in Find", "Now the yellow ring shows where the key will go."],
-  ["del-cleared.png", "Forward Delete in Find", "The query disappears. The document still says log."]
-]) }}
-
-{% markdown %}
-
-[Apple had explained what to do on page 285](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=309). I’d got it right in the Find field. Here’s what I’d written for the document.
-
-```c
-if(c==127)return;
-```
-
-127 is Forward Delete.
-
-In a later build I tried again. All three letters disappeared. I pressed Command-Z.
-
-{% endmarkdown %}
-
-{{ screens('fixed', 'SheepEdit · Later build · QEMU', [
-  ["fixed-deleted.png", "Forward Delete", "The document is empty again. Look at No changes."],
-  ["fixed-undo.png", "Undo", "All three letters are selected again."]
-]) }}
-
-{% markdown %}
-
-There was my little black rectangle.
+I pressed Escape.
 
 ## Further reading
+
+One of the more enjoyable things about reading Apple’s [notes for Mac OS 9.1](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo) was discovering that they’d had to fix Forward Delete in Sherlock. Then I tried it in SheepEdit. It worked in Find and did absolutely nothing in the document. I’ve since fixed it. [Page 285 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=309) would have saved me some embarrassment.
 
 ### Where are the Mac OS 9 Human Interface Guidelines?
 
