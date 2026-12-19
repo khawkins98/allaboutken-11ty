@@ -24,13 +24,15 @@ I’ve been building a small collection of utilities and trying them in [SheepSt
 
 ## 1. Change the appearance to something fairly outrageous
 
-I rather like Apple’s Platinum. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
+I rather like Platinum, Apple’s standard grey appearance for Mac OS 9. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
 
-Install Kaleidoscope, switch to Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
+Kaleidoscope lets you change the look of the whole Mac. Switch to a scheme called Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
 
 In SheepEdit the scroll bar went dark and the blue ring around the Find field turned yellow. The page stayed white, which suited me just fine. In CueSheet, a little application for playing sound cues, I also had a white patch around the **Hold cue** checkbox. That one I could have done without.
 
-I launched the applications separately under each scheme. Another test I’ve yet to try is to change the appearance with the document open and those three letters still selected.
+I launched the applications separately under each scheme. Then I tried changing schemes with SheepEdit running in QEMU. I had an unsaved document containing the word `stage` and the insertion point between the `a` and the `b` in Find.
+
+I popped over to the Finder and back and typed `x`. I had `axb`. I switched from Onyx to Platinum and typed `y`. I had `axyb`. Down on the page, still `stage`.
 
 I now let the Appearance Manager draw the frame and focus ring around a text field. There’s still plenty for me to draw. For a start I’ve got a waveform.
 
@@ -52,7 +54,7 @@ It’s quite easy to dim a button. Now try **Copy File** in the File menu. Then 
 
 I’d much sooner have one bit of code decide whether I can make the copy and let all three ask it. I still have to check the destination again when I go to write the file. Quite a lot can happen to a removable disk while I’m making up my mind.
 
-## 4. Cancel twice
+## 4. Will it ask me again?
 
 Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
 
@@ -82,9 +84,11 @@ The same question comes up when counting files on a disk. If I put another windo
 
 ## 7. Drop the same file twice
 
-Once on the open window. Once on the application icon in the Finder.
+I dragged a little AppleScript called *Field Notes* out of the Finder and over a blank page in SheepEdit. A thin yellow line appeared just inside the page. I let go. There was my script, all 29 lines and 837 bytes of it.
 
-I’d got as far as dropping a text file into SheepEdit’s window. That told me precisely nothing about whether the Finder would let me drop it on the icon. The first involved the Drag Manager. For the second I needed the Finder to know which documents the application could open and the application to handle the request.
+I quit SheepEdit and dropped *Field Notes* on the application icon instead. SheepEdit started up. Same script, same 29 lines, same 837 bytes.
+
+The first time round, SheepEdit was already running and listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I had given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`. I’d still like to try a file saved by somebody else’s editor.
 
 There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
 
@@ -100,34 +104,13 @@ I’ve got a working example of this in an experimental version of SheepMonitor.
 
 I think I’d like the same arrangement for the thunder.
 
-## Where are the Mac OS 9 Human Interface Guidelines?
-
-I went looking for the edition that matched the Mac I was using. I got as far as [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html), which sent me back to 1997.
-
-The [Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) cover Platinum and the Appearance Manager. For anything Apple hadn’t changed, you were still meant to have your [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf) handy.
-
-Some of the advice I wanted was tucked away in the technical notes. [The one for Mac OS 9](https://developer.apple.com/library/archive/technotes/tn/tn1176.html#standardfile) gives a rather good reason to use Navigation Services for Open and Save. The Finder could show an application package as a single icon while the old Standard File dialog would happily let you rummage around inside it.
-
-And 9.2? The most recent system overview I could find in [Apple’s index of classic Mac technical notes](https://leopard-adc.pepas.com/technicalnotes/LegacyTechnologies/idxMacOS9Earlier-date.html) covered 9.1. *Macworld* covered [9.2 and 9.2.1](https://www.macworld.com/article/151803/05macos9_2_1.html) and [9.2.2](https://www.macworld.com/article/164032/922.html) at the time. Much of the news was about running old applications in Classic under Mac OS X. I haven’t found a separate 9.2 interface guide.
-
-## Learning to write Macintosh software, circa 1999
-
-I wish I’d found [Apple’s four before-and-after examples](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.17.html) a bit earlier. Apple went to the trouble of showing four ways of drawing the same rectangle. The one around a text field.
-
-In [the QuickDraw example](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.18.html) the programmer picks the colour. With `DrawThemeEditTextFrame` I tell the Mac whether the window is active and it draws the frame to suit the current theme. It’s the same call I’m using around SheepEdit’s Find field. The 1999 edition of *Programming With the Appearance Manager* also has [a handy checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) for the rest of the window.
-
-Two other things I enjoyed finding in the *MacTech* archives.
-
-- Avi Rappoport sat down to review Apple’s guidelines and got rather sidetracked working out what adopting Appearance actually involved. The result was [Designing Appearance-savvy Applications](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) (January 1998).
-- For tabs, progress bars and a generous helping of C, try [chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). Have a look at the tabs in Figure 3.
-
 ## About those three letters
 
 Buried in [Apple’s notes for Mac OS 9.1](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo) is a little item about fixing the Forward Delete key in Sherlock. I was rather amused by that.
 
 Then I tried it in SheepEdit.
 
-This time I used a fresh build of SheepEdit under QEMU, with Mac OS 9.2.2 and Onyx. I opened an untitled document, typed `log`, selected all three letters and pressed Forward Delete.
+For this one I ran an early build in QEMU with Mac OS 9.2.2 and Onyx. I opened an untitled document, typed `log`, selected all three letters and pressed Forward Delete.
 
 Nothing. Backspace removed them. Undo brought them back, selection and all.
 
@@ -140,5 +123,32 @@ if(c==127)return;
 ```
 
 127 is Forward Delete.
+
+In a later build I tried again. All three letters disappeared. I pressed Command-Z.
+
+There was my little black rectangle.
+
+## Further reading
+
+### Where are the Mac OS 9 Human Interface Guidelines?
+
+I went looking for the edition that matched the Mac I was using. I got as far as [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html), which sent me back to 1997.
+
+The [Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) cover Platinum and the Appearance Manager. For anything Apple hadn’t changed, you were still meant to have your [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf) handy.
+
+Some of the advice I wanted was tucked away in the technical notes. [The one for Mac OS 9](https://developer.apple.com/library/archive/technotes/tn/tn1176.html#standardfile) gives a rather good reason to use Navigation Services for Open and Save. The Finder could show an application package as a single icon while the old Standard File dialog would happily let you rummage around inside it.
+
+And 9.2? The most recent system overview I could find in [Apple’s index of classic Mac technical notes](https://leopard-adc.pepas.com/technicalnotes/LegacyTechnologies/idxMacOS9Earlier-date.html) covered 9.1. *Macworld* covered [9.2 and 9.2.1](https://www.macworld.com/article/151803/05macos9_2_1.html) and [9.2.2](https://www.macworld.com/article/164032/922.html) at the time. Much of the news was about running old applications in Classic under Mac OS X. I haven’t found a separate 9.2 interface guide.
+
+### Learning to write Macintosh software, circa 1999
+
+I wish I’d found [Apple’s four before-and-after examples](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.17.html) a bit earlier. Apple went to the trouble of showing four ways of drawing the same rectangle. The one around a text field.
+
+In [the QuickDraw example](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.18.html) the programmer picks the colour. With `DrawThemeEditTextFrame` I tell the Mac whether the window is active and it draws the frame to suit the current theme. It’s the same call I’m using around SheepEdit’s Find field. The 1999 edition of *Programming With the Appearance Manager* also has [a handy checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) for the rest of the window.
+
+Two other things I enjoyed finding in the *MacTech* archives.
+
+- Avi Rappoport sat down to review Apple’s guidelines and got rather sidetracked working out what adopting Appearance actually involved. The result was [Designing Appearance-savvy Applications](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) (January 1998).
+- For tabs, progress bars and a generous helping of C, try [chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). Have a look at the tabs in Figure 3.
 
 {% endmarkdown %}
