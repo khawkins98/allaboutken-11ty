@@ -1,0 +1,263 @@
+---
+title: 'What makes an application feel like Mac OS 9?'
+layout: layouts/post.njk
+teaser: 'I went looking for the Mac OS 9 Human Interface Guidelines and ended up putting together a little design system for a family of PowerPC applications.'
+date: 2026-12-20
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+kens_status: draft
+image: https://media.allaboutken.com/n/blog/20261218-what-makes-an-app-feel-like-mac-os-9/cue-editing.png
+image_meta:
+  width: 640
+  height: 480
+  text: "Bell is playing, Crossfade is next and I’m editing a note. What happens if I press Return?"
+  credit: "Own work."
+  altext: "CueSheet running under Onyx in Mac OS 9. A yellow outline marks the note field for Crossfade while the waveform shows Bell playing."
+---
+
+{% macro screens(key, title, frames) %}
+<fieldset class="mac-steps">
+  <legend>{{ title | escape }}</legend>
+  <div class="mac-steps__row">
+    {% for frame in frames %}
+    {% set id = 'mac-' + key + '-' + loop.index %}
+    {% set shot = 'https://media.allaboutken.com/n/blog/20261218-what-makes-an-app-feel-like-mac-os-9/' + frame[0] %}
+    <input type="radio" name="mac-{{ key }}" id="{{ id }}" aria-describedby="{{ id }}-note"{% if loop.first %} checked{% endif %}>
+    <label for="{{ id }}">{{ frame[1] | escape }}</label>
+    <div class="mac-steps__view">
+      <a href="{{ shot }}" aria-label="Full size, {{ title | escape }}, {{ frame[1] | escape }}">
+        <img eleventy:ignore src="{{ shot }}" width="640" height="480" loading="lazy" alt="{{ frame[2] | escape }}">
+      </a>
+      <span id="{{ id }}-note">{{ frame[2] | escape }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endmacro %}
+
+<style>
+.mac-steps { border:0; padding:0; margin:1.5rem auto; min-width:0; max-width:640px; }
+.mac-steps legend { padding:0; font-size:1rem; font-weight:700; }
+.mac-steps__row { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
+.mac-steps input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.mac-steps label { cursor:pointer; padding:.45rem .8rem; font:600 .94rem/1.5 system-ui,sans-serif; border:1px solid currentColor; border-radius:4px; }
+.mac-steps label:hover { text-decoration:underline; }
+.mac-steps input:checked + label { background:#203d97; color:white; border-color:#203d97; text-decoration:underline; text-underline-offset:.2em; }
+.mac-steps input:focus-visible + label { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
+.mac-steps__view { display:none; order:1; width:100%; min-width:0; font-size:.94rem; line-height:1.45; }
+.mac-steps input:checked + label + .mac-steps__view { display:block; }
+.mac-steps__view a { display:block; cursor:zoom-in; margin:.25rem 0 .45rem; }
+.mac-steps__view img { display:block; width:100%; height:auto; margin:0; }
+</style>
+
+{% markdown %}
+
+At the top of [Apple’s page on the Macintosh Human Interface Guidelines](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) there’s a little warning.
+
+> The information in this document is obsolete and should not be used for new development.
+
+Which was a pity as I was just about to do some new development.
+
+Having worked out how to [compile a PowerPC application on my rather newer Mac](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/), I’d gone on to make a disk utility, a text editor, a sound player and a few other things I fancied having in my Utilities folder.
+
+I kept having to decide how far from the left edge of a window to put the icon.
+
+If I were putting together a design system in 2026 for a family of applications running on a Mac from 2001, how much of the work had Apple already done for me?
+
+## Where are the Mac OS 9 Human Interface Guidelines?
+
+[Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sent me back to 1997. The [Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) describe what had changed, including the new Platinum appearance. For the rest I was expected to have my copy of the [1992 Macintosh Human Interface Guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf) handy.
+
+I haven’t found a separate edition for 9.2.2. Even [Apple’s index of technical notes](https://leopard-adc.pepas.com/technicalnotes/LegacyTechnologies/idxMacOS9Earlier-date.html) got me as far as 9.1 for a system overview. I have, however, developed a considerable affection for the illustrations in the 1992 book. Where do you put Find? Apple drew [two versions of the Edit menu](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=134) to show how to fit your own commands in amongst the standard ones.
+
+Try [page 22 of the 1997 guide](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22). Press a button, keep the mouse button down, move outside it and let go. Nothing should happen. Now try it again, this time moving back inside before letting go.
+
+I’d thought I was looking up how to draw a button. I’d found a test for one.
+
+I’ve been trying these things out on Mac OS 9.2.2 in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) and QEMU. The pictures are from several builds. Click any of them to see it at full size.
+
+## Learning to speak Platinum
+
+I rather like Platinum, Apple’s standard grey appearance for Mac OS 9. Unfortunately, this makes me quite good at picking the exact shade of grey to draw a convincing bit of Platinum myself.
+
+Kaleidoscope lets you change the look of the whole Mac. Switch to a scheme called Onyx and there’s my little grey rectangle, sitting in the middle of a black window.
+
+{% endmarkdown %}
+
+{{ screens('focus', 'SheepEdit · Find · SheepStation', [
+  ["focus-platinum.png", "Platinum", "Find has a blue outline. The document is empty."],
+  ["focus-onyx.png", "Onyx", "Under Onyx the ring is yellow and the scroll bar is dark."]
+]) }}
+
+{% markdown %}
+
+In SheepEdit the scroll bar went dark and the blue ring around Find turned yellow. The page stayed white, which suited me just fine. A white patch around a checkbox in my sound player was rather less convincing.
+
+Apple devoted [four examples](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.17.html) to drawing the same rectangle. The one around a text field.
+
+In [the QuickDraw example](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.18.html) I get to pick the colour. With `DrawThemeEditTextFrame` I tell the Mac whether the window is active and it draws the frame to suit the current appearance. That’s the call I’m using around Find. [Apple’s 1999 checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) is a very good way of finding all the other little rectangles I’ve drawn myself.
+
+There’s a nice division of labour here. I’m quite happy to let the Mac look after the scroll bar. I have fairly strong views on how I’d like my waveform drawn.
+
+## A family of applications
+
+Giving so many of my applications names beginning with Sheep had an unfortunate side effect. In an early version of [my software catalogue](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#code-beige) I had five entries called “Sheep…”. I’d allowed a whole column for the name of the compiler.
+
+I moved that into Details. I also spent a bit more time on the icons.
+
+SheepFetch has an arrow landing in a tray. SheepArchive has a zip fastener. SheepCommander has two little windows with an arrow between them. I wanted to be able to pick out the file copier in a folder full of utilities without having to read down the list.
+
+In icon view I had 32 × 32 pixels to play with. In list view I had 16 × 16. That’s a quarter of the dots. Have a go at getting a zip fastener into that.
+
+I drew the two sizes separately and looked at each on a light and a dark background, then in black and white. One little trap here. A white pixel and a transparent one can have exactly the same number in the colour image. There’s a separate mask that tells the Finder which bits of the desktop to let through.
+
+The family resemblance came from quite small things. A grey case, a dark outline and a little light catching the top left edge. I borrowed the small Finder icon for the heading inside several of the applications.
+
+That brings me back to the left edge of the window. Fourteen pixels, as it turns out.
+
+### A page from my design system
+
+These are some of the decisions I made for this particular set of applications. Some went into a little shared library called SheepKit. Others are things I now look for when I put two of the applications side by side.
+
+| Element | What I settled on |
+| --- | --- |
+| Heading | A 16-pixel icon at 14 pixels from the left. Start the name at 38. |
+| Type | Geneva bold at 16 points. Measure the name. Try 14, then 12 if it won’t fit. Leave six pixels before the first control. |
+| Lists | Give the filename first claim on the space. Line the figures up on the right and put the unit in the heading. |
+| Colour | Use the same colours in the graph and its key. Give each value a name as well. |
+| Commands | Save a document. Export a report. Use the same words in the menu and on the button. |
+| Extra windows | Close every one of them. Can I still finish the job? |
+
+That second line has saved me quite a bit of fiddling. I can put a **Choose…** button in one application and a **Save a Copy…** button in another and leave the arithmetic to the Mac. If the icon can’t be drawn, the name moves over and takes its place.
+
+## How much room have I got?
+
+I’d been rather pleased with the Stop button in SheepFetch, my little download manager. I could interrupt a transfer, throw away the part of the file I’d received and have another go.
+
+Then I switched the Mac to 640 × 480. See if you can find Stop.
+
+{% endmarkdown %}
+
+{{ screens('stop', 'SheepFetch · 640 × 480 · SheepStation', [
+  ["stop-covered.png", "Before", "Transfer Info covers the right end of the command row."],
+  ["stop-clear.png", "After", "Both rows of buttons are clear. Stop is dimmed while the queue is idle."],
+  ["stop-importing.png", "During import", "Stop is available while importing a test file from a local disc."],
+  ["stop-stopped.png", "Escape", "Escape stopped the import. Retry is now available."]
+]) }}
+
+{% markdown %}
+
+I’d put a window over it.
+
+At 1024 × 768 I had room for the list of files in SheepFetch, a little graph showing how fast things were coming in and a window called Transfer Info. All very civilised.
+
+Now try **After** in the pictures above. I moved the list up, tucked the graph underneath it and let Transfer Info cover the right-hand ends of the rows. I can still read the filenames. Both rows of buttons are clear. I can move the little window if I want to see the figures underneath it.
+
+### Does this deserve a window of its own?
+
+I made three versions of SheepDisk, a utility for finding out what’s taking up space on a disk. One put everything in the list. One had a floating Inspector. In the third I could pull the summary out of the main window and put it back again.
+
+I thought I’d prefer the last one. On a small screen I could leave the summary attached. On a big screen I could have it alongside the list.
+
+I ended up preferring the second one. Take a file called *Type Library* in my test folder. It accounts for 15% of the space. I can see that in the list. If I’m curious about the resource fork, where a classic Mac file can keep things like icons and menus, I can open the Inspector. Of the file’s 450,000 bytes, 419,000 are in there.
+
+I could close the Inspector and still see the name, a bar showing the relative size and the percentage. I could carry on looking for the culprit.
+
+“Floating” took a bit of doing. In one version the application was quite certain the Inspector was visible. It was behind the document. I also tried moving it, quitting and starting up again. Then I closed it and repeated the exercise. At the same screen resolution it remembered where I’d put the thing. Better still, it remembered when I’d put it away.
+
+There was another question I hadn’t thought to ask about a floating window. What should it follow?
+
+Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder. I’ve spotted a typo in the note attached to the thunder and I’m halfway through correcting it.
+
+Would you press Return?
+
+{% endmarkdown %}
+
+{{ screens('cue', 'CueSheet · Onyx · SheepStation', [
+  ["cue-editing.png", "Edit note", "Bell is playing. The yellow outline marks the note for Crossfade, cue two."],
+  ["cue-after-return.png", "After Return", "On a second run I typed standby. Bell is still playing and Crossfade is still armed."]
+]) }}
+
+{% markdown %}
+
+In CueSheet, Return finishes editing the note. The doorbell carries on ringing. In this rehearsal the two sounds were Bell and Crossfade. Look at the top of the window. The left side tells me what I’ll get if I press Go. The right side tells me what I’ll interrupt if I press Stop.
+
+Now suppose I’m the person doing the lighting. I’ve got rather more interest in “House lights to half” than in what you’re planning to play next.
+
+In a later version I gave CueSheet a separate Stage Monitor. While Bell plays, the monitor shows Bell’s stage direction and an estimate of the time remaining. I can spend the whole eight seconds fiddling with Crossfade in the main window. The lighting instructions stay put.
+
+In SheepDisk I’d gone to some trouble to make the Inspector follow whichever row I clicked on. Imagine applying that rather sensible rule to the lights.
+
+At 640 × 480 I leave the Stage Monitor closed the first time you open the application. I’ve learnt something from SheepFetch.
+
+## Making it behave like a Mac
+
+Back to that button on page 22. In the code the applications share, I let the Mac track the mouse and wait for it to tell me whether the click counted. That takes care of one way of asking the application to do something.
+
+SheepCommander has two panes for copying files between folders. Point both of them at the same folder and there’s very little point in offering to copy a file from one to the other.
+
+It’s quite easy to dim a button. Now try **Copy File** in the File menu. Then try Command-K.
+
+I’d much sooner have one bit of code decide whether I can make the copy and let all three ask it. I still have to check the destination again when I go to write the file. Quite a lot can happen to a removable disk while I’m making up my mind.
+
+### What if I start in the Finder?
+
+I dragged a little AppleScript called *Field Notes* into a blank SheepEdit window. Then I quit SheepEdit and dropped the file on the application icon in the Finder.
+
+{% endmarkdown %}
+
+{{ screens('drops', 'SheepEdit · Field Notes · QEMU', [
+  ["drops-window.png", "Over the page", "Look for the thin yellow line inside the white page."],
+  ["drops-opened.png", "Let go", "The text appears behind the Finder window."],
+  ["drops-foreground.png", "Bring forward", "Field Notes is open. The count at the bottom reads 29 lines and 837 bytes."],
+  ["drops-icon.png", "Over the icon", "I quit SheepEdit and dragged the same file onto its icon."],
+  ["drops-relaunched.png", "Relaunch", "The Finder launched SheepEdit and the script opened again."]
+]) }}
+
+{% markdown %}
+
+Same script, same 29 lines, same 837 bytes. The first time, SheepEdit was listening for a drag over its window. The second time, the Finder had to launch SheepEdit and ask it to open the document. I’d given the Finder a fairly good hint. The file was marked `TEXT` and had SheepEdit’s own creator code, `ShE1`.
+
+There’s a lovely [introduction to dragging in the December 1993 issue of *develop*](https://vintageapple.org/develop/pdf/develop-16_9312_December_1993.pdf#page=69).
+
+### What if I change my mind?
+
+Make a change to a document. Close the window, choose **Save**, then cancel when the Mac asks where to put it. Close the window again.
+
+{% endmarkdown %}
+
+{{ screens('save', 'SheepEdit · Untitled · QEMU', [
+  ["save-close.png", "Close", "SheepEdit asks whether to save changes to Untitled."],
+  ["save-save.png", "Save", "The Save dialog suggests “Source copy”. I pressed Escape."],
+  ["save-cancel.png", "Cancel", "The file is still marked Modified."],
+  ["save-close-again.png", "Close again", "The question returns. Nothing was saved."]
+]) }}
+
+{% markdown %}
+
+SheepEdit asked again. I’d chosen to save the file. I hadn’t saved it.
+
+I tried a slightly different sort of remembering with Script Editor. In an experimental build of SheepMonitor I clicked **Pause / Live** while recording an AppleScript. What should the script say? If it says “click that button” and I run it twice, I’m back where I started.
+
+Script Editor recorded `pause sampling`. Run that twice and it’s still paused. I’d quite like the same arrangement for **Hold cue** in CueSheet.
+
+I’m beginning to think the most useful addition to my little design system is a column for the second thing to try. Draw the icon, then switch to list view. Open the palette, then close it. Record the command, then run it twice.
+
+I went back to the log of the SheepFetch trial to see how I’d got on with my newly accessible Stop button.
+
+I pressed Escape.
+
+## A few more things I found along the way
+
+Some of the advice I wanted was tucked away in the technical notes. [The one for Mac OS 9](https://developer.apple.com/library/archive/technotes/tn/tn1176.html#standardfile) gives a rather good reason to use Navigation Services for Open and Save. The Finder could show an application package as a single icon while the old Standard File dialog would happily let you rummage around inside it.
+
+One of the more enjoyable things about reading Apple’s [notes for Mac OS 9.1](https://developer.apple.com/library/archive/technotes/tn/tn2010.html#SherlockTwo) was discovering that they’d had to fix Forward Delete in Sherlock. Then I tried it in SheepEdit. It worked in Find and did absolutely nothing in the document. I’ve since fixed it. [Page 285 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=309) would have saved me some embarrassment.
+
+Two other things I enjoyed finding in the *MacTech* archives.
+
+- Avi Rappoport sat down to review Apple’s guidelines and got rather sidetracked working out what adopting Appearance actually involved. The result was [Designing Appearance-savvy Applications](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) (January 1998).
+- For tabs, progress bars and a generous helping of C, try [chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). Have a look at the tabs in Figure 3.
+
+{% endmarkdown %}

@@ -214,6 +214,8 @@ A button can look right and still behave oddly. What happens if I change my mind
   <figcaption class="kh-figure__caption">Platinum above, Onyx below. I press Refresh, drag off the button and let go. Both counters stay at 1. A regular click takes them to 2. Own work.</figcaption>
 </figure>
 
+It turns out I’d made an eight-second film of [page 22 of Apple’s 1997 Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22). Try one more thing. Drag off the button and, without letting go, come back. The highlight should return. Let go now and the counter should go up once.
+
 How long is a click? In [Pit’s experiment with a virtual mouse and Illustrator 8](https://td5.390er.de/applebridge/virtual-mouse-power-mac-g4-illustrator-8/) on a real Power Mac G4 running Mac OS 9.2.2, three ticks on a colour slider did nothing. Holding the button down for 12 to 20 ticks worked. While you drag, Illustrator keeps asking where the mouse is and whether the button is still down.
 
 ## How about no Platinum at all?
@@ -242,7 +244,7 @@ I used the same drawing code in all three builds. The screenshots show different
 
 That Utilities folder is filling up. ForkScope now has a text editor, a process viewer, a WAV player and a little command shell for company. I even have a Software Update application.
 
-I built the standalone apps twice with Retro68, each time from a clean checkout, without opening CodeWarrior. For each app I compared the data fork, the resource fork and the Finder metadata. All three matched across builds.
+On 15 December I built all 14 apps in that day’s default set twice with Retro68, from two clean checkouts of the same revision (`2ebf9c88`). I didn’t open CodeWarrior. For each application the checksums of both forks matched across builds, as did the file type, creator code and Finder flags.
 
 So I’m sticking with Retro68 for everyday work. I like Code Beige for trying out layouts and I’m keeping CodeWarrior handy for the next time we disagree over four bytes.
 
@@ -312,6 +314,10 @@ DeRez -only TEST MonitorLive
 
 The [Beige Link protocol](https://github.com/mathieutozer/classic-sdk/blob/96da8abfb813b0a7795904da242f70b2dea5b753/Link/PROTOCOL.md) can report a checksum for *each fork*. I tried its checksum code on both copies. All 80,431 bytes of the data forks matched, but the resource forks gave me `4ba34b1f` with the marker and `ad64c630` without it.
 
+That was exactly what I wanted for this test. Seeing **P042** told me which resource the app had read. To check a change to the C code I’d look for a change in the data fork and try the new behaviour.
+
+[Retro68’s own instructions for testing 68K apps](https://github.com/autc04/Retro68/blob/195f854709fe44307f64953c79a9d30bebcdc0ac/.agents/skills/retro68-launchapp-test-apps/SKILL.md) gave me another way to check. Have the app append its answer to a file called `out` before it quits. LaunchAPPL reads it back. I tried this with a PowerPC audio decoder and gave each run a fresh identifier. Both runs returned the same six sample values. Swapping the answers round made both checks fail, exactly as I’d hoped.
+
 ### How little code does a folder picker take?
 
 The [Mac Classic introduction to REALbasic](https://mac-classic.com/articles/an-introduction-to-realbasic/) tempted me into one more experiment. I opened the REALbasic 3.5.2 demo in Mac OS 9, dragged a push button onto the window, changed its **Caption** to **Choose...** and ticked **Default**. Double-clicking the button took me straight to its **Action** event.
@@ -343,6 +349,8 @@ So I picked the same folder 16 more times across three fresh copies of the Mac O
 I’d quite like to be able to press Record in Script Editor, pick a folder in ForkScope and have a script I could use again tomorrow.
 
 Pit shows [how to make a THINK C application recordable](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-14-recordable-splashdemo/) on System 7.6.1. Drag a window across the screen and his application sends itself an Apple Event when you let go. What ends up in Script Editor is a single instruction to set the window’s bounds. You can take as wobbly a route as you like.
+
+I’ve since tried this with a little PowerPC app that counts sheep. I pressed **Step 5** and **Count**, stopped recording and changed the step back to one. Running the script twice took me from 5 to 10 to 15. The useful bit was what Script Editor had recorded for that first button. It said `choose fives`.
 
 ### Other routes I considered
 
@@ -400,6 +408,20 @@ if (FindControl(p, win, &h) && h == rescan) {
 [FindControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-331.html) tells me where the click started. [TrackControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-332.html) answers the more interesting question. Did I still want to press the button when I let go?
 
 Press **Rescan**, drag off the button and let go. ForkScope should leave the folder alone. [Watch the same test in SheepMonitor](#refresh-test), where every refresh gets a number.
+
+#### What happens if I copy the search term?
+
+In Scout, my little file finder, try a search that turns up half a dozen files. Click the third one. Now select the text in the search box and press Command-C. Which file is highlighted?
+
+Every time I filter the list I select the first result. So after an Edit menu command I compare the text in the field with the last search. If they’re the same I leave the list alone. You should still be on file number three.
+
+#### How long does “Don’t Save” last?
+
+Here’s a slightly mean test for a text editor. Type a few words, choose **Open** and click **Don’t Save**. When the file picker appears, press Escape. Now close the window.
+
+I’d be quite cross if those words disappeared. I never did open another file.
+
+In SheepEdit I use `NavAskSaveChanges` to ask the question. Clicking **Don’t Save** lets me go ahead with that one Open command. I keep the edited text marked as unsaved until I’ve read the new file successfully. Cancel the picker and the Mac should ask me all over again when I close the window.
 
 {% endmarkdown %}
 </details>
