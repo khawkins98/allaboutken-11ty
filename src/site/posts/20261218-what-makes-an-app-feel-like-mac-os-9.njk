@@ -18,7 +18,7 @@ Three letters came back. Lovely.
 
 What I was actually looking at was the little black rectangle behind them. The word was selected again. Down at the bottom of the window, SheepEdit had gone back to saying “No changes”.
 
-When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work.
+When I started [compiling PowerPC applications for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) I was quite preoccupied with getting the buttons to look right. Now I’m wondering whether both Delete keys work, the one that deletes to the left and the one that deletes to the right.
 
 I’ve been building a small collection of utilities and trying them in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) running Mac OS 9.2.2. Here are eight things I’ve found worth trying. Some of these are still on my list of things to fix.
 
@@ -36,15 +36,25 @@ I popped over to the Finder and back and typed `x`. I had `axb`. I switched from
 
 I now let the Appearance Manager draw the frame and focus ring around a text field. There’s still plenty for me to draw. For a start I’ve got a waveform.
 
-## 2. Find out where Return goes
+## 2. Where will the next keystroke go?
 
 Suppose I’m playing the sound of a doorbell. The next cue is a clap of thunder. I’ve spotted a typo in the note attached to the thunder and I’m halfway through correcting it.
 
 Would you press Return?
 
-In CueSheet, Return finishes editing the note. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
+In CueSheet, Return finishes editing the note. The doorbell carries on ringing. Once the doorbell has finished and I’m out of the note field, Return can start the next sound. I need to be able to tell at a glance which cue is playing, which one is lined up next and where I’m typing.
 
 Try switching to the Finder and back halfway through the correction. Where’s the insertion point? Is that where the next letter goes?
+
+In SheepEdit I had a slightly different problem. How much text was I about to replace?
+
+I’d given the editor a floating palette, one of those little windows that stays in front of your document. I asked it to take me to line 20 of *Field Notes*. The 20 in the margin lit up in blue. The line itself looked much like line 21.
+
+Down at the bottom of the window, in very small type, it said “43 selected”.
+
+One keystroke could have replaced all 43 characters. I’d taught SheepEdit to hide the selection when the document window was inactive. My own palette was enough to do it.
+
+I now treat the document and its palettes as a group and keep track of which one gets the next keystroke. There’s my black rectangle again.
 
 ## 3. Try the greyed-out command
 
@@ -80,7 +90,13 @@ When streaming a sound from disk, CueSheet needs to keep topping up a buffer wit
 
 My eight-second rehearsal clips fit comfortably in memory. I’d need a longer recording to hear whether opening a dialog actually interrupted the sound. For the moment CueSheet lets me edit the note during playback but makes me stop the sound before I can save, even for the doorbell.
 
-The same question comes up when counting files on a disk. If I put another window over the count and then move it away, will the number come back? Can I still click Stop?
+While the Mac is busy, can I get at **Stop**?
+
+In SheepFetch, my little download manager, I’d put quite a bit of work into letting you interrupt a transfer. Then I tried it at 640 × 480 and discovered I’d put the Transfer Info palette over the Stop button.
+
+I settled for covering up part of the list of files. That left both rows of buttons in the clear.
+
+Having gone to all that trouble to make the button visible, how did I stop the test import? I pressed Escape.
 
 ## 7. Drop the same file twice
 
