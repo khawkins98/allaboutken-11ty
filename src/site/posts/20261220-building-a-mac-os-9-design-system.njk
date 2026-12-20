@@ -193,4 +193,49 @@ There’s one more line I’d add to the sheet now. Close every floating window.
 
 In SheepFetch that means I should be able to pick a file, download it and find out whether it arrived. I’m quite happy to go looking for the graph.
 
+## Will it roll up?
+
+How much of this design system would I get for free if I put a Linux application in a Macintosh window?
+
+<figure>
+  <a href="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp"><img eleventy:ignore src="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp" width="800" height="600" alt="GIMP 3.2 in a Platinum window on the Mac OS 9 desktop. A second row of menus sits just below the window title." loading="lazy" style="display:block;width:100%;height:auto"></a>
+  <figcaption class="kh-figure__caption">GIMP 3.2 in SheepStation. Count the File menus.</figcaption>
+</figure>
+
+That’s a modern copy of GIMP running on Linux. [UnClassic](https://github.com/khawkins98/SheepStation/blob/main/docs/dev/UNCLASSIC.md) gives it a real Mac OS 9 window. The Mac looks after the window. Linux runs the application inside it.
+
+I tried a favourite trick of mine. Double-click the title bar and the window rolls up like a blind. You can have a quick look at whatever’s underneath, then double-click again without moving the mouse. [Rob Johnston was offering this little convenience in 1989](https://info-mac.org/viewtopic.php?t=18487).
+
+For this experiment I installed GIMP through UnClassic’s Software Center on a 640 × 480 Mac OS 9.2.2 desktop in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I double-clicked the title bar.
+
+Nothing happened.
+
+The little collapse box at the right worked. A double-click on a Finder window didn’t. I’d forgotten about a checkbox in the Appearance control panel.
+
+**Options → Double-click title bar to collapse windows.**
+
+I ticked it and tried again.
+
+{% endmarkdown %}
+
+{{ sketch('gimp', 'GIMP in Mac OS 9.2.2 · 640 × 480', [
+  ["    +-- GIMP --*-----------+\n    |                      |\n    | Tools |      |Brushes|\n    |       |      |       |\n    +----------------------+", "Open", "The pointer is on the Mac title bar. The drawing tools are inside the Linux window."],
+  ["    +-- GIMP --*-----------+\n +-- AppleWorks 6 --+\n |                  |\n | AppleWorks 6.app |\n +------------------+", "Double-click", "The whole of GIMP rolls up. There’s the AppleWorks 6 folder in the Finder behind it."],
+  ["    +-- GIMP --*-----------+\n    |                      |\n    | Tools |      |Brushes|\n    |       |      |       |\n    +----------------------+", "Double-click again", "GIMP is back in the same place. Both double-clicks went to the same point."]
+]) }}
+
+{% markdown %}
+
+I used SheepStation’s remote controls to send both pairs of clicks to exactly the same spot. It worked in the Finder too.
+
+Nobody had to teach GIMP about window blinds. Mac OS 9 took care of that. It also rolled up the toolbox along with the picture.
+
+Remember [the Stylesheet in ClarisWorks](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go)? I parked it in the grey margin. When the page moved, the Stylesheet stayed put. I’d quite like to be able to roll up the picture and leave GIMP’s tools on the desktop.
+
+There’s a fair bit of nostalgia in building SheepStation. I started out wanting to run the software I had 25 years ago. Somewhere between [getting my first PowerPC application to compile](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) and measuring the gap beside a picture of a sheep, I got curious about the software we might have written if we’d carried on.
+
+How much further could we stretch the idea of a Macintosh desktop?
+
+I think I’d start by giving the toolbox a window of its own.
+
 {% endmarkdown %}
