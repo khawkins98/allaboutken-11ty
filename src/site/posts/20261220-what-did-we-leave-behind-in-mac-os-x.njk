@@ -1,7 +1,7 @@
 ---
 title: 'What did we leave behind when we moved to Mac OS X?'
 layout: layouts/post.njk
-teaser: 'Two files called index.html, a concert starting at the wrong time and a small piece of shareware I’d quite like to take with me.'
+teaser: 'I’m delighted that a badly behaved application can no longer so easily take the rest of my Mac down with it. I do miss being able to roll up a window like a blind.'
 date: 2026-12-20
 tags:
   - posts
@@ -12,102 +12,143 @@ series_part: 4
 kens_status: draft
 ---
 
+{% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
+{{ sketchStyles() }}
+
 {% markdown %}
 
-I’ve got a small problem with the way I remember Mac OS 9. Some of my favourite bits of it cost extra.
+I think Apple was quite right to kill off Mac OS 9.
 
-Take the Save dialog. In [one of my earlier experiments](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#sometimes-the-window-is-already-open) I had a folder called Photos open on the desktop. I could see a little bit of it sticking out from behind SimpleText’s Save dialog. I clicked it and the destination changed to Photos.
+I’d quite like my window shade back.
 
-I’d have been quite happy to give Apple the credit for that one. It belonged to a piece of shareware called Default Folder.
+I’ve been spending a fairly unreasonable amount of time in Mac OS 9 lately. There’s a little trick I like. I’ve got a document open and I’d like to see something underneath it. I double-click the title bar and the whole thing rolls up into a little strip.
 
-If I take a well-loved Mac, complete with several years’ worth of little additions, and compare it with a fresh installation of Mac OS X, I can probably tell you in advance which one’s going to annoy me.
+The particularly clever bit of this arrangement is where I’ve left the mouse.
 
-I’d like to give the new Mac a sporting chance.
+{% endmarkdown %}
 
-## A small correction to the programme
+{{ sketch('shade', 'A letter sitting on top of a diary · a sketch', [
+  ["    +-- Letter -----*---+\n    |                   |\n    | Dear Ken,         |\n    | Shall we meet on  |\n    +-------------------+\n\n", "Letter", "The asterisk is my pointer. I need to check my diary."],
+  ["    +-- Letter -----*---+\n     +-- Diary ---------+\n     | Tuesday          |\n     | 10.30   Dentist  |\n     +------------------+\n\n", "Roll up", "Tuesday morning’s out. Double-click again in exactly the same place and I’m back in the letter."],
+  ["                    *\n     +-- Diary ---------+\n     | Tuesday          |\n     | 10.30   Dentist  |\n     +------------------+\n\n   Dock  [ ][ ][Letter]", "Minimise to Dock", "The whole letter is out of the way. To get it back with the mouse I’m off to the Dock."]
+]) }}
 
-I’ve made a very small website for an imaginary concert. Two pages. I’ve called them both `index.html`.
+{% markdown %}
 
-```text
-Concert
-    Programme
-        index.html
-    Tickets
-        index.html
-```
+With the Dock I get the last strip of desktop back too. If I’m putting the letter away for the afternoon, that’s quite useful. I wanted it gone for about two seconds.
 
-The concert starts at half past seven. I’ve managed to advertise it as eight o’clock.
+## The bit I don’t miss
 
-I’d like to open the programme from the Finder, correct the time and go looking for the ticket page from inside my text editor. Halfway through saving a copy I’m going to change my mind.
+Suppose I’ve spent the afternoon writing that letter and, in a fit of optimism, haven’t saved it. I switch to another application and it gets stuck in a loop.
 
-- When I choose Open, where am I?
-- With both documents open, how can I tell which `index.html` I’m editing?
-- When I cancel Save As, which file am I going to change the next time I press Command-S?
+On the classic Mac, ordinary applications took turns. There was a fairly important proviso to this. The application having its turn had to give somebody else a go.
 
-I haven’t run the two Macs side by side yet. I went looking for a pair of editors and found a rather convenient detail in [the October 2001 announcement of BBEdit 6.5 in *TidBITS*](https://tidbits.com/2001/10/18/grep-better-with-bbedit-6-5/).
+Even if my word processor was in perfectly good working order, I might now have some difficulty getting back to it to save my letter. There was a second, rather worse possibility. An application writing to the wrong bit of memory could damage somebody else’s work.
 
-I can use the same copy.
+[Apple’s account of the change in architecture](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html) is quite readable. With preemptive multitasking, the operating system could give my word processor a turn. With protected memory, each native Mac OS X application had its own address space.
 
-Bare Bones shipped what was then called a *Fat Carbon* application. With CarbonLib it ran on Macs going back to Mac OS 8.6. It also ran natively on Mac OS X. I’d already [had a play with its floating HTML tools on Mac OS 9](/posts/20261220-building-a-mac-os-9-design-system/#which-document-is-that-palette-talking-to).
+Those two rather dry items on [Apple’s list of selling points in March 2001](https://www.apple.com/newsroom/2001/03/07Mac-OS-X-Gold-Master-Released-To-Manufacturing/) are a very good reason to spend the next 25 years building on Mac OS X.
 
-I even found an answer to my second question. In [BBEdit’s preferences, under Window Menu](https://www.manualzz.com/doc/7120827/bare-bones-software-bbedit-html-and-text-editor-user-manual), there’s a checkbox called **Show Full Paths**. I can have the names of the folders in the menu along with the names of the files.
+What did either of them have to do with where I left the mouse?
 
-I wonder how many of my fond memories of old software are of checkboxes I ticked once.
+## Who put the blind up?
 
-## The folder I’d just been in
+I found a little announcement in the *Info-Mac Digest*. On [28 September 1989, Rob Johnston wrote](https://info-mac.org/viewtopic.php?t=18487) about a utility he’d made.
 
-Have a look at [the Recent menu in Default Folder’s manual](https://www.stclairsoft.com/DefaultFolderClassic/menus.html). It could keep track of the folder containing a document I’d double-clicked in the Finder.
+> WindowShade gets its name from the old window blinds that roll up when given a sturdy pull.
 
-I’ve opened the programme by double-clicking it. I haven’t used BBEdit’s Open dialog yet. The last place I went looking for anything in there might have been a folder of recipes three days ago.
+The archive entry gives the size of the download as 54K.
 
-Now I can get back to Programme from the Recent menu. Whether I actually *start* in Programme when I choose Open is another question. Default Folder also let me choose a starting folder for each application.
+[By System 7.5 it was part of the Mac](https://tidbits.com/2002/03/25/top-mac-os-x-utilities-restoring-mac-os-9-functionality/). By the time I get to [the first previews of Aqua in January 2000](https://tidbits.com/2000/01/17/a-quick-dip-into-aqua-the-mac-os-x-interface/), the little strip has given way to minimising into the Dock.
 
-And I don’t particularly want either of those folders. I want Tickets.
+And by March 2002 there’s a piece in *TidBITS* with the wonderfully matter-of-fact title [*Top Mac OS X Utilities: Restoring Mac OS 9 Functionality*](https://tidbits.com/2002/03/25/top-mac-os-x-utilities-restoring-mac-os-9-functionality/).
 
-If I’ve already got Tickets open in the Finder, I know exactly what I’d like to do.
+One of them was Unsanity’s WindowShade X.
 
-## When did you move to Mac OS X?
+So here’s a feature I associate very closely with the way Apple designed the Macintosh. Somebody else made it, Apple took it up, Apple put it away and somebody else put it back.
 
-In [February 2002 Jeff Carlson wrote about Default Folder X 1.0.1](https://tidbits.com/2002/02/18/default-folder-x-improves-mac-os-x-opensave-dialogs/) in *TidBITS*. Favourites and recent folders had made the trip. Two days later [*Macworld* listed the applications supported by version 1.0.2](https://www.macworld.com/article/152838/defaultfolder.html). BBEdit was on the list. If I’d been using an application written with Apple’s Cocoa frameworks I’d have had to wait.
+I think I’ve been giving rather a short account of who designed my Mac.
 
-The upgrade from Default Folder 3 cost US$19.95. I went looking for my favourite US$19.95 gesture.
+## The row of little pictures at startup
 
-[Six months later, there’s Jeff Carlson again](https://tidbits.com/2002/08/26/default-folder-x-1-6-adds-jaguar-compatibility-2/). The headline is about compatibility with Jaguar, Apple’s new Mac OS X 10.2. Further down, in the description of Default Folder X 1.6, I found it.
+In 1998 [Matt Neuburg reviewed Conflict Catcher for *TidBITS*](https://tidbits.com/1998/09/14/nice-catch-conflict-catcher/). He’d rearranged his monitors and some of his documents had started to look odd. Conflict Catcher would restart the Mac with different selections of extensions enabled to help narrow down the problem.
 
-I could click on the Tickets window in the Finder to tell the Open dialog where to go. It even worked with windows obscured by other applications.
+It took him about eight restarts and a cup of coffee to get to the driver for the second monitor’s graphics card.
 
-I’d started out wondering whether I’d miss this when I moved to Mac OS X. It looks as though I’d have to tell you which month I moved.
+Conflict Catcher cost $80. It came with an extension.
 
-## The other way to find the tickets
+I find this very funny at a safe distance of nearly 30 years.
 
-I’ve got rather carried away with the business of getting from one folder to another. There’s an easier way to explain the job to a computer.
+But have a look at what you could get up to if you were prepared to live with that row of little icons marching across the bottom of the screen.
 
-Find me all the places I’ve written `8:00`.
+Here’s the software catalogue I made [at the beginning of this series](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/). Drag the line across the Rescan button.
 
-BBEdit already knew how to search a folder of files. [Bare Bones had improved the filtering in 6.5](https://www.mactech.com/2001/10/17/bbedit-6-5/). The [manual’s section on Search Results Browsers](https://www.manualzz.com/doc/7120827/bare-bones-software-bbedit-html-and-text-editor-user-manual) describes a particularly nice arrangement. Click a result to see the relevant bit of the file in the pane below. Double-click to edit it.
+<figure style="margin:0">
+  <div class="kh-compare" style="--kh-compare-split:50%">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-retro68.png" alt="Platinum software catalogue with rounded tabs, buttons and a checkbox." loading="lazy">
+    <img eleventy:ignore width="674" height="508" class="kh-compare__img kh-compare__img--after" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-onyx.png" alt="Onyx darkens the tabs, buttons and window background around the light file list." loading="lazy">
+    <span class="kh-compare__label kh-compare__label--before" aria-hidden="true">Platinum</span>
+    <span class="kh-compare__label kh-compare__label--after" aria-hidden="true">Onyx</span>
+    <span class="kh-compare__handle" aria-hidden="true"></span>
+    <input class="kh-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare Platinum and Onyx in the Toolbox catalogue" aria-describedby="tooltheme">
+  </div>
+  <figcaption class="kh-figure__caption" id="tooltheme">Retro68 and native Toolbox controls. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-retro68.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-onyx.png">Onyx</a> at full size.</figcaption>
+</figure>
+<script>
+document.querySelectorAll('.kh-compare__range').forEach(function (range) {
+  function update() {
+    range.parentElement.style.setProperty('--kh-compare-split', range.value + '%');
+    range.setAttribute('aria-valuetext', range.value + '% Platinum, ' + (100 - range.value) + '% Onyx');
+  }
+  range.addEventListener('input', update);
+  update();
+});
+</script>
 
-What I’d gain on Mac OS X was [a way into BBEdit from the Unix command line](https://www.atpm.com/8.12/bbedit.shtml). I could [pipe the output of a command straight into an editor window](https://tidbits.com/2001/10/18/grep-better-with-bbedit-6-5/).
+I wrote the application. Somebody else designed the Onyx scheme for Kaleidoscope. We’ve never had to discuss what my Rescan button ought to look like.
 
-I tried the first half on my current Mac. From the Concert folder I ran `grep '8:00' */index.html`.
+I could also have gone over to [Norbert Landsteiner’s collection of Kaleidoscope schemes](https://www.masswerk.at/schemes.php) and had a go at making my Macintosh look like an Apple Lisa. Have a look at the date on *Apple Lisa revisited*. February 2002. Mac OS X was already out and somebody was busy making their old Mac look considerably older.
 
-```text
-Programme/index.html:<p>Concert starts at 8:00</p>
-Tickets/index.html:<p>Concert starts at 8:00</p>
-Tickets/index.html:<p>Box office closes at 8:00</p>
-```
+I love that this was a perfectly reasonable way to spend a weekend.
 
-I’m glad I didn’t do a Replace All.
+## Where did I put the folder?
 
-For my two little files I’d sooner have the clickable search results. But now any program that could print a list of things for me to attend to could put that list in my favourite Macintosh text editor. Its author needn’t have known the first thing about drawing a Macintosh window.
+There’s a more substantial version of my little window shade problem. Suppose I tell you I’ve put the photos in the folder at the top right of my screen.
 
-When I started [writing new software for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/), one of the first things I wanted was a terminal and a handful of Unix utilities.
+[John Siracusa wrote at some length about this in 2003](https://arstechnica.com/gadgets/2003/04/finder/). In what he called the spatial Finder, a folder had a window of its own. I could give it a size, put it somewhere and come to recognise it there.
 
-I appear to have been working my way towards Mac OS X.
+In a browser I can use the same window to look in Photos, then in Holidays and then in Berlin. I’ve saved myself two windows. Ask me what’s in that window at the top right and I’ll have to go and look.
 
-## Half past seven
+I can make a very good case for the browser by opening a dozen folders on a 640 × 480 Mac. I can make a very good case for the old arrangement by asking you to drag a photograph from one folder to another.
 
-There’s one more thing I’d like to try with both Macs. Get both copies of `index.html` open, go off and do something else for ten minutes, then come back and change the time.
+Even the answer to “Could I hold the photograph over a folder and wait for it to spring open?” depends on when you tried Mac OS X. [Apple was advertising spring-loaded folders for Jaguar in 2002](https://www.apple.com/newsroom/2002/05/06Apple-Previews-Jaguar-the-Next-Major-Release-of-Mac-OS-X/).
 
-I’d leave the box office open until eight.
+## The fun carried on for quite a while
+
+I was going to give you [Panic’s Audion](https://panic.com/extras/audionstory/) as an example of the sort of wonderfully peculiar application we left behind. People designed new faces for the music player. The competition got so interested in the artwork that they made their own player wear Audion’s faces.
+
+Then I had a look in [Panic’s download archive](https://download.panic.com/audion/). There, one above the other, are two copies of Audion 2.6.1 dated 30 October 2001. One for the old Mac and one for Mac OS X.
+
+In 2003 [Unsanity released ShapeShifter](https://www.macworld.com/article/168865/shapeshifter.html). You could theme Mac OS X too. And in 2005 Apple shipped [Dashboard with Tiger](https://www.apple.com/newsroom/2005/04/12Apple-to-Ship-Mac-OS-X-Tiger-on-April-29/). If you knew a bit of HTML and JavaScript you could make a little widget of your own and have it turn up alongside Apple’s weather forecast and flight tracker.
+
+There’s a difference between making a particularly lovely little clock and deciding how the windows in everybody else’s applications ought to work. I’m interested in what became of the second hobby.
+
+In [his 2008 review of WindowShade X](https://www.macworld.com/article/192719/windowshadex.html), Dan Frakes had his Mac set up so a double-click rolled up a window and a Control-double-click made it translucent. He also explained how Unsanity managed this. Its Application Enhancer loaded code into running applications.
+
+Frakes had used WindowShade X for years without trouble. The previous autumn [Joe Kissell had reported accounts of Macs getting stuck at a blue screen](https://tidbits.com/2007/10/28/evaluating-the-leopard-installation-process/) after an upgrade to Leopard with older versions of Application Enhancer installed.
+
+There’s that cup of coffee again.
+
+Apple has since put considerably tighter limits on what one piece of software can do to another. [System Integrity Protection arrived with El Capitan](https://support.apple.com/en-us/102149). Among other things, it [restricts access to protected processes](https://developer.apple.com/library/archive/documentation/Security/Conceptual/System_Integrity_Protection_Guide/RuntimeProtections/RuntimeProtections.html). In an application using Apple’s [hardened runtime with library validation](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.disable-library-validation), the usual rule is that a plug-in it loads has to be signed by Apple or by the same development team.
+
+I’m quite keen on my password manager being fussy about whose code it lets in. I’m also rather fond of the chap who wanted to make my windows behave like his blinds.
+
+## Whose Mac was it?
+
+[In the last chapter](/posts/20261220-building-a-mac-os-9-design-system/) I was debating how much room to leave beside a picture of a sheep. I can still spend a very happy afternoon drawing peculiar little pictures for an application on a modern Mac.
+
+The bit I miss is that I could finish the application, send it to you and find out from a screenshot that you’d had a few ideas of your own about the design.
+
+All I’d done was ask the Mac for a button.
 
 {% endmarkdown %}
