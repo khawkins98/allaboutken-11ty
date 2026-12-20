@@ -1,45 +1,20 @@
 ---
-title: 'What makes an application feel like Mac OS 9?'
+title: 'Who owns the screen? Designing for Mac OS 9'
 layout: layouts/post.njk
-teaser: 'What made an application feel at home on a late classic Mac? I dug out the magazine ads, read the reviews and started counting pixels in Internet Explorer.'
+teaser: 'I hid the toolbar in Internet Explorer and got 36% more web page. I tried the same trick in AppleWorks and got a lovely view of the Finder.'
+
 date: 2026-12-20
 tags:
   - posts
 topics:
   - retro computing > emulation
+series: Making new software for Mac OS 9
+series_part: 2
 kens_status: draft
 ---
 
-{% macro sketch(key, title, frames) %}
-<fieldset class="mac-steps">
-  <legend>{{ title | escape }}</legend>
-  <div class="mac-steps__row">
-    {% for frame in frames %}
-    {% set id = 'mac-' + key + '-' + loop.index %}
-    <input type="radio" name="mac-{{ key }}" id="{{ id }}" aria-describedby="{{ id }}-note"{% if loop.first %} checked{% endif %}>
-    <label for="{{ id }}">{{ frame[1] | escape }}</label>
-    <div class="mac-steps__view">
-      <div class="mac-wire" role="img" aria-label="{{ frame[2] | escape }}">{{ frame[0] | escape }}</div>
-      <span id="{{ id }}-note">{{ frame[2] | escape }}</span>
-    </div>
-    {% endfor %}
-  </div>
-</fieldset>
-{% endmacro %}
-
-<style>
-.mac-steps { border:0; padding:0; margin:1.5rem auto; min-width:0; max-width:640px; }
-.mac-steps legend { padding:0; font-size:1rem; font-weight:700; }
-.mac-steps__row { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
-.mac-steps input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
-.mac-steps label { cursor:pointer; padding:.45rem .8rem; font:600 .94rem/1.5 system-ui,sans-serif; border:1px solid currentColor; border-radius:4px; }
-.mac-steps label:hover { text-decoration:underline; }
-.mac-steps input:checked + label { background:#203d97; color:white; border-color:#203d97; text-decoration:underline; text-underline-offset:.2em; }
-.mac-steps input:focus-visible + label { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
-.mac-steps__view { display:none; order:1; width:100%; min-width:0; font-size:.94rem; line-height:1.45; }
-.mac-steps input:checked + label + .mac-steps__view { display:block; }
-.mac-steps .mac-wire { background:#f3f2ed; color:#212224; border:1px solid #878781; border-top:5px double #666; border-radius:3px; margin:.35rem 0 .45rem; padding:.75rem; min-height:9em; box-sizing:border-box; font:clamp(12px,3.55vw,17px)/1.4 ui-monospace,Menlo,monospace; white-space:pre; text-align:left; overflow:auto; }
-</style>
+{% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
+{{ sketchStyles() }}
 
 {% markdown %}
 
@@ -51,7 +26,7 @@ The Mac was running Mac OS 9.2.2, the screen was 640 × 480 and I’d left it di
 
 ## Microsoft moved four buttons round a corner
 
-In Internet Explorer 5 for the Mac there’s a little triangle above the Favorites tab. Click it and the toolbars disappear. Have a look at what happens to Back, Forward, Stop and Refresh. Try **Compact**, then **Favorites**. Once you’ve picked a step you can use the arrow keys to move between them.
+In Internet Explorer 5 for the Mac there’s a little triangle above the Favorites tab. Click it and the toolbars disappear. Have a look at what happens to Back, Forward, Stop and Refresh. Try **Compact**, then **Favorites**.
 
 {% endmarkdown %}
 
@@ -63,33 +38,52 @@ In Internet Explorer 5 for the Mac there’s a little triangle above the Favorit
 
 {% markdown %}
 
-Same window. I’d gone from 300 pixels of page height to 408. Open Favorites and those four buttons go along for the ride.
+Same window, same page. I’d gone from 300 pixels of page height to 408. When I put a little web page of five tips on a virtual CD and tried it again, three complete tips became five.
 
-I was rather taken with this. [Michael Tsai, reviewing IE 5 in April 2000](https://atpm.com/6.04/ie5.shtml), had the distinct advantage of having just used IE 4.5. Scroll down to his pictures of the two toolbars. Some of the space I’d been so pleased to get back had only just been taken away.
+I was rather taken with this. [Michael Tsai, reviewing IE 5 in April 2000](https://atpm.com/6.04/ie5.shtml), had the distinct advantage of having just used IE 4.5. He pointed out that Microsoft’s new buttons were bigger and took up more room. Some of the space I’d been so pleased to get back had only just been taken away.
+
+My favourite bit is that I could still get out of the page I was on without having to put the browser back together. Open Favorites and those four buttons go along for the ride. In [Jimmy Grewal’s account of the project](https://jimmy.grew.al/macie5-twentieth-anniversary/), developer Maf Vosburgh credits the London studio Nykris with folding the toolbar into the strip of tabs.
+
+## Who gets that bit of the screen?
 
 I got into this while [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) to run in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I thought I had a pretty good idea of what a Mac OS 9 application looked like. I’d spent quite a bit of time picking out shades of grey. Then I opened Internet Explorer. Microsoft had gone with turquoise.
 
-Some of the things I think of as Mac OS 9 were nearly ten years old by the time 9.2.2 came out. Others arrived after Mac OS X. I’ve been looking at the adverts and reading what people made of the software at the time.
+On a classic Mac I could have a letter open, a little box of drawing tools beside it and the Finder visible in the gaps. There was no great big application window round the lot. So when I moved the letter, which bits ought to come with it?
 
-Where I could, I tried it for myself. I ran IE 5, AppleWorks 6.2.3, Photoshop 7.0.1 and ImageReady 7.0.1 in QEMU at 640 × 480. I’ve sketched the bits that changed and taken a few liberties with the proportions.
+I went looking for the Mac OS 9.2.2 Human Interface Guidelines. [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sent me back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). I haven’t found a separate 9.2 edition.
 
-I’d have been quite happy to put “collapsible toolbar” in a design system and call it a day. That would have left out my favourite bit. You can still get out of the page you’re on without first putting the browser back together. Looking back twenty years later in [Jimmy Grewal’s account of the project](https://jimmy.grew.al/macie5-twentieth-anniversary/), developer Maf Vosburgh credits the London studio Nykris with the idea of folding the toolbar into the strip of tabs.
+For an idea of how specific the advice could get, have a look at [figure 3 in chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). In a control panel, tuck the sides of a tabbed pane one pixel under the edge. In a modal dialog, bring them two pixels in. Same component. Three pixels’ difference in how it meets the window. I couldn’t find anything to tell Microsoft where to put Back.
 
-## Claris put a spreadsheet in the middle of a letter
+I went back through the adverts and reviews, then tried the software where I could. I used Mac OS 9.2.2 in QEMU at 640 × 480. The sketches take a few liberties with the proportions.
 
-I’d forgotten quite how much space a software company could buy in *Macworld*.
+## Your stuff and their stuff
 
-Here’s [the left half of a ClarisWorks 4 advert](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=60) from October 1995. There are several large gentlemen in sunglasses and leather. One has a *MacWEEK* badge. You’ll need [the other half](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=61) to finish the headline and find the two little screenshots.
+[Panic’s Transmit 1.6](https://download.panic.com/transmit/Transmit%201/) divided its window into “your stuff” and “their stuff”. That probably saved me a paragraph of explanation.
 
-Down in the small print Claris was selling integration. What did that buy you?
+At the bottom was a little triangle labelled **Show More Information**. I was curious where Panic was going to find the room. I clicked it. Up came the transfer details, the two panes got shorter and the window stayed put. I’d got my answer before I’d even connected to an FTP server.
 
-[Bob Hearn, one of the developers, explains how they did it](https://www.landley.net/history/mirror/apple2/clarisworks.php.html). A page in the word processor was a frame containing text. You could put another frame inside it, complete with a working spreadsheet.
+## Apple fitted six panes into one window
 
-It sounds delightfully simple when you put it like that. Three years before the advert, [*TidBITS* devoted an entire issue to an earlier version of ClarisWorks](https://tidbits.com/issues/129/). The [reviewer’s first impression](https://tidbits.com/1992/06/15/integration/) was rather different.
+[Open Mark Bell’s *The Mac OS 9 Book* at page 118](https://vintageapple.org/macbooks/pdf/Mac_OS_9__Book_2000.pdf#page=131). He’s put two pictures of the Appearance control panel one above the other. The top of the window hardly changes. Everything underneath does. I opened the same two panes in Mac OS 9.2.2.
 
-> As an experienced Mac user, I found this plethora of methods for creating documents initially confusing.
+{% endmarkdown %}
 
-A few pages of the manual helped. I thought I’d see how far I could get with a picture.
+{{ sketch('appearance', 'Appearance control panel · two of the six tabs', [
+  ["       Appearance\n[Themes] Appearance  Fonts ...\n------------------------------\n  +---------+  +---------+\n  | Default |  |  Mono   |\n  +---------+  +---------+\n                [Save Theme…]", "Themes", "Choose a whole theme. The other five tabs stay in sight."],
+  ["       Appearance\n Themes [Appearance] Fonts ...\n------------------------------\n   Appearance [Platinum v]\n    Highlight [Purple   v]", "Appearance", "Change an individual setting in the same space. The theme previews have gone."]
+]) }}
+
+{% markdown %}
+
+The other tabs were Fonts, Desktop, Sound and Options. I’m unlikely to need the sound settings in front of me while I’m choosing a desktop picture. I am quite likely to forget where Apple put the sound settings. There’s the word Sound, even when I’m doing something else.
+
+[Apple’s advice in 1997](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=110) was wonderfully practical. Do you know how many panes you’re going to have? Can you fit all their names in one row? A scrolling list or a pop-up menu gives you room to grow.
+
+Try doing the same thing with Internet Explorer. Give me a Web Page tab and a Favorites tab. Now I can’t look at a bookmark and the page I’m on at the same time. That little strip down the side of IE was doing a different job.
+
+## What stays on the page in ClarisWorks?
+
+Suppose I’m writing you a letter and halfway down I’d like to put a working spreadsheet. Where’s that going to go?
 
 Here’s my imaginary invoice.
 
@@ -102,63 +96,81 @@ Here’s my imaginary invoice.
 
 {% markdown %}
 
-I’d call these **contextual controls** now. Here’s a good test from [figure 5-7 of Apple’s 1992 *Macintosh Human Interface Guidelines*](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162). Apple drew two windows that could both accept typing and asked the designer to make it obvious where the text would appear.
+The letter and the spreadsheet are going to come out of the printer on the same piece of paper. I’d quite like to see whether adding another row pushes “Many thanks” onto a second sheet. What I do need to know is which thing I’m editing. If I type 12, have I changed the price or added a couple of digits to my letter?
 
-Claris had managed to fit the problem into one window. If I type 12, am I changing the price or adding a couple of digits to my letter?
+[Bob Hearn, one of the developers, explains how they did it](https://www.landley.net/history/mirror/apple2/clarisworks.php.html). The text lived in a frame. A spreadsheet could live in another frame inside it. In [*MacUser*’s March 1992 screenshot](https://vintageapple.org/macuser/pdf/MacUser_9203_March_1992.pdf#page=48) you can see the Calculate menu open above a page of prose.
 
-## Apple gave me somewhere to put the tools
+Claris took [two pages](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=60) of *Macworld* in October 1995 to sell integration. The [screenshots](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=61) are tiny. The men in leather are enormous.
 
-By the time I caught up with it on Mac OS 9, ClarisWorks had become AppleWorks. Apple had also acquired a taste for floating windows.
+[The reviewer at *TidBITS*](https://tidbits.com/1992/06/15/integration/) had tried an earlier version in 1992.
 
-On [page 138 of the same book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162) Apple had a word of caution about floating windows. They take up space, particularly on a small screen. Could the controls go in the window frame instead?
+> As an experienced Mac user, I found this plethora of methods for creating documents initially confusing.
 
-Eight years later, AppleWorks 6 moved tools out of the side of the document and into a floating palette. Apple’s online help described the extra flexibility this gave me. [Michael Tsai offered a translation in *About This Particular Macintosh*, May 2000](https://www.atpm.com/6.05/aw6.shtml).
+David Pogue’s [review of ClarisWorks 4 in that October 1995 issue of *Macworld*](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=64) shows three little windows floating over the right of a letter. Library, Shortcuts and Stylesheet. The Library could hold a company logo. Click it and a copy went into the document.
+
+I like the distinction. The logo on the letter goes off to the printer. The box of logos can stay beside me while I write the next letter.
+
+## Who gets to decide where the tools go?
+
+[On page 138 of the 1992 *Macintosh Human Interface Guidelines*](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162) Apple asked developers to consider whether the controls in a floating window could go in the window frame instead.
+
+By 2000 ClarisWorks had become AppleWorks. In version 6 Apple moved tools out of the side of the document and into a floating palette. Apple’s online help described the extra flexibility this gave me. [Michael Tsai offered a translation in *About This Particular Macintosh*, May 2000](https://www.atpm.com/6.05/aw6.shtml).
 
 > AppleWorks 6 uses a lot more pixels but lets you control exactly which pixels are wasted by moving floating windows around the screen.
 
-I tried a slightly different experiment in AppleWorks 6.2.3. I put 12, 18 and 24 in a spreadsheet, selected the three cells and started making a chart. I got as far as fiddling with the axes and pressed Escape.
+I went looking for something I could open in both applications. [The British trial of ClarisWorks 4](https://macintoshgarden.org/apps/clarisworks-40) came with a little newsletter. I double-clicked it and got AppleWorks 6. So I started ClarisWorks myself and opened it from there.
 
 {% endmarkdown %}
 
-{{ sketch('chart', 'AppleWorks 6.2.3 · make a chart', [
-  ["     A      B      C\n 4        [12]\n 5        [18]\n 6        [24]", "Select cells", "Cells B4 to B6 are selected."],
-  ["Chart Options\n  Gallery     [Line]\n  Axes\n          [Cancel] [OK]", "Choose Line", "The chart type is set to Line."],
-  ["Chart Options\n  Gallery     (x) Y axis\n  Axes        Label [  ]\n          [Cancel] [OK]", "Edit axes", "The Y axis label field has focus."],
-  ["     A      B      C\n 4        [12]\n 5        [18]\n 6        [24]", "Escape", "Back on the sheet. No chart. The same three cells are selected."]
+{{ sketch('news', 'ClarisWorks 4 · Final Newsletter', [
+  ["Tools |  NEWS       |\n      |             |\n      |  Dear ...   |\n      |             |", "Newsletter", "Tools run down the left edge. There’s a grey margin to the right of the page."],
+  ["Tools |  NEWS       |\n      +--Styles--+  |\n      | Body     |  |\n      +----------+  |", "Show Styles", "The Stylesheet opens over the letter. It even has its own File and Edit menus."],
+  ["Tools |  NEWS       | +Style+\n      |             | |Body |\n      |  Dear ...   | +-----+", "Move it", "I moved the Stylesheet into the grey margin. The page stayed put."],
+  [" NEWS         |       +Style+\n              |       |Body |\n Dear ...     |       +-----+", "Hide Tools", "The whole page moved left. The Stylesheet stayed exactly where I’d put it."]
 ]) }}
 
 {% markdown %}
 
-Go straight from **Select cells** to **Escape** and you’d be quite justified in asking why I’d put the same picture in twice. I’d given up on the chart. I might well want another go with the same figures.
+It’s the last step I like. I could practically draw a line round the bits of ClarisWorks that belonged to the document window. I hid the Stylesheet and showed it again. It came back in the grey margin.
+
+Back in AppleWorks 6.2.3 I tried to get a couple more lines of the newsletter on screen. There was a great big strip of buttons across the top. I knew what to do about that.
+
+{% endmarkdown %}
+
+{{ sketch('bars', 'AppleWorks 6 · the same newsletter', [
+  ["[ B  I  U   Button bar     ]\n+--------------------------+\n|         NEWS             |\n|                          |\n|                          |", "Bar visible", "I reopened the newsletter with the other tools out of the way."],
+  ["   Finder window behind\n+--------------------------+\n|         NEWS             |\n|                          |\n|                          |", "Hide bar", "The top of the document window stayed put. Look at the bottom of the page."]
+]) }}
+
+{% markdown %}
+
+I got a lovely view of the Finder.
+
+In Internet Explorer the toolbar had been inside the browser window. Here the button bar had been sitting on the desktop above the newsletter. I’d have to move or resize the window myself to get any more paper.
 
 ## Adobe let me put Photoshop away
 
-By the time [Adobe shipped Photoshop 7 in 2002](https://www.adobe.com/aboutadobe/invrelations/pdfs/2002_ar.pdf#page=38), I could have been doing this in Mac OS X. I stayed in 9.2.2 and drew a black zigzag in Photoshop 7.0.1. A smaller zigzag appeared in the Navigator palette and a very small one in Layers. I pressed Shift-Tab.
+By the time [Adobe shipped Photoshop 7 in 2002](https://www.adobe.com/aboutadobe/invrelations/pdfs/2002_ar.pdf#page=38), I could have been doing this in Mac OS X. I stayed in 9.2.2 and drew a black zigzag in Photoshop 7.0.1. A smaller zigzag appeared in the Navigator palette and a very small one in Layers. Try hiding the palettes, then the toolbox as well.
 
 {% endmarkdown %}
 
 {{ sketch('ps', 'Photoshop 7.0.1 · one brushstroke', [
   ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Paint", "The stroke appears on the canvas and in two thumbnails."],
-  ["Brush options\nTools |\n      |   /\\\n      | \\/  \\\n      |", "Shift-Tab", "The palettes disappear. Tools and brush options stay."],
-  ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Shift-Tab again", "Navigator and Layers return. The brushstroke is still there."],
-  ["\n       \n          /\\\n        \\/  \\\n       ", "Tab", "With the palettes restored, pressing Tab hides the tools as well."],
-  ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Tab again", "The toolbox, brush options and palettes all return."],
-  ["Brush options\nTools |          | Navigator\n      |          |   empty\n      |          | Layers\n      |          |   empty", "Command-Z", "Undo removes the brushstroke from the canvas and both thumbnails."]
+  ["Brush options\nTools |\n      |   /\\\n      | \\/  \\\n      |", "Hide palettes", "The palettes disappear. Tools and brush options stay."],
+  ["\n       \n          /\\\n        \\/  \\\n       ", "Canvas only", "The toolbox goes too. The document stays put."]
 ]) }}
 
 {% markdown %}
 
-I could carry on painting. I brought the palettes back with Shift-Tab and tried Tab on its own. Away went the toolbox as well. I pressed Tab again, then Command-Z. The three zigzags disappeared.
+Here I was quite happy to have all these bits and pieces floating about. I could keep an eye on the whole drawing in Navigator while working on a small part of it. I could carry on painting with just the toolbox. And when I wanted to see the picture I could put the lot away. Shift-Tab for the first trick, Tab for the second.
 
-What belongs in the **undo history**? I’d made four changes to my workspace since I last touched the drawing. Photoshop politely ignored the lot.
-
-I thought I’d found a nice simple rule. Undo changes to the drawing. Leave the furniture alone.
-
-Then I read [Apple’s example on page 113 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=137).
+I could bring the lot back just as quickly. Then I came across [Apple’s example on page 113 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=137). Suppose I’d spent five minutes getting my windows just so and accidentally chosen **Tile**. Should I be able to undo that?
 
 > Actions that take a lot of effort to recreate are probably those that a user would most expect to be able to undo.
 
-Suppose I’d spent five minutes getting all my windows just so and accidentally chosen **Tile**. Apple reckoned I’d want my arrangement back. I would. The difference between the two experiments is how much work it takes to put things back. In Photoshop I could do it with one key.
+Apple was talking about Undo. I’ve taken a liberty with that advice in my own applications. If I’ve gone to the trouble of finding a good spot for a palette, I’d like it there tomorrow morning too.
+
+## When I need all four pictures
 
 Adobe’s ImageReady had almost the opposite problem. To choose a GIF for a web page I wanted to see several versions of my drawing at once. I drew a W and clicked **4-Up**. At the initial zoom I could see four copies of the tip of a W.
 
@@ -177,84 +189,55 @@ Move between the two versions and watch the border and the Colors field in the O
 
 ImageReady reckoned the extra colours would cost somebody on a 28.8 Kbps modem another second. I’ll leave you to judge whether my drawing warranted it.
 
-## Would you undo a disk repair?
+I think this is the best argument against putting everything on tabs. In Apple’s control panel I was quite content to take turns looking at Fonts and Sound. Here, the whole point was to spot the difference.
 
-There’s a rather ominous ticking noise in [Symantec’s July 1993 advert for Norton Utilities](https://vintageapple.org/macworld/pdf/MacWorld_9307_July_1993.pdf#page=76). It’s printed between the words of a Mac owner explaining how reliable his computer is.
+## Sometimes the window is already open
 
-Six years later [MacConnection was selling Norton Utilities 5](https://vintageapple.org/catalogs/pdf/MacConnection_catalog_v191_1999.pdf#page=59). Look at the first two selling points, just above the price. I could run Disk Doctor without first restarting from a CD. I could also undo the repairs.
+[The 1999 *TidBITS* review of Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) describes a lovely way to preview a rebuilt directory. It appeared as a locked disk on the desktop. How do you show somebody the proposed contents of a disk? Give them a disk and let them open it in the Finder.
 
-[*TidBITS* put a useful qualification on that first promise](https://tidbits.com/1999/10/11/symantec-ships-nav-6-0-and-num-5-0-2/). I could do it “in almost all cases”.
+Here’s a little test. You’ve spent five minutes finding a folder in the Finder. You can see it on the desktop. How do you tell the Save dialog you mean *that* folder?
+
+I installed [Default Folder 3.1.5](https://www.stclairsoft.com/DefaultFolderClassic/index.html) and left a folder called Photos open in the Finder. Then I typed “Sunset” into SimpleText and chose Save. SimpleText had rather ambitiously suggested I put it in Applications (Mac OS 9).
 
 {% endmarkdown %}
 
-{{ sketch('repair', 'Norton Disk Doctor · starting a repair', [
-  ["Start from Norton CD\n        |\nOpen Disk Doctor\n        |\nChoose startup partition\n        |\nRepair", "Earlier procedure", "Starting from the Norton CD left the startup disk available for repair."],
-  ["Start from hard disk\n        |\nOpen Disk Doctor\n        |\nRepair startup partition", "With LiveRepair", "In most cases Disk Doctor 5 could run from the hard disk itself."]
+{{ sketch('folder', 'SimpleText with Default Folder 3.1.5', [
+  ["Photos       Save dialog\n+--------+  +---------------+\n|        |  | Applications  |\n|        |  | Name [Sunset] |\n+--------+  +---------------+", "Save", "The left edge of the Photos window peeks out from behind the dialog."],
+  ["Photos       Save dialog\n+--------+  +---------------+\n|   ↖    |  | Applications  |\n|        |  | Name [Sunset] |\n+--------+  +---------------+", "Point", "A tiny hand appears beside the arrow when I point inside Photos."],
+  ["Photos       Save dialog\n+--------+  +---------------+\n|   ↖    |  | Photos        |\n|        |  | Name [Sunset] |\n+--------+  +---------------+", "Click Photos", "The destination changes. The name stays put."],
+  ["Finder\n+--- Photos ----+\n|               |\n|  Sunset       |\n+---------------+", "After saving", "Back in the Finder, there’s Sunset in Photos."]
 ]) }}
 
 {% markdown %}
 
-It’s the second promise I keep coming back to. When I pressed Command-Z in Photoshop, I knew I was going to lose a zigzag. What exactly was I going to get back if I undid a disk repair?
-
-Jenifer Tidwell’s 1999 pattern [Go Back One Step](https://www.mit.edu/~jtidwell/language/go_back_one_step.html) puts the Back button in a browser and Undo in the same family. The promise of a way back makes you more inclined to explore. I’m rather more adventurous with the Back button in Internet Explorer than I am with a disk repair utility.
-
-[The 1999 *TidBITS* review of Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) describes a lovely alternative. You could inspect a preview of the rebuilt directory as a locked disk on the desktop. How do you show somebody the proposed contents of a disk? Give them a disk and let them open it in the Finder.
-
-## How much of my Mac was shareware?
-
-Here’s a little test. You’ve spent five minutes finding a folder in the Finder. You can see it on the desktop. Now choose **Save As** in your application. How do you tell the Save dialog you mean *that* folder?
-
-{% endmarkdown %}
-
-{{ sketch('folder', 'Default Folder · an example from the review', [
-  ["Finder      Save dialog\n+--------+  +---------------+\n| Photos |  | Documents     |\n|        |  | Name [Sunset] |\n+--------+  +---------------+", "Save As", "The Photos folder is visible behind the Save dialog."],
-  ["Finder      Save dialog\n+--------+  +---------------+\n| Photos |  | Photos        |\n|        |  | Name [Sunset] |\n+--------+  +---------------+", "Click Photos", "Clicking the Finder window changes the destination in the dialog."]
-]) }}
-
-{% markdown %}
-
-I’d have been quite capable of attributing that to Apple. It was St. Clair Software’s Default Folder. In April 1999 [Jeff Carlson wrote in *TidBITS*](https://tidbits.com/1999/04/05/tools-we-use-default-folder/) about his surprise at how useful he found it. If the windows were buried you could hold the mouse down outside the dialog and pick from a list of open folders.
+I’d have been quite capable of attributing that to Apple. It was St. Clair Software. In April 1999 [Jeff Carlson wrote in *TidBITS*](https://tidbits.com/1999/04/05/tools-we-use-default-folder/) about his surprise at how useful he found it. If the windows were buried you could hold the mouse down outside the dialog and pick from a list of open folders.
 
 [Have a look at the Recent menu in the manual](https://www.stclairsoft.com/DefaultFolderClassic/menus.html). It even remembered the folder containing a file you’d double-clicked in the Finder.
 
-One of Tidwell’s examples of [Remembered State](https://www.mit.edu/~jtidwell/language/remembered_state.html) going wrong was having to find your way back to the same folder every time you restarted a Windows 95 application. Default Folder had a rather good answer to a harder question. What if I’d shown the Mac where I wanted to go in a *different* application?
+The more I read about this the less convinced I am that I needed to bring much design vocabulary with me from 2026. Jenifer Tidwell was already describing [Remembered State](https://www.mit.edu/~jtidwell/language/remembered_state.html) in [*Common Ground*](https://www.mit.edu/~jtidwell/intro.html) in 1999. One of her examples was having to find your way back to the same folder every time you restarted a Windows 95 application.
 
-At the other end of the shareware spectrum, try finding Play in [Panic’s gallery of Audion faces](https://panic.com/extras/audionstory/popup-audionfaces.html). Some of these barely resemble windows. [Cabel Sasser’s account of making Audion](https://panic.com/extras/audionstory/) is a good read. The gallery spans several versions, so I wouldn’t use it to date a particular design to Mac OS 9.
+Default Folder had a rather good answer to a harder question. What if I’d shown the Mac where I wanted to go in a *different* application?
 
-## Where did that leave Apple’s guidelines?
+A little later I went looking for Sunset in Sherlock 2. Apparently I’d saved it twice. I dragged up the divider under the results to see the full paths. One was my document in Photos. The other was an alias in Recent Documents.
 
-I went looking for the Mac OS 9.2.2 Human Interface Guidelines. [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sent me back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). I haven’t found a separate 9.2 edition.
+## Which one would I build?
 
-I had some sympathy with Avi Rappoport. [What started as a review of the supplement for *MacTech* in January 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) turned into an investigation of what adopting the Appearance Manager actually involved. One small pleasure for Rappoport was seeing the X in a checkbox dim along with the rest of the control when it became unavailable.
-
-For an idea of how specific the advice could get, have a look at [figure 3 in chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). In a control panel, tuck the sides of a tabbed pane one pixel under the edge. In a modal dialog, bring them two pixels in. Same component. Three pixels’ difference in how it meets the window.
-
-There’s [Apple’s 1999 checklist for getting a window to take on a new appearance](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html). There’s even [advice on what happens when you let go of the mouse outside a button](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22). I couldn’t find anything to tell Microsoft where to put Back.
-
-I’d set out to describe these applications in the language of a design review in 2026. Reading [Tidwell’s *Common Ground*](https://www.mit.edu/~jtidwell/intro.html), I’m beginning to wonder how much of the vocabulary I needed to bring with me.
-
-I’ve started looking for the part of the picture that stays put. In IE it was the four commands, even as they travelled round the screen. In ImageReady it was the palette, even as I moved between pictures. In AppleWorks it was my three numbers. I’d be hard pressed to get any of that from a sheet of buttons and icons.
-
-## Two things I’ve borrowed
-
-I’ve been putting little sketches like these in the design notes for my own applications. The first question I ask about a floating window now is what it follows. In my disk utility the Inspector follows the file I click on. In CueSheet the stage direction has to follow the sound that’s playing, even while I’m editing the next one.
-
-The other example is from PressView, a prototype for checking files before sending them to print. I had a perfectly serviceable way of displaying a filename in a folder. Then I let people collect files from different folders in a list of favourites. Both files were called Proof. Both had changes in the resource fork, where a Mac file can keep things like icons and menus.
+I’ve got a list of files in my own disk utility, SheepDisk. Where would you put the sizes?
 
 {% endmarkdown %}
 
-{{ sketch('proof', 'PressView prototype · favourites', [
-  ["Proof          Resource\nProof          Resource", "Names", "Two changes, both to files called Proof."],
-  ["Art:Proof      Resource\nPlates:Proof   Resource", "Paths", "The containing folders distinguish the two files."]
+{{ sketch('choice', 'One folder · where would you put the sizes?', [
+  ["[Files] Details\n---------------\n Letter\n[Photo]\n Notes\n\nSwitch to Details for sizes", "Tabs", "I’d have to keep switching back to choose another file."],
+  ["Files           | Details\n----------------|--------\n Letter         | Photo\n[Photo]         | 420 KB\n Notes          |", "Side pane", "I can work down the list. The names have less room."],
+  ["Files            +-- Info --+\n---------------- | Photo    |\n Letter          | 420 KB   |\n[Photo]          +----------+\n Notes", "Inspector", "I can put the sizes beside the list, provided I have somewhere to put the window."],
+  ["Files                 Size\n--------------------------\n Letter              12 KB\n[Photo]             420 KB\n Notes                8 KB", "List column", "I can see all three sizes without opening anything."]
 ]) }}
 
 {% markdown %}
 
-I’d started out wondering how much I could take off a 640 × 480 screen. In this case I had to put two folder names back.
+I’d go for the fourth one. Put the size in the list. I want to compare Photo with Letter, after all. I did give SheepDisk a floating Inspector for the breakdown of the data and resource forks. Close it and I can still see what’s taking up the space.
 
-The answer I keep coming back to, though, is that folder sitting behind the Save dialog. I could point at it and say, in effect, “in there, please”.
-
-I remembered the gesture. I’d forgotten whose software made it work.
+My favourite bit of window design in all of this is still that folder sitting behind the Save dialog. I could point at it and say, in effect, “in there, please”. I remembered the gesture. I’d forgotten whose software made it work.
 
 How much of what I miss about the Macintosh came from somebody whose shareware I’d installed?
 

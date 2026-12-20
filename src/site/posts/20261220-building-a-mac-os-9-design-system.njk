@@ -1,0 +1,196 @@
+---
+title: 'Building a design system for a 25-year-old operating system'
+layout: layouts/post.njk
+teaser: 'Nine ways to arrange a Macintosh window, a small argument about fourteen pixels and a download manager that remembers where you put things.'
+date: 2026-12-20
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+series: Making new software for Mac OS 9
+series_part: 3
+kens_status: draft
+---
+
+{% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
+{{ sketchStyles() }}
+
+<style>
+#mac-guide.mac-patterns { max-width: 42rem; margin: 1.5rem auto; }
+#mac-guide.mac-patterns .mac-pattern { border-top: 1px solid currentColor; margin: 0; padding: 0; }
+#mac-guide.mac-patterns .mac-pattern:last-child { border-bottom: 1px solid currentColor; }
+#mac-guide.mac-patterns .mac-pattern summary { display: grid; grid-template-columns: clamp(4rem,16vw,6rem) 1fr 1rem; align-items: center; gap: clamp(.5rem,2vw,1.15rem); padding: .8rem 0; cursor: pointer; list-style: none; line-height: 1.35; }
+#mac-guide.mac-patterns .mac-pattern summary::-webkit-details-marker { display:none; }
+#mac-guide.mac-patterns .mac-pattern summary::after { content: ""; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#mac-guide.mac-patterns .mac-pattern[open] summary::after { transform: rotate(225deg); }
+#mac-guide.mac-patterns .mac-pattern summary:hover strong, .mac-pattern[open] strong { text-decoration: underline; text-underline-offset: .15em; }
+#mac-guide.mac-patterns .mac-pattern summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#mac-guide.mac-patterns .mac-pattern svg { width: 100%; height: auto; }
+#mac-guide.mac-patterns .mac-pattern strong { display:block; margin-bottom:.2em; }
+#mac-guide.mac-patterns .mac-pattern-body { padding: 0 0 1.25rem; }
+#mac-guide.mac-patterns .mac-pattern-body p { margin: 0 0 .75rem; }
+</style>
+
+{% markdown %}
+
+How far from the left should I put the little picture of a sheep?
+
+Fourteen pixels, as it turns out. Unless I want a bigger sheep.
+
+That’s the sort of thing I was expecting to find in a design system for the Mac OS 9 applications I’ve been writing. I’ve got a small collection of icons, a preference for Geneva and some fairly strong opinions about how much space to leave between a button and the edge of a window.
+
+At the end of [my last experiment](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#sometimes-the-window-is-already-open) I was marvelling at a piece of shareware that let me point at a folder I’d already found. Default Folder had saved me the bother of finding it twice.
+
+Meanwhile, in my own download manager, I’d put a window in front of the downloads. How many times was I going to make somebody close it?
+
+## A field guide to Mac OS 9 windows
+
+I went back through my notes on the old applications. Here’s my first attempt at sorting out where the tools went and why. The names are mine. Some of these go back well before Mac OS 9.
+
+The blue bit is the one to watch. Open any of the sketches to see where I’d use it and what I’d be giving up.
+
+{% endmarkdown %}
+
+{% macro pattern(id, name, question, blue, lines, app, href, note) %}
+<details class="mac-pattern" id="pattern-{{ id }}">
+  <summary>
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true" focusable="false">
+      <g stroke="#232c40" stroke-width="1.5" stroke-linejoin="round" fill="white">
+        <rect x="3" y="4" width="86" height="55" rx="1"/>
+        <path d="M3 13H89V4H3Z" fill="#d9dce2"/>
+        <path d="M7 7h3v3H7zM16 8.5h22m13 0h34" fill="none"/>
+        <path d="{{ blue }}" fill="#96c7ff"/>
+        <path d="{{ lines }}" fill="none"/>
+      </g>
+    </svg>
+    <span><strong>{{ name }}</strong>{{ question }}</span>
+  </summary>
+  <div class="mac-pattern-body">
+    <p><a href="{{ href }}">{{ app }}</a> {{ note }}</p>
+  </div>
+</details>
+{% endmacro %}
+
+<div class="mac-patterns" id="mac-guide">
+{{ pattern('tabs', 'Tabbed panes', 'Can I use these settings one set at a time?',
+  'M9 29V19H29V29H83V53H9Z', 'M29 29V21H48V29M48 21H67V29M16 36h36M16 43h27M59 35h15v11H59z',
+  'Apple’s Appearance control panel', '/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#apple-fitted-six-panes-into-one-window',
+  'lets me find Sound while I’m choosing a font. I can see the names of all six panes. If I keep flipping between two of them to check a value, I’d put those values together.') }}
+{{ pattern('disclosure', 'Collapsible pane', 'Do I only need this occasionally?',
+  'M4 39H88V58H4Z', 'M46 14V34M10 20H39M10 25H30M52 20H82M52 25H74M10 43h6l-3 4zM21 45h23M10 52h24M52 52h25',
+  'Transmit', '/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#your-stuff-and-their-stuff',
+  'borrows a little height from both panes to tell me how fast a file is travelling. If I’m going to watch that number all day, I’d leave room for it beside the progress bar.') }}
+{{ pattern('split', 'Adjustable split', 'Does the right amount of space depend on what turns up?',
+  'M3 33H89V39H3Z', 'M9 19h68M9 24h48M9 29h59M39 36h14M10 44h17v5h17v5h18',
+  'Sherlock', '/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#sometimes-the-window-is-already-open',
+  'gave me two matches and a very long path. I could give the path more room. I’d want a sensible starting position, though. It’s a nuisance having to rearrange a window before I can read the first result.') }}
+{{ pattern('comparison', 'Side-by-side previews', 'Am I choosing between versions of the same thing?',
+  'M6 37H44V56H6Z', 'M46 14V59M3 35H89M12 30l8-10 8 9 7-6M55 30l8-10 8 9 7-6M12 52l8-10 8 9 7-6M55 52l8-10 8 9 7-6',
+  'ImageReady', '/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#when-i-need-all-four-pictures',
+  'let me compare four versions of a drawing at once. I had to zoom out to see them. If what matters is a single fuzzy edge, I’d sooner switch between two full-size pictures at exactly the same spot.') }}
+{{ pattern('frame', 'Embedded frame', 'Does this belong on the printed page?',
+  'M16 30H62V46H16Z', 'M10 18H73V55H10Z M16 22h48M16 26h34M16 35H62M16 40H62M39 30V46M51 30V46M16 50h23',
+  'ClarisWorks', '/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#what-stays-on-the-page-in-clarisworks',
+  'let me put a working spreadsheet in a letter. I can see what happens to the paragraph underneath it. I do need a good clue that I’ve gone from writing a letter to editing a cell. Have a look at the menus.') }}
+{{ pattern('palette', 'Floating palette', 'Should the tools follow me from document to document?',
+  'M60 18H94V54H60Z', 'M60 25H94M65 21h3M65 31h22M65 37h22M65 43h22M65 49h22M10 21h39M10 27h30M10 34h45M10 40h29',
+  'BBEdit 6.5', 'https://macintoshgarden.org/apps/bbedit-65',
+  'opened HTML Tools right over my first few lines. I moved it once. When I switched from a file on a CD to an editable copy, the palette stayed put and Tag Maker lit up. I’d need a very good reason to ask somebody to find a home for a palette they could only use in one document.') }}
+{{ pattern('mode', 'One window, several modes', 'Can I use the same form to ask a question?',
+  'M4 14H24V58H4Z', 'M8 20h12v10H8ZM8 36h11M8 43h8M8 49h12v5H8ZM32 22h12M48 19h32v7H48ZM32 34h12M48 31h32v7H48ZM32 46h12M48 43h32v7H48Z',
+  'FileMaker Pro 5.5', 'https://macintoshgarden.org/apps/filemaker-pro-55',
+  'let me use a business card to find a business card. In Find mode the fields held my search terms. The little strip at the left said Requests where it used to say Records. I managed to search for the company name in the field for its motto. I was very glad of Modify Find.') }}
+{{ pattern('controller', 'Separate controller', 'Will I still want the controls when I’ve put the list away?',
+  'M39 39H94V62H39Z', 'M9 19h69M9 25h34M9 31h57M9 37h22M9 43h18M45 45h42M48 50l6 4-6 4zM61 51v6M65 51v6M73 51h6v6h-6z',
+  'Panic’s Audion', 'https://panic.com/extras/audionstory/',
+  'gave me a tiny player and a fairly ordinary playlist window. I could tuck the player into a corner. I did have to go looking for Play again every time I changed its face.') }}
+{{ pattern('dock', 'Desktop dock', 'Do I need it while I’m working in another application?',
+  'M8 41H27V36H45V41H94V61H8Z', 'M14 46h10v10H14ZM30 46h10v10H30ZM46 46h10v10H46ZM62 46h10v10H62ZM78 46h10v10H78ZM10 20h33M10 26h53',
+  'DragThing 2.9', 'https://www.dragthing.com/english/download.html',
+  'let me put Sherlock in one dock. When I launched it, Sherlock turned up in a second dock alongside the Finder. One told me what I could open, the other what was running. Sherlock promptly covered most of the first one.') }}
+</div>
+
+{% markdown %}
+
+I started with the idea that I’d pick one of these for each application. ClarisWorks put paid to that. It could have a spreadsheet in the middle of a letter and a floating box of styles beside it. They were doing two quite different jobs.
+
+## Who put that window there?
+
+There’s a list of files in SheepFetch. If I’m interested in one of them I can have a second window called Transfer Info. On a big enough screen the two sit quite happily side by side. At 640 × 480 I’d quite like to be able to read the list.
+
+We changed the first launch. Try **Before**, then **Fresh start**. Now open Transfer Info with **Command-J** and see what happens when you quit and come back.
+
+{% endmarkdown %}
+
+{{ sketch('fetch', 'SheepFetch · 640 × 480', [
+  ["SheepFetch\nFile name     + Transfer Info+\n              |              |\nInsert a Sheep|              |\n              +--------------+", "Before", "The old version opens Transfer Info over the instructions and the right of the queue."],
+  ["SheepFetch\nFile name     Bytes   Status\n\nInsert a Sheep Depot disc…\n", "Fresh start", "With fresh preferences the revised version gives me the whole queue."],
+  ["SheepFetch\nFile name     + Transfer Info+\n              |              |\nInsert a Sheep|              |\n              +--------------+", "Command-J", "I open Transfer Info. It covers part of the queue again."],
+  ["SheepFetch\nFile name     + Transfer Info+\n              |              |\nInsert a Sheep|              |\n              +--------------+", "Relaunch", "I quit and reopen SheepFetch. It remembers I wanted Transfer Info open."],
+  ["SheepFetch\nFile name     Bytes   Status\n\nInsert a Sheep Depot disc…\n", "Hide and relaunch", "I close Transfer Info and quit. Next time it stays closed."]
+]) }}
+
+{% markdown %}
+
+I’m rather pleased that **Before** and **Relaunch** look almost identical. The second time I’d asked for it.
+
+What I hadn’t appreciated was that there were two quite separate things to remember about a window. Whether I wanted it there at all. And where I’d put it.
+
+The bit about making the windows fit belongs to SheepFetch. It knows how wide its list is. The bit about remembering my answer went into the little collection of routines the applications share. If the screen dimensions have changed since I last used the application, it can forget the coordinates and still remember that I wanted the window open.
+
+I can put a little of this into code. Here’s the test we use in SheepFetch when deciding whether to show Transfer Info the first time.
+
+```c
+int side = s.right >= W + ViewWidth + 32;
+```
+
+Add the width of the queue, the width of the inspector and another 32 pixels for the gaps. If there’s room, open both. Otherwise leave the inspector in the Window menu.
+
+We tried the revised version in Apple’s Platinum and Kaleidoscope’s Onyx. The width calculation assumes a single screen with its left edge at zero. I haven’t tried a second monitor or changed resolution in the middle of a transfer.
+
+## What did I get back?
+
+Remember how I hid the button bar in AppleWorks and got a lovely view of the Finder? I’ve managed to reproduce this feature in WaveDeck.
+
+{% endmarkdown %}
+
+{{ sketch('wave', 'WaveDeck · Bell.wav', [
+  ["WaveDeck           Playlist\n00.60 s            Track 1\n|----------------| Bell.wav\nPaused", "Playlist open", "Bell.wav is paused at 0.60 seconds. Look at the right edge of the player."],
+  ["WaveDeck           Finder\n00.60 s\n|----------------|\nPaused", "Playlist closed", "There’s the desktop. The waveform is the same width and the counter still reads 0.60 seconds."]
+]) }}
+
+{% markdown %}
+
+This time I’m quite happy with the arrangement. I might want the space for a folder of sounds. If I’d been trying to find the start of a note, I’d have wanted a wider view of the recording.
+
+These are two of the tests we ran with AI agents operating the applications in SheepStation under Mac OS 9.2.2. We could check where the windows went and read the counter. Whether anybody else would like the arrangement is another question. I haven’t tried it on a physical Mac.
+
+## Which document is that palette talking to?
+
+I opened a little HTML file from a CD in BBEdit 6.5. HTML Tools appeared right over my first few lines. I dragged it over to the right, copied the text and pasted it into a new window. Same seven lines. Same palette. Suddenly I could use Tag Maker.
+
+I’d changed two things. The copy was editable and it was an untitled text document. I’d have to save a writable HTML copy to tease those apart. But I knew what I’d left out of my drawing of the palette. What happens when I bring the other document to the front?
+
+In SheepDisk I want the Inspector to follow the file I click on. What about CueSheet, a little application for playing sound cues? Imagine I’m still playing Bell and I’ve selected Crossfade to get it ready. Which set of instructions should the person running the lights see?
+
+The Stage Monitor has to stay with Bell. I can use the same code to open the two floating windows. I can’t have that code decide what they’re watching.
+
+## Back to the sheep
+
+Here’s the bit of the design system I thought I was going to write first. SheepKit has two ways of drawing a heading. Here’s how the one with the small icon works. I couldn’t find anything in Apple’s guidelines about sheep.
+
+- Start the 16-pixel icon 14 pixels in. Start the name at 38. That leaves eight pixels between the two. If the icon fails to draw, slide the name over to 14.
+- Set the name in 16-point Geneva bold. Measure it with the first control in place. If there isn’t a six-pixel gap, try 14 points, then 12. Still too long? Shorten the name.
+- Draw the small icon at its own size. Check that you can still tell the applications apart in a Finder list, in black and white.
+
+And the bigger sheep? The 32-pixel icon starts nine pixels in. There’s a second line of text under the name. So much for my one simple measurement.
+
+I had some sympathy with Avi Rappoport. [What started as a review of the supplement for *MacTech* in January 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) turned into an investigation of what adopting the Appearance Manager actually involved. One small pleasure for Rappoport was seeing the X in a checkbox dim along with the rest of the control when it became unavailable.
+
+I’ve put [Apple’s checklist for theme-aware applications](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) beside those measurements. It’s a useful reminder of how much work I can leave to the Mac. Apple even had [advice on letting go of the mouse outside a button](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22).
+
+There’s one more line I’d add to the sheet now. Close every floating window. Can you still do the job you opened the application for?
+
+In SheepFetch that means I should be able to pick a file, download it and find out whether it arrived. I’m quite happy to go looking for the graph.
+
+{% endmarkdown %}

@@ -8,13 +8,24 @@
      series      — the series name, e.g. "Content Action Model"
      series_part — this post's position, e.g. 2
 
-   Renders nothing when a post has no series. #}
+   An optional series_overview post introduces the chapters. A series_companion
+   links back to it without taking a chapter number. Only draft readers can
+   follow links to other drafts. #}
+{%- if series or series_companion -%}
+{%- set previewSeries = kens_status == "draft" or kens_status == "final_draft" -%}
+{%- set candidates = collections.posts if previewSeries else collections.allContent -%}
+{%- set seriesName = series or series_companion -%}
+{%- for entry in candidates -%}
+  {%- if entry.data.series_overview == seriesName -%}
+  <p class="kh-meta" data-pagefind-ignore><a href="{{ entry.url | url }}">Series contents · {{ entry.data.title }}</a></p>
+  {%- endif -%}
+{%- endfor -%}
 {%- if series -%}
-{%- set parts = collections.allContent | seriesPosts(series) -%}
+{%- set parts = candidates | seriesPosts(series) -%}
 {%- if parts.length > 1 -%}
 <nav class="kh-series" aria-label="Posts in the {{ series }} series" data-pagefind-ignore>
   <p class="kh-meta kh-series__label">
-    {%- for p in parts %}{% if p.url == page.url %}Part {{ loop.index }} of {{ parts.length }}{% endif %}{% endfor %}
+    {%- for p in parts %}{% if p.url == page.url %}Part {{ loop.index }}{% if not previewSeries %} of {{ parts.length }}{% endif %}{% endif %}{% endfor %}
     in <span class="kh-series__name">{{ series }}</span>
   </p>
   <ol class="kh-series__list">
@@ -30,5 +41,6 @@
     {%- endfor %}
   </ol>
 </nav>
+{%- endif -%}
 {%- endif -%}
 {%- endif -%}

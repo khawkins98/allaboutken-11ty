@@ -1,0 +1,33 @@
+{% macro sketch(key, title, frames) %}
+<fieldset class="mac-steps">
+  <legend>{{ title | escape }}</legend>
+  <div class="mac-steps__row">
+    {% for frame in frames %}
+    {% set id = 'mac-' + key + '-' + loop.index %}
+    <input type="radio" name="mac-{{ key }}" id="{{ id }}" aria-describedby="{{ id }}-note"{% if loop.first %} checked{% endif %}>
+    <label for="{{ id }}">{{ frame[1] | escape }}</label>
+    <div class="mac-steps__view">
+      <div class="mac-wire" role="img" aria-label="{{ frame[2] | escape }}">{{ frame[0] | escape }}</div>
+      <span id="{{ id }}-note">{{ frame[2] | escape }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endmacro %}
+
+{% macro sketchStyles() %}
+<style>
+.mac-steps { border:0; padding:0; margin:1.5rem auto; min-width:0; max-width:640px; }
+.mac-steps legend { padding:0; font-size:1rem; font-weight:700; }
+.mac-steps__row { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
+.mac-steps input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.mac-steps label { cursor:pointer; padding:.45rem .8rem; font:600 .94rem/1.5 system-ui,sans-serif; border:1px solid currentColor; border-radius:4px; }
+.mac-steps label:hover { text-decoration:underline; }
+.mac-steps input:checked + label { background:#203d97; color:white; border-color:#203d97; text-decoration:underline; text-underline-offset:.2em; }
+.mac-steps input:focus-visible + label { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
+.mac-steps__view { display:none; order:1; width:100%; min-width:0; font-size:.94rem; line-height:1.45; }
+.mac-steps input:checked + label + .mac-steps__view { display:block; }
+.mac-steps .mac-wire { background:#f3f2ed; color:#212224; border:1px solid #878781; border-top:5px double #666; border-radius:3px; margin:.35rem 0 .45rem; padding:.75rem; min-height:9em; box-sizing:border-box; font:clamp(12px,3.55vw,17px)/1.4 ui-monospace,Menlo,monospace; white-space:pre; text-align:left; overflow:auto; }
+
+</style>
+{% endmacro %}
