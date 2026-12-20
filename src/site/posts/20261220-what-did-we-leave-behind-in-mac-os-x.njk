@@ -21,7 +21,7 @@ I think Apple was quite right to kill off Mac OS 9.
 
 I’d quite like my window shade back.
 
-I’ve been spending a fairly unreasonable amount of time in Mac OS 9 lately. There’s a little trick I like. I’ve got a document open and I’d like to see something underneath it. I double-click the title bar and the whole thing rolls up into a little strip.
+I’ve been spending a fairly unreasonable amount of time in Mac OS 9 lately. There’s a little trick I like. I’ve got a document open and I’d like to see something underneath it. With window shading turned on, I double-click the title bar and the whole thing rolls up into a little strip.
 
 The particularly clever bit of this arrangement is where I’ve left the mouse.
 
@@ -105,7 +105,7 @@ document.querySelectorAll('.kh-compare__range').forEach(function (range) {
 });
 </script>
 
-I wrote the application. Somebody else designed the Onyx scheme for Kaleidoscope. We’ve never had to discuss what my Rescan button ought to look like.
+I wrote the application. [Greg Landweber and Arlo Rose made Kaleidoscope](https://atpm.com/6.08/gui-junkie.shtml). You picked Onyx. Between us we’ve arrived at a fairly striking design for my little utility without ever having to discuss it.
 
 I could also have gone over to [Norbert Landsteiner’s collection of Kaleidoscope schemes](https://www.masswerk.at/schemes.php) and had a go at making my Macintosh look like an Apple Lisa. Have a look at the date on *Apple Lisa revisited*. February 2002. Mac OS X was already out and somebody was busy making their old Mac look considerably older.
 
@@ -113,9 +113,7 @@ I love that this was a perfectly reasonable way to spend a weekend.
 
 ## Was it gone or was it just late?
 
-I’ve been dipping back into John Siracusa’s wonderfully long reviews of Mac OS X for *Ars Technica*. I’d forgotten quite how early he got started. Here he is in [December 1999 with Developer Preview 2](https://arstechnica.com/gadgets/1999/12/macos-x-dp2/). [The whole lot](https://arstechnica.com/gadgets/2015/04/after-fifteen-years-ars-says-goodbye-to-john-siracusas-os-x-reviews/) will take you through to Yosemite in 2014.
-
-I got as far as [page 14 of his review of the Public Beta](https://archive.arstechnica.com/reviews/4q00/macosx-pb1/macos-x-beta-14.html) and stopped.
+John Siracusa had been [writing about Mac OS X for *Ars Technica* since 1999](https://arstechnica.com/gadgets/1999/12/macos-x-dp2/). I’ve been dipping back into [those wonderfully long reviews](https://arstechnica.com/gadgets/2015/04/after-fifteen-years-ars-says-goodbye-to-john-siracusas-os-x-reviews/). On [page 14 of the Public Beta review](https://archive.arstechnica.com/reviews/4q00/macosx-pb1/macos-x-beta-14.html) he asks a very good question.
 
 > I was tempted to just chalk it up to understandable beta bugs, but the unavoidable question is this: how is it supposed to work then?
 
@@ -137,9 +135,17 @@ That’s the difficulty with trying to remember what we gave up when we moved to
 
 ## The fun carried on for quite a while
 
-I was going to give you [Panic’s Audion](https://panic.com/extras/audionstory/) as an example of the sort of wonderfully peculiar application we left behind. People designed new faces for the music player. The competition got so interested in the artwork that they made their own player wear Audion’s faces.
+I was going to give you [Panic’s Audion](https://panic.com/extras/audionstory/) as an example of the sort of wonderfully peculiar application we left behind. People designed new faces for the music player. The people making SoundJam got so interested in the artwork that they made their own player wear Audion’s faces.
 
 Then I had a look in [Panic’s download archive](https://download.panic.com/audion/). There, one above the other, are two copies of Audion 2.6.1 dated 30 October 2001. One for the old Mac and one for Mac OS X.
+
+What about [all those little floating windows in Photoshop](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#adobe-let-me-put-photoshop-away)? I rather liked being able to see the desktop in the gaps.
+
+[John Nack at Adobe described what some of his Mac customers did about those gaps](https://jnack.com/blog/2008/06/05/future_photoshop_ui_changes/). They opened a blank document, put it into full-screen mode and sent it to the back. They’d gone to quite a bit of trouble to get rid of the very thing I liked.
+
+By then it was 2008. [Photoshop CS4 gave Mac users a choice](https://www.macworld.com/article/193029). You could put the documents and tools together in an application frame. You could also turn it off.
+
+## Who gets to change somebody else’s application?
 
 In 2003 [Unsanity released ShapeShifter](https://www.macworld.com/article/168865/shapeshifter.html). You could theme Mac OS X too. And in 2005 Apple shipped [Dashboard with Tiger](https://www.apple.com/newsroom/2005/04/12Apple-to-Ship-Mac-OS-X-Tiger-on-April-29/). If you knew a bit of HTML and JavaScript you could make a little widget of your own and have it turn up alongside Apple’s weather forecast and flight tracker.
 
@@ -151,21 +157,15 @@ Frakes had used WindowShade X for years without trouble. The previous autumn [Jo
 
 There’s that cup of coffee again.
 
-Apple has since put considerably tighter limits on what one piece of software can do to another. [System Integrity Protection arrived with El Capitan](https://support.apple.com/en-us/102149). Among other things, it [restricts access to protected processes](https://developer.apple.com/library/archive/documentation/Security/Conceptual/System_Integrity_Protection_Guide/RuntimeProtections/RuntimeProtections.html). In an application using Apple’s [hardened runtime with library validation](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.disable-library-validation), the usual rule is that a plug-in it loads has to be signed by Apple or by the same development team.
+I’d put the date of the loss much too early. In 2001 I lost a built-in way of rolling up a window. For years afterwards I could still pay somebody to put it back.
+
+The rules for doing that sort of work have changed in stages. [El Capitan’s System Integrity Protection](https://developer.apple.com/library/archive/documentation/Security/Conceptual/System_Integrity_Protection_Guide/RuntimeProtections/RuntimeProtections.html) put certain processes off limits. Today an application using Apple’s [hardened runtime with library validation](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.disable-library-validation) normally expects a plug-in to be signed by Apple or by its own team.
+
+You can still have [Rectangle](https://rectangleapp.com/) rearrange other people’s windows. [Give it permission](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac) and it can [ask macOS to move and resize them](https://github.com/rxhanson/Rectangle/blob/main/Rectangle/AccessibilityElement.swift). Deciding what a double-click means *inside* those applications is a rather different proposition.
 
 I’m quite keen on my password manager being fussy about whose code it lets in. I’m also rather fond of the chap who wanted to make my windows behave like his blinds.
 
-## How far could we have taken it?
-
-I wouldn’t have known in 2001 which of the things I missed were going to turn up in the next release. A quarter of a century later I’ve got a much better operating system than the one I left behind. I’m still waiting for a few things on my list.
-
-There’s a fair bit of nostalgia involved in [building SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I like hearing the startup sound. I’m delighted to see the little row of pictures again, particularly now I can get through them rather quickly.
-
-What I hadn’t expected was to spend quite so much time [trying to write down how the old applications worked](/posts/20261220-building-a-mac-os-9-design-system/). I wanted to know how much we’d lost. I found it surprisingly difficult to say what I missed until I had to make some of those decisions myself.
-
-Take the drawing tools in [ClarisWorks and Photoshop](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go). Which ones belong to the document? Which ones should I be able to leave on the desktop?
-
-Now have a look at this.
+## Will it roll up?
 
 <figure>
   <a href="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp"><img eleventy:ignore src="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp" width="800" height="600" alt="GIMP 3.2 in a Platinum window on the Mac OS 9 desktop. A second row of menus sits just below the window title." loading="lazy" style="display:block;width:100%;height:auto"></a>
@@ -174,10 +174,42 @@ Now have a look at this.
 
 That’s a modern copy of GIMP running on Linux. [UnClassic](https://github.com/khawkins98/SheepStation/blob/main/docs/dev/UNCLASSIC.md) gives it a real Mac OS 9 window. The Mac looks after the window. Linux runs the application inside it.
 
-I’ve now got two File menus. And if I want to move that toolbox out of the picture and park it on the Macintosh desktop, whose job is it to let me do that?
+Two File menus on a Macintosh. I was feeling rather pleased with the novelty of this until I remembered that [the little Stylesheet palette in ClarisWorks 4](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go) had File and Edit menus of its own.
 
-That’s the bit of this project I’m most curious about. I can put things on a Mac OS 9 desktop now that I couldn’t possibly have put there in 2001. I can also write a new Macintosh application and try out a different answer.
+I wanted to know which bits of the old Mac I’d get for free. So I tried the trick with the blind.
 
-I know how far Apple took the old desktop. I’d quite like to find out how far it would stretch.
+On a test copy of Mac OS 9.2.2 in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) I installed GIMP through UnClassic’s Software Center. I sent a double-click to the title bar.
+
+Nothing happened.
+
+The little collapse box at the right worked. A double-click on a Finder window didn’t. I’d forgotten about a checkbox in the Appearance control panel.
+
+**Options → Double-click title bar to collapse windows.**
+
+I ticked it and tried again.
+
+{% endmarkdown %}
+
+{{ sketch('gimp', 'GIMP in Mac OS 9.2.2 · 640 × 480', [
+  ["    +-- GIMP --*-----------+\n    |                      |\n    | Tools |      |Brushes|\n    |       |      |       |\n    +----------------------+", "Open", "The pointer is on the Mac title bar. The drawing tools are inside the Linux window."],
+  ["    +-- GIMP --*-----------+\n +-- AppleWorks 6 --+\n |                  |\n | AppleWorks 6.app |\n +------------------+", "Double-click", "The whole of GIMP rolls up. There’s the AppleWorks 6 folder in the Finder behind it."],
+  ["    +-- GIMP --*-----------+\n    |                      |\n    | Tools |      |Brushes|\n    |       |      |       |\n    +----------------------+", "Double-click again", "GIMP is back in the same place. Both double-clicks went to the same point."]
+]) }}
+
+{% markdown %}
+
+I used SheepStation’s remote controls for this. Once the pointer was over the title bar I could send both pairs of clicks without asking the mouse to move again. It worked in the Finder too.
+
+Nobody had to teach GIMP about Rob Johnston’s window blind. Mac OS 9 was looking after that bit.
+
+And there’s a limit to the arrangement. Remember [the AppleWorks button bar](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go)? It sat on the desktop above the document. Hiding it gave me a view of the Finder. My GIMP toolbox went up with the blind. If I wanted to leave it on the Macintosh desktop and roll up just the picture, we’d have a bit more work to do.
+
+I’ve got a much better operating system than I had in 2001. I wouldn’t have been able to tell you then which of the things I liked about the old one I’d still miss a quarter of a century later.
+
+There’s a fair bit of nostalgia in building SheepStation. But I’ve spent a surprising amount of time [working out how to design new applications for it](/posts/20261220-building-a-mac-os-9-design-system/). I started out wondering how much of the old Mac we’d lost. Putting a modern Linux application on the desktop has made me curious about something else.
+
+How much further could we stretch the idea of a Macintosh desktop?
+
+I think I’d start by giving the toolbox a window of its own.
 
 {% endmarkdown %}
