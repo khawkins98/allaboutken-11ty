@@ -1,0 +1,113 @@
+---
+title: 'What did we leave behind when we moved to Mac OS X?'
+layout: layouts/post.njk
+teaser: 'Two files called index.html, a concert starting at the wrong time and a small piece of shareware I’d quite like to take with me.'
+date: 2026-12-20
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+series: Making new software for Mac OS 9
+series_part: 4
+kens_status: draft
+---
+
+{% markdown %}
+
+I’ve got a small problem with the way I remember Mac OS 9. Some of my favourite bits of it cost extra.
+
+Take the Save dialog. In [one of my earlier experiments](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#sometimes-the-window-is-already-open) I had a folder called Photos open on the desktop. I could see a little bit of it sticking out from behind SimpleText’s Save dialog. I clicked it and the destination changed to Photos.
+
+I’d have been quite happy to give Apple the credit for that one. It belonged to a piece of shareware called Default Folder.
+
+If I take a well-loved Mac, complete with several years’ worth of little additions, and compare it with a fresh installation of Mac OS X, I can probably tell you in advance which one’s going to annoy me.
+
+I’d like to give the new Mac a sporting chance.
+
+## A small correction to the programme
+
+I’ve made a very small website for an imaginary concert. Two pages. I’ve called them both `index.html`.
+
+```text
+Concert
+    Programme
+        index.html
+    Tickets
+        index.html
+```
+
+The concert starts at half past seven. I’ve managed to advertise it as eight o’clock.
+
+I’d like to open the programme from the Finder, correct the time and go looking for the ticket page from inside my text editor. Halfway through saving a copy I’m going to change my mind.
+
+- When I choose Open, where am I?
+- With both documents open, how can I tell which `index.html` I’m editing?
+- When I cancel Save As, which file am I going to change the next time I press Command-S?
+
+I haven’t run the two Macs side by side yet. I went looking for a pair of editors and found a rather convenient detail in [the October 2001 announcement of BBEdit 6.5 in *TidBITS*](https://tidbits.com/2001/10/18/grep-better-with-bbedit-6-5/).
+
+I can use the same copy.
+
+Bare Bones shipped what was then called a *Fat Carbon* application. With CarbonLib it ran on Macs going back to Mac OS 8.6. It also ran natively on Mac OS X. I’d already [had a play with its floating HTML tools on Mac OS 9](/posts/20261220-building-a-mac-os-9-design-system/#which-document-is-that-palette-talking-to).
+
+I even found an answer to my second question. In [BBEdit’s preferences, under Window Menu](https://www.manualzz.com/doc/7120827/bare-bones-software-bbedit-html-and-text-editor-user-manual), there’s a checkbox called **Show Full Paths**. I can have the names of the folders in the menu along with the names of the files.
+
+I wonder how many of my fond memories of old software are of checkboxes I ticked once.
+
+## The folder I’d just been in
+
+Have a look at [the Recent menu in Default Folder’s manual](https://www.stclairsoft.com/DefaultFolderClassic/menus.html). It could keep track of the folder containing a document I’d double-clicked in the Finder.
+
+I’ve opened the programme by double-clicking it. I haven’t used BBEdit’s Open dialog yet. The last place I went looking for anything in there might have been a folder of recipes three days ago.
+
+Now I can get back to Programme from the Recent menu. Whether I actually *start* in Programme when I choose Open is another question. Default Folder also let me choose a starting folder for each application.
+
+And I don’t particularly want either of those folders. I want Tickets.
+
+If I’ve already got Tickets open in the Finder, I know exactly what I’d like to do.
+
+## When did you move to Mac OS X?
+
+In [February 2002 Jeff Carlson wrote about Default Folder X 1.0.1](https://tidbits.com/2002/02/18/default-folder-x-improves-mac-os-x-opensave-dialogs/) in *TidBITS*. Favourites and recent folders had made the trip. Two days later [*Macworld* listed the applications supported by version 1.0.2](https://www.macworld.com/article/152838/defaultfolder.html). BBEdit was on the list. If I’d been using an application written with Apple’s Cocoa frameworks I’d have had to wait.
+
+The upgrade from Default Folder 3 cost US$19.95. I went looking for my favourite US$19.95 gesture.
+
+[Six months later, there’s Jeff Carlson again](https://tidbits.com/2002/08/26/default-folder-x-1-6-adds-jaguar-compatibility-2/). The headline is about compatibility with Jaguar, Apple’s new Mac OS X 10.2. Further down, in the description of Default Folder X 1.6, I found it.
+
+I could click on the Tickets window in the Finder to tell the Open dialog where to go. It even worked with windows obscured by other applications.
+
+I’d started out wondering whether I’d miss this when I moved to Mac OS X. It looks as though I’d have to tell you which month I moved.
+
+## The other way to find the tickets
+
+I’ve got rather carried away with the business of getting from one folder to another. There’s an easier way to explain the job to a computer.
+
+Find me all the places I’ve written `8:00`.
+
+BBEdit already knew how to search a folder of files. [Bare Bones had improved the filtering in 6.5](https://www.mactech.com/2001/10/17/bbedit-6-5/). The [manual’s section on Search Results Browsers](https://www.manualzz.com/doc/7120827/bare-bones-software-bbedit-html-and-text-editor-user-manual) describes a particularly nice arrangement. Click a result to see the relevant bit of the file in the pane below. Double-click to edit it.
+
+What I’d gain on Mac OS X was [a way into BBEdit from the Unix command line](https://www.atpm.com/8.12/bbedit.shtml). I could [pipe the output of a command straight into an editor window](https://tidbits.com/2001/10/18/grep-better-with-bbedit-6-5/).
+
+I tried the first half on my current Mac. From the Concert folder I ran `grep '8:00' */index.html`.
+
+```text
+Programme/index.html:<p>Concert starts at 8:00</p>
+Tickets/index.html:<p>Concert starts at 8:00</p>
+Tickets/index.html:<p>Box office closes at 8:00</p>
+```
+
+I’m glad I didn’t do a Replace All.
+
+For my two little files I’d sooner have the clickable search results. But now any program that could print a list of things for me to attend to could put that list in my favourite Macintosh text editor. Its author needn’t have known the first thing about drawing a Macintosh window.
+
+When I started [writing new software for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/), one of the first things I wanted was a terminal and a handful of Unix utilities.
+
+I appear to have been working my way towards Mac OS X.
+
+## Half past seven
+
+There’s one more thing I’d like to try with both Macs. Get both copies of `index.html` open, go off and do something else for ten minutes, then come back and change the time.
+
+I’d leave the box office open until eight.
+
+{% endmarkdown %}
