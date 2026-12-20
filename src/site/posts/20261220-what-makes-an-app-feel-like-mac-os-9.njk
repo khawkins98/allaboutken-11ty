@@ -1,7 +1,7 @@
 ---
 title: 'What makes an application feel like Mac OS 9?'
 layout: layouts/post.njk
-teaser: 'What did a good Mac application look like in 2001? I dug out the magazine ads, read the reviews and started counting pixels in Internet Explorer.'
+teaser: 'What made an application feel at home on a late classic Mac? I dug out the magazine ads, read the reviews and started counting pixels in Internet Explorer.'
 date: 2026-12-20
 tags:
   - posts
@@ -67,9 +67,11 @@ Same window. I’d gone from 300 pixels of page height to 408. Open Favorites an
 
 I was rather taken with this. [Michael Tsai, reviewing IE 5 in April 2000](https://atpm.com/6.04/ie5.shtml), had the distinct advantage of having just used IE 4.5. Scroll down to his pictures of the two toolbars. Some of the space I’d been so pleased to get back had only just been taken away.
 
-I got into this while [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) to run in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I thought I had a pretty good idea of what a Mac application looked like in 2001. I’d spent quite a bit of time picking out shades of grey. Then I opened Internet Explorer. Microsoft had gone with turquoise.
+I got into this while [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) to run in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I thought I had a pretty good idea of what a Mac OS 9 application looked like. I’d spent quite a bit of time picking out shades of grey. Then I opened Internet Explorer. Microsoft had gone with turquoise.
 
-So I’ve been looking at the adverts, reading what people made of the software at the time and, where I could, trying it for myself. I ran IE, AppleWorks, Photoshop and ImageReady in QEMU at 640 × 480. I’ve sketched the bits that changed and taken a few liberties with the proportions.
+Some of the things I think of as Mac OS 9 were nearly ten years old by the time 9.2.2 came out. Others arrived after Mac OS X. I’ve been looking at the adverts and reading what people made of the software at the time.
+
+Where I could, I tried it for myself. I ran IE 5, AppleWorks 6.2.3, Photoshop 7.0.1 and ImageReady 7.0.1 in QEMU at 640 × 480. I’ve sketched the bits that changed and taken a few liberties with the proportions.
 
 I’d have been quite happy to put “collapsible toolbar” in a design system and call it a day. That would have left out my favourite bit. You can still get out of the page you’re on without first putting the browser back together. Looking back twenty years later in [Jimmy Grewal’s account of the project](https://jimmy.grew.al/macie5-twentieth-anniversary/), developer Maf Vosburgh credits the London studio Nykris with the idea of folding the toolbar into the strip of tabs.
 
@@ -83,7 +85,7 @@ Down in the small print Claris was selling integration. What did that buy you?
 
 [Bob Hearn, one of the developers, explains how they did it](https://www.landley.net/history/mirror/apple2/clarisworks.php.html). A page in the word processor was a frame containing text. You could put another frame inside it, complete with a working spreadsheet.
 
-It sounds delightfully simple when you put it like that. Three years before the advert, [*TidBITS* devoted an entire issue to ClarisWorks](https://tidbits.com/issues/129/). The [reviewer’s first impression](https://tidbits.com/1992/06/15/integration/) was rather different.
+It sounds delightfully simple when you put it like that. Three years before the advert, [*TidBITS* devoted an entire issue to an earlier version of ClarisWorks](https://tidbits.com/issues/129/). The [reviewer’s first impression](https://tidbits.com/1992/06/15/integration/) was rather different.
 
 > As an experienced Mac user, I found this plethora of methods for creating documents initially confusing.
 
@@ -131,15 +133,17 @@ Go straight from **Select cells** to **Escape** and you’d be quite justified i
 
 ## Adobe let me put Photoshop away
 
-I drew a black zigzag in Photoshop 7.0.1. A smaller zigzag appeared in the Navigator palette and a very small one in Layers. I pressed Shift-Tab.
+By the time [Adobe shipped Photoshop 7 in 2002](https://www.adobe.com/aboutadobe/invrelations/pdfs/2002_ar.pdf#page=38), I could have been doing this in Mac OS X. I stayed in 9.2.2 and drew a black zigzag in Photoshop 7.0.1. A smaller zigzag appeared in the Navigator palette and a very small one in Layers. I pressed Shift-Tab.
 
 {% endmarkdown %}
 
 {{ sketch('ps', 'Photoshop 7.0.1 · one brushstroke', [
   ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Paint", "The stroke appears on the canvas and in two thumbnails."],
   ["Brush options\nTools |\n      |   /\\\n      | \\/  \\\n      |", "Shift-Tab", "The palettes disappear. Tools and brush options stay."],
+  ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Shift-Tab again", "Navigator and Layers return. The brushstroke is still there."],
   ["\n       \n          /\\\n        \\/  \\\n       ", "Tab", "With the palettes restored, pressing Tab hides the tools as well."],
-  ["Brush options\nTools |          | Navigator\n      |          |   empty\n      |          | Layers\n      |          |   empty", "Restore and undo", "Tab restores the tools. Command-Z removes the brushstroke."]
+  ["Brush options\nTools |          | Navigator\n      |   /\\     |   \\/\\\n      | \\/  \\    | Layers\n      |          |   \\/\\ ", "Tab again", "The toolbox, brush options and palettes all return."],
+  ["Brush options\nTools |          | Navigator\n      |          |   empty\n      |          | Layers\n      |          |   empty", "Command-Z", "Undo removes the brushstroke from the canvas and both thumbnails."]
 ]) }}
 
 {% markdown %}
@@ -177,18 +181,20 @@ ImageReady reckoned the extra colours would cost somebody on a 28.8 Kbps modem a
 
 There’s a rather ominous ticking noise in [Symantec’s July 1993 advert for Norton Utilities](https://vintageapple.org/macworld/pdf/MacWorld_9307_July_1993.pdf#page=76). It’s printed between the words of a Mac owner explaining how reliable his computer is.
 
-Six years later [*Macworld* reviewed Norton Utilities 5](https://www.vintageapplemac.com/files/misc/9912.pdf#page=31). Disk Doctor’s LiveRepair could now work on the startup partition. The reviewer was rather less convinced by another addition, “undo last fixes”, and couldn’t find it in the manual.
+Six years later [MacConnection was selling Norton Utilities 5](https://vintageapple.org/catalogs/pdf/MacConnection_catalog_v191_1999.pdf#page=59). Look at the first two selling points, just above the price. I could run Disk Doctor without first restarting from a CD. I could also undo the repairs.
+
+[*TidBITS* put a useful qualification on that first promise](https://tidbits.com/1999/10/11/symantec-ships-nav-6-0-and-num-5-0-2/). I could do it “in almost all cases”.
 
 {% endmarkdown %}
 
 {{ sketch('repair', 'Norton Disk Doctor · starting a repair', [
-  ["Start from Norton CD\n        |\nOpen Disk Doctor\n        |\nChoose startup partition\n        |\nRepair", "Earlier procedure", "The procedure described by Macworld before LiveRepair."],
-  ["Start from hard disk\n        |\nOpen Disk Doctor\n        |\nRepair startup partition", "With LiveRepair", "Version 5 could run from the partition being repaired. This is a sketch of the review, not a repair guide."]
+  ["Start from Norton CD\n        |\nOpen Disk Doctor\n        |\nChoose startup partition\n        |\nRepair", "Earlier procedure", "Starting from the Norton CD left the startup disk available for repair."],
+  ["Start from hard disk\n        |\nOpen Disk Doctor\n        |\nRepair startup partition", "With LiveRepair", "In most cases Disk Doctor 5 could run from the hard disk itself."]
 ]) }}
 
 {% markdown %}
 
-I’d be quite interested in an Undo command here. Mind you, I’d want to know exactly what it proposed to put back. Was that one fix or the whole afternoon’s work?
+It’s the second promise I keep coming back to. When I pressed Command-Z in Photoshop, I knew I was going to lose a zigzag. What exactly was I going to get back if I undid a disk repair?
 
 Jenifer Tidwell’s 1999 pattern [Go Back One Step](https://www.mit.edu/~jtidwell/language/go_back_one_step.html) puts the Back button in a browser and Undo in the same family. The promise of a way back makes you more inclined to explore. I’m rather more adventurous with the Back button in Internet Explorer than I am with a disk repair utility.
 
@@ -245,5 +251,11 @@ The other example is from PressView, a prototype for checking files before sendi
 {% markdown %}
 
 I’d started out wondering how much I could take off a 640 × 480 screen. In this case I had to put two folder names back.
+
+The answer I keep coming back to, though, is that folder sitting behind the Save dialog. I could point at it and say, in effect, “in there, please”.
+
+I remembered the gesture. I’d forgotten whose software made it work.
+
+How much of what I miss about the Macintosh came from somebody whose shareware I’d installed?
 
 {% endmarkdown %}
