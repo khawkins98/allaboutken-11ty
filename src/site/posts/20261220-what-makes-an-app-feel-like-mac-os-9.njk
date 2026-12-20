@@ -71,7 +71,7 @@ I got into this while [writing PowerPC applications](/posts/20261215-compiling-p
 
 So I’ve been looking at the adverts, reading what people made of the software at the time and, where I could, trying it for myself. I ran IE, AppleWorks, Photoshop and ImageReady in QEMU at 640 × 480. I’ve sketched the bits that changed and taken a few liberties with the proportions.
 
-I’d have been quite happy to put “collapsible toolbar” in a design system and call it a day. That would have left out my favourite bit. You can still get out of the page you’re on without first putting the browser back together. In [Jimmy Grewal’s account of the project](https://jimmy.grew.al/macie5-twentieth-anniversary/), developer Maf Vosburgh credits the London studio Nykris with the idea of folding the toolbar into the strip of tabs.
+I’d have been quite happy to put “collapsible toolbar” in a design system and call it a day. That would have left out my favourite bit. You can still get out of the page you’re on without first putting the browser back together. Looking back twenty years later in [Jimmy Grewal’s account of the project](https://jimmy.grew.al/macie5-twentieth-anniversary/), developer Maf Vosburgh credits the London studio Nykris with the idea of folding the toolbar into the strip of tabs.
 
 ## Claris put a spreadsheet in the middle of a letter
 
@@ -81,7 +81,13 @@ Here’s [the left half of a ClarisWorks 4 advert](https://vintageapple.org/macw
 
 Down in the small print Claris was selling integration. What did that buy you?
 
-In [Bob Hearn’s account of developing ClarisWorks](https://www.landley.net/history/mirror/apple2/clarisworks.php.html), the unit he keeps coming back to is the frame. A page of a word processing document was itself a text frame. You could put a spreadsheet frame inside it. [*TidBITS* devoted an entire issue to ClarisWorks in 1992](https://tidbits.com/issues/129/), including [a review of how well the parts fitted together](https://tidbits.com/1992/06/15/integration/).
+[Bob Hearn, one of the developers, explains how they did it](https://www.landley.net/history/mirror/apple2/clarisworks.php.html). A page in the word processor was a frame containing text. You could put another frame inside it, complete with a working spreadsheet.
+
+It sounds delightfully simple when you put it like that. Three years before the advert, [*TidBITS* devoted an entire issue to ClarisWorks](https://tidbits.com/issues/129/). The [reviewer’s first impression](https://tidbits.com/1992/06/15/integration/) was rather different.
+
+> As an experienced Mac user, I found this plethora of methods for creating documents initially confusing.
+
+A few pages of the manual helped. I thought I’d see how far I could get with a picture.
 
 Here’s my imaginary invoice.
 
@@ -94,13 +100,19 @@ Here’s my imaginary invoice.
 
 {% markdown %}
 
-I’d call these **contextual controls** now. The interesting design decision is how I’m to know whether typing 12 is going to alter the price or put a couple of digits in my letter.
+I’d call these **contextual controls** now. Here’s a good test from [figure 5-7 of Apple’s 1992 *Macintosh Human Interface Guidelines*](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162). Apple drew two windows that could both accept typing and asked the designer to make it obvious where the text would appear.
+
+Claris had managed to fit the problem into one window. If I type 12, am I changing the price or adding a couple of digits to my letter?
 
 ## Apple gave me somewhere to put the tools
 
 By the time I caught up with it on Mac OS 9, ClarisWorks had become AppleWorks. Apple had also acquired a taste for floating windows.
 
-In [his May 2000 review of AppleWorks 6](https://www.atpm.com/6.05/aw6.shtml), Tsai quotes Apple’s promise of more flexibility and offers a translation. You could now “control exactly which pixels are wasted”. He’d have been quite happy to have some of the tools back at the side of the document where they’d been in AppleWorks 5.
+On [page 138 of the same book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162) Apple had a word of caution about floating windows. They take up space, particularly on a small screen. Could the controls go in the window frame instead?
+
+Eight years later, AppleWorks 6 moved tools out of the side of the document and into a floating palette. Apple’s online help described the extra flexibility this gave me. [Michael Tsai offered a translation in *About This Particular Macintosh*, May 2000](https://www.atpm.com/6.05/aw6.shtml).
+
+> AppleWorks 6 uses a lot more pixels but lets you control exactly which pixels are wasted by moving floating windows around the screen.
 
 I tried a slightly different experiment in AppleWorks 6.2.3. I put 12, 18 and 24 in a spreadsheet, selected the three cells and started making a chart. I got as far as fiddling with the axes and pressed Escape.
 
@@ -136,6 +148,14 @@ I could carry on painting. I brought the palettes back with Shift-Tab and tried 
 
 What belongs in the **undo history**? I’d made four changes to my workspace since I last touched the drawing. Photoshop politely ignored the lot.
 
+I thought I’d found a nice simple rule. Undo changes to the drawing. Leave the furniture alone.
+
+Then I read [Apple’s example on page 113 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=137).
+
+> Actions that take a lot of effort to recreate are probably those that a user would most expect to be able to undo.
+
+Suppose I’d spent five minutes getting all my windows just so and accidentally chosen **Tile**. Apple reckoned I’d want my arrangement back. I would. The difference between the two experiments is how much work it takes to put things back. In Photoshop I could do it with one key.
+
 Adobe’s ImageReady had almost the opposite problem. To choose a GIF for a web page I wanted to see several versions of my drawing at once. I drew a W and clicked **4-Up**. At the initial zoom I could see four copies of the tip of a W.
 
 Two presses of Command-minus later I had this.
@@ -168,7 +188,9 @@ Six years later [*Macworld* reviewed Norton Utilities 5](https://www.vintageappl
 
 {% markdown %}
 
-I can think of all sorts of occasions on which I’d like to undo a disk repair. I’d also like to know an awful lot about what was going to happen before I clicked it.
+I’d be quite interested in an Undo command here. Mind you, I’d want to know exactly what it proposed to put back. Was that one fix or the whole afternoon’s work?
+
+Jenifer Tidwell’s 1999 pattern [Go Back One Step](https://www.mit.edu/~jtidwell/language/go_back_one_step.html) puts the Back button in a browser and Undo in the same family. The promise of a way back makes you more inclined to explore. I’m rather more adventurous with the Back button in Internet Explorer than I am with a disk repair utility.
 
 [The 1999 *TidBITS* review of Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) describes a lovely alternative. You could inspect a preview of the rebuilt directory as a locked disk on the desktop. How do you show somebody the proposed contents of a disk? Give them a disk and let them open it in the Finder.
 
@@ -187,7 +209,9 @@ Here’s a little test. You’ve spent five minutes finding a folder in the Find
 
 I’d have been quite capable of attributing that to Apple. It was St. Clair Software’s Default Folder. In April 1999 [Jeff Carlson wrote in *TidBITS*](https://tidbits.com/1999/04/05/tools-we-use-default-folder/) about his surprise at how useful he found it. If the windows were buried you could hold the mouse down outside the dialog and pick from a list of open folders.
 
-[Have a look at the Recent menu in the manual](https://www.stclairsoft.com/DefaultFolderClassic/menus.html). It even remembered the folder containing a file you’d double-clicked in the Finder. There was a fair chance I’d already told the Mac where I wanted to go.
+[Have a look at the Recent menu in the manual](https://www.stclairsoft.com/DefaultFolderClassic/menus.html). It even remembered the folder containing a file you’d double-clicked in the Finder.
+
+One of Tidwell’s examples of [Remembered State](https://www.mit.edu/~jtidwell/language/remembered_state.html) going wrong was having to find your way back to the same folder every time you restarted a Windows 95 application. Default Folder had a rather good answer to a harder question. What if I’d shown the Mac where I wanted to go in a *different* application?
 
 At the other end of the shareware spectrum, try finding Play in [Panic’s gallery of Audion faces](https://panic.com/extras/audionstory/popup-audionfaces.html). Some of these barely resemble windows. [Cabel Sasser’s account of making Audion](https://panic.com/extras/audionstory/) is a good read. The gallery spans several versions, so I wouldn’t use it to date a particular design to Mac OS 9.
 
@@ -195,9 +219,13 @@ At the other end of the shareware spectrum, try finding Play in [Panic’s galle
 
 I went looking for the Mac OS 9.2.2 Human Interface Guidelines. [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sent me back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). I haven’t found a separate 9.2 edition.
 
-There’s a useful difference in scale here. [Page 22 of the supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22) tells me what happens if I press a button, change my mind and let go outside it. [Apple’s Appearance Manager checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) helps me get the button looking right under different themes. Neither was going to tell Microsoft where to put Back.
+I had some sympathy with Avi Rappoport. [What started as a review of the supplement for *MacTech* in January 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) turned into an investigation of what adopting the Appearance Manager actually involved. One small pleasure for Rappoport was seeing the X in a checkbox dim along with the rest of the control when it became unavailable.
 
-I’d been merrily applying the vocabulary of a design review in 2026 to all this. Then I came across Jenifer Tidwell’s [*Common Ground*](https://www.mit.edu/~jtidwell/intro.html). In 1999 she’d already written up [Remembered State](https://www.mit.edu/~jtidwell/language/remembered_state.html) and [Go Back One Step](https://www.mit.edu/~jtidwell/language/go_back_one_step.html).
+For an idea of how specific the advice could get, have a look at [figure 3 in chapter 14 of K. J. Bricknell’s *Macintosh C*](http://preserve.mactech.com/macintosh-c/classic-chap14-1.html) (2000). In a control panel, tuck the sides of a tabbed pane one pixel under the edge. In a modal dialog, bring them two pixels in. Same component. Three pixels’ difference in how it meets the window.
+
+There’s [Apple’s 1999 checklist for getting a window to take on a new appearance](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html). There’s even [advice on what happens when you let go of the mouse outside a button](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22). I couldn’t find anything to tell Microsoft where to put Back.
+
+I’d set out to describe these applications in the language of a design review in 2026. Reading [Tidwell’s *Common Ground*](https://www.mit.edu/~jtidwell/intro.html), I’m beginning to wonder how much of the vocabulary I needed to bring with me.
 
 I’ve started looking for the part of the picture that stays put. In IE it was the four commands, even as they travelled round the screen. In ImageReady it was the palette, even as I moved between pictures. In AppleWorks it was my three numbers. I’d be hard pressed to get any of that from a sheet of buttons and icons.
 
