@@ -70,7 +70,7 @@ An accessibility colleague at UNDRR explained why a summary of a chart with 60 b
 
 I’d keep the chart and its caption. I’d also publish the table used to draw it.
 
-I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the page’s extracted text, it said it couldn’t establish the figure.
+I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the report’s extracted text, it said it couldn’t establish the figure.
 
 Screen readers, search indexes and many document pipelines work from that text. Reading the image works here because the percentages are printed in the bars. On a UN report where a symbol carries the meaning, the same assistant gave the wrong rating in two of three attempts. The [annex](#sdg-annex) has the details.
 
@@ -78,11 +78,10 @@ Reading the pages also costs more. Attaching the PDF added about 22,500 input to
 
 | What Copilot received | Input tokens added | Found 38%? |
 |---|---:|---|
-| Whole PDF attached (22 pages) | about 22,500 | Yes, in 3 of 3 runs |
-| Extracted text of the whole report | about 7,800 | No |
-| Extracted text of page 5 | about 200 | No |
+| Whole PDF attached (22 pages) | about 22,500 | ✓ Yes, in 3 of 3 runs |
+| Extracted text of the whole report | about 7,800 | ✗ No |
 
-*How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. I gave the extracted text of page 5 in one session and of the whole report in another; both said they couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
+*How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. In a fourth, I gave it the extracted text of the whole report, and it said it couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
 
 <h2 id="editions">What happens when a figure changes?</h2>
 
@@ -141,9 +140,9 @@ The differences only appear when you stop looking at the page.
 
 | What you try | Wrong version | Right version |
 |---|---|---|
-| List the headings, as a screen reader user might to jump around | None | Seven |
-| Reach Riverside’s row in the ratings | “Riverside”, then a graphic called “Rating” | “Riverside”, then “Off track” |
-| Extract the text and look for July | July isn’t there | “July 64%” |
+| List the headings, as a screen reader user might to jump around | ✗ None | ✓ Seven |
+| Reach Riverside’s row in the ratings | ✗ “Riverside”, then a graphic called “Rating” | ✓ “Riverside”, then “Off track” |
+| Extract the text and look for July | ✗ July isn’t there | ✓ “July 64%” |
 
 These come from the tags and from Poppler’s `pdftotext`, not from testing with screen reader users.
 
@@ -153,9 +152,9 @@ I asked Copilot three questions about each version, fixed before I ran anything.
 
 | Question | Wrong, PDF attached | Wrong, text only | Right, PDF attached | Right, text only |
 |---|---|---|---|---|
-| What share of households were reached in July? (64%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
-| Which neighbourhood is off track? (Riverside) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
-| What share confirmed by SMS? (46%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
+| What share of households were reached in July? (64%) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
+| Which neighbourhood is off track? (Riverside) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
+| What share confirmed by SMS? (46%) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
 
 With the PDF attached, Copilot answered every question correctly for both versions. When a tool can look at the page, it can read a value that’s printed there. From the extracted text, the wrong version gave it nothing to work with. The right version’s text answered all three, because the invisible tables put each value beside its label.
 
