@@ -18,8 +18,8 @@ env.globals["zip"] = zip
 
 LINE_ALT = ("Line chart. Coverage rose from 42% in January to 68% in June, fell to 58% in August, then rose every "
             "month to 84% in December. A table of the monthly values follows.")
-PIE_ALT = ("Pie chart. In December, 46% of households confirmed by SMS, 27% by app, 15% by phone call and 12% by "
-           "siren and radio.")
+PIE_ALT = ("Pie chart. In December, nearly half of households confirmed by SMS, and the fewest by siren and radio. "
+           "A table of the four shares follows.")
 RATING_LABELS = [("on-track", "On track"), ("marginal", "Marginal"), ("off-track", "Off track")]
 
 HOUSE = '<path d="M3 11 L12 3 L21 11 V21 H3 Z" fill="{c}"/><rect x="10" y="14" width="4" height="7" fill="{d}"/>'

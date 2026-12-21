@@ -80,7 +80,8 @@ def test_wrong_figure_alts_are_numbers(wrong):
 def test_right_figure_alts_describe(right):
     alts = [a.get("alt", "") for t, a in parse(right).events if t == "img"]
     assert any(a.startswith("Line chart") and "84%" in a for a in alts)
-    assert any(a.startswith("Pie chart") and "46%" in a for a in alts)
+    pie = [a for a in alts if a.startswith("Pie chart")]
+    assert len(pie) == 1 and "SMS" in pie[0] and "table" in pie[0] and "%" not in pie[0]
 
 
 def test_right_overlays_tables_on_charts(right):
