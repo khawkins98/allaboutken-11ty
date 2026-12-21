@@ -29,7 +29,8 @@
 {{ m.heading(variant, 3, "Coverage over the year") }}
 <p>Coverage doubled over the year, from the January test to the December one. It did not rise every month. It fell for two months over the summer, then recovered in September and kept rising.</p>
 <div class="figure" id="figure-1">
-<img class="chart" src="{{ line_chart }}" alt="{{ line_alt }}">
+<div class="chart-box"><img class="chart" src="{{ line_chart }}" alt="{{ line_alt }}">
+{%- if variant == "right" %}{{ m.overlay_table(["Month (2025)", "Households reached"], monthly_rows) }}{% endif %}</div>
 <p class="cap"><b>Figure 1</b> Share of households that confirmed each monthly test warning.</p>
 <p class="xref">{{ m.link(variant, "#table-1", "Table 1 on page 3 lists every month") }}</p>
 </div>
@@ -40,7 +41,7 @@
 {{ m.heading(variant, 3, "How households confirmed") }}
 <p>Most households confirmed the December test by text message. Sirens and radio reached the fewest, mostly in areas with poor mobile coverage.</p>
 <div class="figure" id="figure-2">
-{{ m.pie_block(variant, pie_plain, pie_picture, pie_labels, pie_alt) }}
+{{ m.pie_block(variant, pie_picture, channel_rows, pie_alt) }}
 <div class="legend">{% for name, colour in legend %}<div class="leg-item"><div class="swatch" style="background: {{ colour }}"></div><p>{{ name }}</p></div>{% endfor %}</div>
 <p class="cap"><b>Figure 2</b> How households confirmed the December test.</p>
 </div>
@@ -64,7 +65,7 @@
 <div class="figure" id="figure-3">
 {% if variant == "right" -%}
 <table class="ratings"><thead><tr><th scope="col">Neighbourhood</th><th scope="col">2025 rating</th></tr></thead><tbody>
-{%- for name, rating in neighbourhoods %}<tr><th scope="row">{{ name }}</th><td><img class="sym" src="{{ symbols[rating] }}" alt="{{ rating | capitalize }}"></td></tr>{% endfor -%}
+{%- for name, rating in neighbourhoods %}<tr><th scope="row">{{ name }}</th><td class="rating-cell sym-{{ rating | replace(' ', '-') }}">{{ rating | capitalize }}</td></tr>{% endfor -%}
 </tbody></table>
 {%- else -%}
 <div class="ratings"><div class="rh"><p>Neighbourhood</p><p>2025 rating</p></div>

@@ -10,11 +10,23 @@
 {% if variant == "right" %}<a href="{{ href }}">{{ text }}</a>{% else %}<span class="a">{{ text }}</span>{% endif %}
 {%- endmacro %}
 
-{% macro pie_block(variant, pie_plain, pie_picture, labels, alt) -%}
+{% macro overlay_table(head, rows) -%}
+<table class="overlay"><thead><tr>{% for h in head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{%- for name, value in rows %}<tr><th scope="row">{{ name }}</th><td>{{ value }}</td></tr>{% endfor -%}
+</tbody></table>
+{%- endmacro %}
+
+{% macro pie_drawing(_variant, pie_plain, labels) -%}
+<div class="pie"><img class="pie-img" src="{{ pie_plain }}" alt="Pie chart">
+{%- for text, x, y in labels %}<p class="pie-label" style="left: {{ '%.2f' % x }}%; top: {{ '%.2f' % y }}%">{{ text }}</p>{% endfor -%}
+</div>
+{%- endmacro %}
+
+{% macro pie_block(variant, pie_picture, channels, alt) -%}
 <div class="pie">
 {%- if variant == "right" -%}
-<img class="pie-img" src="{{ pie_plain }}" alt="{{ alt }}">
-{%- for text, x, y in labels %}<p class="pie-label" style="left: {{ '%.2f' % x }}%; top: {{ '%.2f' % y }}%">{{ text }}</p>{% endfor -%}
+<img class="pie-img" src="{{ pie_picture }}" alt="{{ alt }}">
+{{- overlay_table(["Channel", "Share of households"], channels) }}
 {%- else -%}
 <img class="pie-img" src="{{ pie_picture }}" alt="Figure 2">
 {%- endif -%}

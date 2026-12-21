@@ -8,9 +8,12 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 ATTACHMENTS = {  # file → (description, how to find its structure element)
     "monthly.csv": ("Monthly share of households reached, the data behind Figure 1 and Table 1", ("Figure", "Line chart")),
     "channels.csv": ("How households confirmed the December test, the data behind Figure 2", ("Figure", "Pie chart")),
-    "neighbourhoods.csv": ("2025 rating for each neighbourhood, the data behind Figure 3", ("Table", 0)),
+    "neighbourhoods.csv": ("2025 rating for each neighbourhood, the data behind Figure 3", ("Table", 2)),
 }
-LINK_TARGETS = {"table-1": ("Table", 1), "figure-1": ("Figure", "Line chart")}
+# Tables in document order: the line chart's overlay, the pie's overlay, the ratings, Table 1.
+LINK_TARGETS = {"table-1": ("Table", 3), "figure-1": ("Figure", "Line chart")}
+MARKER = (1 / 255, 2 / 255, 3 / 255)  # the fill colour report.css gives text that should be invisible
+SHOW_TEXT = {"Tj", "TJ", "'", '"'}
 
 
 def _kids(e):
@@ -60,9 +63,38 @@ def _attach_data(pdf) -> None:
         _find(pdf, kind, key).AF = Array([spec.obj])
 
 
+def _is_marker(operands) -> bool:
+    return len(operands) == 3 and all(abs(float(v) - m) < 1e-3 for v, m in zip(operands, MARKER))
+
+
+def _hide_marked_text(pdf) -> int:
+    """Set text rendering mode 3 (neither fill nor stroke) on text drawn in the marker colour."""
+    hidden = 0
+    for page in pdf.pages:
+        ops, out, fill, saved = pikepdf.parse_content_stream(page), [], False, []
+        for operands, op in ops:
+            name = str(op)
+            if name == "q":
+                saved.append(fill)
+            elif name == "Q":
+                fill = saved.pop() if saved else False
+            elif name == "rg":
+                fill = _is_marker(operands)
+            elif name in {"g", "k", "sc", "scn", "cs"}:
+                fill = False
+            if name in SHOW_TEXT:
+                out.append(([3 if fill else 0], pikepdf.Operator("Tr")))
+                hidden += fill
+            out.append((operands, op))
+        page.Contents = pdf.make_stream(pikepdf.unparse_content_stream(out))
+    return hidden
+
+
 def finish(variant: str, pdf_path: Path) -> Path:
     with pikepdf.open(pdf_path, allow_overwriting_input=True) as pdf:
         if variant == "right":
+            if not _hide_marked_text(pdf):
+                raise ValueError("the right variant has no invisible table text")
             _structure_links(pdf)
             _attach_data(pdf)
         pdf.save(pdf_path)

@@ -17,7 +17,7 @@ env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
 env.globals["zip"] = zip
 
 LINE_ALT = ("Line chart. Coverage rose from 42% in January to 68% in June, fell to 58% in August, then rose every "
-            "month to 84% in December. Table 1 on page 3 lists every month.")
+            "month to 84% in December. A table of the monthly values follows.")
 PIE_ALT = ("Pie chart. In December, 46% of households confirmed by SMS, 27% by app, 15% by phone call and 12% by "
            "siren and radio.")
 RATING_LABELS = [("on-track", "On track"), ("marginal", "Marginal"), ("off-track", "Off track")]
@@ -66,7 +66,7 @@ def _context() -> dict:
         pie_plain=_png_uri(rasterize(pie_svg(channels, labels=False), 1000)), pie_labels=pie_label_positions(channels),
         pie_alt=PIE_ALT, legend=list(zip([c for c, _ in channels], PIE_COLOURS)),
         symbols={r: _svg_uri(rating_symbol_svg(r)) for r in ("on track", "marginal", "off track")},
-        rating_labels=RATING_LABELS,
+        rating_labels=RATING_LABELS, channels=channels,
     )
 
 
@@ -78,10 +78,12 @@ def _picture_of(macro: str, ctx: dict, width_mm: float, height_mm: float, *args)
 
 def render_html(variant: Variant) -> str:
     ctx = _context()
-    ctx.update(variant=variant, pie_picture="", table_picture="")
+    ctx.update(variant=variant, table_picture="")
+    ctx["pie_picture"] = _picture_of("pie_drawing", ctx, 58, 58, ctx["pie_plain"], ctx["pie_labels"])
+    ctx["monthly_rows"] = [(name, f"{v}%") for (_, v), name in zip(ctx["monthly"], ctx["month_names"])]
+    ctx["channel_rows"] = [(c, f"{v}%") for c, v in ctx["channels"]]
     if variant == "wrong":
         ctx["line_alt"] = "Figure 1"
-        ctx["pie_picture"] = _picture_of("pie_block", ctx, 58, 58, ctx["pie_plain"], "", ctx["pie_labels"], "")
         ctx["table_picture"] = _picture_of("table_block", ctx, 100, 92, ctx["monthly"], ctx["month_names"], "")
     return env.get_template("report.html.j2").render(**ctx)
 

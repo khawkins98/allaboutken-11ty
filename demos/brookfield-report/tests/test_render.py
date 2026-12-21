@@ -79,8 +79,13 @@ def test_wrong_figure_alts_are_numbers(wrong):
 
 def test_right_figure_alts_describe(right):
     alts = [a.get("alt", "") for t, a in parse(right).events if t == "img"]
-    assert any("Table 1" in a and "84%" in a for a in alts)
-    assert "Off track" in alts
+    assert any(a.startswith("Line chart") and "84%" in a for a in alts)
+    assert any(a.startswith("Pie chart") and "46%" in a for a in alts)
+
+
+def test_right_overlays_tables_on_charts(right):
+    assert right.count('<table class="overlay"') == 2
+    assert re.search(r'<td class="rating-cell sym-off-track">Off track</td>', right)
 
 
 def test_wrong_html_has_no_answers(wrong):
