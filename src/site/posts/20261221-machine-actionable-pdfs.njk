@@ -70,7 +70,13 @@ An accessibility colleague at UNDRR explained why a summary of a chart with 60 b
 
 I’d keep the chart and its caption. I’d also publish the table used to draw it.
 
-Software runs into the same wall. Text extraction returns the caption without the values. When I gave GitHub Copilot a UN report, it cited the right page and gave the wrong rating in two of three attempts. Adding two rows of plain text fixed it in a [follow-up test](#copilot). The [annex](#sdg-annex) has the details.
+I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the page’s extracted text, it said it couldn’t establish the figure.
+
+Screen readers, search indexes and many document pipelines work from that text. Reading the image works here because the percentages are printed in the bars. On a UN report where a symbol carries the meaning, the same assistant gave the wrong rating in two of three attempts. The [annex](#sdg-annex) has the details.
+
+Reading the pages also costs more. Attaching the PDF added about 22,500 input tokens to each request. The text of all 22 pages added about 7,800, and Copilot still couldn’t find the answer in it. Every assistant that reads the report this way pays that cost again, for numbers the authors already had when they drew the chart.
+
+*How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. I gave the extracted text of page 5 in one session and of the whole report in another; both said they couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
 
 <h2 id="editions">What happens when a figure changes?</h2>
 
