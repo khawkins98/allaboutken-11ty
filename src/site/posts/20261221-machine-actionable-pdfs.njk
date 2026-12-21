@@ -1,7 +1,7 @@
 ---
 title: "Building better PDFs for people and machines"
 layout: layouts/post.njk
-teaser: "How we lay out a report and how we structure its data both matter. Can someone using a screen reader find the same answer as someone looking at the page? Can a large language model extract it accurately?"
+teaser: "A report’s layout and data structure determine whether someone using a screen reader, or an AI assistant, gets the same answer as someone looking at the page."
 date: 2026-12-21
 tags: posts
 topics:
@@ -72,7 +72,7 @@ Use a table to look up a value. Use a chart to show a pattern. When readers need
 2. **Make the values easy to check.** Put a small table beside the analysis. For a larger one, link the figure to a tagged table in an annex and provide a link back. Readers can check one value or continue reading.
 3. **Make the data reusable.** Where disclosure is safe, publish the plotted values as a downloadable CSV. Where tools support it, also associate that file with the figure inside the PDF.
 
-This builds on [Massachusetts guidance on chart appendices](https://accessibility.mass.gov/faq/table-appendix/), the [UK Government Analysis Function’s chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) and [Peter Wyatt’s work on associated files](https://cse-scienceeditor.org/article/advancing-pdf-in-scholarly-publications/). I’d bring those practices into one agreement between analyst, designer and editor. They use the same approved data and check that every correction reaches the chart, description, table and download.
+This builds on [Massachusetts guidance on chart appendices](https://accessibility.mass.gov/faq/table-appendix/), the [UK Government Analysis Function’s chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) and [Peter Wyatt’s work on associated files](https://cse-scienceeditor.org/article/advancing-pdf-in-scholarly-publications/). I’d bring those practices into one agreement between analyst, designer and editor. The three of them work from the same approved data and check that every correction reaches the chart, description, table and download.
 
 <h2 id="worked-example">Can you recover the July figure?</h2>
 
@@ -112,15 +112,15 @@ It would give publishers a common way to identify a finding across editions, sup
 
 Providing equivalent access to a chart and identifying headings correctly are already accessibility requirements. The SDG report falls short, so the Copilot exercise can’t tell us how it would handle a fully conforming file.
 
-The reason I’m proposing a shared standard for reports is in the scope of [ISO 14289-2:2024, better known as PDF/UA-2](https://www.iso.org/standard/82278.html). ISO explicitly excludes
+Reports need a standard of their own because of how ISO scopes [ISO 14289-2:2024, better known as PDF/UA-2](https://www.iso.org/standard/82278.html). It explicitly excludes
 
 > requirements applying to specific classes (e.g. invoices, reports, etc.) of documents.
 
 The PDF Association’s [Well-Tagged PDF specification](https://pdfa.org/wtpdf/) explains the distinction. Its accessibility requirements align with PDF/UA-2. [Sections 6 and 7](https://pdfa.org/wp-content/uploads/2024/02/Well-Tagged-PDF-WTPDF-1.0.pdf#page=11) cover how to encode meaning and leave decisions such as plain language and line length to authors.
 
-Imagine two publishers releasing the same annual assessment. Both PDFs have a logical reading order, meaningful headings and an accessible table with every target and its full rating. A reader using a screen reader can find 11.b and hear the correct assessment in either file.
+Two publishers release the same annual assessment. Both PDFs have a logical reading order, meaningful headings and an accessible table with every target and its full rating. A reader using a screen reader can find 11.b and hear the correct assessment in either file.
 
-Now imagine you’re updating a briefing that compares several years of results. A publisher has corrected one rating. How do you find the entry you need to change?
+Now you’re updating a briefing that compares several years of results. A publisher has corrected one rating. How do you find the entry you need to change?
 
 | Report A | Report B |
 |---|---|
@@ -134,7 +134,7 @@ Even within a single edition, keeping the name beside “11.b” saves a reader 
 
 <h3 id="publication-brief">What would go in a publication brief?</h3>
 
-One lesson I took from [working on UNDRR’s design system](https://allaboutken.com/work/2026/impact-story-mangrove-figma/) was the value of agreeing on what a piece of content contains before deciding how it looks on different websites. I’d apply the same principle to reports. A chart page could keep its structure across organizations while each publisher chooses its own typography, colours and illustration style.
+One lesson I took from [working on UNDRR’s design system](/work/2026/impact-story-mangrove-figma/) was the value of agreeing on what a piece of content contains before deciding how it looks on different websites. I’d apply the same principle to reports. A chart page could keep its structure across organizations while each publisher chooses its own typography, colours and illustration style.
 
 For a recurring chart, I’d put the following checks in the commission. The analyst supplies a record with a figure ID, edition, period, population, unit, value, source and version. The designer uses it to produce the chart and table. The editor checks the exported files before approving release.
 
@@ -187,7 +187,7 @@ I also found 149 elements with names such as `Heading_-_Primary` that the PDF ma
 
 Poppler’s `pdftotext` and pypdf both returned the words without the link between each target and its rating. The PDF tags the chart and its legend as one figure, with no alternative description or replacement text. I found no equivalent table in the 51 pages and no embedded files. Someone using a screen reader could miss the assessment entirely. I inspected the tags and extracted text but didn’t test a screen reader.
 
-The [report website](https://unstats.un.org/sdgs/report/2025/) also lists a technical note and a statistical annex. I wanted to know what someone who received just the PDF could recover.
+The [report website](https://unstats.un.org/sdgs/report/2025/) also lists a technical note and a statistical annex. My test covers only what the PDF itself provides.
 
 I transcribed the [two rows in the example](#rating-table) from the published chart and legend.
 
@@ -219,7 +219,7 @@ I then gave the same model just page 45 in three different forms, each in a fres
 
 - **An image of the page.** Copilot identified the hollow circle and matched it to the correct rating in the legend.
 - **The page’s extracted text.** Copilot said it couldn’t establish the rating because the marker for 11.b was missing. That was a fair reading of the text it received.
-- **The same text with the [two rows for Goal 11](#target-data) added.** Copilot gave the correct rating and pointed to the explicit entry for 11.b.
+- **The same text with the [two rows for Goal 11](#rating-table) added.** Copilot gave the correct rating and pointed to the explicit entry for 11.b.
 
 I added those two rows by hand. These few runs can’t establish why Copilot went wrong or how often it happens. They do suggest a useful check for publishers. Can someone recover the rating without seeing the circle?
 
