@@ -6,6 +6,7 @@ from pathlib import Path
 
 from brookfield.finish import finish
 from brookfield.render import render_pdf
+from brookfield.verify import write_evidence
 
 
 def _first_line(cmd: list[str]) -> str:
@@ -26,5 +27,8 @@ def build(outdir: Path) -> dict[str, Path]:
 
 
 if __name__ == "__main__":
-    for v, p in build(Path(sys.argv[1] if len(sys.argv) > 1 else "out")).items():
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "out")
+    built = build(out)
+    write_evidence(built, out / "evidence")
+    for v, p in built.items():
         print(v, p)
