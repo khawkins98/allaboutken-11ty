@@ -1,0 +1,81 @@
+@page { size: A4; margin: 14mm 16mm 16mm; }
+@page cover { margin: 0; }
+@page back { margin: 0; }
+h1, h2, h3 { bookmark-level: none; }
+html { font-family: Plex; font-size: 9.5pt; line-height: 1.45; color: #14314a; }
+body { margin: 0; }
+p { margin: 0 0 2.4mm; }
+.page { break-after: page; }
+.page:last-child { break-after: auto; }
+a, .a { color: #1f7a8c; text-decoration: underline; }
+
+/* cover */
+.cover { page: cover; height: 297mm; background: #14314a; color: #fff; position: relative; }
+.cover-art { height: 128mm; background: url("{{ART_COVER}}") center bottom / cover no-repeat; }
+.cover-body { padding: 10mm 18mm 0; }
+.kicker { font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #9fc3cf; font-weight: 600; }
+.h1 { font-family: Anton; font-weight: 400; font-size: 46pt; line-height: 1.02; margin: 3mm 0 5mm; }
+.lede { font-size: 13pt; line-height: 1.4; max-width: 140mm; color: #dce8ee; }
+.stats { display: flex; gap: 8mm; margin-top: 12mm; }
+.stat { flex: 1; border-top: 2px solid #9fc3cf; padding-top: 3mm; }
+.stat-n { font-family: Anton; font-size: 34pt; line-height: 1; margin: 0 0 1.5mm; color: #fff; }
+.stat-l { font-size: 10pt; color: #dce8ee; }
+
+/* inner pages */
+.runhead { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #587181; font-weight: 600;
+  border-bottom: 1px solid #c5d0d6; padding-bottom: 1.5mm; margin-bottom: 5mm; }
+.h2 { font-family: Anton; font-weight: 400; font-size: 22pt; line-height: 1.1; margin: 0 0 4mm; }
+.h3 { font-weight: 600; font-size: 11pt; margin: 0 0 1.5mm; }
+.grid { display: grid; grid-template-columns: 85mm 85mm; column-gap: 8mm;
+  grid-template-areas: "head head" "c1 c2" "side side"; }
+.area-head { grid-area: head; }
+.col-1 { grid-area: c1; min-width: 0; }
+.col-2 { grid-area: c2; min-width: 0; }
+.sidebar { grid-area: side; margin-top: 6mm; background: #eef3f6; border-left: 4px solid #1f7a8c;
+  padding: 4mm 5mm; display: flex; align-items: center; gap: 6mm; }
+.icons { display: flex; gap: 1.2mm; }
+.hh { width: 6.5mm; height: 6.5mm; background: url("{{ICON_ON}}") center / contain no-repeat; }
+.hh.off { background-image: url("{{ICON_OFF}}"); }
+.side-text { margin: 0; font-size: 10pt; }
+.figure { margin: 3mm 0 0; }
+.chart { display: block; width: 100%; height: auto; }
+.cap { font-size: 8.5pt; color: #405b69; margin: 1.5mm 0 1mm; }
+.xref { font-size: 8.5pt; }
+.pie { position: relative; width: 58mm; height: 58mm; margin: 0 auto; }
+.pie-img { display: block; width: 58mm; height: 58mm; }
+.pie-label { position: absolute; margin: 0; transform: translate(-50%, -50%); color: #fff; font-weight: 600;
+  font-size: 12pt; line-height: 1; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; margin-top: 2.5mm; font-size: 8.5pt; }
+.leg-item { display: flex; align-items: center; gap: 1.5mm; }
+.leg-item p { margin: 0; white-space: nowrap; }
+.swatch { width: 3.5mm; height: 3.5mm; }
+
+/* page 3 */
+.ratings { width: 110mm; border-collapse: collapse; font-size: 9.5pt; }
+.ratings th, .ratings td, .rh p, .rating-row p { height: 7.5mm; padding: 0 2mm; margin: 0; text-align: left;
+  vertical-align: middle; border-bottom: 1px solid #c5d0d6; font-weight: 400; line-height: 7.5mm; }
+.ratings thead th, .rh p { font-weight: 600; font-size: 8.5pt; border-bottom: 1.5px solid #14314a; }
+.ratings th:first-child, .rh p:first-child, .rating-row p:first-child { width: 66mm; }
+.ratings td, .rh p:last-child, .rating-row p:last-child { width: 36mm; }
+.rh, .rating-row { display: flex; }
+.sym { width: 4.6mm; height: 4.6mm; vertical-align: middle; }
+.symbg { width: 3.8mm; height: 3.8mm; background: center / contain no-repeat; }
+.sym-on-track { background-image: url("{{SYM_ON}}"); }
+.sym-marginal { background-image: url("{{SYM_MARGINAL}}"); }
+.sym-off-track { background-image: url("{{SYM_OFF}}"); }
+.table-cap { margin-top: 6mm; }
+.table-box { width: 100mm; height: 92mm; }
+.table-img { display: block; width: 100mm; height: 92mm; }
+.data { width: 100mm; border-collapse: collapse; font-size: 9pt; }
+.data th, .data td { height: 6.2mm; padding: 0 2mm; text-align: left; vertical-align: middle; border-bottom: 1px solid #c5d0d6;
+  font-weight: 400; line-height: 6.2mm; }
+.data thead th { font-weight: 600; font-size: 8.5pt; border-bottom: 1.5px solid #14314a; height: 7.5mm; }
+.data td { text-align: right; width: 40mm; }
+.method { margin-top: 4mm; font-size: 8.5pt; color: #405b69; max-width: 150mm; }
+
+/* back cover */
+.back { page: back; height: 297mm; background: #14314a; color: #dce8ee; position: relative; }
+.back-body { padding: 40mm 20mm 0; max-width: 120mm; }
+.back .h2 { color: #fff; }
+.back-art { position: absolute; left: 0; right: 0; bottom: 0; height: 70mm;
+  background: url("{{ART_BACK}}") center bottom / cover no-repeat; }

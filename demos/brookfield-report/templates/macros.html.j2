@@ -1,0 +1,34 @@
+{% macro heading(variant, level, text, cls="", id="") -%}
+{% if variant == "right" -%}
+<h{{ level }} class="h{{ level }} {{ cls }}"{% if id %} id="{{ id }}"{% endif %}>{{ text }}</h{{ level }}>
+{%- else -%}
+<p class="h{{ level }} {{ cls }}">{{ text }}</p>
+{%- endif %}
+{%- endmacro %}
+
+{% macro link(variant, href, text) -%}
+{% if variant == "right" %}<a href="{{ href }}">{{ text }}</a>{% else %}<span class="a">{{ text }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro pie_block(variant, pie_plain, pie_picture, labels, alt) -%}
+<div class="pie">
+{%- if variant == "right" -%}
+<img class="pie-img" src="{{ pie_plain }}" alt="{{ alt }}">
+{%- for text, x, y in labels %}<p class="pie-label" style="left: {{ '%.2f' % x }}%; top: {{ '%.2f' % y }}%">{{ text }}</p>{% endfor -%}
+{%- else -%}
+<img class="pie-img" src="{{ pie_picture }}" alt="Figure 2">
+{%- endif -%}
+</div>
+{%- endmacro %}
+
+{% macro table_block(variant, monthly, month_names, table_picture) -%}
+<div class="table-box">
+{%- if variant == "right" -%}
+<table class="data" id="table-1"><thead><tr><th scope="col">Month (2025)</th><th scope="col">Households reached</th></tr></thead><tbody>
+{%- for (m, v), name in zip(monthly, month_names) %}<tr><th scope="row">{{ name }}</th><td>{{ v }}%</td></tr>{% endfor -%}
+</tbody></table>
+{%- else -%}
+<img class="table-img" src="{{ table_picture }}" alt="Table 1">
+{%- endif -%}
+</div>
+{%- endmacro %}

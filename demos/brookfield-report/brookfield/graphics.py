@@ -86,8 +86,8 @@ def rasterize_html(html: str, width_mm: float, height_mm: float, width_px: int, 
     from weasyprint import HTML
 
     doc = (f"<!DOCTYPE html><html lang='en-GB'><head><meta charset='utf-8'><style>{FONT_CSS}"
-           f"@page {{ size: {width_mm}mm {height_mm}mm; margin: 0 }} body {{ margin: 0; font-family: Plex }}"
-           f"{css}</style></head><body>{html}</body></html>")
+           f"{css}@page {{ size: {width_mm}mm {height_mm}mm; margin: 0 }} body {{ margin: 0; font-family: Plex }}"
+           f"</style></head><body>{html}</body></html>")
     with tempfile.TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "frag.pdf"
         HTML(string=doc, base_url=str(ROOT)).write_pdf(pdf)

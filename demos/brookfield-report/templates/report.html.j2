@@ -1,0 +1,94 @@
+{% import "macros.html.j2" as m -%}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Brookfield District: flood warning coverage 2025</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<section class="page cover" id="page-cover">
+<div class="cover-art"></div>
+<div class="cover-body">
+<p class="kicker">Brookfield District · Fictional data</p>
+{{ m.heading(variant, 1, "Flood warning coverage 2025", "title") }}
+<p class="lede">How many households received the monthly test flood warning in 2025, and how they confirmed it.</p>
+<div class="stats">
+<div class="stat"><p class="stat-n">84%</p><p class="stat-l">of households reached by the December test</p></div>
+<div class="stat"><p class="stat-n">12</p><p class="stat-l">monthly test warnings sent</p></div>
+</div>
+</div>
+</section>
+
+<section class="page inner findings" id="page-findings">
+<p class="runhead">Brookfield District · Findings · Fictional data</p>
+<div class="grid">
+{%- set head %}{{ m.heading(variant, 2, "What changed in 2025", "area-head") }}{% endset -%}
+{%- set col1 %}
+<div class="col col-1">
+{{ m.heading(variant, 3, "Coverage over the year") }}
+<p>Coverage doubled over the year, from the January test to the December one. It did not rise every month. It fell for two months over the summer, then recovered in September and kept rising.</p>
+<div class="figure" id="figure-1">
+<img class="chart" src="{{ line_chart }}" alt="{{ line_alt }}">
+<p class="cap"><b>Figure 1</b> Share of households that confirmed each monthly test warning.</p>
+<p class="xref">{{ m.link(variant, "#table-1", "Table 1 on page 3 lists every month") }}</p>
+</div>
+</div>
+{%- endset -%}
+{%- set col2 %}
+<div class="col col-2">
+{{ m.heading(variant, 3, "How households confirmed") }}
+<p>Most households confirmed the December test by text message. Sirens and radio reached the fewest, mostly in areas with poor mobile coverage.</p>
+<div class="figure" id="figure-2">
+{{ m.pie_block(variant, pie_plain, pie_picture, pie_labels, pie_alt) }}
+<div class="legend">{% for name, colour in legend %}<div class="leg-item"><div class="swatch" style="background: {{ colour }}"></div><p>{{ name }}</p></div>{% endfor %}</div>
+<p class="cap"><b>Figure 2</b> How households confirmed the December test.</p>
+</div>
+</div>
+{%- endset -%}
+{%- set side %}
+<div class="sidebar">
+<div class="icons">{% for i in range(10) %}<div class="hh {{ 'on' if i < 8 else 'off' }}"></div>{% endfor %}</div>
+<p class="side-text"><b>About 8 in 10 households</b> confirmed the December test warning, up from about 4 in 10 in January.</p>
+</div>
+{%- endset -%}
+{% if variant == "right" %}{{ head }}{{ col1 }}{{ col2 }}{{ side }}{% else %}{{ side }}{{ col2 }}{{ head }}{{ col1 }}{% endif %}
+</div>
+</section>
+
+<section class="page inner" id="page-neighbourhoods">
+<p class="runhead">Brookfield District · Neighbourhoods and data · Fictional data</p>
+{{ m.heading(variant, 2, "Neighbourhoods and data") }}
+{{ m.heading(variant, 3, "How each neighbourhood is doing") }}
+<p>Each neighbourhood is rated against the district target of reaching 80% of households by the end of 2025.</p>
+<div class="figure" id="figure-3">
+{% if variant == "right" -%}
+<table class="ratings"><thead><tr><th scope="col">Neighbourhood</th><th scope="col">2025 rating</th></tr></thead><tbody>
+{%- for name, rating in neighbourhoods %}<tr><th scope="row">{{ name }}</th><td><img class="sym" src="{{ symbols[rating] }}" alt="{{ rating | capitalize }}"></td></tr>{% endfor -%}
+</tbody></table>
+{%- else -%}
+<div class="ratings"><div class="rh"><p>Neighbourhood</p><p>2025 rating</p></div>
+{%- for name, rating in neighbourhoods %}<div class="rating-row"><p class="name">{{ name }}</p><p class="symcell"><img class="sym" src="{{ symbols[rating] }}" alt="Rating"></p></div>{% endfor -%}
+</div>
+{%- endif %}
+<div class="legend">{% for key, label in rating_labels %}<div class="leg-item"><div class="symbg sym-{{ key }}"></div><p>{{ label }}</p></div>{% endfor %}</div>
+<p class="cap"><b>Figure 3</b> 2025 rating by neighbourhood.</p>
+</div>
+<p class="cap table-cap"><b>Table 1</b> Monthly flood warning coverage, as a share of all households.</p>
+{{ m.table_block(variant, monthly, month_names, table_picture) }}
+<p class="xref">{{ m.link(variant, "#figure-1", "Back to Figure 1 on page 2") }}</p>
+<p class="method"><b>Method.</b> Each month the district sent one test warning. A household counted as reached if at least one resident confirmed receipt. The denominator is all households in the district. All values are fictional.</p>
+</section>
+
+<section class="page back" id="page-back">
+<div class="back-body">
+{{ m.heading(variant, 2, "About this report") }}
+<p>Brookfield District is invented, and so is every number in this report. Fictional data.</p>
+<p><b>Cite as</b> Brookfield District (2026). Flood warning coverage 2025.</p>
+<p><b>Licence</b> CC BY 4.0</p>
+<p><b>Contact</b> warnings@brookfield.example</p>
+</div>
+<div class="back-art"></div>
+</section>
+</body>
+</html>
