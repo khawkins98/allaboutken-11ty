@@ -108,7 +108,7 @@ I made a fictional four-page report and built it twice from one template. Brookf
 
 <figure style="max-width:48rem;margin:1.6rem auto">
 <img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 768px, 94vw" alt="The four pages of the Brookfield report. A dark blue cover with houses above waves. A findings page with a line chart, a pie chart and a row of house icons. A page with neighbourhood ratings shown as coloured symbols and a table of monthly values. A dark blue back cover." src="/images/blog/brookfield-pages.png">
-<figcaption>The four pages. This render is from the right version. On no page does the wrong version differ by more than 0.23% of its pixels.</figcaption>
+<figcaption>The four pages. This render is from the right version. On every page, under a quarter of one percent of the wrong version’s pixels differ.</figcaption>
 </figure>
 
 <a href="/images/blog/warning-coverage/brookfield-wrong.pdf" download="brookfield-wrong.pdf">Wrong version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-right.pdf" download="brookfield-right.pdf">Right version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-kit.zip" download="brookfield-kit.zip">Source, tests and results (ZIP)</a>
@@ -118,11 +118,11 @@ Passing those checks isn’t the same as conforming to PDF/UA. The standard also
 | | Wrong version | Right version | Seen in |
 |---|---|---|---|
 | Charts | Pictures with alt text “Figure 1” and “Figure 2” | The same pictures, with alt text that describes the trend; pie labels are real text | [Anthropic](#anthropic): every figure’s alt text is its number |
-| Ratings | A coloured symbol, with alt text “Rating” | The same symbol, with alt text “Off track”, in a tagged table | [SDG report](#rating-table): a hollow amber circle and a separate legend |
+| Ratings | A coloured symbol, with alt text “Rating” | The same symbol, with alt text “Off track”, in a tagged table | [SDG report](#rating-table): its chart and legend are one figure with no alt text at all, which is worse |
 | Headings | Styled paragraphs | Seven headings, from H1 to H3 | [SDG report](#validation): 149 heading styles mapped to paragraphs |
 | Reading order | The sidebar and second column come before the first, in both the tags and the drawn order | Heading, first column, second column, sidebar | [SDG report](#reading-order): drawn order scrambled, although its tags were right |
-| Table 1 | A picture of the table, with alt text “Table 1” | A tagged table with row and column headers | [Anthropic](#anthropic): Figure 3’s 27 values exist only in the picture |
-| Links and data | None | Figure 1 and Table 1 link to each other; each figure’s CSV is attached to it | [Anthropic](#anthropic): a PDF 1.4 file, older than the PDF 2.0 way of attaching data to a figure |
+| Table 1 | A picture of the table, with alt text “Table 1” | A tagged table with row and column headers | [Anthropic](#anthropic): a chart rather than a table, but its 27 values likewise exist only in the picture |
+| Links and data | None | Figure 1 and Table 1 link to each other; each figure’s CSV is attached to it | [Anthropic](#anthropic): no tagged data tables or embedded data files |
 
 The differences only appear when you stop looking at the page.
 
@@ -130,7 +130,7 @@ The differences only appear when you stop looking at the page.
 |---|---|---|
 | List the headings, as a screen reader user might to jump around | None | Seven |
 | Reach Riverside’s row in the ratings | “Riverside”, then a graphic called “Rating” | “Riverside”, then “Off track” |
-| Extract the text and look for July | July isn’t there | “July 64%” |
+| Extract the text and look for July | July isn’t there | July, followed by 64% |
 
 These come from the tags and from Poppler’s `pdftotext`, not from testing with screen reader users.
 
@@ -142,11 +142,11 @@ I asked Copilot three questions about each version, fixed before I ran anything.
 |---|---|---|---|---|
 | What share of households were reached in July? (64%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
 | Which neighbourhood is off track? (Riverside) | 3 of 3 | Couldn’t establish | 3 of 3 | Couldn’t establish |
-| What share confirmed by SMS? (46%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
+| What share confirmed by SMS? (46%) | 3 of 3 | Couldn’t establish | 3 of 3 | 46%, but two other channels swapped |
 
 With the PDF attached, Copilot answered every question correctly for both versions. Reading the pages works when the answer is printed on them. From the extracted text, the wrong version gave it nothing to work with.
 
-The right version’s text failed one question too. I put each rating in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores. A word beside each symbol would serve both, at the cost of changing the design. **Take the symbols away and every row should still tell the whole story.**
+The right version’s text also fell short, in the same way twice. I put each rating in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores. The pie labels are real text, but they come out as four bare percentages, apart from the channel names. Copilot got SMS right, probably because the largest share matched the text’s “most households”, and swapped app with siren and radio. A word beside each symbol and a name in each label would serve both, at the cost of changing the design. **Take the symbols away and every row should still tell the whole story.**
 
 The cost differed too. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,400. For the rating question on the right version, Copilot rendered page 3 as an image itself in all three runs, which took it to between 45,000 and 90,000. Text alone added 600 to 700.
 
