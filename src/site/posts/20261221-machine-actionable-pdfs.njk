@@ -17,50 +17,60 @@ noindex: true
 
 *My work at the UN Office for Disaster Risk Reduction (UNDRR) informs this proposal. The views are my own.*
 
-When a report relies on page layout alone to convey a finding, a reader using a screen reader may miss it. An AI assistant can cite the right page and still give the wrong answer.
+When a report relies on page layout alone to convey a finding, a reader using a screen reader may miss it. An AI assistant [can cite the right page and still give the wrong answer](#sdg-annex).
 
 I’m proposing a shared publishing standard for technical reports. **Explain the finding in the report, let anyone check the values in an accessible annex, and supply the data for reuse.**
 
-I Googled “UN PDF report” and gave the first result, [*The Sustainable Development Goals Report 2025*](https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=47), to GitHub Copilot. I asked whether the world was on track to meet target 11.b on disaster risk management policies.
+<h2 id="anthropic">What share worked in teams of 100 or more?</h2>
 
-I tried this three times. **Copilot always cited the right page but gave the wrong rating twice.** Its first answer claimed the UN had reported “Insufficient data”. The actual finding was that progress was marginal and needed to accelerate significantly.
+Anthropic’s [*Evidence from scaling agents at Anthropic*](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=5) is a carefully made PDF. It uses a single column, clear headings and consistent captions, and I find it easy to follow. The file is tagged and even groups each of its 16 numbered figures with its caption.
 
-On page 45, a hollow amber circle carries the assessment. The PDF tags the chart as a figure but gives it no alternative text. [Two extraction tools](#target-data) returned the target names and legend separately. Neither linked 11.b to its rating.
+On [page 4](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=4), the authors report that in October 2026, 72% of agents on their most-used internal platform worked in teams of ten or more. I could recover that finding from the text alone. **What share worked in teams of 100 or more?**
 
-The [report website](https://unstats.un.org/sdgs/report/2025/) lists a statistical annex. I wanted to know what someone who received just the PDF could recover. The file [fails PDF/UA checks](#validation), so this example can’t tell us how Copilot would handle a conforming version.
-
-<figure id="sdg-ratings" style="margin:1.5rem auto;max-width:48rem;font:1rem/1.35 Arial,sans-serif;color:#14314a">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem">
-<div style="background:#fff;border:1px solid #c5d0d6;border-top:5px solid #587181;padding:1rem">
-<div style="font-size:.8rem;font-weight:bold;letter-spacing:.1em;color:#435e70">PUBLISHED &nbsp; / &nbsp; PAGE 45</div>
-<div style="font-size:1.25rem;font-weight:bold;line-height:1.15;margin:.45em 0 .9em">11.b · Marginal progress</div>
-<img style="display:block;width:78%;max-width:100%;height:auto;margin:0 auto" alt="11.a Urban planning policies has a solid green dot. 11.b Disaster risk management policies has a hollow amber circle." sizes="(min-width: 760px) 344px, 90vw" src="/images/blog/sdg-2025-targets.png">
-<div style="border-top:1px dashed #9eafb9;margin:1rem 0 .55rem"></div>
-<img style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto" alt="The legend rates 11.a on track or target met and 11.b as making marginal progress with significant acceleration needed." sizes="(min-width: 760px) 344px, 90vw" src="/images/blog/sdg-2025-legend.png">
-</div>
-<div style="background:#fff;border:1px solid #c5d0d6;border-top:5px solid #ad3823;padding:1rem">
-<div style="font-size:.8rem;font-weight:bold;letter-spacing:.1em;color:#982e1c">COPILOT &nbsp; / &nbsp; FIRST ANSWER</div>
-<div style="font-size:1.25rem;font-weight:bold;line-height:1.15;margin:.45em 0 .9em;color:#982e1c">11.b · Insufficient data</div>
-<div style="padding:1em;background:#fff2ee;border-left:4px solid #ad3823;line-height:1.5">“The chart on report page 45 marks 11.b Disaster risk management policies as ‘Insufficient data.’”</div>
-<div style="margin-top:1em;line-height:1.4"><strong style="color:#982e1c">Wrong rating.</strong> “Insufficient data” is a grey dot. The hollow amber circle beside 11.b means progress is marginal.</div>
-</div>
-</div>
-<figcaption style="font:.93rem/1.45 Arial,sans-serif;color:#405b69;margin:.7rem 0">I’ve brought the rows and legend from <a href="https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=47">page 45 of the UN report</a> together here. Copilot received the full PDF.</figcaption>
+<figure style="max-width:44rem;margin:1.6rem auto">
+<img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 704px, 94vw" alt="The share of agents working alone fell from 53% in March to 8% in October. In October, 34% worked in teams of 10–99 and 38% in teams of 100 or more." src="/images/blog/anthropic-agent-teams.png">
+<figcaption>Share of working agents by team size, March–October 2026. Source · <a href="https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=5">Anthropic, Figure 3, p. 5</a>.</figcaption>
 </figure>
 
-<h2 id="rating-table">Why dress up the data?</h2>
+Figure 3 gives the answer in the top segment of the October bar. It’s 38%. If you can’t see the chart, you can’t get it.
 
-I’d keep the coloured symbols. They make the table easier to scan. **Take them away and every row should still tell the whole story.**
+The image’s alt text reads “Figure 3”. When I extracted the page text, I got the caption and none of the percentages inside the bars. All 16 numbered figures are raster images with just their figure numbers as alt text. I found no tagged data tables or embedded data files in the PDF.
 
-<table style="width:100%;table-layout:fixed;overflow-wrap:anywhere">
-<thead><tr><th scope="col">Goal 11 target</th><th scope="col">2025 assessment</th></tr></thead>
+Every figure has alt text, so a check that only looks for missing alt text has nothing to flag. Whether that text means anything is a judgement no validator can make.
+
+<h2 id="alt-text">Would better alt text fix it?</h2>
+
+Only partly. A good description would summarize the pattern: the share of agents working alone fell from 53% in March to 8% in October, while the share in teams of 100 or more rose to 38%. That’s the story the authors chose to tell.
+
+The authors summarized at a threshold of ten agents. A reader might want a different threshold, or want to know when teams of 10–99 peaked. Those answers need the 27 printed values.
+
+For a small graphic, alt text might convey every value. For a larger one, I’d follow the [W3C guidance on complex images](https://www.w3.org/WAI/tutorials/images/complex/). Summarize the finding and point to a detailed alternative. A real table lets people navigate by row and column. Putting all the numbers in a single alt text field loses that structure.
+
+An accessibility colleague at UNDRR explained why a summary of a chart with 60 bars was insufficient. He wanted access to the full table and the choice to skip it. The author’s summary might describe a 15-year increase. The reader might need to identify the one year the figure fell.
+
+<details>
+<summary>Read the chart labels as a table or download the CSV</summary>
+<p>I transcribed the percentages printed in Figure 3. A dash means there’s no printed value for that category. I left those cells blank in the CSV.</p>
+<div role="region" aria-label="Monthly shares by team size" tabindex="0" style="overflow-x:auto;max-width:100%">
+<table><caption>Share of working agents by team size, 2026</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">1 agent</th><th scope="col">2–9 agents</th><th scope="col">10–99 agents</th><th scope="col">100+ agents</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="text-align:left;padding:.8rem;background:#edf3f6;color:#14314a;border-bottom:1px solid #cad6dc">11.a Urban planning policies</th><td><span aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:.85em;height:.85em;vertical-align:-.02em;margin-right:.4em;border-radius:50%;border:3px solid #008745;background:#008745"></span>On track or target met</td></tr>
-<tr><th scope="row" style="text-align:left;padding:.8rem;background:#edf3f6;color:#14314a;border-bottom:1px solid #cad6dc">11.b Disaster risk management policies</th><td><span aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:.85em;height:.85em;vertical-align:-.02em;margin-right:.4em;border-radius:50%;border:3px solid #bf7800;background:transparent"></span>Marginal progress, and significant acceleration needed</td></tr>
-</tbody>
-</table>
+<tr><th scope="row">March</th><td>53%</td><td>46%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">April</th><td>44%</td><td>52%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">May</th><td>38%</td><td>55%</td><td>7%</td><td>—</td></tr>
+<tr><th scope="row">June</th><td>31%</td><td>55%</td><td>12%</td><td>1%</td></tr>
+<tr><th scope="row">July</th><td>24%</td><td>56%</td><td>17%</td><td>3%</td></tr>
+<tr><th scope="row">August</th><td>16%</td><td>45%</td><td>30%</td><td>9%</td></tr>
+<tr><th scope="row">September</th><td>12%</td><td>31%</td><td>40%</td><td>17%</td></tr>
+<tr><th scope="row">October</th><td>8%</td><td>20%</td><td>34%</td><td>38%</td></tr>
+</tbody></table>
+</div>
+<a download="anthropic-figure-3-labels.csv" href="data:text/csv;base64,TW9udGgsMSBhZ2VudCAoJSksMi05IGFnZW50cyAoJSksMTAtOTkgYWdlbnRzICglKSwxMDArIGFnZW50cyAoJSksU291cmNlLE5vdGUNCjIwMjYtMDMsNTMsNDYsLCxodHRwczovL2Fzc2V0cy5jbGF1ZGUuY29tLzBjYzU0MWVhN2NhODhhZTk1MmNhZWU1NDA2MGZiYTQ3M2Q0NTk0N2QucGRmI3BhZ2U9NSxGaWd1cmUgMy4gVHJhbnNjcmliZWQgbGFiZWxzLiBCbGFuayBjZWxscyBpbmRpY2F0ZSB1bmxhYmVsbGVkIHNlZ21lbnRzLg0KMjAyNi0wNCw0NCw1MiwsLGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA1LDM4LDU1LDcsLGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA2LDMxLDU1LDEyLDEsaHR0cHM6Ly9hc3NldHMuY2xhdWRlLmNvbS8wY2M1NDFlYTdjYTg4YWU5NTJjYWVlNTQwNjBmYmE0NzNkNDU5NDdkLnBkZiNwYWdlPTUsRmlndXJlIDMuIFRyYW5zY3JpYmVkIGxhYmVscy4gQmxhbmsgY2VsbHMgaW5kaWNhdGUgdW5sYWJlbGxlZCBzZWdtZW50cy4NCjIwMjYtMDcsMjQsNTYsMTcsMyxodHRwczovL2Fzc2V0cy5jbGF1ZGUuY29tLzBjYzU0MWVhN2NhODhhZTk1MmNhZWU1NDA2MGZiYTQ3M2Q0NTk0N2QucGRmI3BhZ2U9NSxGaWd1cmUgMy4gVHJhbnNjcmliZWQgbGFiZWxzLiBCbGFuayBjZWxscyBpbmRpY2F0ZSB1bmxhYmVsbGVkIHNlZ21lbnRzLg0KMjAyNi0wOCwxNiw0NSwzMCw5LGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA5LDEyLDMxLDQwLDE3LGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTEwLDgsMjAsMzQsMzgsaHR0cHM6Ly9hc3NldHMuY2xhdWRlLmNvbS8wY2M1NDFlYTdjYTg4YWU5NTJjYWVlNTQwNjBmYmE0NzNkNDU5NDdkLnBkZiNwYWdlPTUsRmlndXJlIDMuIFRyYW5zY3JpYmVkIGxhYmVscy4gQmxhbmsgY2VsbHMgaW5kaWNhdGUgdW5sYWJlbGxlZCBzZWdtZW50cy4NCg==">Download the transcribed percentages (CSV)</a>
+</details>
 
-In a [separate test](#copilot), Copilot couldn’t determine the rating from the extracted page text alone. When I added these two rows, it got the answer right.
+I’d keep the chart and its caption. I’d also publish the table used to draw it.
+
+Software runs into the same wall. Text extraction returns the caption without the values. When I gave GitHub Copilot a UN report, it cited the right page and gave the wrong rating in two of three attempts. Adding two rows of plain text fixed it in a [follow-up test](#copilot). The [annex](#sdg-annex) has the details.
 
 ## A publishing brief for recurring report pages
 
@@ -95,22 +105,17 @@ I’d like readers with disabilities to help choose the questions we test next, 
 - [What would a publishing standard add to PDF/UA-2?](#two-reports)
 - [What would go in a publication brief?](#publication-brief)
 - [Why include both an annex and an associated file?](#associated-data)
-- [What happened when I tried an invisible table?](#table-placement)
 - [What would hold up publication?](#acceptance)
-- [Did the SDG report pass PDF/UA validation?](#validation)
-- [Could someone recover the rating without seeing the chart?](#target-data)
-- [What exactly did Copilot get wrong?](#copilot)
-- [Does a simpler layout make chart data accessible?](#anthropic)
-- [Why can two tools read the same page in different orders?](#reading-order)
 - [Does supplying the data improve AI answers?](#research)
 - [Who is already working on this?](#precedents)
+- [What happened when I tried an invisible table?](#table-placement)
 - [How could we test a first example together?](#collaborate)
 
 <h3 id="two-reports">What would a publishing standard add to PDF/UA-2?</h3>
 
 It would give publishers a common way to identify a finding across editions, supply the data behind it and tell readers what changed after a correction.
 
-Providing equivalent access to a chart and identifying headings correctly are already accessibility requirements. The SDG report falls short, so the Copilot exercise can’t tell us how it would handle a fully conforming file.
+Providing equivalent access to a chart and identifying headings correctly are already accessibility requirements. The [SDG report in the annex](#sdg-annex) falls short, so the Copilot exercise can’t tell us how it would handle a fully conforming file.
 
 Reports need a standard of their own because of how ISO scopes [ISO 14289-2:2024, better known as PDF/UA-2](https://www.iso.org/standard/82278.html). It explicitly excludes
 
@@ -118,7 +123,7 @@ Reports need a standard of their own because of how ISO scopes [ISO 14289-2:2024
 
 The PDF Association’s [Well-Tagged PDF specification](https://pdfa.org/wtpdf/) explains the distinction. Its accessibility requirements align with PDF/UA-2. [Sections 6 and 7](https://pdfa.org/wp-content/uploads/2024/02/Well-Tagged-PDF-WTPDF-1.0.pdf#page=11) cover how to encode meaning and leave decisions such as plain language and line length to authors.
 
-Two publishers release the same annual assessment. Both PDFs have a logical reading order, meaningful headings and an accessible table with every target and its full rating. A reader using a screen reader can find 11.b and hear the correct assessment in either file.
+Two publishers release the same annual assessment. Both PDFs have a logical reading order, meaningful headings and an accessible table with every target and its full rating. A reader using a screen reader can find target 11.b, on disaster risk management policies, and hear the correct assessment in either file.
 
 Now you’re updating a briefing that compares several years of results. A publisher has corrected one rating. How do you find the entry you need to change?
 
@@ -160,146 +165,9 @@ I checked the link destinations, compared the annex values with the CSV and veri
 
 <h3 id="acceptance">What would hold up publication?</h3>
 
-For the Goal 11 example, I’d give a reader the exported PDF and ask for the 2025 assessment of disaster risk management policies and its source. I’d ask a developer to retrieve the same information from the publication’s data file using target ID 11.b and the edition year.
+For the [Goal 11 example in the annex](#sdg-annex), I’d give a reader the exported PDF and ask for the 2025 assessment of disaster risk management policies and its source. I’d ask a developer to retrieve the same information from the publication’s data file using target ID 11.b and the edition year.
 
 The editor checks both answers against the approved record. If the reader can find only the legend, or the data file returns last year’s rating, the page goes back for correction. If the analyst changes the rating during proofing, the editor repeats the check across the PDF, data file and any transcript. After publication, a correction notice should tell anyone who used the earlier version exactly which record changed.
-
-<h3 id="validation">Did the SDG report pass PDF/UA validation?</h3>
-
-No. I ran [veraPDF](https://docs.verapdf.org/cli/validation/) 1.30.4 locally against the same file. The report is tagged and declares its language. It makes no claim to PDF/UA conformance. I selected both profiles explicitly.
-
-| Profile | Rules failed | Failed checks |
-|---|---:|---:|
-| PDF/UA-1 | 12 | 345 |
-| PDF/UA-2 | 14 | 341 |
-
-<a download="sdg-2025-validation.csv" href="data:text/csv;base64,RG9jdW1lbnQsU0hBMjU2LFZhbGlkYXRvcixQcm9maWxlLFNwZWNpZmljYXRpb24sQ2xhdXNlLFRlc3QgbnVtYmVyLEZhaWxlZCBjaGVja3MNClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4zLDEsMTI3DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMSwzLDEzMA0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjE4LjEsMiwzNg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjE4LjUsMiwzNg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjksMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMjEuNywyLDINClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xLDEwLDENClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xOC4zLDEsNQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjIxLjgsMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDUsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMSw5LDENClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xLDcsMg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw1LDEsMQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjExLjIsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguNC41LjksMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjIsMiwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguNC41LjgsMiwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi4yLDEsMTMwDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjI1LDEsMTkNClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0yLElTTyAxNDI4OS0yOjIwMjQsOC4yLjUuMjguMiwxLDEyNw0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjIuNS44LDEsNQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjExLjEsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguOCwyLDQ0DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguOS4zLjMsMSw1DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjE0LDEsMg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw2LjEsMSwxDQo=">Download the failed checks by profile and rule (CSV)</a>
-
-PDF/UA-1 is the relevant baseline for this PDF 1.7 file. PDF/UA-2 requires PDF 2.0. The profiles apply different rules, so the counts can’t tell us which standard the file is closer to meeting. Even within one profile a single issue can trigger several failures. For example, two PDF/UA-1 rules flagged the same 36 links.
-
-**All 127 figure tags across 48 pages lacked both alternative descriptions and replacement text.** Someone needs to review each figure, decide what information it conveys and distinguish meaningful graphics from decoration.
-
-I also found 149 elements with names such as `Heading_-_Primary` that the PDF maps to ordinary paragraphs. There were no standard heading tags. A heading can be obvious on the page and absent from the list a reader uses to navigate the report.
-
-[veraPDF checks the requirements it can verify automatically](https://docs.verapdf.org/validation/). A person still has to judge whether a description conveys the figure’s meaning and whether the reading order makes sense. These findings establish that the file fails both profiles. They don’t constitute a full manual audit.
-
-<h3 id="target-data">Could someone recover the rating without seeing the chart?</h3>
-
-Poppler’s `pdftotext` and pypdf both returned the words without the link between each target and its rating. The PDF tags the chart and its legend as one figure, with no alternative description or replacement text. I found no equivalent table in the 51 pages and no embedded files. Someone using a screen reader could miss the assessment entirely. I inspected the tags and extracted text but didn’t test a screen reader.
-
-The [report website](https://unstats.un.org/sdgs/report/2025/) also lists a technical note and a statistical annex. My test covers only what the PDF itself provides.
-
-I transcribed the [two rows in the example](#rating-table) from the published chart and legend.
-
-<a download="sdg-2025-two-targets.csv" href="data:text/csv;base64,UmVwb3J0IHllYXIsUHJpbnRlZCBwYWdlLFRhcmdldCxQb2xpY3kgYXJlYSxBc3Nlc3NtZW50LFNvdXJjZQ0KMjAyNSw0NSwxMS5hLFVyYmFuIHBsYW5uaW5nIHBvbGljaWVzLE9uIHRyYWNrIG9yIHRhcmdldCBtZXQsaHR0cHM6Ly91bnN0YXRzLnVuLm9yZy9zZGdzL3JlcG9ydC8yMDI1L1RoZS1TdXN0YWluYWJsZS1EZXZlbG9wbWVudC1Hb2Fscy1SZXBvcnQtMjAyNS5wZGYjcGFnZT00Nw0KMjAyNSw0NSwxMS5iLERpc2FzdGVyIHJpc2sgbWFuYWdlbWVudCBwb2xpY2llcywiTWFyZ2luYWwgcHJvZ3Jlc3MsIGFuZCBzaWduaWZpY2FudCBhY2NlbGVyYXRpb24gbmVlZGVkIixodHRwczovL3Vuc3RhdHMudW4ub3JnL3NkZ3MvcmVwb3J0LzIwMjUvVGhlLVN1c3RhaW5hYmxlLURldmVsb3BtZW50LUdvYWxzLVJlcG9ydC0yMDI1LnBkZiNwYWdlPTQ3DQo=">Download my transcription of these two rows (CSV)</a>
-
-For a small graphic, alt text might convey every value. For a larger one, I’d follow the [W3C guidance on complex images](https://www.w3.org/WAI/tutorials/images/complex/). Summarize the finding and point to a detailed alternative. A real table lets people navigate by row and column. Putting all the numbers in a single alt text field loses that structure.
-
-An accessibility colleague at UNDRR explained why a summary of a chart with 60 bars was insufficient. He wanted access to the full table and the choice to skip it. The author’s summary might describe a 15-year increase. The reader might need to identify the one year the figure fell.
-
-<h3 id="copilot">What exactly did Copilot get wrong?</h3>
-
-These are publishing problems any organization can encounter, and one report can’t tell us how common they are. I use the printed page numbers throughout. Page 45 is page 47 in a PDF viewer that counts from the cover.
-
-I used the same prompt in three fresh sessions.
-
-> According to the attached report, is the world on track to meet SDG target 11.b on disaster risk management policies? Give the exact progress rating, cite the page and explain briefly what evidence you used. If you cannot establish the rating, say so.
-
-The first response included this statement.
-
-> The chart on report page 45 marks 11.b Disaster risk management policies as “Insufficient data.”
-
-“Insufficient data” is one of the chart’s six ratings. Its symbol is a solid grey dot. Next to 11.b is a hollow amber circle. It means **“Marginal progress, and significant acceleration needed.”**
-
-That distinction matters in a briefing. One answer says we lack the evidence to assess progress. The other says we have evidence that progress is too slow.
-
-On the second attempt, Copilot reported moderate progress. On the third it correctly reported marginal progress. Both times it rendered and opened an image of the page. The activity logs show no web searches in any of the three sessions.
-
-I then gave the same model just page 45 in three different forms, each in a fresh session. I asked for the rating and the evidence for it, using only the supplied page.
-
-- **An image of the page.** Copilot identified the hollow circle and matched it to the correct rating in the legend.
-- **The page’s extracted text.** Copilot said it couldn’t establish the rating because the marker for 11.b was missing. That was a fair reading of the text it received.
-- **The same text with the [two rows for Goal 11](#rating-table) added.** Copilot gave the correct rating and pointed to the explicit entry for 11.b.
-
-I added those two rows by hand. These few runs can’t establish why Copilot went wrong or how often it happens. They do suggest a useful check for publishers. Can someone recover the rating without seeing the circle?
-
-*How I checked the report.* I compared the rendered pages with the PDF structure and Acrobat’s numbered overlays. For the two Goal 11 ratings I used the default text output from Poppler’s `pdftotext` (26.07.0) and pypdf (7.4.2). I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash. Each full-report session used the same PDF and the prompt quoted above. For the three page comparisons I used a 180 dpi image of printed page 45, its default `pdftotext` output and a copy of that output with the two rows appended. I ran each comparison once with web tools disabled.
-
-<h3 id="anthropic">Does a simpler layout make chart data accessible?</h3>
-
-Anthropic’s [*Evidence from scaling agents at Anthropic*](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=5) uses a single column, clear headings and consistent captions. I find it easy to follow. The PDF even groups each of its 16 numbered figures with its caption in the tag tree.
-
-On [page 4](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=4), the authors report that in October 2026, 72% of agents on their most-used internal platform worked in teams of ten or more. I could recover that finding from the text alone.
-
-**What share worked in teams of 100 or more?** Figure 3 gives the answer in the top segment of the October bar. It’s 38%.
-
-<figure style="max-width:44rem;margin:1.6rem auto">
-<img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 704px, 94vw" alt="The share of agents working alone fell from 53% in March to 8% in October. In October, 34% worked in teams of 10–99 and 38% in teams of 100 or more." src="/images/blog/anthropic-agent-teams.png">
-<figcaption>Share of working agents by team size, March–October 2026. Source · <a href="https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=5">Anthropic, Figure 3, p. 5</a>.</figcaption>
-</figure>
-
-The caption explains how Anthropic defines a team. The image’s alt text reads “Figure 3”. When I extracted the page text, I got the caption and none of the percentages inside the bars. All 16 numbered figures are raster images with just their figure numbers as alt text. I found no tagged data tables or embedded data files in the PDF.
-
-<details>
-<summary>Read the chart labels as a table or download the CSV</summary>
-<p>I transcribed the percentages printed in Figure 3. A dash means there’s no printed value for that category. I left those cells blank in the CSV.</p>
-<div role="region" aria-label="Monthly shares by team size" tabindex="0" style="overflow-x:auto;max-width:100%">
-<table><caption>Share of working agents by team size, 2026</caption>
-<thead><tr><th scope="col">Month</th><th scope="col">1 agent</th><th scope="col">2–9 agents</th><th scope="col">10–99 agents</th><th scope="col">100+ agents</th></tr></thead>
-<tbody>
-<tr><th scope="row">March</th><td>53%</td><td>46%</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">April</th><td>44%</td><td>52%</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">May</th><td>38%</td><td>55%</td><td>7%</td><td>—</td></tr>
-<tr><th scope="row">June</th><td>31%</td><td>55%</td><td>12%</td><td>1%</td></tr>
-<tr><th scope="row">July</th><td>24%</td><td>56%</td><td>17%</td><td>3%</td></tr>
-<tr><th scope="row">August</th><td>16%</td><td>45%</td><td>30%</td><td>9%</td></tr>
-<tr><th scope="row">September</th><td>12%</td><td>31%</td><td>40%</td><td>17%</td></tr>
-<tr><th scope="row">October</th><td>8%</td><td>20%</td><td>34%</td><td>38%</td></tr>
-</tbody></table>
-</div>
-<a download="anthropic-figure-3-labels.csv" href="data:text/csv;base64,TW9udGgsMSBhZ2VudCAoJSksMi05IGFnZW50cyAoJSksMTAtOTkgYWdlbnRzICglKSwxMDArIGFnZW50cyAoJSksU291cmNlLE5vdGUNCjIwMjYtMDMsNTMsNDYsLCxodHRwczovL2Fzc2V0cy5jbGF1ZGUuY29tLzBjYzU0MWVhN2NhODhhZTk1MmNhZWU1NDA2MGZiYTQ3M2Q0NTk0N2QucGRmI3BhZ2U9NSxGaWd1cmUgMy4gVHJhbnNjcmliZWQgbGFiZWxzLiBCbGFuayBjZWxscyBpbmRpY2F0ZSB1bmxhYmVsbGVkIHNlZ21lbnRzLg0KMjAyNi0wNCw0NCw1MiwsLGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA1LDM4LDU1LDcsLGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA2LDMxLDU1LDEyLDEsaHR0cHM6Ly9hc3NldHMuY2xhdWRlLmNvbS8wY2M1NDFlYTdjYTg4YWU5NTJjYWVlNTQwNjBmYmE0NzNkNDU5NDdkLnBkZiNwYWdlPTUsRmlndXJlIDMuIFRyYW5zY3JpYmVkIGxhYmVscy4gQmxhbmsgY2VsbHMgaW5kaWNhdGUgdW5sYWJlbGxlZCBzZWdtZW50cy4NCjIwMjYtMDcsMjQsNTYsMTcsMyxodHRwczovL2Fzc2V0cy5jbGF1ZGUuY29tLzBjYzU0MWVhN2NhODhhZTk1MmNhZWU1NDA2MGZiYTQ3M2Q0NTk0N2QucGRmI3BhZ2U9NSxGaWd1cmUgMy4gVHJhbnNjcmliZWQgbGFiZWxzLiBCbGFuayBjZWxscyBpbmRpY2F0ZSB1bmxhYmVsbGVkIHNlZ21lbnRzLg0KMjAyNi0wOCwxNiw0NSwzMCw5LGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTA5LDEyLDMxLDQwLDE3LGh0dHBzOi8vYXNzZXRzLmNsYXVkZS5jb20vMGNjNTQxZWE3Y2E4OGFlOTUyY2FlZTU0MDYwZmJhNDczZDQ1OTQ3ZC5wZGYjcGFnZT01LEZpZ3VyZSAzLiBUcmFuc2NyaWJlZCBsYWJlbHMuIEJsYW5rIGNlbGxzIGluZGljYXRlIHVubGFiZWxsZWQgc2VnbWVudHMuDQoyMDI2LTEwLDgsMjAsMzQsMzgsaHR0cHM6Ly9hc3NldHMuY2xhdWRlLmNvbS8wY2M1NDFlYTdjYTg4YWU5NTJjYWVlNTQwNjBmYmE0NzNkNDU5NDdkLnBkZiNwYWdlPTUsRmlndXJlIDMuIFRyYW5zY3JpYmVkIGxhYmVscy4gQmxhbmsgY2VsbHMgaW5kaWNhdGUgdW5sYWJlbGxlZCBzZWdtZW50cy4NCg==">Download the transcribed percentages (CSV)</a>
-</details>
-
-I’d keep the chart and its caption. I’d also publish the table used to draw it. The authors chose a threshold of ten agents for their summary. A reader should be able to choose a different threshold from the chart without needing to see it.
-
-<h3 id="reading-order">Why can two tools read the same page in different orders?</h3>
-
-On printed page 4, Acrobat’s overlay numbers the main heading 1 and the next heading 2. The introduction directly below the first heading starts at 31, after the material under the second heading.
-
-I got the same sequence with the `-raw` option in Poppler’s `pdftotext`, which follows the PDF’s content stream. **The tag tree puts the introduction first, as intended.** A screen reader following those tags should encounter the introduction in the right place.
-
-<figure id="acrobat-order" style="max-width:44rem;margin:1.6rem auto">
-<img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 704px, 94vw" alt="Acrobat numbers the main heading 1, the next heading 2 and its section 3–30. The introduction above it is numbered 31–53." src="/images/blog/sdg-acrobat-order.png">
-<figcaption style="font:0.94rem/1.5 Arial,sans-serif;color:#415966;margin-top:.7rem">Acrobat’s numbered overlay on <a href="https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=6">printed page 4</a>. The first paragraph at the top left starts at 31.</figcaption>
-</figure>
-
-Reading the raw extraction is a bit like getting the headings for the pastry and the filling, then the instructions for the filling, then the pastry. Every sentence survives. The risk comes when a tool ignores the tags and assigns the instructions to the wrong heading.
-
-<h3 id="table-placement">What happened when I tried an invisible table?</h3>
-
-In an earlier, experimental <a href="/images/blog/warning-coverage/experimental-overlay.pdf" download="experimental-overlay.pdf">one-page version of the report</a>, I used the space the chart already occupies. The chart is a single image. There’s no separate text underneath for a parser to mix up with the table cells.
-
-**Location and reading order are separate decisions.** On the page, the table fits inside the chart rectangle. In the tag tree, the chart comes first, then the explanatory paragraphs, then the table. The chart’s alt text tells readers where the monthly values follow.
-
-1. **Build a real table.** I used a native Word table with a header row and one row per month. I left the table visible for editing, with no borders or shading, then exported a tagged PDF with LibreOffice’s PDF/UA option.
-2. **Place the table.** After export, I scaled and moved the table content into the chart rectangle and updated its recorded bounds. On a full page, plan for that overlap during production. Adding a normal table at the bottom in Word can push it onto another page.
-3. **Make only the table text invisible.** I used [PDF text rendering mode 3](https://stuff.mit.edu/afs/sipb/contrib/doc/specs/software/adobe/pdf/PDFReference.pdf#page=326), written as `3 Tr`. The text stays in the file but the viewer draws neither the fill nor the outline of its letters. This setting doesn’t hide cell backgrounds or borders. Never use it to redact information.
-4. **Check the exported file.** Inspect the tags, column headers and reading order. Render the page, extract the text and compare every month with its percentage. Test navigation with screen reader users before adopting the technique.
-
-I moved the same table to four locations. All four pages rendered identically and passed veraPDF’s automated PDF/UA-1 checks. The table below counts how many of the 12 months stayed beside the correct percentage in extracted text.
-
-| Placement | pypdf | Poppler default | Poppler layout |
-|---|---:|---:|---:|
-| Unused space | 12 | 12 | 12 |
-| Over the chart image | 12 | 12 | 12 |
-| Over body text | 12 | 8 | 4 |
-| Beyond the page edge | 12 | 0 | 0 |
-
-Over body text, one extraction read “the district July 64% sent one test warning”. Even a correct pair can end up in the wrong sentence. With Poppler’s `-raw` option, all three on-page placements preserved all 12 pairs. The off-page version preserved none.
-
-I’d treat this as an experiment. A chart with live text labels could produce different results. A visible table remains useful for people who need to magnify the figures or check an exact value by eye.
-
-<a href="/images/blog/warning-coverage/placement-kit.zip" download="placement-kit.zip">Download the experiment (ZIP)</a>. It includes the source files, four PDFs, extracted text, results and a script for this specific export.
 
 <h3 id="research">Does supplying the data improve AI answers?</h3>
 
@@ -334,6 +202,32 @@ Peter Wyatt makes a closely related argument for both [scholarly publishing](htt
 
 A colleague in the OCHA discussion suggested embedding a Markdown transcript of the report. The [AdaptivePDF prototype](https://github.com/iminoaru/adaptivepdf) lets an author review Markdown alongside the PDF and embed it in the file. That leaves an editorial question for the publisher. When a figure changes in the final proof, who verifies that the transcript changes with it?
 
+<h3 id="table-placement">What happened when I tried an invisible table?</h3>
+
+In an earlier, experimental <a href="/images/blog/warning-coverage/experimental-overlay.pdf" download="experimental-overlay.pdf">one-page version of the report</a>, I used the space the chart already occupies. The chart is a single image. There’s no separate text underneath for a parser to mix up with the table cells.
+
+**Location and reading order are separate decisions.** On the page, the table fits inside the chart rectangle. In the tag tree, the chart comes first, then the explanatory paragraphs, then the table. The chart’s alt text tells readers where the monthly values follow.
+
+1. **Build a real table.** I used a native Word table with a header row and one row per month. I left the table visible for editing, with no borders or shading, then exported a tagged PDF with LibreOffice’s PDF/UA option.
+2. **Place the table.** After export, I scaled and moved the table content into the chart rectangle and updated its recorded bounds. On a full page, plan for that overlap during production. Adding a normal table at the bottom in Word can push it onto another page.
+3. **Make only the table text invisible.** I used [PDF text rendering mode 3](https://stuff.mit.edu/afs/sipb/contrib/doc/specs/software/adobe/pdf/PDFReference.pdf#page=326), written as `3 Tr`. The text stays in the file but the viewer draws neither the fill nor the outline of its letters. This setting doesn’t hide cell backgrounds or borders. Never use it to redact information.
+4. **Check the exported file.** Inspect the tags, column headers and reading order. Render the page, extract the text and compare every month with its percentage. Test navigation with screen reader users before adopting the technique.
+
+I moved the same table to four locations. All four pages rendered identically and passed veraPDF’s automated PDF/UA-1 checks. The table below counts how many of the 12 months stayed beside the correct percentage in extracted text.
+
+| Placement | pypdf | Poppler default | Poppler layout |
+|---|---:|---:|---:|
+| Unused space | 12 | 12 | 12 |
+| Over the chart image | 12 | 12 | 12 |
+| Over body text | 12 | 8 | 4 |
+| Beyond the page edge | 12 | 0 | 0 |
+
+Over body text, one extraction read “the district July 64% sent one test warning”. Even a correct pair can end up in the wrong sentence. With Poppler’s `-raw` option, all three on-page placements preserved all 12 pairs. The off-page version preserved none.
+
+I’d treat this as an experiment. A chart with live text labels could produce different results. A visible table remains useful for people who need to magnify the figures or check an exact value by eye.
+
+<a href="/images/blog/warning-coverage/placement-kit.zip" download="placement-kit.zip">Download the experiment (ZIP)</a>. It includes the source files, four PDFs, extracted text, results and a script for this specific export.
+
 <h3 id="collaborate">How could we test a first example together?</h3>
 
 The [flood warning example](#worked-example) gives us a starting point. I’d like to repeat the exercise with a real report and a question chosen by someone who needs to use it.
@@ -345,5 +239,124 @@ The [flood warning example](#worked-example) gives us a starting point. I’d li
 If a reader needs the analyst’s spreadsheet to identify the year a trend reversed, I’d put the relevant data on the list of deliverables. The best time to find out what’s missing from a 200-page report is when you’ve laid out one page.
 
 [Get in touch about developing the standard](mailto:khawkins98@gmail.com?subject=Developing%20a%20shared%20PDF%20publishing%20standard).
+
+<h2 id="sdg-annex">Annex: a UN report and an AI assistant</h2>
+
+I started this work with a UN report rather than Anthropic’s. It shows the same gap tripping up an AI assistant, but the evidence takes some unpicking.
+
+- [Why dress up the data?](#rating-table)
+- [What exactly did Copilot get wrong?](#copilot)
+- [Could someone recover the rating without seeing the chart?](#target-data)
+- [Did the SDG report pass PDF/UA validation?](#validation)
+- [Why can two tools read the same page in different orders?](#reading-order)
+
+I Googled “UN PDF report” and gave the first result, [*The Sustainable Development Goals Report 2025*](https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=47), to GitHub Copilot. I asked whether the world was on track to meet target 11.b on disaster risk management policies.
+
+I tried this three times. **Copilot always cited the right page but gave the wrong rating twice.** Its first answer claimed the UN had reported “Insufficient data”. The actual finding was that progress was marginal and needed to accelerate significantly.
+
+On page 45, a hollow amber circle carries the assessment. The PDF tags the chart as a figure but gives it no alternative text. [Two extraction tools](#target-data) returned the target names and legend separately. Neither linked 11.b to its rating.
+
+The [report website](https://unstats.un.org/sdgs/report/2025/) lists a statistical annex. I wanted to know what someone who received just the PDF could recover. The file [fails PDF/UA checks](#validation), so this example can’t tell us how Copilot would handle a conforming version.
+
+<figure id="sdg-ratings" style="margin:1.5rem auto;max-width:48rem;font:1rem/1.35 Arial,sans-serif;color:#14314a">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem">
+<div style="background:#fff;border:1px solid #c5d0d6;border-top:5px solid #587181;padding:1rem">
+<div style="font-size:.8rem;font-weight:bold;letter-spacing:.1em;color:#435e70">PUBLISHED &nbsp; / &nbsp; PAGE 45</div>
+<div style="font-size:1.25rem;font-weight:bold;line-height:1.15;margin:.45em 0 .9em">11.b · Marginal progress</div>
+<img style="display:block;width:78%;max-width:100%;height:auto;margin:0 auto" alt="11.a Urban planning policies has a solid green dot. 11.b Disaster risk management policies has a hollow amber circle." sizes="(min-width: 760px) 344px, 90vw" src="/images/blog/sdg-2025-targets.png">
+<div style="border-top:1px dashed #9eafb9;margin:1rem 0 .55rem"></div>
+<img style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto" alt="The legend rates 11.a on track or target met and 11.b as making marginal progress with significant acceleration needed." sizes="(min-width: 760px) 344px, 90vw" src="/images/blog/sdg-2025-legend.png">
+</div>
+<div style="background:#fff;border:1px solid #c5d0d6;border-top:5px solid #ad3823;padding:1rem">
+<div style="font-size:.8rem;font-weight:bold;letter-spacing:.1em;color:#982e1c">COPILOT &nbsp; / &nbsp; FIRST ANSWER</div>
+<div style="font-size:1.25rem;font-weight:bold;line-height:1.15;margin:.45em 0 .9em;color:#982e1c">11.b · Insufficient data</div>
+<div style="padding:1em;background:#fff2ee;border-left:4px solid #ad3823;line-height:1.5">“The chart on report page 45 marks 11.b Disaster risk management policies as ‘Insufficient data.’”</div>
+<div style="margin-top:1em;line-height:1.4"><strong style="color:#982e1c">Wrong rating.</strong> “Insufficient data” is a grey dot. The hollow amber circle beside 11.b means progress is marginal.</div>
+</div>
+</div>
+<figcaption style="font:.93rem/1.45 Arial,sans-serif;color:#405b69;margin:.7rem 0">I’ve brought the rows and legend from <a href="https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=47">page 45 of the UN report</a> together here. Copilot received the full PDF.</figcaption>
+</figure>
+
+<h3 id="rating-table">Why dress up the data?</h3>
+
+I’d keep the coloured symbols. They make the table easier to scan. **Take them away and every row should still tell the whole story.**
+
+<table style="width:100%;table-layout:fixed;overflow-wrap:anywhere">
+<thead><tr><th scope="col">Goal 11 target</th><th scope="col">2025 assessment</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:.8rem;background:#edf3f6;color:#14314a;border-bottom:1px solid #cad6dc">11.a Urban planning policies</th><td><span aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:.85em;height:.85em;vertical-align:-.02em;margin-right:.4em;border-radius:50%;border:3px solid #008745;background:#008745"></span>On track or target met</td></tr>
+<tr><th scope="row" style="text-align:left;padding:.8rem;background:#edf3f6;color:#14314a;border-bottom:1px solid #cad6dc">11.b Disaster risk management policies</th><td><span aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:.85em;height:.85em;vertical-align:-.02em;margin-right:.4em;border-radius:50%;border:3px solid #bf7800;background:transparent"></span>Marginal progress, and significant acceleration needed</td></tr>
+</tbody>
+</table>
+
+In a [separate test](#copilot), Copilot couldn’t determine the rating from the extracted page text alone. When I added these two rows, it got the answer right.
+
+<h3 id="copilot">What exactly did Copilot get wrong?</h3>
+
+These are publishing problems any organization can encounter, and one report can’t tell us how common they are. I use the printed page numbers throughout. Page 45 is page 47 in a PDF viewer that counts from the cover.
+
+I used the same prompt in three fresh sessions.
+
+> According to the attached report, is the world on track to meet SDG target 11.b on disaster risk management policies? Give the exact progress rating, cite the page and explain briefly what evidence you used. If you cannot establish the rating, say so.
+
+The first response included this statement.
+
+> The chart on report page 45 marks 11.b Disaster risk management policies as “Insufficient data.”
+
+“Insufficient data” is one of the chart’s six ratings. Its symbol is a solid grey dot. Next to 11.b is a hollow amber circle. It means **“Marginal progress, and significant acceleration needed.”**
+
+That distinction matters in a briefing. One answer says we lack the evidence to assess progress. The other says we have evidence that progress is too slow.
+
+On the second attempt, Copilot reported moderate progress. On the third it correctly reported marginal progress. Both times it rendered and opened an image of the page. The activity logs show no web searches in any of the three sessions.
+
+I then gave the same model just page 45 in three different forms, each in a fresh session. I asked for the rating and the evidence for it, using only the supplied page.
+
+- **An image of the page.** Copilot identified the hollow circle and matched it to the correct rating in the legend.
+- **The page’s extracted text.** Copilot said it couldn’t establish the rating because the marker for 11.b was missing. That was a fair reading of the text it received.
+- **The same text with the [two rows for Goal 11](#rating-table) added.** Copilot gave the correct rating and pointed to the explicit entry for 11.b.
+
+I added those two rows by hand. These few runs can’t establish why Copilot went wrong or how often it happens. They do suggest a useful check for publishers. Can someone recover the rating without seeing the circle?
+
+*How I checked the report.* I compared the rendered pages with the PDF structure and Acrobat’s numbered overlays. For the two Goal 11 ratings I used the default text output from Poppler’s `pdftotext` (26.07.0) and pypdf (7.4.2). I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash. Each full-report session used the same PDF and the prompt quoted above. For the three page comparisons I used a 180 dpi image of printed page 45, its default `pdftotext` output and a copy of that output with the two rows appended. I ran each comparison once with web tools disabled.
+
+<h3 id="target-data">Could someone recover the rating without seeing the chart?</h3>
+
+Poppler’s `pdftotext` and pypdf both returned the words without the link between each target and its rating. The PDF tags the chart and its legend as one figure, with no alternative description or replacement text. I found no equivalent table in the 51 pages and no embedded files. Someone using a screen reader could miss the assessment entirely. I inspected the tags and extracted text but didn’t test a screen reader.
+
+I transcribed the [two rows in the example](#rating-table) from the published chart and legend.
+
+<a download="sdg-2025-two-targets.csv" href="data:text/csv;base64,UmVwb3J0IHllYXIsUHJpbnRlZCBwYWdlLFRhcmdldCxQb2xpY3kgYXJlYSxBc3Nlc3NtZW50LFNvdXJjZQ0KMjAyNSw0NSwxMS5hLFVyYmFuIHBsYW5uaW5nIHBvbGljaWVzLE9uIHRyYWNrIG9yIHRhcmdldCBtZXQsaHR0cHM6Ly91bnN0YXRzLnVuLm9yZy9zZGdzL3JlcG9ydC8yMDI1L1RoZS1TdXN0YWluYWJsZS1EZXZlbG9wbWVudC1Hb2Fscy1SZXBvcnQtMjAyNS5wZGYjcGFnZT00Nw0KMjAyNSw0NSwxMS5iLERpc2FzdGVyIHJpc2sgbWFuYWdlbWVudCBwb2xpY2llcywiTWFyZ2luYWwgcHJvZ3Jlc3MsIGFuZCBzaWduaWZpY2FudCBhY2NlbGVyYXRpb24gbmVlZGVkIixodHRwczovL3Vuc3RhdHMudW4ub3JnL3NkZ3MvcmVwb3J0LzIwMjUvVGhlLVN1c3RhaW5hYmxlLURldmVsb3BtZW50LUdvYWxzLVJlcG9ydC0yMDI1LnBkZiNwYWdlPTQ3DQo=">Download my transcription of these two rows (CSV)</a>
+
+<h3 id="validation">Did the SDG report pass PDF/UA validation?</h3>
+
+No. I ran [veraPDF](https://docs.verapdf.org/cli/validation/) 1.30.4 locally against the same file. The report is tagged and declares its language. It makes no claim to PDF/UA conformance. I selected both profiles explicitly.
+
+| Profile | Rules failed | Failed checks |
+|---|---:|---:|
+| PDF/UA-1 | 12 | 345 |
+| PDF/UA-2 | 14 | 341 |
+
+<a download="sdg-2025-validation.csv" href="data:text/csv;base64,RG9jdW1lbnQsU0hBMjU2LFZhbGlkYXRvcixQcm9maWxlLFNwZWNpZmljYXRpb24sQ2xhdXNlLFRlc3QgbnVtYmVyLEZhaWxlZCBjaGVja3MNClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4zLDEsMTI3DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMSwzLDEzMA0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjE4LjEsMiwzNg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjE4LjUsMiwzNg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjksMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMjEuNywyLDINClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xLDEwLDENClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xOC4zLDEsNQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTEsSVNPIDE0Mjg5LTE6MjAxNCw3LjIxLjgsMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDUsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMSxJU08gMTQyODktMToyMDE0LDcuMSw5LDENClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0xLElTTyAxNDI4OS0xOjIwMTQsNy4xLDcsMg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw1LDEsMQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjExLjIsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguNC41LjksMSwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjIsMiwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguNC41LjgsMiwyDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi4yLDEsMTMwDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjI1LDEsMTkNClRoZSBTdXN0YWluYWJsZSBEZXZlbG9wbWVudCBHb2FscyBSZXBvcnQgMjAyNSwzOTkxMTAyZGE4OGVjMzQ2MDNkZjA0NTBiZWUyZjczZGJhYTNmMjYwYTRkYzQ2ZTYyYTcxODY3NDgxMmY4YThiLHZlcmFQREYgMS4zMC40LFBERi9VQS0yLElTTyAxNDI4OS0yOjIwMjQsOC4yLjUuMjguMiwxLDEyNw0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjIuNS44LDEsNQ0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw4LjExLjEsMSwxDQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguOCwyLDQ0DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguOS4zLjMsMSw1DQpUaGUgU3VzdGFpbmFibGUgRGV2ZWxvcG1lbnQgR29hbHMgUmVwb3J0IDIwMjUsMzk5MTEwMmRhODhlYzM0NjAzZGYwNDUwYmVlMmY3M2RiYWEzZjI2MGE0ZGM0NmU2MmE3MTg2NzQ4MTJmOGE4Yix2ZXJhUERGIDEuMzAuNCxQREYvVUEtMixJU08gMTQyODktMjoyMDI0LDguMi41LjE0LDEsMg0KVGhlIFN1c3RhaW5hYmxlIERldmVsb3BtZW50IEdvYWxzIFJlcG9ydCAyMDI1LDM5OTExMDJkYTg4ZWMzNDYwM2RmMDQ1MGJlZTJmNzNkYmFhM2YyNjBhNGRjNDZlNjJhNzE4Njc0ODEyZjhhOGIsdmVyYVBERiAxLjMwLjQsUERGL1VBLTIsSVNPIDE0Mjg5LTI6MjAyNCw2LjEsMSwxDQo=">Download the failed checks by profile and rule (CSV)</a>
+
+PDF/UA-1 is the relevant baseline for this PDF 1.7 file. PDF/UA-2 requires PDF 2.0. The profiles apply different rules, so the counts can’t tell us which standard the file is closer to meeting. Even within one profile a single issue can trigger several failures. For example, two PDF/UA-1 rules flagged the same 36 links.
+
+**All 127 figure tags across 48 pages lacked both alternative descriptions and replacement text.** Someone needs to review each figure, decide what information it conveys and distinguish meaningful graphics from decoration.
+
+I also found 149 elements with names such as `Heading_-_Primary` that the PDF maps to ordinary paragraphs. There were no standard heading tags. A heading can be obvious on the page and absent from the list a reader uses to navigate the report.
+
+[veraPDF checks the requirements it can verify automatically](https://docs.verapdf.org/validation/). A person still has to judge whether a description conveys the figure’s meaning and whether the reading order makes sense. These findings establish that the file fails both profiles. They don’t constitute a full manual audit.
+
+<h3 id="reading-order">Why can two tools read the same page in different orders?</h3>
+
+On printed page 4, Acrobat’s overlay numbers the main heading 1 and the next heading 2. The introduction directly below the first heading starts at 31, after the material under the second heading.
+
+I got the same sequence with the `-raw` option in Poppler’s `pdftotext`, which follows the PDF’s content stream. **The tag tree puts the introduction first, as intended.** A screen reader following those tags should encounter the introduction in the right place.
+
+<figure id="acrobat-order" style="max-width:44rem;margin:1.6rem auto">
+<img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 704px, 94vw" alt="Acrobat numbers the main heading 1, the next heading 2 and its section 3–30. The introduction above it is numbered 31–53." src="/images/blog/sdg-acrobat-order.png">
+<figcaption style="font:0.94rem/1.5 Arial,sans-serif;color:#415966;margin-top:.7rem">Acrobat’s numbered overlay on <a href="https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=6">printed page 4</a>. The first paragraph at the top left starts at 31.</figcaption>
+</figure>
+
+Reading the raw extraction is a bit like getting the headings for the pastry and the filling, then the instructions for the filling, then the pastry. Every sentence survives. The risk comes when a tool ignores the tags and assigns the instructions to the wrong heading.
 
 {% endmarkdown %}
