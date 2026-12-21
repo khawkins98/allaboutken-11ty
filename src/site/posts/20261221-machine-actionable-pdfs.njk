@@ -76,6 +76,12 @@ Screen readers, search indexes and many document pipelines work from that text. 
 
 Reading the pages also costs more. Attaching the PDF added about 22,500 input tokens to each request. The text of all 22 pages added about 7,800, and Copilot still couldn’t find the answer in it. Every assistant that reads the report this way pays that cost again, for numbers the authors already had when they drew the chart.
 
+| What Copilot received | Input tokens added | Found 38%? |
+|---|---:|---|
+| Whole PDF attached (22 pages) | about 22,500 | Yes, in 3 of 3 runs |
+| Extracted text of the whole report | about 7,800 | No |
+| Extracted text of page 5 | about 200 | No |
+
 *How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. I gave the extracted text of page 5 in one session and of the whole report in another; both said they couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
 
 <h2 id="editions">What happens when a figure changes?</h2>
