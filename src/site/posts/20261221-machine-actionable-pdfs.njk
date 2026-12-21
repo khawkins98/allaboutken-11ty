@@ -102,13 +102,55 @@ Use a table to look up a value. Use a chart to show a pattern. When readers need
 
 This builds on [Massachusetts guidance on chart appendices](https://accessibility.mass.gov/faq/table-appendix/), the [UK Government Analysis Function’s chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) and [Peter Wyatt’s work on associated files](https://cse-scienceeditor.org/article/advancing-pdf-in-scholarly-publications/). I’d bring those practices into one brief shared by the analyst, designer and editor. The three of them work from the same approved data and check that every correction reaches the chart, description, table and download.
 
-<h2 id="worked-example">Can you recover the July figure?</h2>
+<h2 id="worked-example">Can you tell which report is wrong?</h2>
 
-I made a short report with fictional flood warning data. The chart shows a summer decline. It doesn’t label July. Follow the link under Figure 1 to Table 1, check July and return to the chart. Then compare the result with the CSV.
+I made a fictional four-page report and built it twice from one template. Brookfield District is invented, and so is every number. The two versions look the same, and both pass veraPDF’s automated PDF/UA-2 checks with no failures.
 
-<a href="/images/blog/warning-coverage/warning-coverage.pdf" download="warning-coverage.pdf">Report with annex and CSV (PDF)</a> · <a href="/images/blog/warning-coverage/warning-coverage.docx" download="warning-coverage.docx">Editable source (Word)</a> · <a href="/images/blog/warning-coverage/warning-coverage.csv" download="warning-coverage.csv">Monthly values (CSV)</a>
+<figure style="max-width:48rem;margin:1.6rem auto">
+<img style="display:block;width:100%;height:auto" sizes="(min-width: 760px) 768px, 94vw" alt="The four pages of the Brookfield report. A dark blue cover with houses above waves. A findings page with a line chart, a pie chart and a row of house icons. A page with neighbourhood ratings shown as coloured symbols and a table of monthly values. A dark blue back cover." src="/images/blog/brookfield-pages.png">
+<figcaption>The four pages. This render is from the right version. On no page does the wrong version differ by more than 0.23% of its pixels.</figcaption>
+</figure>
 
-The annex, attached CSV and separate download should give you **64% for July**. The [technical notes](#associated-data) explain how I built the PDF and what I tested.
+<a href="/images/blog/warning-coverage/brookfield-wrong.pdf" download="brookfield-wrong.pdf">Wrong version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-right.pdf" download="brookfield-right.pdf">Right version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-kit.zip" download="brookfield-kit.zip">Source, tests and results (ZIP)</a>
+
+Passing those checks isn’t the same as conforming to PDF/UA. The standard also needs a person to judge whether the alt text means anything and whether the reading order makes sense. The wrong version fails that judgement on purpose, in ways I’ve seen in real reports.
+
+| | Wrong version | Right version | Seen in |
+|---|---|---|---|
+| Charts | Pictures with alt text “Figure 1” and “Figure 2” | The same pictures, with alt text that describes the trend; pie labels are real text | [Anthropic](#anthropic): every figure’s alt text is its number |
+| Ratings | A coloured symbol, with alt text “Rating” | The same symbol, with alt text “Off track”, in a tagged table | [SDG report](#rating-table): a hollow amber circle and a separate legend |
+| Headings | Styled paragraphs | Seven headings, from H1 to H3 | [SDG report](#validation): 149 heading styles mapped to paragraphs |
+| Reading order | The sidebar and second column come before the first, in both the tags and the drawn order | Heading, first column, second column, sidebar | [SDG report](#reading-order): drawn order scrambled, although its tags were right |
+| Table 1 | A picture of the table, with alt text “Table 1” | A tagged table with row and column headers | [Anthropic](#anthropic): Figure 3’s 27 values exist only in the picture |
+| Links and data | None | Figure 1 and Table 1 link to each other; each figure’s CSV is attached to it | [Anthropic](#anthropic): a PDF 1.4 file, older than the PDF 2.0 way of attaching data to a figure |
+
+The differences only appear when you stop looking at the page.
+
+| What you try | Wrong version | Right version |
+|---|---|---|
+| List the headings, as a screen reader user might to jump around | None | Seven |
+| Reach Riverside’s row in the ratings | “Riverside”, then a graphic called “Rating” | “Riverside”, then “Off track” |
+| Extract the text and look for July | July isn’t there | “July 64%” |
+
+These come from the tags and from Poppler’s `pdftotext`, not from testing with screen reader users.
+
+<h3 id="brookfield-copilot">What did Copilot make of them?</h3>
+
+I asked Copilot three questions about each version, fixed before I ran anything.
+
+| Question | Wrong, PDF attached | Wrong, text only | Right, PDF attached | Right, text only |
+|---|---|---|---|---|
+| What share of households were reached in July? (64%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
+| Which neighbourhood is off track? (Riverside) | 3 of 3 | Couldn’t establish | 3 of 3 | Couldn’t establish |
+| What share confirmed by SMS? (46%) | 3 of 3 | Couldn’t establish | 3 of 3 | Correct |
+
+With the PDF attached, Copilot answered every question correctly for both versions. Reading the pages works when the answer is printed on them. From the extracted text, the wrong version gave it nothing to work with.
+
+The right version’s text failed one question too. I put each rating in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores. A word beside each symbol would serve both, at the cost of changing the design. **Take the symbols away and every row should still tell the whole story.**
+
+The cost differed too. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,400. For the rating question on the right version, Copilot rendered page 3 as an image itself in all three runs, which took it to between 45,000 and 90,000. Text alone added 600 to 700.
+
+*How I checked.* I used the same Copilot CLI version, model and settings as for [Figure 3](#anthropic), with one question per session. Token counts subtract the 18,800 tokens an empty request used. The kit includes every answer.
 
 ## Help develop the publishing brief
 
@@ -177,9 +219,9 @@ A reader checking July should be able to stay in the document. An analyst compar
 
 The [W3C guidance on complex images](https://www.w3.org/WAI/tutorials/images/complex/) recommends making detailed alternatives available to everyone. The [PDF Association’s Well-Tagged PDF specification, section 8.14](https://pdfa.org/wp-content/uploads/2024/02/Well-Tagged-PDF-WTPDF-1.0.pdf#page=49), describes how to associate supplemental files with the relevant structure element. [Peter Wyatt applies that idea to charts in AI-generated documents](https://pdfa.org/documents-and-ai/).
 
-For [the worked example](#worked-example), I used one series of 12 fictional values to produce the chart, Word table and CSV. I exported the Word file through LibreOffice 26.8, then used pikepdf to finish the internal links and associate the CSV with the Figure tag using the PDF 2.0 data relationship (`/AFRelationship /Data`). Exporting the Word document alone won’t reproduce that last step.
+For [the Brookfield pair](#worked-example), I wrote one HTML template and rendered both versions with WeasyPrint 70.0’s PDF/UA-2 output. The wrong version’s pie chart and table are pictures of the right version’s own markup, which is why the pages match. I then used pikepdf 10.18.5 to point the internal links at structure elements and to associate each CSV with its figure or table using the PDF 2.0 data relationship (`/AFRelationship /Data`). WeasyPrint alone doesn’t do those two steps.
 
-I checked the link destinations, compared the annex values with the CSV and verified that the embedded and downloadable files match byte for byte. The PDF passed veraPDF 1.30.4’s automated PDF/UA-2 checks. I haven’t tested the navigation with a screen reader or established whether a particular AI assistant will open the attachment.
+Both PDFs passed veraPDF 1.30.0’s automated PDF/UA-2 checks. The attached CSVs match the downloads byte for byte: [monthly values](/images/blog/warning-coverage/warning-coverage.csv), [channels](/images/blog/warning-coverage/channels.csv) and [neighbourhood ratings](/images/blog/warning-coverage/neighbourhoods.csv). I haven’t tested navigation with screen reader users, and none of the Copilot answers cited an attachment.
 
 <h3 id="acceptance">What would hold up publication?</h3>
 
@@ -222,7 +264,7 @@ A colleague in the OCHA discussion suggested embedding a Markdown transcript of 
 
 <h3 id="table-placement">What happened when I tried an invisible table?</h3>
 
-In an earlier, experimental <a href="/images/blog/warning-coverage/experimental-overlay.pdf" download="experimental-overlay.pdf">one-page version of the report</a>, I used the space the chart already occupies. The chart is a single image. There’s no separate text underneath for a parser to mix up with the table cells.
+In an earlier, experimental <a href="/images/blog/warning-coverage/experimental-overlay.pdf" download="experimental-overlay.pdf">one-page Brookfield report</a>, I used the space the chart already occupies. The chart is a single image. There’s no separate text underneath for a parser to mix up with the table cells.
 
 **Location and reading order are separate decisions.** On the page, the table fits inside the chart rectangle. In the tag tree, the chart comes first, then the explanatory paragraphs, then the table. The chart’s alt text tells readers where the monthly values follow.
 
@@ -248,7 +290,7 @@ I’d treat this as an experiment. A chart with live text labels could produce d
 
 <h3 id="collaborate">How could we test a first example together?</h3>
 
-The [flood warning example](#worked-example) gives us a starting point. I’d like to repeat the exercise with a real report and a question chosen by someone who needs to use it.
+The [Brookfield pair](#worked-example) gives us a starting point. I’d like to repeat the exercise with a real report and a question chosen by someone who needs to use it.
 
 - **Authors and designers** could contribute a public page and the data behind it, then document what it took to produce an accessible version.
 - **Readers**, including people who use assistive technology and people with cognitive or learning disabilities, could choose the questions before layout begins, try the proof and identify where they lost context.
