@@ -144,11 +144,15 @@ I asked Copilot three questions about each version, fixed before I ran anything.
 | Which neighbourhood is off track? (Riverside) | 3 of 3 | Couldn’t establish | 3 of 3 | Couldn’t establish |
 | What share confirmed by SMS? (46%) | 3 of 3 | Couldn’t establish | 3 of 3 | 46%, but two other channels swapped |
 
-With the PDF attached, Copilot answered every question correctly for both versions. Reading the pages works when the answer is printed on them. From the extracted text, the wrong version gave it nothing to work with.
+With the PDF attached, Copilot answered every question correctly for both versions. When a tool can look at the page, it can read a value that’s printed there. From the extracted text, the wrong version gave it nothing to work with.
 
 The right version’s text also fell short, in the same way twice. I put each rating in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores. The pie labels are real text, but they come out as four bare percentages, apart from the channel names. Copilot got SMS right, probably because the largest share matched the text’s “most households”, and swapped app with siren and radio. A word beside each symbol and a name in each label would serve both, at the cost of changing the design. **Take the symbols away and every row should still tell the whole story.**
 
-The cost differed too. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,400. For the rating question on the right version, Copilot rendered page 3 as an image itself in all three runs, which took it to between 45,000 and 90,000. Text alone added 600 to 700.
+So looking at the pages works, at a price. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,400. Text alone added 600 to 700. For the rating question on the right version, Copilot rendered page 3 as an image itself in all three runs, which took it to between 45,000 and 90,000.
+
+That difference barely matters for one question about one report. It matters when someone asks the same question of every edition in a series, or of every country’s report. Here, reading the pages cost two to four times as many tokens as reading the text. When Copilot rendered a page as an image, it cost 70 to 140 times as many. Someone has to pay for those tokens or for the time it takes to process them, and decide the result is reliable enough without checking it by hand.
+
+Reading values off a picture is also the less reliable route. Copilot managed it here because each answer was printed in large type. In the [ChartQA study](#research), models answered 10 to 19 percentage points fewer questions correctly from tables extracted from charts than from the authors’ own tables. Text that already says “July, 64%” leaves nothing to misread.
 
 *How I checked.* I used the same Copilot CLI version, model and settings as for [Figure 3](#anthropic), with one question per session. Token counts subtract the 18,800 tokens an empty request used. The kit includes every answer.
 
