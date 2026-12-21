@@ -1,0 +1,21 @@
+[project]
+name = "brookfield-report"
+version = "1.0.0"
+description = "A fictional report built twice: perfectly wrong and done right"
+requires-python = ">=3.12"
+dependencies = [
+  "weasyprint==70.0",
+  "jinja2",
+  "cairosvg",
+  "pikepdf==10.18.5",
+  "pypdf==7.4.2",
+  "pillow",
+  "pytest",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
