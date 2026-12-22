@@ -7,7 +7,8 @@ layout: layouts/social-card.njk
 permalink: "social{{ cardPage.url }}"
 eleventyExcludeFromCollections: true
 eleventyComputed:
-  title: "{{ cardPage.data.title }}"
-  teaser: "{{ cardPage.data.teaser }}"
+  # `safe` because the card layout escapes these; without it they are escaped twice.
+  title: "{{ cardPage.data.title | safe }}"
+  teaser: "{{ cardPage.data.teaser | safe }}"
   image: "{{ cardPage.data.image }}"
 ---
