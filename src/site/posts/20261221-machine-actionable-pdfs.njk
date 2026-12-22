@@ -1,7 +1,7 @@
 ---
 title: "Building better PDFs for people and machines"
 layout: layouts/post.njk
-teaser: "A report’s layout and data structure determine whether someone using a screen reader, or an AI assistant, gets the same answer as someone looking at the page."
+teaser: "Two reports can look identical and pass the same checks, yet only one gives screen readers and text-extraction tools the numbers behind its charts."
 date: 2026-12-21
 tags: posts
 topics:
@@ -17,9 +17,18 @@ noindex: true
 
 *My work at the UN Office for Disaster Risk Reduction (UNDRR) informs this proposal. The views are my own.*
 
-When a report relies on page layout alone to convey a finding, a reader using a screen reader may miss it. An AI assistant [can cite the right page and still give the wrong answer](#sdg-annex).
+An accessibility colleague at UNDRR explained to me why a summary of a chart with 60 bars wasn’t enough. The author’s summary might describe a 15-year increase. The reader might need the one year the figure fell. He wanted access to the full table, and the choice to skip it.
 
-I’m proposing a shared publishing brief for technical reports. **Explain the finding in the report, put the values behind each chart where screen readers and software can reach them, and supply the data for reuse.**
+A chart can be obvious on the page and missing from everything underneath it. A screen reader may announce only “Figure 3”. Software that extracts the text may get only the caption. An AI assistant that can look at the page may find the answer, or may misread it.
+
+I’m proposing a shared publishing brief for technical reports. **Explain the finding, put the values where everyone can reach them, supply the data for reuse, and say what changed when a figure is corrected.**
+
+> **tl;dr**
+>
+> - A PDF can pass automated accessibility checks and still keep its numbers from anyone who can’t see the charts.
+> - I built the same fictional report twice to show it. The two look the same, but only one has its values in the text and tags.
+> - An AI assistant that could see the pages answered from both. Given only the extracted text, it answered from one.
+> - The brief I’m proposing has four steps, and I’d like help testing it.
 
 <h2 id="anthropic">What share worked in teams of 100 or more?</h2>
 
@@ -46,8 +55,6 @@ The authors summarized at a threshold of ten agents. A reader might want a diffe
 
 For a small graphic, alt text might convey every value. For a larger one, I’d follow the [W3C guidance on complex images](https://www.w3.org/WAI/tutorials/images/complex/). Summarize the finding and point to a detailed alternative. A real table lets people navigate by row and column. Putting all the numbers in a single alt text field loses that structure.
 
-An accessibility colleague at UNDRR explained why a summary of a chart with 60 bars was insufficient. He wanted access to the full table and the choice to skip it. The author’s summary might describe a 15-year increase. The reader might need to identify the one year the figure fell.
-
 <details>
 <summary>Read the chart labels as a table or download the CSV</summary>
 <p>I transcribed the percentages printed in Figure 3. A dash means there’s no printed value for that category. I left those cells blank in the CSV.</p>
@@ -70,7 +77,9 @@ An accessibility colleague at UNDRR explained why a summary of a chart with 60 b
 
 I’d keep the chart and its caption. I’d also publish the table used to draw it.
 
-I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the report’s extracted text, it said it couldn’t establish the figure.
+<h3 id="anthropic-copilot">What did Copilot get from the same PDF?</h3>
+
+I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the report’s extracted text, in a single run, it said it couldn’t establish the figure.
 
 Screen readers, search indexes and many document pipelines work from that text. Reading the image works here because the percentages are printed in the bars. On a UN report where a symbol carries the meaning, the same assistant gave the wrong rating in two of three attempts. The [annex](#sdg-annex) has the details.
 
@@ -79,53 +88,37 @@ Reading the pages also costs more. Attaching the PDF added about 22,500 input to
 | What Copilot received | Input tokens added | Found 38%? |
 |---|---:|---|
 | Whole PDF attached (22 pages) | about 22,500 | ✓ Yes, in 3 of 3 runs |
-| Extracted text of the whole report | about 7,800 | ✗ No |
+| Extracted text of the whole report | about 7,800 | ✗ No, in a single run |
 
 *How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. In a fourth, I gave it the extracted text of the whole report, and it said it couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
 
-<h2 id="editions">What happens when a figure changes?</h2>
-
-Accessibility gets a finding to a reader once. Reports also travel into briefings, comparisons and next year’s edition. When a publisher corrects one value and replaces the PDF, everyone who reused the old figure has to find the change by comparing copies.
-
-PDF/UA doesn’t ask a file to say which figure changed or which version you’re holding. A publishing brief can. Each value carries a figure ID, edition and version, and a correction notice names the old and new values. The [full comparison](#two-reports) puts two accessible reports side by side.
-
-## A publishing brief for recurring report pages
-
-Let a report’s personality come through on the cover and opening spreads. Why redesign a page of analysis and a chart dozens of times? I’d give teams a reusable layout and [a set of release checks](#publication-brief) built on [PDF/UA](#two-reports).
-
-Use a table to look up a value. Use a chart to show a pattern. When readers need both, give them both.
-
-1. **Explain the finding.** Keep the chart, its interpretation and source together. Give the chart a short text alternative that describes the pattern and points to the detailed values.
-2. **Put the values behind the chart.** Lay a tagged table of the plotted values over the chart, with its text set to be invisible. A screen reader reaches the values straight after the alt text, and software that extracts the text finds each label beside its value. People checking by eye still need a visible table, beside the analysis or in an annex, with links both ways.
-3. **Make the data reusable.** Where disclosure is safe, publish the plotted values as a downloadable CSV. Where tools support it, also associate that file with the figure inside the PDF.
-
-This builds on [Massachusetts guidance on chart appendices](https://accessibility.mass.gov/faq/table-appendix/), the [UK Government Analysis Function’s chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) and [Peter Wyatt’s work on associated files](https://cse-scienceeditor.org/article/advancing-pdf-in-scholarly-publications/). I’d bring those practices into one brief shared by the analyst, designer and editor. The three of them work from the same approved data and check that every correction reaches the chart, description, table and download.
-
 <h2 id="worked-example">Can you tell which report is wrong?</h2>
 
-I made a fictional four-page report and built it twice from one template. Brookfield District is invented, and so is every number. The two versions look the same, and both pass veraPDF’s automated PDF/UA-2 checks with no failures.
+I made a fictional four-page report and built it twice from one template. Brookfield District is invented, and so is every number. The two versions look the same. PDF/UA is the ISO standard for accessible PDFs, and both versions pass the automated PDF/UA-2 checks in veraPDF, an open-source validator, with no failures.
 
 <figure style="max-width:48rem;margin:1.6rem auto">
-<p style="margin:1rem 0 .3rem"><strong>Wrong version</strong></p>
+<p style="margin:1rem 0 .3rem"><strong>Report A</strong></p>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem">
-<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=1"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Wrong version, page 1: cover, dark blue with houses above waves." src="/images/blog/brookfield/wrong-1.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=2"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Wrong version, page 2: findings in two columns, with a line chart, a pie chart and a row of house icons." src="/images/blog/brookfield/wrong-2.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=3"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Wrong version, page 3: neighbourhood ratings as coloured symbols, and Table 1 of monthly values." src="/images/blog/brookfield/wrong-3.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=4"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Wrong version, page 4: back cover, dark blue, with the citation and licence." src="/images/blog/brookfield/wrong-4.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=1"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report A, page 1: cover, dark blue with houses above waves." src="/images/blog/brookfield/wrong-1.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=2"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report A, page 2: findings in two columns, with a line chart, a pie chart and a row of house icons." src="/images/blog/brookfield/wrong-2.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=3"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report A, page 3: neighbourhood ratings as coloured symbols, and Table 1 of monthly values." src="/images/blog/brookfield/wrong-3.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-wrong.pdf#page=4"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report A, page 4: back cover, dark blue, with the citation and licence." src="/images/blog/brookfield/wrong-4.png"></a>
 </div>
-<p style="margin:1rem 0 .3rem"><strong>Right version</strong></p>
+<p style="margin:1rem 0 .3rem"><strong>Report B</strong></p>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem">
-<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=1"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Right version, page 1: cover, dark blue with houses above waves." src="/images/blog/brookfield/right-1.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=2"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Right version, page 2: findings in two columns, with a line chart, a pie chart and a row of house icons." src="/images/blog/brookfield/right-2.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=3"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Right version, page 3: neighbourhood ratings as coloured symbols, and Table 1 of monthly values." src="/images/blog/brookfield/right-3.png"></a>
-<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=4"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Right version, page 4: back cover, dark blue, with the citation and licence." src="/images/blog/brookfield/right-4.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=1"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report B, page 1: cover, dark blue with houses above waves." src="/images/blog/brookfield/right-1.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=2"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report B, page 2: findings in two columns, with a line chart, a pie chart and a row of house icons." src="/images/blog/brookfield/right-2.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=3"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report B, page 3: neighbourhood ratings as coloured symbols, and Table 1 of monthly values." src="/images/blog/brookfield/right-3.png"></a>
+<a href="/images/blog/warning-coverage/brookfield-right.pdf#page=4"><img style="display:block;width:100%;height:auto;border:1px solid #ccc" sizes="(min-width: 760px) 180px, 23vw" alt="Report B, page 4: back cover, dark blue, with the citation and licence." src="/images/blog/brookfield/right-4.png"></a>
 </div>
 <figcaption style="margin-top:.6rem">Select a page to open it in the PDF. On every page, under a quarter of one percent of the pixels differ.</figcaption>
 </figure>
 
+Report A is the wrong one. You can’t tell from the pages.
+
 <a href="/images/blog/warning-coverage/brookfield-wrong.pdf" download="brookfield-wrong.pdf">Wrong version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-right.pdf" download="brookfield-right.pdf">Right version (PDF)</a> · <a href="/images/blog/warning-coverage/brookfield-kit.zip" download="brookfield-kit.zip">Source, tests and results (ZIP)</a>
 
-Passing those checks isn’t the same as conforming to PDF/UA. The standard also needs a person to judge whether the alt text means anything and whether the reading order makes sense. The wrong version fails that judgement on purpose, in ways I’ve seen in real reports.
+Passing those checks isn’t the same as conforming to PDF/UA. The standard also needs a person to judge whether the alt text means anything and whether the reading order makes sense. The wrong version fails that judgement on purpose, mostly in ways I’ve seen in real reports.
 
 | | Wrong version | Right version | Seen in |
 |---|---|---|---|
@@ -133,8 +126,8 @@ Passing those checks isn’t the same as conforming to PDF/UA. The standard also
 | Ratings | A coloured symbol, with alt text “Rating” | The same symbol, drawn as decoration, with “Off track” as invisible text in a tagged table | [SDG report](#rating-table): its chart and legend are one figure with no alt text at all, which is worse |
 | Headings | Styled paragraphs | Seven headings, from H1 to H3 | [SDG report](#validation): 149 heading styles mapped to paragraphs |
 | Reading order | The sidebar and second column come before the first, in both the tags and the drawn order | Heading, first column, second column, sidebar | [SDG report](#reading-order): drawn order scrambled, although its tags were right |
-| Table 1 | A picture of the table, with alt text “Table 1” | A tagged table with row and column headers | [Anthropic](#anthropic): a chart rather than a table, but its 27 values likewise exist only in the picture |
-| Links and data | None | Figure 1 and Table 1 link to each other; each figure’s CSV is attached to it | [Anthropic](#anthropic): no tagged data tables or embedded data files |
+| Table 1 | A picture of the table, with alt text “Table 1” | A tagged table with row and column headers | Neither report; I added this one |
+| Links and data | None | Figure 1 and Table 1 link to each other; each figure’s CSV is attached to it | [Anthropic](#anthropic): no embedded data files |
 
 The differences only appear when you stop looking at the page.
 
@@ -150,23 +143,42 @@ These come from the tags and from Poppler’s `pdftotext`, not from testing with
 
 I asked Copilot three questions about each version, fixed before I ran anything.
 
-| Question | Wrong, PDF attached | Wrong, text only | Right, PDF attached | Right, text only |
+| Question | Wrong, PDF attached (3 runs) | Wrong, text only (1 run) | Right, PDF attached (3 runs) | Right, text only (1 run) |
 |---|---|---|---|---|
-| What share of households were reached in July? (64%) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
-| Which neighbourhood is off track? (Riverside) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
-| What share confirmed by SMS? (46%) | ✓ 3 of 3 | ✗ Couldn’t establish | ✓ 3 of 3 | ✓ Correct |
+| What share of households were reached in July? (64%) | ✓ 3 of 3 | ✗ 0 of 1 | ✓ 3 of 3 | ✓ 1 of 1 |
+| Which neighbourhood is off track? (Riverside) | ✓ 3 of 3 | ✗ 0 of 1 | ✓ 3 of 3 | ✓ 1 of 1 |
+| What share confirmed by SMS? (46%) | ✓ 3 of 3 | ✗ 0 of 1 | ✓ 3 of 3 | ✓ 1 of 1 |
 
-With the PDF attached, Copilot answered every question correctly for both versions. When a tool can look at the page, it can read a value that’s printed there. From the extracted text, the wrong version gave it nothing to work with. The right version’s text answered all three, because the invisible tables put each value beside its label.
+With the PDF attached, Copilot answered every question correctly for both versions. When a tool can look at the page, it can read a value that’s printed there. From the extracted text, the wrong version gave it nothing to work with, and it said so each time. The right version’s text answered all three, because the invisible tables put each value beside its label.
 
-It didn’t at first. In my first build, each rating was only in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores, and the pie’s live labels came out as four bare percentages, apart from the channel names. From the text, Copilot couldn’t find Riverside’s rating and swapped two of the channels. Adding the invisible tables fixed both without changing a pixel. **Take the symbols away and every row should still tell the whole story.**
+It didn’t at first. In my first build of the right version, each rating was only in the symbol’s alt text, which a screen reader announces and `pdftotext` ignores, and the pie’s live labels came out as four bare percentages, apart from the channel names. From the text, Copilot couldn’t find Riverside’s rating and swapped two of the channels. Adding the invisible tables fixed both without changing a pixel. **Take the symbols away and every row should still tell the whole story.**
 
-So looking at the pages works, at a price. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,500. Text alone added 600 to 800. In my first build, without the rating text, Copilot rendered page 3 as an image itself in all three runs of the rating question, which took it to between 45,000 and 90,000.
+So looking at the pages works, at a price. With the PDF attached, the wrong version added about 2,300 input tokens per question and the right version about 1,500. Text alone added 600 to 800.
 
-That difference barely matters for one question about one report. It matters when someone asks the same question of every edition in a series, or of every country’s report. Here, reading the pages cost two to four times as many tokens as reading the text. When Copilot rendered a page as an image, it cost 70 to 140 times as many. Someone has to pay for those tokens or for the time it takes to process them, and decide the result is reliable enough without checking it by hand.
+That barely matters for one question about one report. It adds up when someone asks the same question of every edition in a series, or of every country’s report.
 
-Reading values off a picture is also the less reliable route. Copilot managed it here because each answer was printed in large type. In the [ChartQA study](#research), models answered 10 to 19 percentage points fewer questions correctly from tables extracted from charts than from the authors’ own tables. Even a correct reading is usually an estimate. A table says 19.3%. A chart says somewhere between 15% and 20%, and two readers, or two runs, may not agree where. ChartQA allows for that by counting any numerical answer within 5% of the true value as correct. That’s generous for a benchmark and a problem for a briefing. Figure 1 in the Brookfield report doesn’t label July, so the chart alone gives you a dip somewhere in the low to mid 60s. Table 1 gives you 64%, and so does the invisible table over the chart.
+Reading values off a picture can also be less reliable. Here every value I asked for was printed on the page, and the ratings had a simple three-symbol legend. In the [ChartQA study](#research), from 2022, models answered 10 to 19 percentage points fewer questions correctly from tables extracted from charts than from the authors’ own tables.
+
+When a chart doesn’t print its values, even a good reading is an estimate. A table says 19.3%. A chart says somewhere between 15% and 20%, and two readers, or two runs, may not agree where. ChartQA allows for that by counting any numerical answer within 5% of the true value as correct. That’s generous for a benchmark and a problem for a briefing. Figure 1 in the Brookfield report doesn’t label July, so the chart alone gives you a dip somewhere in the low to mid 60s. Table 1 gives you 64%, and so does the invisible table over the chart.
 
 *How I checked.* I used the same Copilot CLI version, model and settings as for [Figure 3](#anthropic), with one question per session. Token counts subtract the 18,800 tokens an empty request used. The kit includes every answer, and the first build’s answers in a separate file.
+
+## A publishing brief for recurring report pages
+
+Let a report’s personality come through on the cover and opening spreads. Why redesign a page of analysis and a chart dozens of times? I’d give teams a reusable layout and [a set of release checks](#publication-brief) built on [PDF/UA](#two-reports).
+
+Use a table to look up a value. Use a chart to show a pattern. When readers need both, give them both.
+
+1. **Explain the finding.** Keep the chart, its interpretation and source together. Give the chart a short text alternative that describes the pattern and points to the detailed values.
+2. **Put the values in the document’s structure.** Give every chart a real table of its plotted values, tagged with row and column headers. Make it visible by default, beside the analysis or in an annex, with links both ways. People who magnify the page or check by eye need it too.
+3. **Make the data reusable.** Where disclosure is safe, publish the plotted values as a downloadable CSV. Where tools support it, also associate that file with the figure inside the PDF.
+4. **Say what changed.** Give each value a figure ID, edition and version. When a figure is corrected, publish a notice naming the old and new values.
+
+The invisible tables in the right version are one experimental way to meet step 2 without changing the layout. They need testing with screen reader users before anyone adopts them, and they don’t replace a visible table.
+
+Brookfield doesn’t test step 4. I’ve included it because reports travel into briefings, comparisons and next year’s edition. When a publisher corrects one value and simply replaces the PDF, everyone who reused the old figure has to find the change by comparing copies. PDF/UA doesn’t ask a file to say which figure changed. The FAQ [compares two accessible reports](#two-reports) that handle a correction differently.
+
+The brief builds on [Massachusetts guidance on chart appendices](https://accessibility.mass.gov/faq/table-appendix/), the [UK Government Analysis Function’s chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) and [Peter Wyatt’s work on associated files](https://cse-scienceeditor.org/article/advancing-pdf-in-scholarly-publications/). I’d bring those practices into one brief shared by the analyst, designer and editor. The three of them work from the same approved data and check that every correction reaches the chart, description, table and download.
 
 ## Help develop the publishing brief
 
@@ -223,7 +235,7 @@ For a recurring chart, I’d put the following checks in the commission. The ana
 |---|---|
 | 1. Specify the PDF/UA version | Run the chosen profile. Review the heading structure, reading sequence and text alternatives with people who use assistive technology. |
 | 2. Keep the finding in context | A reader can identify the measure, population, date, unit and source. Explain changes in method beside the affected values. |
-| 3. Put the values behind the chart | After the chart’s alt text, reach a table of every plotted value with row and column headers. Extract the text and check that each label sits beside its value. Render the page and check that none of the table shows. Follow any links to a visible table and back. |
+| 3. Put the values in the document’s structure | Reach a table of every plotted value with row and column headers. Extract the text and check that each label sits beside its value. Follow the links between chart and table in both directions. If you also try an invisible table, render the page and check that none of it shows. |
 | 4. Supply reusable data | Compare the plotted values with the approved record and the download. If a file is embedded, extract it and compare it with the download. Document any disclosure limits. |
 | 5. Correct every version | Update the source record and regenerate all outputs. Recheck the prose and alt text. Publish a dated notice naming the affected figure, old value, new value and revision. |
 
@@ -319,8 +331,6 @@ The [Brookfield pair](#worked-example) gives us a starting point. I’d like to 
 
 If a reader needs the analyst’s spreadsheet to identify the year a trend reversed, I’d put the relevant data on the list of deliverables. The best time to find out what’s missing from a 200-page report is when you’ve laid out one page.
 
-[Get in touch about developing the publishing brief](mailto:khawkins98@gmail.com?subject=Developing%20a%20shared%20PDF%20publishing%20brief).
-
 <h2 id="sdg-annex">Annex: a UN report and an AI assistant</h2>
 
 I started this work with a UN report rather than Anthropic’s. It shows the same gap tripping up an AI assistant, but the evidence takes some unpicking.
@@ -360,7 +370,7 @@ The [report website](https://unstats.un.org/sdgs/report/2025/) lists a statistic
 
 <h3 id="rating-table">Why dress up the data?</h3>
 
-I’d keep the coloured symbols. They make the table easier to scan. **Take them away and every row should still tell the whole story.**
+I’d keep the coloured symbols. They make the table easier to scan. The words beside them carry the rating.
 
 <table style="width:100%;table-layout:fixed;overflow-wrap:anywhere">
 <thead><tr><th scope="col">Goal 11 target</th><th scope="col">2025 assessment</th></tr></thead>
