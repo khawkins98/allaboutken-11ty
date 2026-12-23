@@ -16,22 +16,26 @@ kens_status: draft
 {{ sketchStyles() }}
 
 <style>
-#mac-guide.mac-patterns { max-width: 42rem; margin: 1.5rem auto; }
-#mac-guide.mac-patterns .mac-pattern { border-top: 1px solid currentColor; margin: 0; padding: 0; }
-#mac-guide.mac-patterns .mac-pattern:last-child { border-bottom: 1px solid currentColor; }
-#mac-guide.mac-patterns .mac-pattern summary { display: grid; grid-template-columns: clamp(4rem,16vw,6rem) 1fr 1rem; align-items: center; gap: clamp(.5rem,2vw,1.15rem); padding: .8rem 0; cursor: pointer; list-style: none; line-height: 1.35; }
-#mac-guide.mac-patterns .mac-pattern summary::-webkit-details-marker { display:none; }
-#mac-guide.mac-patterns .mac-pattern summary::after { content: ""; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-#mac-guide.mac-patterns .mac-pattern[open] summary::after { transform: rotate(225deg); }
-#mac-guide.mac-patterns .mac-pattern summary:hover strong, .mac-pattern[open] strong { text-decoration: underline; text-underline-offset: .15em; }
-#mac-guide.mac-patterns .mac-pattern summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-#mac-guide.mac-patterns .mac-pattern svg { width: 100%; height: auto; }
-#mac-guide.mac-patterns .mac-pattern strong { display:block; margin-bottom:.2em; }
-#mac-guide.mac-patterns .mac-pattern-body { padding: 0 0 1.25rem; }
-#mac-guide.mac-patterns .mac-pattern-body p { margin: 0 0 .75rem; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns { max-width: 42rem; margin: 1.5rem auto; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern { border-top: 1px solid currentColor; margin: 0; padding: 0; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern:last-child { border-bottom: 1px solid currentColor; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary { display: grid; grid-template-columns: clamp(4rem,16vw,6rem) 1fr 1rem; align-items: center; gap: clamp(.5rem,2vw,1.15rem); padding: .8rem 0; cursor: pointer; list-style: none; line-height: 1.35; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary::-webkit-details-marker { display:none; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary::after { content: ""; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern[open] summary::after { transform: rotate(225deg); }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary:hover strong, body:has(#kh-css-toggle:checked) .mac-pattern[open] strong { text-decoration: underline; text-underline-offset: .15em; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern svg { width: 100%; height: auto; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern strong { display:block; margin-bottom:.2em; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern-body { padding: 0 0 1.25rem; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern-body p { margin: 0 0 .75rem; }
 </style>
 
 {% markdown %}
+
+> **tl;dr**
+>
+> The pixel measurements turn out to be the small part. My design system for Mac OS 9 has nine window patterns, a note of what each one costs and one test. Close every floating window. Can you still do the job you opened the application for?
 
 How far from the left should I put the little picture of a sheep?
 
@@ -112,7 +116,7 @@ The blue bit is the one to watch. Open any of the sketches to see where I’d us
 
 {% markdown %}
 
-I started with the idea that I’d pick one of these for each application. ClarisWorks put paid to that. It could have a spreadsheet in the middle of a letter and a floating box of styles beside it. They were doing two quite different jobs.
+I started with the idea that I’d pick one of these for each application. ClarisWorks put paid to that. It could have a spreadsheet in the middle of a letter and a floating box of styles beside it. They do two different jobs.
 
 ## Who put that window there?
 
@@ -134,11 +138,11 @@ We changed the first launch. Try **Before**, then **Fresh start**. Now open Tran
 
 I’m rather pleased that **Before** and **Relaunch** look almost identical. The second time I’d asked for it.
 
-What I hadn’t appreciated was that there were two quite separate things to remember about a window. Whether I wanted it there at all. And where I’d put it.
+What I hadn’t appreciated was that there are two separate things to remember about a window. Whether I wanted it there at all. And where I’d put it.
 
-The bit about making the windows fit belongs to SheepFetch. It knows how wide its list is. The bit about remembering my answer went into the little collection of routines the applications share. If the screen dimensions have changed since I last used the application, it can forget the coordinates and still remember that I wanted the window open.
+The bit about making the windows fit belongs to SheepFetch. It knows how wide its list is. The bit about remembering my answer went into the collection of routines the applications share. If the screen dimensions have changed since I last used the application, it can forget the coordinates and still remember that I wanted the window open.
 
-I can put a little of this into code. Here’s the test we use in SheepFetch when deciding whether to show Transfer Info the first time.
+I can put some of this into code. Here’s the test we use in SheepFetch when deciding whether to show Transfer Info the first time.
 
 ```c
 int side = s.right >= W + ViewWidth + 32;
@@ -169,11 +173,11 @@ These are two of the tests we ran with AI agents operating the applications in S
 
 ## Which document is that palette talking to?
 
-I opened a little HTML file from a CD in BBEdit 6.5. HTML Tools appeared right over my first few lines. I dragged it over to the right, copied the text and pasted it into a new window. Same seven lines. Same palette. Suddenly I could use Tag Maker.
+I opened an HTML file from a CD in BBEdit 6.5. HTML Tools appeared right over my first few lines. I dragged it over to the right, copied the text and pasted it into a new window. Same seven lines. Same palette. Suddenly I could use Tag Maker.
 
 I’d changed two things. The copy was editable and it was an untitled text document. I’d have to save a writable HTML copy to tease those apart. But I knew what I’d left out of my drawing of the palette. What happens when I bring the other document to the front?
 
-In SheepDisk I want the Inspector to follow the file I click on. What about CueSheet, a little application for playing sound cues? Imagine I’m still playing Bell and I’ve selected Crossfade to get it ready. Which set of instructions should the person running the lights see?
+In SheepDisk I want the Inspector to follow the file I click on. What about CueSheet, which plays sound cues? I’m still playing Bell and I’ve selected Crossfade to get it ready. Which set of instructions should the person running the lights see?
 
 The Stage Monitor has to stay with Bell. I can use the same code to open the two floating windows. I can’t have that code decide what they’re watching.
 
