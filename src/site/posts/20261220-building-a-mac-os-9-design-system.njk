@@ -148,6 +148,8 @@ Add the width of the queue, the width of the inspector and another 32 pixels for
 
 We tried the revised version in Apple’s Platinum and Kaleidoscope’s Onyx. The width calculation assumes a single screen with its left edge at zero. I haven’t tried a second monitor or changed resolution in the middle of a transfer.
 
+That gets me part of the way to [sending Photos home](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#where-did-i-leave-photos). Forgetting the old coordinates is handy when I unplug the monitor. It’s rather less handy when I plug it in again. I’d need to remember where I’d put the window for each arrangement of screens.
+
 ## What did I get back?
 
 Remember how I hid the button bar in AppleWorks and got a lovely view of the Finder? I’ve managed to reproduce this feature in WaveDeck.
@@ -204,7 +206,7 @@ How much of this design system would I get for free if I put a Linux application
 
 That’s a modern copy of GIMP running on Linux. [UnClassic](https://github.com/khawkins98/SheepStation/blob/main/docs/dev/UNCLASSIC.md) gives it a real Mac OS 9 window. The Mac looks after the window. Linux runs the application inside it.
 
-I tried a favourite trick of mine. Double-click the title bar and the window rolls up like a blind. You can have a quick look at whatever’s underneath, then double-click again without moving the mouse. [Rob Johnston was offering this little convenience in 1989](https://info-mac.org/viewtopic.php?t=18487).
+I tried the trick I was [missing in the Finder](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#where-did-i-leave-photos). Double-click the title bar and the window rolls up like a blind. You can have a quick look at whatever’s underneath, then double-click again without moving the mouse. [Rob Johnston was offering this little convenience in 1989](https://info-mac.org/viewtopic.php?t=18487).
 
 For this experiment I installed GIMP through UnClassic’s Software Center on a 640 × 480 Mac OS 9.2.2 desktop in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I double-clicked the title bar.
 
@@ -232,10 +234,12 @@ Nobody had to teach GIMP about window blinds. Mac OS 9 took care of that. It als
 
 Remember [the Stylesheet in ClarisWorks](/posts/20261220-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go)? I parked it in the grey margin. When the page moved, the Stylesheet stayed put. I’d quite like to be able to roll up the picture and leave GIMP’s tools on the desktop.
 
+[GIMP already lets you give the toolbox a window of its own](https://docs.gimp.org/3.0/en/gimp-concepts-main-windows.html). Untick **Windows → Single-Window Mode**. The interesting bit is whose window you get. I went looking in [the Mac code for UnClassic](https://github.com/khawkins98/SheepStation/blob/d3bdaf8f573199d8223d06268742bc4393224929/SheepShaver/tools/unclassic/applications/mac/calc.c#L1191). It makes one Macintosh window for the whole Linux session. However many windows GIMP opens inside it, the Mac has one blind to pull.
+
 There’s a fair bit of nostalgia in building SheepStation. I started out wanting to run the software I had 25 years ago. Somewhere between [getting my first PowerPC application to compile](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) and measuring the gap beside a picture of a sheep, I got curious about the software we might have written if we’d carried on.
 
 How much further could we stretch the idea of a Macintosh desktop?
 
-I think I’d start by giving the toolbox a window of its own.
+I think I’d start by giving the toolbox a *Macintosh* window of its own.
 
 {% endmarkdown %}
