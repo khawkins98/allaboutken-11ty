@@ -1,9 +1,12 @@
-{# Each frame is [drawing, label, note]. With a fourth item, a 640 × 480 capture
-   in images/blog/, the first item is the capture's alt text instead. Wireframes
-   use <pre> so RSS preserves line breaks after sanitizeFeedHtml strips inline
-   styles; the kh- prefix opts out of the site's decorated code-block style. #}
-{% macro sketch(key, title, frames) %}
-<fieldset class="mac-steps">
+{# Each frame is [drawing, label, note]. With a fourth item, a capture or
+   diagram in images/blog/, the first item is its alt text instead. SVG
+   filenames carry eleventy:ignore so they pass through unrasterised (and keep
+   working in RSS). Optional fifth item overrides height (defaults: 360 for
+   SVG diagrams, 480 for 640 × 480 captures). Wireframes use <pre> so RSS
+   preserves line breaks after sanitizeFeedHtml strips inline styles; the kh-
+   prefix opts out of the site's decorated code-block style. #}
+{% macro sketch(key, title, frames, autoplay=false) %}
+<fieldset class="mac-steps"{% if autoplay %} data-mac-autoplay="2400"{% endif %}>
   <legend>{{ title | escape }}</legend>
   <div class="mac-steps__row">
     {% for frame in frames %}
@@ -11,7 +14,8 @@
     <input type="radio" name="mac-{{ key }}" id="{{ id }}" aria-describedby="{{ id }}-note"{% if loop.first %} checked{% endif %}>
     <label for="{{ id }}">{{ frame[1] | escape }}</label>
     <div class="mac-steps__view">
-      {% if frame[3] %}<img class="mac-shot" src="/images/blog/{{ frame[3] }}" width="640" height="480" sizes="(min-width: 640px) 640px, 100vw" alt="{{ frame[0] | escape }}">
+      {% if frame[3] and '.svg' in frame[3] %}<img class="mac-shot mac-shot--diagram" eleventy:ignore src="/images/blog/{{ frame[3] }}" width="640" height="{{ frame[4] or 360 }}"{% if autoplay %} loading="eager"{% endif %} alt="{{ frame[0] | escape }}">
+      {% elif frame[3] %}<img class="mac-shot" src="/images/blog/{{ frame[3] }}" width="640" height="{{ frame[4] or 480 }}" sizes="(min-width: 640px) 640px, 100vw"{% if autoplay %} loading="eager"{% endif %} alt="{{ frame[0] | escape }}">
       {% else %}<pre class="kh-mac-wire mac-wire" aria-hidden="true">{{ frame[0] | escape }}</pre>{% endif %}
       <span id="{{ id }}-note">{{ frame[2] | escape }}</span>
     </div>
@@ -24,15 +28,124 @@
 <style>
 body:has(#kh-css-toggle:checked) .mac-steps { border:0; padding:0; margin:1.5rem auto; min-width:0; max-width:640px; }
 body:has(#kh-css-toggle:checked) .mac-steps legend { padding:0; font-size:1rem; font-weight:700; }
-body:has(#kh-css-toggle:checked) .mac-steps__row { position:relative; display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem; }
+body:has(#kh-css-toggle:checked) .mac-steps__row { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-top:.4rem; }
 body:has(#kh-css-toggle:checked) .mac-steps input { position:absolute; width:1px; height:1px; overflow:hidden; margin:0; clip-path:inset(50%); }
 body:has(#kh-css-toggle:checked) .mac-steps label { cursor:pointer; padding:.45rem .8rem; font:600 .94rem/1.5 system-ui,sans-serif; border:1px solid currentColor; border-radius:4px; }
 body:has(#kh-css-toggle:checked) .mac-steps label:hover { text-decoration:underline; }
 body:has(#kh-css-toggle:checked) .mac-steps input:checked + label { background:#203d97; color:white; border-color:#203d97; text-decoration:underline; text-underline-offset:.2em; }
 body:has(#kh-css-toggle:checked) .mac-steps input:focus-visible + label { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
+body:has(#kh-css-toggle:checked) .mac-steps__toggle { margin-left:auto; cursor:pointer; background:transparent; color:inherit; padding:.45rem .75rem; font:500 .875rem/1.4 var(--kh-font-mono,ui-monospace,Menlo,monospace); border:1px dashed currentColor; border-radius:4px; display:inline-flex; align-items:center; gap:.35rem; }
+body:has(#kh-css-toggle:checked) .mac-steps__toggle:hover { border-style:solid; text-decoration:underline; text-underline-offset:.15em; }
+body:has(#kh-css-toggle:checked) .mac-steps__toggle:focus-visible { outline:3px solid currentColor; outline-offset:3px; box-shadow:0 0 0 6px #b86500; }
 body:has(#kh-css-toggle:checked) .mac-steps__view { display:none; order:1; width:100%; min-width:0; font-size:.94rem; line-height:1.45; }
 body:has(#kh-css-toggle:checked) .mac-steps input:checked + label + .mac-steps__view { display:block; }
 body:has(#kh-css-toggle:checked) .mac-steps pre.kh-mac-wire.mac-wire { background:#f3f2ed; color:#212224; border:1px solid #878781; border-top:5px double #666; border-radius:3px; margin:.35rem 0 .45rem; padding:.75rem; min-height:9em; box-sizing:border-box; font:clamp(12px,3.55vw,17px)/1.4 ui-monospace,Menlo,monospace; white-space:pre; text-align:left; overflow:auto; }
 body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100%; height:auto; margin:.35rem 0 .45rem; }
 </style>
+<script>
+(function () {
+  if (window.__khMacStepsInit) return;
+  window.__khMacStepsInit = true;
+
+  function init() {
+    var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    document.querySelectorAll('.mac-steps[data-mac-autoplay]').forEach(function (fieldset) {
+      var row = fieldset.querySelector('.mac-steps__row');
+      var radios = Array.prototype.slice.call(row ? row.querySelectorAll('input[type="radio"]') : []);
+      if (radios.length < 2) return;
+
+      var interval = parseInt(fieldset.getAttribute('data-mac-autoplay'), 10) || 2400;
+      var playing = !(reduced && reduced.matches);
+      var inView = !('IntersectionObserver' in window);
+      var timer = null;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mac-steps__toggle';
+      var icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      var text = document.createTextNode('');
+      btn.appendChild(icon);
+      btn.appendChild(text);
+      row.appendChild(btn);
+
+      function render() {
+        icon.textContent = playing ? '❚❚' : '▶';
+        text.nodeValue = playing ? 'Pause' : 'Play';
+      }
+
+      function advance() {
+        var idx = radios.findIndex(function (r) { return r.checked; });
+        radios[(idx + 1) % radios.length].checked = true;
+      }
+
+      function stopTimer() {
+        if (timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function sync() {
+        stopTimer();
+        if (playing && inView && !document.hidden) {
+          timer = setInterval(advance, interval);
+        }
+      }
+
+      function pause() {
+        if (!playing) return;
+        playing = false;
+        render();
+        sync();
+      }
+
+      btn.addEventListener('click', function () {
+        if (playing) {
+          pause();
+        } else {
+          playing = true;
+          render();
+          advance();
+          sync();
+        }
+      });
+
+      radios.forEach(function (r) {
+        r.addEventListener('change', pause);
+      });
+      row.querySelectorAll('label').forEach(function (label) {
+        label.addEventListener('click', pause);
+      });
+
+      document.addEventListener('visibilitychange', sync);
+
+      if (reduced && reduced.addEventListener) {
+        reduced.addEventListener('change', function (e) {
+          if (e.matches) pause();
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            inView = entry.isIntersecting;
+          });
+          sync();
+        }, { threshold: 0.35 });
+        observer.observe(fieldset);
+      }
+
+      render();
+      sync();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
 {% endmacro %}

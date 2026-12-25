@@ -1720,6 +1720,7 @@ body:has(#kh-css-toggle:checked) {
   .kh-compare {
     --kh-compare-split: 50%;
     display: grid;
+    grid-template-rows: auto 1fr;
     position: relative;
   }
 
@@ -1728,7 +1729,7 @@ body:has(#kh-css-toggle:checked) {
      figure survives whether or not the transform ran. */
   .kh-compare > picture,
   .kh-compare > .kh-compare__img {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
   }
 
   .kh-compare__img {
@@ -1745,12 +1746,29 @@ body:has(#kh-css-toggle:checked) {
 
   .kh-compare__handle {
     background: var(--kh-color--sun);
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     justify-self: start;
     margin-left: calc(var(--kh-compare-split) - 1px);
     pointer-events: none;
+    position: relative;
     width: 2px;
     z-index: 2;
+  }
+
+  .kh-compare__handle::after {
+    background: var(--kh-color--sun);
+    border: 1px solid #111;
+    color: #111;
+    content: '↔';
+    font-family: var(--kh-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    left: 50%;
+    line-height: 1;
+    padding: 0.25rem 0.35rem;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .kh-compare__label {
@@ -1762,7 +1780,7 @@ body:has(#kh-css-toggle:checked) {
     font-size: 11px;
     grid-area: 1 / 1;
     letter-spacing: 0.04em;
-    margin: 0.75rem;
+    margin: 0 0 0.4rem;
     padding: 0.15rem 0.4rem;
     pointer-events: none;
     z-index: 2;
@@ -1782,7 +1800,7 @@ body:has(#kh-css-toggle:checked) {
     appearance: none;
     background: transparent;
     cursor: col-resize;
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     height: 100%;
     margin: 0;
     opacity: 0;
