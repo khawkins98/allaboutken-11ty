@@ -9,9 +9,15 @@ topics:
   - retro computing > emulation
   - AI
   - context engineering
-series_companion: Making new software for Mac OS 9
-kens_status: draft
+kens_status: deprecated
 ---
+
+{# Deprecated draft: removed from the Mac OS 9 series flow. Kept for reference only. #}
+
+<aside class="kh-note-box">
+  <span class="kh-note-box__label">Deprecated</span>
+  This draft was set aside and is no longer part of the Mac OS 9 series. Kept here for reference.
+</aside>
 
 {% markdown %}
 
@@ -19,7 +25,11 @@ kens_status: draft
 >
 > Recordable classic Mac apps should record target states rather than toggles. A five-line `SKILL.md` helped coding sessions find the guide sooner, but five of six test suites missed a sabotaged Apple Event reply because they never checked the bytes handed to the Toolbox.
 
-I wasn’t expecting to see the words `add sheep` in Apple’s Script Editor.
+When an AI coding agent hands back a working program and a green test suite, there are two quiet ways it can still let you down: it never found the project’s rules before it started, or its tests checked its own internal variables instead of what the program actually sent out.
+
+I ran into both on a small Mac OS 9 exercise. Classic Mac OS has a neat trick most modern desktops don’t: you can press **Record** in Apple’s Script Editor, click around an application, and the OS writes a script you can replay later. Because the application describes its own actions back to the OS, you get to make up your own AppleScript verbs.
+
+I wasn’t expecting to see the words `add sheep` in Script Editor.
 
 I’d pressed Record, clicked two buttons in a little application called Tally and pressed Stop. Here’s what I got back on Mac OS 9.2.2.
 
@@ -31,7 +41,7 @@ tell application "Retro68App"
 end tell
 ```
 
-You get to make up your own AppleScript verbs. And there’s [that rather unhelpful application name](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#did-i-just-launch-yesterdays-build) again.
+And there’s [that rather unhelpful application name](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#testing-builds-with-launchappl) again.
 
 The line I’m interested in is `choose fives`.
 
@@ -86,11 +96,7 @@ I wouldn’t read too much into six runs of one task. Still, all three sessions 
 
 For this exercise I’d left the emulated Mac out of it. The six programs ran on my modern Mac, using the same recording code as the PowerPC applications, with little stand-ins for the Mac Toolbox calls.
 
-One of the programs counted three lots of seven and expected this reply.
-
-```text
-score=21 increment=7
-```
+One of the programs counted three lots of seven and expected the reply `score=21 increment=7`.
 
 Once all six passed, I changed one line in the shared code. Whatever the program had worked out, the text it handed to the stand-in for the Apple Event Manager was now `wrong`.
 
@@ -141,6 +147,6 @@ I put the interval back to one second. A separate status enquiry in Script Edito
 
 Have another look at that **Pause / Live** button. It does exactly what I was worried about with the sheep. Click it twice and you’re back where you started. Script Editor sent `pause sampling` both times I ran the script, so SheepMonitor stayed paused. Only the explicit request for a sample moved the counter along.
 
-That’s one go at a different job, with a working example already in the project. I still don’t know whether the link works as well as a skill. For now I’m keeping the link.
+That’s one go at a different job, with a working example already in the project. I still don’t know whether the link works as well as a skill. For now I’m keeping the link -- it got the agent to the guide, while sabotaging the reply was what showed me whether the tests were checking the door or only the room.
 
 {% endmarkdown %}

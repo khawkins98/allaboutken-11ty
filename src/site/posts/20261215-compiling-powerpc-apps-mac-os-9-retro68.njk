@@ -1,7 +1,7 @@
 ---
 title: 'Compiling authentic PowerPC apps for Mac OS 9 on Apple silicon'
 layout: layouts/post.njk
-teaser: 'I built the same Mac OS 9 utility with Retro68, CodeWarrior and Code Beige, then installed Kaleidoscope to see which bits changed.'
+teaser: 'I built the same Mac OS 9 utility with Retro68, CodeWarrior and Code Beige, then installed Kaleidoscope to see which controls were really native.'
 date: 2026-12-15
 tags:
   - posts
@@ -15,34 +15,37 @@ image: https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-
 image_meta:
   width: 682
   height: 458
-  text: "ForkScope under Kaleidoscope’s Onyx scheme. The Mac draws the Rescan button. I draw the file list."
+  text: "ForkScope under Kaleidoscope’s Onyx scheme. The Mac draws the Rescan button; my code draws the file list."
   credit: "Own work."
   altext: "ForkScope on Mac OS 9 with a black and yellow striped title bar, a dark Rescan button and a light file list showing data and resource forks."
 ---
 
 {% markdown %}
 
-> **Update, 24 December 2026**
+> **Update, 25 December 2026**
 >
-> I’ve kept learning about writing Mac OS 9 apps and I’ve extended the post below. It’s now the first of three chapters in [Making new software for Mac OS 9](/posts/20261224-making-new-software-for-mac-os-9/).
+> I kept building Mac OS 9 apps after publishing this piece and expanded it into three chapters. It is now Part 1 of [Making new software for Mac OS 9](/posts/20261225-making-new-software-for-mac-os-9/).
 
 > **tl;dr**
 >
-> If you’re writing PowerPC apps for Mac OS 9, I’d start with [Retro68](https://github.com/autc04/Retro68) and the Mac Toolbox. I can write and compile the code on my Apple silicon Mac and let Mac OS 9 draw the buttons. I use Code Beige to try out layouts and keep CodeWarrior handy for debugging.
+> For new PowerPC apps on Mac OS 9, start with [Retro68](https://github.com/autc04/Retro68) and C against the Mac Toolbox. You can edit and compile on Apple silicon while letting Mac OS 9 draw the native controls. Use Code Beige to sketch layouts and keep CodeWarrior installed for debugging.
 
-One of the sillier things about [writing a Franken-Mac OS 9 emulator](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) is that I now have a very fast Power Mac and an itch to write software for it.
+One side effect of [building my own Mac OS 9 emulator](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/) is that I now have a very fast virtual Power Mac and an itch to write new software for it. I wanted to know whether I could write code on my Apple silicon Mac, compile a PowerPC application, copy it into Mac OS 9 and double-click it in the Finder.
 
-What would we have been writing for Mac OS 9 these past 25 years?
+## Building one disk utility across four toolchains
 
-Could I sit here on my Apple silicon Mac, compile a PowerPC application and double-click it in the Mac OS 9 Finder? Despite the name, Retro68 will happily compile for PowerPC.
+With some AI help, I built a small disk-usage utility called ForkScope (now [SheepDisk](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepDisk) in SheepStation-Apps). Pick a folder and it shows where the space went, including each file’s resource fork (where classic Mac OS keeps icons, menus and structured data alongside the main data fork).
 
-## Could I make something I’d have kept in my Utilities folder?
+I tested four ways to build it:
 
-With some AI help, I built a little disk utility three ways. I called it ForkScope. Pick a folder and it shows you where the space went, right down to the resource fork of each file.
+- **[Retro68](https://github.com/autc04/Retro68):** an open-source cross-compiler that runs on modern macOS (originally aimed at older 68000-series Macs, hence the name, though it compiles PowerPC binaries too), paired with C and the **Mac Toolbox**, Apple’s built-in classic Mac UI APIs.
+- **[CodeWarrior Pro 8](https://en.wikipedia.org/wiki/CodeWarrior):** the classic commercial Mac IDE running inside SheepStation under Mac OS 9.
+- **[Code Beige](https://github.com/mathieutozer/codebeige):** a modern macOS visual UI editor whose designs compile to C++ with the [Classic SDK](https://github.com/mathieutozer/classic-sdk) ClassicUI library and Retro68.
+- **[macMAKE](https://github.com/ptrickyy/macMAKE):** an experimental build tool that compiled the C source cleanly, but linking a finished app required [extra Apple and Metrowerks libraries](https://github.com/ptrickyy/macMAKE/releases/tag/v0.1.1). I stopped there, though [another tester got the bundled example to build](https://tinkerdifferent.com/threads/create-classic-mac-apps-with-macmake.5689/) after fetching a minimal SDK.
 
-The first time I got the Code Beige version running, I thought it looked awfully bare. Was I already up against the limits of the tools, or had I just designed a fairly boring window?
+Here are the first two passes built with plain C, the Mac Toolbox and Retro68.
 
-Here’s where I got to with plain old C and the Mac Toolbox.
+I'll disclose that I am not an experienced Mac OS 9 developer and that these were done, you know, me in collaboration with AI agents. So it's entirely possible I went about things the wrong way, but I believe this information should still be useful to others. And I'm very happy to be told I did something wrong.
 
 <div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
   <figure style="margin:0;min-width:0">
@@ -51,36 +54,33 @@ Here’s where I got to with plain old C and the Mac Toolbox.
   </figure>
   <figure style="margin:0;min-width:0">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-slate.png"><img eleventy:ignore width="676" height="448" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-forkscope-slate.png" alt="ForkScope sorted by resource size with a bar on each row and Invoice selected." loading="lazy"></a>
-    <figcaption class="kh-figure__caption">Retro68 + Toolbox, second pass. Sort by size and inspect a file.</figcaption>
+    <figcaption class="kh-figure__caption">Retro68 + Toolbox, second pass. Sortable columns, per-row bars and a file inspector.</figcaption>
   </figure>
 </div>
 
-On my second go I made the column headings clickable, drew a little bar for each file and added an inspector for the selected row. Both screenshots are from Retro68 builds.
+On the second pass I made the column headings clickable, drew a bar for each file and added an inspector for the selected row.
 
-Here’s how the **first round of ForkScope builds** went on my Mac, before I started fiddling with the interface.
+Here is how the first round of builds compared on my Mac before I tuned the interface.
 
 <div role="region" aria-label="ForkScope build comparison" tabindex="0" style="overflow-x:auto">
 <table>
-<thead><tr><th scope="col">What I used</th><th scope="col">Setup</th><th scope="col">Warm rebuild</th><th scope="col">App size</th><th scope="col">First impression</th></tr></thead>
+<thead><tr><th scope="col">What I used</th><th scope="col">Setup</th><th scope="col" data-align="right">Warm rebuild</th><th scope="col" data-align="right">App size</th><th scope="col">First impression</th></tr></thead>
 <tbody>
-<tr><th scope="row">Retro68 + Toolbox C</th><td>Easy</td><td>1.65 s</td><td>53,886 B</td><td>Compact, feels at home</td></tr>
-<tr><th scope="row">CodeWarrior Pro 8 + Toolbox C</th><td>Fiddly</td><td>0.45 s</td><td>27,124 B</td><td>Same interface, quick edits</td></tr>
-<tr><th scope="row">Code Beige + ClassicUI C++ via Retro68</th><td>Moderate</td><td>5.90 s</td><td>605,660 B</td><td>Plain, initially quite brittle</td></tr>
-<tr><th scope="row">macMAKE 0.1.1</th><td>Separate libraries required</td><td>0.55 s to object only</td><td>No linked app</td><td>Precise compiler errors, interface untested</td></tr>
+<tr><th scope="row">Retro68 + Toolbox C</th><td>Easy</td><td data-align="right">1.65&nbsp;s</td><td data-align="right">53,886&nbsp;B</td><td>Compact, feels at home</td></tr>
+<tr><th scope="row">CodeWarrior Pro 8 + Toolbox C</th><td>Fiddly</td><td data-align="right">0.45&nbsp;s</td><td data-align="right">27,124&nbsp;B</td><td>Same interface, quick edits</td></tr>
+<tr><th scope="row">Code Beige + ClassicUI C++ via Retro68</th><td>Moderate</td><td data-align="right">5.90&nbsp;s</td><td data-align="right">605,660&nbsp;B</td><td>Plain at first, less flexible</td></tr>
+<tr><th scope="row">macMAKE 0.1.1</th><td>Extra libraries required</td><td data-align="right">0.55&nbsp;s to object only</td><td data-align="right">No linked app</td><td>Clear compiler errors, UI untested</td></tr>
 </tbody>
 </table>
 </div>
 
-Each time is the median of three warm builds, excluding launch. CodeWarrior started with a saved edit in an open project. Both Retro68 timings include starting Docker and packaging the app as MacBinary.
+Each time is the median of three warm builds, excluding app launch. CodeWarrior started with a saved edit in an open project; both Retro68 timings include starting Docker and packaging the app as MacBinary (the archive format that preserves both Mac forks). App sizes include both forks. Because libraries and build settings differed across tools, read these as rough orientation rather than a strict benchmark.
 
-App sizes include both forks. For ClassicUI, I timed the six-row version and measured the size of the revised seven-row version. The libraries and build settings varied too, so I wouldn’t rank the compilers by these numbers.
+Retro68 let me keep my modern editor, CMake and scripted builds. CodeWarrior rebuilt quickly inside SheepStation, though editing files from the host through a shared folder took an extra step (and clicking Make alone occasionally reused the previous build; Compile followed by Make took 0.79 seconds).
 
-- **[Retro68](https://github.com/autc04/Retro68)** let me keep my editor, CMake and scripted builds on the modern Mac. I did have to correct one function declaration.
-- **[CodeWarrior](https://en.wikipedia.org/wiki/CodeWarrior)** was surprisingly quick inside SheepStation. Editing on the host through a shared folder took an extra step. Make alone sometimes reused the previous build. Compile followed by Make took 0.79 seconds.
-- **[Code Beige](https://github.com/mathieutozer/codebeige)** gave me a visual editor on modern macOS. I used the [Classic SDK](https://github.com/mathieutozer/classic-sdk) tools to convert the design and Retro68 to compile it.
-- **[macMAKE](https://github.com/ptrickyy/macMAKE)** compiled ForkScope, but linking the app called for [additional Apple and Metrowerks files](https://github.com/ptrickyy/macMAKE/releases/tag/v0.1.1). I stopped there. [Another tester got the bundled C example to build](https://tinkerdifferent.com/threads/create-classic-mac-apps-with-macmake.5689/) after fetching the minimal SDK.
+## Fixing the layout and testing a catalogue app
 
-## What about that bare window?
+My very first Code Beige + ClassicUI build looked bare: just seven plain rows of text and a **Rescan** button. Replacing the stack of text fields with a sortable list and setting a minimum window size fixed it, showing the layout problem was mine rather than a hard limit of ClassicUI.
 
 <div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
   <figure style="margin:0;min-width:0">
@@ -93,37 +93,33 @@ App sizes include both forks. For ClassicUI, I timed the six-row version and mea
   </figure>
 </div>
 
-It turns out I’d designed a fairly boring window. I changed how the SDK drew the controls and gave the window a minimum size.
+Once I had several small Mac OS 9 utilities underway (all named with a Sheep theme), I also built a simple software catalogue app (its Code Beige and ClassicUI build lives on as [PressView](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/PressView) in SheepStation-Apps) to test each toolchain with tabs, tables and longer real labels.
 
-Next I tried a little software catalogue.
+### Code Beige and ClassicUI
 
 <figure class="kh-bleed-out">
   <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-code-beige-editor.jpg"><img eleventy:ignore width="1157" height="750" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-code-beige-editor.jpg" alt="Code Beige on macOS, with the Enamel project outline on the left and the Library heading selected in a classic Mac window with Browse, Favorites and Details tabs." loading="lazy"></a>
-  <figcaption class="kh-figure__caption">Designing the catalogue in <a href="https://codebeige.mathieutozer.com/">Code Beige</a> on my modern Mac. The toolbar says 68K. I used the editor to change the heading and window height, then built the PowerPC app separately with Retro68. Own screenshot.</figcaption>
+  <figcaption class="kh-figure__caption">Designing the catalogue (<a href="https://github.com/khawkins98/SheepStation-Apps/blob/main/apps/PressView/Enamel.beige"><code>Enamel.beige</code></a>) in <a href="https://codebeige.mathieutozer.com/">Code Beige</a> on macOS. The toolbar says 68K; I used the editor for layout and compiled the PowerPC binary separately with Retro68. Own screenshot.</figcaption>
 </figure>
 
-What I particularly like about Code Beige is that I can click on “Library” in a Mac OS 9 window and edit it in a native macOS app. The trouble with those neat little rows of sample data is that “Row 1” fits just about anywhere.
-
-### Code Beige
+Code Beige lets me click labels directly in a Mac OS 9 window preview on modern macOS. The catch is placeholder data: generic strings like “Row 1” fit any column, which hid truncation until I loaded real app names.
 
 <div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
   <figure style="margin:0;min-width:0">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-clipped.png"><img eleventy:ignore width="578" height="482" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-clipped.png" alt="Five different application names all appear as Sheep followed by an ellipsis." loading="lazy"></a>
-    <figcaption class="kh-figure__caption">Code Beige + Retro68, before. Five sheep, take your pick.</figcaption>
+    <figcaption class="kh-figure__caption">Code Beige + Retro68, before. Real app names truncated to “Sheep...”.</figcaption>
   </figure>
   <figure style="margin:0;min-width:0">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-code-beige.png"><img eleventy:ignore width="588" height="489" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-code-beige.png" alt="The narrower catalogue shows five distinct Sheep names and drops the compiler column." loading="lazy"></a>
-    <figcaption class="kh-figure__caption">Code Beige + Retro68, after. A narrower window with room for every name.</figcaption>
+    <figcaption class="kh-figure__caption">Code Beige + Retro68, after. Dropping the compiler column gave every name room.</figcaption>
   </figure>
 </div>
 
-All five of my Sheep applications had acquired the same name, “Sheep...”. Setting the “Built with” column to zero width just printed its contents over the next column. I had to remove the heading **and** the cells, leaving the information in Details.
+All five app names clipped to “Sheep...”. Setting the “Built with” column to zero width caused its text to paint over the neighbour column, so I removed both the heading and cells and moved that field into the Details tab.
 
-I also tried CodeWarrior’s C++ framework, PowerPlant, for the catalogue. I started with [a window and a Rescan button in Constructor](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-constructor.png) and drew the [tabs and table in the running app](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) myself with QuickDraw.
+### CodeWarrior Pro 8 and a PowerPC crash
 
-### CodeWarrior Pro 8
-
-Back to ForkScope. Here are the same two stages of the design, this time compiled inside Mac OS 9 with CodeWarrior Pro 8.
+Here are the same two stages of ForkScope compiled inside Mac OS 9 with CodeWarrior Pro 8.
 
 <div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
   <figure style="margin:0;min-width:0">
@@ -136,15 +132,15 @@ Back to ForkScope. Here are the same two stages of the design, this time compile
   </figure>
 </div>
 
-If you’re wondering whether I’ve put the same screenshots in twice, have a look at the size of ForkScope itself. It counts its own file. The first CodeWarrior build has 26,541 bytes in its data fork, against 53,458 for Retro68. The buttons look identical because both versions ask the Mac Toolbox to draw them.
+The screenshots look identical to Retro68 because both ask the Mac Toolbox to draw the controls. You can tell them apart by file size: ForkScope counts itself, and the first CodeWarrior build uses 26,541 bytes in its data fork versus 53,458 bytes for Retro68.
 
-CodeWarrior helped me track down a crash in my text editor. The [Multiversal definition of TEGetPoint](https://github.com/autc04/multiversal/blob/9249fbaa8692df8ab2079fb66dd7fac90c4572cc/defs/TextEdit.yaml#L736-L746) gave me a long integer where CodeWarrior expected a QuickDraw `Point`. Both take up four bytes. Unfortunately for my text editor, the PowerPC calling convention has two different ways of handing those four bytes back. With the declaration corrected, I got the same coordinates as CodeWarrior at all three text positions I tried.
+I also tested CodeWarrior’s C++ framework, PowerPlant, for the catalogue: I laid out a window and **Rescan** button in Constructor (CodeWarrior’s visual layout tool) and drew the [tabs and table manually](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) using QuickDraw, Mac OS 9’s 2D graphics layer.
 
-I keep the corrected declaration in a header my PowerPC apps share, along with a few compile-time checks on the structures the Mac uses for the Save dialog. I can leave the Retro68 installation alone.
+Keeping CodeWarrior installed paid off when a small text editor I was writing ([SheepEdit](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepEdit)) crashed under Retro68. Retro68 ships with open-source replacements for Apple’s classic headers called Multiversal. Its [definition of `TEGetPoint`](https://github.com/autc04/multiversal/blob/9249fbaa8692df8ab2079fb66dd7fac90c4572cc/defs/TextEdit.yaml#L736-L746) returned a `long` integer where CodeWarrior’s header expected a QuickDraw `Point` struct. Both are four bytes, but the PowerPC calling convention returns integers and structs differently, so the text coordinates came back corrupted. Fixing the declaration in [a shared project header](https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/ToolboxPPC.h) resolved the mismatch without patching my Retro68 installation.
 
-## Does it still look like a Mac if I change what a Mac looks like?
+## Testing theme support with Kaleidoscope
 
-Naturally, I installed Kaleidoscope. Here’s the software catalogue in all three versions. Drag each divider or use the arrow keys to compare Apple's Platinum appearance with the Onyx scheme.
+Mac OS 9’s default grey look is called **Platinum**. To check whether my apps behaved like real system software, I installed **Kaleidoscope**, a classic Mac theme switcher, and switched to the dark **Onyx** scheme. Drag each divider (or focus it and use the arrow keys) to compare all three catalogue builds.
 
 <figure style="margin:0">
   <div class="kh-compare" style="--kh-compare-split:50%">
@@ -179,7 +175,7 @@ Naturally, I installed Kaleidoscope. Here’s the software catalogue in all thre
     <span class="kh-compare__handle" aria-hidden="true"></span>
     <input class="kh-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare Platinum and Onyx in the CodeWarrior Toolbox catalogue" aria-describedby="cwtheme">
   </div>
-  <figcaption class="kh-figure__caption" id="cwtheme">CodeWarrior Pro 8 and the same Toolbox controls as the first example. The “Built with” column describes the apps in the list. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-platinum.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-onyx.png">Onyx</a> at full size.</figcaption>
+  <figcaption class="kh-figure__caption" id="cwtheme">CodeWarrior Pro 8 with the same Toolbox controls as the first example. Open <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-platinum.png">Platinum</a> or <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-shelf-cw-onyx.png">Onyx</a> at full size.</figcaption>
 </figure>
 
 <script>
@@ -193,36 +189,30 @@ document.querySelectorAll('.kh-compare__range').forEach(function (range) {
 });
 </script>
 
-If the first and third examples look identical, good. I checked the 660 × 475 pixels inside the window. Retro68 and CodeWarrior matched pixel for pixel under Platinum. They matched again under Onyx.
+Inside the 660 × 475 window frame, Retro68 and CodeWarrior matched pixel for pixel under both Platinum and Onyx.
 
-### How hard was it to make an app skinnable?
+### Native Toolbox controls vs. hand-drawn controls
 
-Getting a button to *look* like Platinum was easy. Getting it to stop looking like Platinum when I changed the theme was the more interesting test.
+Making a button look grey is easy; making it follow the user’s system theme is the real test:
 
-- **Retro68 and the Toolbox came easiest.** I already had a little C library that asked the Mac to draw the tabs, buttons and checkbox. Kaleidoscope took care of those. The list I drew myself stayed stubbornly light.
-- **CodeWarrior took more work to set up.** I adapted the headers and loaded Appearance and Navigation Services from the system because my starter project didn't link them. Once that worked, I could use the same controls. Even the Save dialog picked up Onyx.
-- **Code Beige and ClassicUI took the most work to skin.** The visual editor got me to a convincing Platinum window quickly. ClassicUI paints its own controls, though. I replaced four buttons with native ones. The tabs and table still kept their own colours.
+- **Retro68 + Mac Toolbox:** easiest to skin. Because [my small C helper](https://github.com/khawkins98/SheepStation-Apps/tree/main/kit/SheepKit) asked Mac OS 9 to draw the tabs, buttons and checkbox, Kaleidoscope updated them automatically. Only the custom file list stayed light.
+- **CodeWarrior + Mac Toolbox:** needed extra setup to link the Appearance and Navigation Services libraries, but once linked the same controls and Save dialog picked up Onyx.
+- **Code Beige + ClassicUI:** fastest for building a Platinum-looking layout visually, but ClassicUI draws its own controls. Even after swapping in [four native buttons](https://github.com/khawkins98/SheepStation-Apps/blob/main/apps/PressView/native.patch), its tabs and table stayed light under Onyx.
 
-I nearly gave CodeWarrior a bad mark here. In my first PowerPlant attempt, I used a standard button for Rescan but drew a rectangle and some text for Export report. Compare [Platinum](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) with [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-onyx.png). Of the two buttons, only Rescan changed. That was my doing. Avi Rappoport [explained why in MacTech back in 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html).
+That rule holds in PowerPlant too. When I drew **Export report** as a custom rectangle beside a standard **Rescan** button, only **Rescan** switched from [Platinum](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-browse.png) to [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-library-powerplant-onyx.png). As Avi Rappoport noted in [*MacTech* in 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html), the OS theme manager can only restyle controls that you let the OS draw. [ForkScope’s native Rescan button](#getting-platinum-right) and scroll bar followed both [BeBox](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-bebox.png) and [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-onyx.png).
 
-[ForkScope’s Rescan button](#getting-platinum-right) and its scroll bar also followed [BeBox](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-bebox.png) and [Onyx](https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-cobalt-onyx.png).
-
-A button can look right and still behave oddly. What happens if I change my mind halfway through a click? I paused SheepMonitor so I could watch the sample number.
+Letting Mac OS 9 draw buttons also gives you expected click behaviour for free. In Apple’s [1997 Mac OS 8 Human Interface Guidelines (page 22)](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22), pressing a button, dragging the pointer off it and releasing cancels the click; dragging back on re-highlights it. Below is that test in [SheepMonitor](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepMonitor), a process viewer built with the same native Toolbox buttons.
 
 <figure class="kh-figure kh-bleed-out" id="refresh-test">
   <video src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4" width="1272" height="396" style="max-width:100%;height:auto" controls muted playsinline preload="metadata">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/refresh-platinum-onyx.mp4">Download the eight-second clip</a>
   </video>
-  <figcaption class="kh-figure__caption">Platinum above, Onyx below. I press Refresh, drag off the button and let go. Both counters stay at 1. A regular click takes them to 2. Own work.</figcaption>
+  <figcaption class="kh-figure__caption">Platinum above, Onyx below. Pressing Refresh, dragging off and releasing leaves both sample counters at 1; a normal click moves them to 2. Own work.</figcaption>
 </figure>
 
-It turns out I’d made an eight-second film of [page 22 of Apple’s 1997 Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22). Try one more thing. Drag off the button and, without letting go, come back. The highlight should return. Let go now and the counter should go up once.
+## Custom graphics in QuickDraw
 
-How long is a click? In [Pit’s experiment with a virtual mouse and Illustrator 8](https://td5.390er.de/applebridge/virtual-mouse-power-mac-g4-illustrator-8/) on a real Power Mac G4 running Mac OS 9.2.2, three ticks on a colour slider did nothing. Holding the button down for 12 to 20 ticks worked. While you drag, Illustrator keeps asking where the mouse is and whether the button is still down.
-
-## How about no Platinum at all?
-
-I drew the whole chart in QuickDraw. Click a slice and the matching file lights up. Switch to resource forks and the folder icon suddenly accounts for most of the pie.
+For custom data visualisations, the three toolchains converge. I drew ForkScope’s interactive ring chart directly with **QuickDraw** (Mac OS 9’s 2D graphics API), using the same drawing code across all three builds. Selecting a slice highlights the matching file, and switching to resource forks shows how much space folder icons alone can take.
 
 <div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 15rem),1fr));gap:1rem">
   <figure style="margin:0;min-width:0">
@@ -231,7 +221,7 @@ I drew the whole chart in QuickDraw. Click a slice and the matching file lights 
   </figure>
   <figure style="margin:0;min-width:0">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-codewarrior.png"><img eleventy:ignore width="720" height="443" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-codewarrior.png" alt="ForkScope in Data mode with Archive.sit highlighted in turquoise at 57.2 percent." loading="lazy"></a>
-    <figcaption class="kh-figure__caption">Toolbox + CodeWarrior Pro 8. Archive.sit accounts for 57.2% of the data bytes.</figcaption>
+    <figcaption class="kh-figure__caption">Toolbox + CodeWarrior Pro 8. Archive.sit accounts for 57.2% of data bytes.</figcaption>
   </figure>
   <figure style="margin:0;min-width:0">
     <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-resources.png"><img eleventy:ignore width="724" height="450" class="kh-figure__image" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/mac-os-9-prism-resources.png" alt="A turquoise slice dominates the chart. Invoice accounts for 640 of 5,592 resource bytes." loading="lazy"></a>
@@ -239,139 +229,47 @@ I drew the whole chart in QuickDraw. Click a slice and the matching file lights 
   </figure>
 </div>
 
+The screenshots above show different filters, so I also checked selecting “Chapter 1” under the “All” filter across all three builds; the rendered charts matched. The real differences between toolchains sit in native controls and build workflow, not custom drawing.
 
-I used the same drawing code in all three builds. The screenshots show different filters, so I also tried selecting “Chapter 1” with the “All” filter in each build. The charts matched.
+## Which toolchain I use now
 
-## Which one am I still using?
+By mid-December I had [14 small utilities in the suite](https://github.com/khawkins98/SheepStation-Apps) -- alongside ForkScope, there is [a text editor](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepEdit), [a process viewer](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepMonitor), [a WAV player](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/WaveDeck), [a command shell](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepShell) and [a Software Update tool](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepPkg). To verify the builds were repeatable, I compiled all 14 twice with Retro68 from two clean checkouts; every binary matched across both forks and Finder metadata without opening CodeWarrior.
 
-That Utilities folder is filling up. ForkScope now has a text editor, a process viewer, a WAV player and a little command shell for company. I even have a Software Update application.
+I use Retro68 for routine development, Code Beige for sketching layouts and CodeWarrior inside Mac OS 9 for debugging tricky crashes. I have tested the apps in both SheepStation and QEMU on Mac OS 9.2.2, though I have not yet tried them on a physical Power Mac G4.
 
-On 15 December I built all 14 apps in that day’s default set twice with Retro68, from two clean checkouts of the same revision (`2ebf9c88`). I didn’t open CodeWarrior. For each application the checksums of both forks matched across builds, as did the file type, creator code and Finder flags.
+## Practical notes
 
-So I’m sticking with Retro68 for everyday work. I like Code Beige for trying out layouts and I’m keeping CodeWarrior handy for the next time we disagree over four bytes.
+### Testing builds with LaunchAPPL
 
-I’ve since tried a selection of the apps in both SheepStation and QEMU, each running Mac OS 9.2.2. I still owe them a trip to a real Power Mac G4.
-
-## A few things I learnt along the way
-
-### What if just one number changes?
-
-Cam Henlin [ported Nuklear to QuickDraw](https://henlin.net/2021/12/21/Introducing-Nuklear-for-Macintosh/) on an 8 MHz Mac. One of his tricks was to compare drawing commands between frames and skip the ones that hadn’t changed.
-
-I tried a simpler version in SheepMonitor, my process viewer. I froze the list and changed just the first row’s tick count 60 times. I timed just the drawing, leaving out the time it takes to ask the Mac which applications are running.
-
-Under Platinum, redrawing the whole window’s contents took 4 to 5 ticks of the Mac’s clock per batch of 60 draws. With `ClipRect` limiting QuickDraw to the first row, all three batches took one tick apiece. My loop was still visiting all ten row positions. When I skipped the other nine, two batches finished before the clock ticked and the third took one tick. That’s about as far as I’d trust `TickCount` to take me.
-
-There’s a catch. Cover half of ForkScope’s pie chart with another window and uncover it. The numbers are exactly the same, but I still owe you half a pie.
-
-SheepMonitor caught me out another way. The largest memory partition sets the scale for every bar. Quit the program with that partition and the whole chart needs redrawing, even if you’d scrolled past it.
-
-I paused SheepMonitor, took one more sample and grabbed a screenshot. Sorting the list and then switching back forced a full redraw of the same data. The partial and full redraws matched pixel for pixel under Platinum and again under Onyx.
-
-There’s a lovely trick in Pit’s [QuickDraw tutorial](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-16-quickdraw-shapes-regions-offscreen/). In Basilisk II the redraw was too quick to see any flicker. So he added a four-tick pause between erasing the window and drawing the next frame. Draw into an offscreen buffer (a `GWorld`) and copy the finished picture to the window, and the pause is still there but the white flash is gone.
-
-### Did I just launch yesterday’s build?
-
-I tried [Retro68’s LaunchAPPL](https://github.com/autc04/Retro68#launchappl-and-the-test-suite) with SheepMonitor. The application menu said **Retro68App**. How could I tell which copy I’d launched?
-
-I put a build number in the window title. Keeping it in the resource fork let me change it without touching the PowerPC code. Here’s the whole addition to my Rez file. The four bytes spell `P042`.
+[Retro68’s LaunchAPPL](https://github.com/autc04/Retro68#launchappl-and-the-test-suite) pushes a compiled binary into an emulated Mac over a shared folder and runs it automatically. Because every build reports its application menu as **Retro68App**, it is easy to lose track of which copy actually launched. Adding a short build stamp in the app’s Rez file (Apple’s text format for compiling resources into the resource fork) lets you print the build ID in the window title without touching your C code:
 
 ```c
-data 'TEST' (128) { $"50303432" };
+data 'TEST' (128) { $"50303432" }; /* P042 */
 ```
-
-At startup, while the app’s resource file is current, I read those four bytes into a C string for the window title. If the resource is missing, I want to know that too.
-
-```c
-char title[48] = "SheepMonitor / missing TEST";
-Handle stamp = Get1Resource('TEST', 128);
-if (stamp && GetHandleSize(stamp) == 4) {
-    memcpy(title, "SheepMonitor / ", 15);
-    memcpy(title + 15, *stamp, 4);
-    title[19] = 0;
-}
-```
-
-I started **LaunchAPPLServer** on the Mac, picked **Connection > Shared Files** and chose an empty folder shared with the host. I used a dedicated folder because the [client creates and removes files there](https://github.com/autc04/Retro68/blob/195f854709fe44307f64953c79a9d30bebcdc0ac/LaunchAPPL/Client/SharedFile.cc). In my Retro68 container I mounted that folder at `/exchange` and the build directory at `/apps`, then ran this command.
-
-```sh
-LaunchAPPL -e shared --shared-directory /exchange -t 45 /apps/MonitorLive.bin
-```
-
-Up came **SheepMonitor / P042**. I quit, sent a copy without the marker and got **SheepMonitor / missing TEST**. Both runs reported success. Only the title told me which copy I’d launched. (Quit within 45 seconds if you want to see the result in the terminal.)
 
 <figure class="kh-figure">
   <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/launchappl-build-marker.png"><img eleventy:ignore loading="lazy" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/launchappl-build-marker.png" width="640" height="118" style="max-width:100%;height:auto" alt="Both application menus say Retro68App. The first window title ends in P042 and the second in missing TEST."></a>
-  <figcaption class="kh-figure__caption">Both menus say Retro68App. The window title tells me which build I launched. Own work.</figcaption>
+  <figcaption class="kh-figure__caption">Both menus say Retro68App; the window title confirms which build ran. Own work.</figcaption>
 </figure>
 
-I could even check the marker before booting Mac OS 9. On my modern Mac I put the MacBinary file in an empty directory and ran these two commands.
-
-```sh
-macbinary decode MonitorLive.bin
-DeRez -only TEST MonitorLive
-```
-
-`macbinary` warned me about the version fields but verified the checksum in the header. `DeRez` printed `5030 3432` and, helpfully, `P042` alongside it. If you prefer a window, try [inspecting the resources in ResForge](https://github.com/andrews05/ResForge).
-
-The [Beige Link protocol](https://github.com/mathieutozer/classic-sdk/blob/96da8abfb813b0a7795904da242f70b2dea5b753/Link/PROTOCOL.md) can report a checksum for *each fork*. I tried its checksum code on both copies. All 80,431 bytes of the data forks matched, but the resource forks gave me `4ba34b1f` with the marker and `ad64c630` without it.
-
-That was exactly what I wanted for this test. Seeing **P042** told me which resource the app had read. To check a change to the C code I’d look for a change in the data fork and try the new behaviour.
-
-[Retro68’s own instructions for testing 68K apps](https://github.com/autc04/Retro68/blob/195f854709fe44307f64953c79a9d30bebcdc0ac/.agents/skills/retro68-launchapp-test-apps/SKILL.md) gave me another way to check. Have the app append its answer to a file called `out` before it quits. LaunchAPPL reads it back. I tried this with a PowerPC audio decoder and gave each run a fresh identifier. Both runs returned the same six sample values. Swapping the answers round made both checks fail, exactly as I’d hoped.
-
-### How little code does a folder picker take?
-
-The [Mac Classic introduction to REALbasic](https://mac-classic.com/articles/an-introduction-to-realbasic/) tempted me into one more experiment. I opened the REALbasic 3.5.2 demo in Mac OS 9, dragged a push button onto the window, changed its **Caption** to **Choose...** and ticked **Default**. Double-clicking the button took me straight to its **Action** event.
-
-```text
-Dim f As FolderItem
-f = SelectFolder
-If f = Nil Then
-  Return
-End If
-MsgBox f.AbsolutePath
-```
-
-My first attempt at squeezing the check onto one line, `If f = Nil Then Return`, earned me a “Missing End If”. With the version above, I could press Return to open the chooser, press Escape to cancel and try again. Choosing the Players folder gave me `untitled:Desktop Folder:Show:Players:`. Even the Desktop has a folder name.
-
-Under **File > Build Application** I picked **Macintosh** and **PowerPC Code**. I quit REALbasic and ran the little app from the Finder. When I switched to Onyx, both the button and the folder picker changed with the theme. My demo build quits after five minutes and expires after 30 days.
-
-<figure class="kh-figure">
-  <a href="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/folder-picker-platinum-onyx.png"><img eleventy:ignore loading="lazy" src="https://media.allaboutken.com/n/blog/20261215-compiling-powerpc-apps-mac-os-9-retro68/folder-picker-platinum-onyx.png" width="870" height="288" style="max-width:100%;height:auto" alt="The Choose a Folder dialog in Platinum on the left and the same dialog with a black title bar and yellow selection accents in Onyx on the right."></a>
-  <figcaption class="kh-figure__caption">The same REALbasic folder picker under Platinum (left) and Onyx (right). Own work.</figcaption>
-</figure>
-
-With a folder picker I was halfway back to ForkScope. I added up `child.Length` and `child.ResourceForkLength` for the four files in Players. One odd reading in the IDE had me wondering whether I could trust the second number.
-
-So I picked the same folder 16 more times across three fresh copies of the Mac OS 9 disk. Eight times in the REALbasic IDE and eight in the compiled PowerPC app launched from the Finder. Every time I got 278,929 bytes in the data forks and 13,948 in the resource forks. Both totals matched the disk image. I still don’t know what happened that first time.
-
-### Can I record a window drag?
-
-I’d quite like to be able to press Record in Script Editor, pick a folder in ForkScope and have a script I could use again tomorrow.
-
-Pit shows [how to make a THINK C application recordable](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-14-recordable-splashdemo/) on System 7.6.1. Drag a window across the screen and his application sends itself an Apple Event when you let go. What ends up in Script Editor is a single instruction to set the window’s bounds. You can take as wobbly a route as you like.
-
-I’ve since built a recordable PowerPC counter to test this properly. The experiment, including what Script Editor recorded and how I tested it with AI coding sessions, is in [Teaching an AI to count sheep on Mac OS 9](/posts/20261224-teaching-ai-classic-mac-programming/).
+Before booting the Mac, you can inspect the packaged MacBinary file on modern macOS with `macbinary decode` and `DeRez -only TEST`, or open it visually in [ResForge](https://github.com/andrews05/ResForge).
 
 ### Other routes I considered
 
-- [Macintosh Programmer's Workshop](https://wiki.freepascal.org/MPW) can run inside the Mac, but there’s a neat way to [run Apple’s MPW tools from OS X](https://orangejuiceliberationfront.com/cross-compiling-classic-code-on-osx/). One Makefile builds Apple’s SillyBalls demo for both 68K and PowerPC.
-- Jordan Rose got [a Swift paint program running on a Power Mac G4](https://belkadan.com/blog/2020/04/Swift-on-Mac-OS-9/). Wesley Moore used Retro68 to [build a weather app in Rust and C](https://www.wezm.net/v2/posts/2023/rust-classic-mac-os-app/).
-- [FutureBASIC](https://www.mactech.com/2000/01/18/staz-software-inc-releases-futurebasic3/) and [Free Pascal](https://www.freepascal.org/fpcmac.html) would mean rewriting the test program.
-- [MacPython's CodeWarrior bindings](https://github.com/python/cpython/blob/v2.3.5/Lib/plat-mac/lib-scriptpackages/CodeWarrior/CodeWarrior_suite.py) could drive the IDE. [macQJS](https://github.com/ptrickyy/macQJS) could put JavaScript inside an application. I stuck with Apple Events and a shared folder.
+- **[Macintosh Programmer’s Workshop (MPW)](https://wiki.freepascal.org/MPW):** Apple’s classic command-line tools can run inside Mac OS 9, or [from OS X via a cross-compiling setup](https://orangejuiceliberationfront.com/cross-compiling-classic-code-on-osx/).
+- **Modern languages:** Jordan Rose built [a Swift paint app on a Power Mac G4](https://belkadan.com/blog/2020/04/Swift-on-Mac-OS-9/), and Wesley Moore used Retro68 for [a weather app in Rust and C](https://www.wezm.net/v2/posts/2023/rust-classic-mac-os-app/).
+- **Classic BASIC / Pascal:** [REALbasic 3.5.2](https://mac-classic.com/articles/an-introduction-to-realbasic/) makes simple PowerPC folder pickers easy inside Mac OS 9 (though its demo expires after 30 days). [FutureBASIC](https://www.mactech.com/2000/01/18/staz-software-inc-releases-futurebasic3/) and [Free Pascal](https://www.freepascal.org/fpcmac.html) would have meant rewriting the test app.
+- **Scripting:** [MacPython’s CodeWarrior bindings](https://github.com/python/cpython/blob/v2.3.5/Lib/plat-mac/lib-scriptpackages/CodeWarrior/CodeWarrior_suite.py) can automate the IDE, and [macQJS](https://github.com/ptrickyy/macQJS) embeds JavaScript inside an app.
 
 ### Further reading
 
-[cmdide](https://github.com/burgerbecky/cmdide) shows how to send build commands to CodeWarrior from Mac OS X. [AppleBridge](https://github.com/LoetLuemmel/AppleBridge) can tell you which Apple Events an application understands. I particularly liked how Pit [drove Symantec’s Visual Architect](https://td5.390er.de/macintosh-c-programming-best-practise/visual-architect-remote-controlled-sayhello/) and checked the generated files after each run.
+- [cmdide](https://github.com/burgerbecky/cmdide): sending build commands to CodeWarrior from Mac OS X.
+- [AppleBridge](https://github.com/LoetLuemmel/AppleBridge): inspecting which Apple Events (Mac OS’s inter-app scripting messages) an app supports.
+- [Systemless](https://github.com/benletchford/systemless): running classic Mac apps by reimplementing Toolbox calls on modern machines.
+- [Cam Henlin’s Retro68 guide](https://henlin.net/2021/12/03/a-simplified-guide-to-development-using-retro68-and-pce-macplus/): building and running a 68K Mac Plus app with serial output in a Linux terminal.
+- [Ninji on emulating Metrowerks compilers](https://wuffs.org/blog/emulating-mac-compilers): running the CodeWarrior compiler headless without booting the full OS.
 
-[Systemless](https://github.com/benletchford/systemless) takes another approach to running classic programs by implementing Toolbox calls on a modern computer.
-
-If you’ve got a 68K Mac in mind, Cam Henlin [walks through building and running your first Retro68 app](https://henlin.net/2021/12/03/a-simplified-guide-to-development-using-retro68-and-pce-macplus/) on an emulated Mac Plus. I particularly like the trick of watching the Mac’s serial output in a Linux terminal.
-
-And just how much of a Mac do you need to run CodeWarrior? [Ninji emulated enough to get the Metrowerks compiler to spit out object files](https://wuffs.org/blog/emulating-mac-compilers).
-
-Getting Mac OS 9 to draw my buttons was one thing; working out where everything belonged on a 640 × 480 screen led to [Who owns the screen? Designing for Mac OS 9](/posts/20261224-what-makes-an-app-feel-like-mac-os-9/).
+Getting Mac OS 9 to draw native buttons solved the build pipeline. Deciding where panels, toolbars and palettes belong on a 640 × 480 screen is the subject of Chapter 2: [Designing “correctly” for Mac OS 9](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/).
 
 {% endmarkdown %}
 
@@ -379,11 +277,11 @@ Getting Mac OS 9 to draw my buttons was one thing; working out where everything 
 <summary><h3>Want to build your own? Some notes on getting Platinum right</h3></summary>
 {% markdown %}
 
-I'd start with a window, one button and a fairly outrageous colour scheme. It's a lot easier to sort out why one button has stayed grey than to go back and replace a windowful of them.
+Start with one window, one native button and a dark Kaleidoscope theme like Onyx. It is much easier to debug why a single button stopped responding to the theme than to replace a whole window of custom rectangles later.
 
 #### Give the Mac a button to draw
 
-Here's the Rescan button from ForkScope, with the button type spelt out. At this point I've created the window, set its drawing port and worked out its width.
+Here is the **Rescan** button from ForkScope after creating the window and setting its drawing port.
 
 ```c
 Rect r;
@@ -394,9 +292,9 @@ rescan = NewControl(win, &r, (ConstStr255Param)"\006Rescan",
                     true, 0, 0, 1, pushButProc, 0);
 ```
 
-That odd little `\006` is the length of “Rescan”. The Toolbox expects a Pascal string. `pushButProc` tells [NewControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-324.html) to make a standard push button.
+The leading `\006` is the byte length of `Rescan`, because classic Mac Toolbox APIs expect a length-prefixed Pascal string. Passing `pushButProc` tells [`NewControl`](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-324.html) to create a standard push button.
 
-Check that you got a handle back. In ForkScope I call `DrawControls` after painting the contents of the window. Here’s the part of the mouse-down handler for a click in the front window’s content area. A click in a background window just brings it forward.
+After drawing the window contents with `DrawControls`, handle mouse clicks in the front window like this:
 
 ```c
 ControlHandle h = NULL;
@@ -409,23 +307,7 @@ if (FindControl(p, win, &h) && h == rescan) {
 }
 ```
 
-[FindControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-331.html) tells me where the click started. [TrackControl](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-332.html) answers the more interesting question. Did I still want to press the button when I let go?
-
-Press **Rescan**, drag off the button and let go. ForkScope should leave the folder alone. [Watch the same test in SheepMonitor](#refresh-test), where every refresh gets a number.
-
-#### What happens if I copy the search term?
-
-In Scout, my little file finder, try a search that turns up half a dozen files. Click the third one. Now select the text in the search box and press Command-C. Which file is highlighted?
-
-Every time I filter the list I select the first result. So after an Edit menu command I compare the text in the field with the last search. If they’re the same I leave the list alone. You should still be on file number three.
-
-#### How long does “Don’t Save” last?
-
-Here’s a slightly mean test for a text editor. Type a few words, choose **Open** and click **Don’t Save**. When the file picker appears, press Escape. Now close the window.
-
-I’d be quite cross if those words disappeared. I never did open another file.
-
-In SheepEdit I use `NavAskSaveChanges` to ask the question. Clicking **Don’t Save** lets me go ahead with that one Open command. I keep the edited text marked as unsaved until I’ve read the new file successfully. Cancel the picker and the Mac should ask me all over again when I close the window.
+[`FindControl`](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-331.html) checks which control the click started inside. [`TrackControl`](https://dev.os9.ca/techpubs/mac/Toolbox/Toolbox-332.html) tracks the mouse until release and returns true only if the pointer is still over the button -- giving you standard Mac drag-off cancellation automatically, as shown in [the SheepMonitor clip above](#refresh-test).
 
 {% endmarkdown %}
 </details>
