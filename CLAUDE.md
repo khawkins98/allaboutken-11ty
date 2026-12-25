@@ -10,6 +10,7 @@ yarn build        # Full build (bootstrap HTML → semantic data → final Eleve
 yarn lint:css     # Lint SCSS files
 yarn lint:links   # Validate internal links/anchors in build/ (run after a build)
 yarn lint:images  # Fail if any raster image skipped the transform (run after a build)
+yarn lint:prose   # Advisory LLM-voice / readability check on posts (pass files or --strict)
 ```
 
 ## Gotchas
