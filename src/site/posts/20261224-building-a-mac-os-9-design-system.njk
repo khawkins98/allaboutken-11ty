@@ -1,12 +1,13 @@
 ---
 title: 'Building a design system for a 25-year-old operating system'
 layout: layouts/post.njk
-teaser: 'Nine ways to arrange a Macintosh window, a small argument about fourteen pixels and a download manager that remembers where you put things.'
+teaser: 'Choosing a Mac OS 9 tradition for my utilities, nine window patterns and a download manager that remembers where you put things.'
 date: 2026-12-24T13:00:00Z
 tags:
   - posts
 topics:
   - retro computing > emulation
+  - design systems
 series: Making new software for Mac OS 9
 series_part: 3
 kens_status: draft
@@ -35,7 +36,7 @@ body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern-body p { m
 
 > **tl;dr**
 >
-> The pixel measurements turn out to be the small part. My design system for Mac OS 9 has nine window patterns, a note of what each one costs and one test. Close every floating window. Can you still do the job you opened the application for?
+> The pixel measurements are the small part. SheepKit picks one Mac OS 9 tradition to follow, maps nine window patterns and applies one test. Close every floating window. Can you still do the job you opened the application for?
 
 How far from the left should I put the little picture of a sheep?
 
@@ -47,11 +48,17 @@ At the end of [my last experiment](/posts/20261224-what-makes-an-app-feel-like-m
 
 Meanwhile, in my own download manager, I’d put a window in front of the downloads. How many times was I going to make somebody close it?
 
+That download manager is SheepFetch, one of the small Mac OS 9 utilities I’m building on SheepKit, my shared C toolkit for SheepStation, alongside SheepDisk, SheepMonitor, SheepEdit, Scout, WaveDeck and CueSheet.
+
+After [seeing how many traditions shared the Mac OS 9 desktop](/posts/20261224-what-makes-an-app-feel-like-mac-os-9/), I had to pick one rather than blend the lot. I’m writing small tools for a Utilities folder, not Photoshop, Internet Explorer 5 or a brushed-metal stereo. So SheepKit relies on Apple’s Platinum Appearance controls (which lets Kaleidoscope schemes such as Onyx keep working) and takes its cues from the smaller, focused late-90s Mac utilities and shareware that lived politely alongside the Finder: Transmit, BBEdit, Default Folder and DiskWarrior.
+
+People working in the BeOS and Haiku community are tackling a similar problem: [Sente](https://getsente.io/) builds a suite of native Haiku applications on shared components so “modern” describes what the apps do rather than how they look, and [`airos-skills`](https://github.com/airos-works/airos-skills) turns the BeBook and Haiku guidelines into instructions for coding agents. On Haiku, though, “native” points back to one tighter BeOS house style. Nearly two decades of Macintosh history left Mac OS 9 with far more breadth, depth and competing styles, so asking for a native app isn’t specific enough; I have to say which part of that history I’m aiming for.
+
 ## A field guide to Mac OS 9 windows
 
-I went back through my notes on the old applications. Here’s my first attempt at sorting out where the tools went and why. The names are mine. Some of these go back well before Mac OS 9.
+Before narrowing SheepKit down, I went back through my notes on the old applications and mapped the wider Mac OS 9 repertoire. The names are mine. Some of these go back well before Mac OS 9.
 
-The blue bit is the one to watch. Open any of the sketches to see where I’d use it and what I’d be giving up.
+The shaded area in each sketch marks the moving part. Open any of the sketches to see where I’d use it and what I’d be giving up.
 
 {% endmarkdown %}
 
@@ -63,7 +70,7 @@ The blue bit is the one to watch. Open any of the sketches to see where I’d us
         <rect x="3" y="4" width="86" height="55" rx="1"/>
         <path d="M3 13H89V4H3Z" fill="#d9dce2"/>
         <path d="M7 7h3v3H7zM16 8.5h22m13 0h34" fill="none"/>
-        <path d="{{ blue }}" fill="#96c7ff"/>
+        <path d="{{ blue }}" fill="#4a90e2"/>
         <path d="{{ lines }}" fill="none"/>
       </g>
     </svg>
@@ -87,42 +94,44 @@ The blue bit is the one to watch. Open any of the sketches to see where I’d us
 {{ pattern('split', 'Adjustable split', 'Does the right amount of space depend on what turns up?',
   'M3 33H89V39H3Z', 'M9 19h68M9 24h48M9 29h59M39 36h14M10 44h17v5h17v5h18',
   'Sherlock', '/posts/20261224-what-makes-an-app-feel-like-mac-os-9/#sometimes-the-window-is-already-open',
-  'gave me two matches and a very long path. I could give the path more room. I’d want a sensible starting position, though. It’s a nuisance having to rearrange a window before I can read the first result.') }}
+  'gives me two matches and a very long path. I could give the path more room. I’d want a sensible starting position, though. It’s a nuisance having to rearrange a window before I can read the first result.') }}
 {{ pattern('comparison', 'Side-by-side previews', 'Am I choosing between versions of the same thing?',
   'M6 37H44V56H6Z', 'M46 14V59M3 35H89M12 30l8-10 8 9 7-6M55 30l8-10 8 9 7-6M12 52l8-10 8 9 7-6M55 52l8-10 8 9 7-6',
   'ImageReady', '/posts/20261224-what-makes-an-app-feel-like-mac-os-9/#when-i-need-all-four-pictures',
-  'let me compare four versions of a drawing at once. I had to zoom out to see them. If what matters is a single fuzzy edge, I’d sooner switch between two full-size pictures at exactly the same spot.') }}
+  'lets me compare four versions of a drawing at once. I had to zoom out to see them. If what matters is a single fuzzy edge, I’d sooner switch between two full-size pictures at exactly the same spot.') }}
 {{ pattern('frame', 'Embedded frame', 'Does this belong on the printed page?',
   'M16 30H62V46H16Z', 'M10 18H73V55H10Z M16 22h48M16 26h34M16 35H62M16 40H62M39 30V46M51 30V46M16 50h23',
   'ClarisWorks', '/posts/20261224-what-makes-an-app-feel-like-mac-os-9/#what-stays-on-the-page-in-clarisworks',
-  'let me put a working spreadsheet in a letter. I can see what happens to the paragraph underneath it. I do need a good clue that I’ve gone from writing a letter to editing a cell. Have a look at the menus.') }}
+  'lets me put a working spreadsheet in a letter. I can see what happens to the paragraph underneath it. I do need a good clue that I’ve gone from writing a letter to editing a cell. Have a look at the menus.') }}
 {{ pattern('palette', 'Floating palette', 'Should the tools follow me from document to document?',
   'M60 18H94V54H60Z', 'M60 25H94M65 21h3M65 31h22M65 37h22M65 43h22M65 49h22M10 21h39M10 27h30M10 34h45M10 40h29',
   'BBEdit 6.5', 'https://macintoshgarden.org/apps/bbedit-65',
-  'opened HTML Tools right over my first few lines. I moved it once. When I switched from a file on a CD to an editable copy, the palette stayed put and Tag Maker lit up. I’d need a very good reason to ask somebody to find a home for a palette they could only use in one document.') }}
+  'keeps its HTML Tools palette floating while I work across open files. A floating palette works best when it serves several documents or stays strictly optional; otherwise the controls belong inside the window frame.') }}
 {{ pattern('mode', 'One window, several modes', 'Can I use the same form to ask a question?',
   'M4 14H24V58H4Z', 'M8 20h12v10H8ZM8 36h11M8 43h8M8 49h12v5H8ZM32 22h12M48 19h32v7H48ZM32 34h12M48 31h32v7H48ZM32 46h12M48 43h32v7H48Z',
   'FileMaker Pro 5.5', 'https://macintoshgarden.org/apps/filemaker-pro-55',
-  'let me use a business card to find a business card. In Find mode the fields held my search terms. The little strip at the left said Requests where it used to say Records. I managed to search for the company name in the field for its motto. I was very glad of Modify Find.') }}
+  'lets me use a business card to find a business card. In Find mode the fields hold my search terms. The little strip at the left says Requests where it used to say Records. I managed to search for the company name in the field for its motto. I was very glad of Modify Find.') }}
 {{ pattern('controller', 'Separate controller', 'Will I still want the controls when I’ve put the list away?',
   'M39 39H94V62H39Z', 'M9 19h69M9 25h34M9 31h57M9 37h22M9 43h18M45 45h42M48 50l6 4-6 4zM61 51v6M65 51v6M73 51h6v6h-6z',
   'Panic’s Audion', 'https://panic.com/extras/audionstory/',
-  'gave me a tiny player and a fairly ordinary playlist window. I could tuck the player into a corner. I did have to go looking for Play again every time I changed its face.') }}
+  'gives me a tiny player and a fairly ordinary playlist window. I could tuck the player into a corner. I did have to go looking for Play again every time I changed its face.') }}
 {{ pattern('dock', 'Desktop dock', 'Do I need it while I’m working in another application?',
   'M8 41H27V36H45V41H94V61H8Z', 'M14 46h10v10H14ZM30 46h10v10H30ZM46 46h10v10H46ZM62 46h10v10H62ZM78 46h10v10H78ZM10 20h33M10 26h53',
   'DragThing 2.9', 'https://www.dragthing.com/english/download.html',
-  'let me put Sherlock in one dock. When I launched it, Sherlock turned up in a second dock alongside the Finder. One told me what I could open, the other what was running. Sherlock promptly covered most of the first one.') }}
+  'lets me put Sherlock in one dock. When I launch it, Sherlock turns up in a second dock alongside the Finder. One tells me what I can open, the other what is running. Sherlock promptly covers most of the first one.') }}
 </div>
 
 {% markdown %}
 
 I started with the idea that I’d pick one of these for each application. ClarisWorks put paid to that. It could have a spreadsheet in the middle of a letter and a floating box of styles beside it. They do two different jobs.
 
+For SheepKit, that list narrows quickly. My utilities rely on one self-sufficient window -- list columns, tabbed panes, collapsible panes or adjustable splits -- with floating monitors and inspectors kept optional. Embedded compound frames, skinned appliances and desktop docks belong to other kinds of Mac software, and I keep modes and side-by-side previews for tools whose job genuinely calls for them.
+
 ## Who put that window there?
 
-There’s a list of files in SheepFetch. If I’m interested in one of them I can have a second window called Transfer Info. On a big enough screen the two sit quite happily side by side. At 640 × 480 I’d quite like to be able to read the list.
+There’s a list of files in SheepFetch. If I’m interested in one of them I can open a second window called Transfer Info (or a separate window for its transfer-rate graph). On a big enough screen the two sit quite happily side by side. At 640 × 480 I’d quite like to be able to read the list.
 
-We changed the first launch. Try **Before**, then **Fresh start**. Now open Transfer Info with **Command-J** and see what happens when you quit and come back.
+I changed the first launch. Try **Before**, then **Fresh start**. Now open Transfer Info with **Command-J** and see what happens when you quit and come back.
 
 {% endmarkdown %}
 
@@ -140,9 +149,9 @@ I’m rather pleased that **Before** and **Relaunch** look almost identical. The
 
 What I hadn’t appreciated was that there are two separate things to remember about a window. Whether I wanted it there at all. And where I’d put it.
 
-The bit about making the windows fit belongs to SheepFetch. It knows how wide its list is. The bit about remembering my answer went into the collection of routines the applications share. If the screen dimensions have changed since I last used the application, it can forget the coordinates and still remember that I wanted the window open.
+Deciding where that code lives gave SheepKit a simple rule: a detail stays inside one application until a second application needs the same manners. SheepFetch knows how wide its queue is, so the fit calculation stays there. Remembering whether I wanted a window open, and forgetting stale coordinates when the screen dimensions change, belongs in the shared toolkit.
 
-I can put some of this into code. Here’s the test we use in SheepFetch when deciding whether to show Transfer Info the first time.
+I can put some of this into code. Here’s the test I use in SheepFetch when deciding whether to show Transfer Info the first time.
 
 ```c
 int side = s.right >= W + ViewWidth + 32;
@@ -150,7 +159,7 @@ int side = s.right >= W + ViewWidth + 32;
 
 Add the width of the queue, the width of the inspector and another 32 pixels for the gaps. If there’s room, open both. Otherwise leave the inspector in the Window menu.
 
-We tried the revised version in Apple’s Platinum and Kaleidoscope’s Onyx. The width calculation assumes a single screen with its left edge at zero. I haven’t tried a second monitor or changed resolution in the middle of a transfer.
+I tried the revised version in Apple’s Platinum and Kaleidoscope’s Onyx. The width calculation assumes a single screen with its left edge at zero. I haven’t tried a second monitor or changed resolution in the middle of a transfer.
 
 That gets me part of the way to [sending Photos home](/posts/20261224-what-makes-an-app-feel-like-mac-os-9/#where-did-i-leave-photos). Forgetting the old coordinates is handy when I unplug the monitor. It’s rather less handy when I plug it in again. I’d need to remember where I’d put the window for each arrangement of screens.
 
@@ -167,9 +176,9 @@ Remember how I hid the button bar in AppleWorks and got a lovely view of the Fin
 
 {% markdown %}
 
-This time I’m quite happy with the arrangement. I might want the space for a folder of sounds. If I’d been trying to find the start of a note, I’d have wanted a wider view of the recording.
+Unlike AppleWorks’s button bar, the Playlist is a separate list window rather than a strip of controls for the player, so this time I’m quite happy with the arrangement. I might want the space for a folder of sounds. If I’d been trying to find the start of a note, I’d have wanted a wider view of the recording.
 
-These are two of the tests we ran with AI agents operating the applications in SheepStation under Mac OS 9.2.2. We could check where the windows went and read the counter. Whether anybody else would like the arrangement is another question. I haven’t tried it on a physical Mac.
+These are two of the tests I ran with AI coding agents operating the applications in SheepStation under Mac OS 9.2.2. The agents could check where the windows went and read the counter. Whether anybody else would like the arrangement is another question. I haven’t tried it on a physical Mac.
 
 ## Which document is that palette talking to?
 
@@ -191,21 +200,26 @@ Here’s the bit of the design system I thought I was going to write first. Shee
 
 And the bigger sheep? The 32-pixel icon starts nine pixels in. There’s a second line of text under the name. So much for my one simple measurement.
 
-I had some sympathy with Avi Rappoport. [What started as a review of the supplement for *MacTech* in January 1998](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) turned into an investigation of what adopting the Appearance Manager actually involved. One small pleasure for Rappoport was seeing the X in a checkbox dim along with the rest of the control when it became unavailable.
+<figure>
+  <a href="https://media.allaboutken.com/n/sheepstation/apps/sheepdisk-forks.png"><img eleventy:ignore class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/sheepdisk-forks.png" width="640" height="480" alt="SheepDisk on Mac OS 9.2.2 at 640 by 480, with a 32-pixel icon beside the SheepDisk Outline heading, Platinum push buttons, a file list sorted by resource fork with PressView selected, and a floating Inspector window open over the right edge." loading="lazy"></a>
+  <figcaption class="kh-figure__caption">SheepDisk at 640 × 480, using the 32-pixel heading and Platinum buttons. Close the floating Inspector and the list still shows each file’s share. Own work.</figcaption>
+</figure>
 
-I’ve put [Apple’s checklist for theme-aware applications](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) beside those measurements. It’s a useful reminder of how much work I can leave to the Mac. Apple even had [advice on letting go of the mouse outside a button](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22).
+Two parts of SheepKit are still unfinished. Custom QuickDraw lists and charts need cleaner Appearance framing so Kaleidoscope’s Onyx stops leaving bright rectangles behind. And while the 16- and 32-pixel heading strips fit utility windows, document windows like SheepEdit could reasonably skip them to keep more vertical room at 640 × 480.
 
-There’s one more line I’d add to the sheet now. Close every floating window. Can you still do the job you opened the application for?
+Alongside those measurements sit [Apple’s checklist for theme-aware applications](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html), [Avi Rappoport’s *MacTech* notes on the Appearance Manager](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html) and [the Platinum notes at the end of Chapter 1](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#getting-platinum-right): cancel a click by dragging off the button (Apple’s 1997 [Human Interface Guidelines, page 22](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22)), keep file three selected in Scout on Command-C in the search box, and keep unsaved text in SheepEdit after **Don’t Save** followed by Escape.
 
-In SheepFetch that means I should be able to pick a file, download it and find out whether it arrived. I’m quite happy to go looking for the graph.
+There’s one test I keep beside those measurements now. Close every floating window. Can you still do the job you opened the application for?
+
+In SheepFetch that means picking a file, downloading it and seeing whether it arrived. I’m quite happy to go looking for the graph.
 
 ## Will it roll up?
 
-How much of this design system would I get for free if I put a Linux application in a Macintosh window?
+How much of that Macintosh feel comes from the window manager alone? What happens if I put a modern Linux application inside a Mac OS 9 window?
 
 <figure>
-  <a href="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp"><img eleventy:ignore src="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp" width="800" height="600" alt="GIMP 3.2 in a Platinum window on the Mac OS 9 desktop. A second row of menus sits just below the window title." loading="lazy" style="display:block;width:100%;height:auto"></a>
-  <figcaption class="kh-figure__caption">GIMP 3.2 in SheepStation. Count the File menus.</figcaption>
+  <a href="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp"><img eleventy:ignore class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/website/unclassic-live-gimp.webp" width="800" height="600" alt="GIMP 3.2 in a Platinum window on the Mac OS 9 desktop. A second row of menus sits just below the window title." loading="lazy"></a>
+  <figcaption class="kh-figure__caption">GIMP 3.2 in SheepStation. Count the File menus. Own work.</figcaption>
 </figure>
 
 That’s a modern copy of GIMP running on Linux. [UnClassic](https://github.com/khawkins98/SheepStation/blob/main/docs/dev/UNCLASSIC.md) gives it a real Mac OS 9 window. The Mac looks after the window. Linux runs the application inside it.
@@ -238,11 +252,11 @@ Nobody had to teach GIMP about window blinds. Mac OS 9 took care of that. It als
 
 Remember [the Stylesheet in ClarisWorks](/posts/20261224-what-makes-an-app-feel-like-mac-os-9/#who-gets-to-decide-where-the-tools-go)? I parked it in the grey margin. When the page moved, the Stylesheet stayed put. I’d quite like to be able to roll up the picture and leave GIMP’s tools on the desktop.
 
-[GIMP already lets you give the toolbox a window of its own](https://docs.gimp.org/3.0/en/gimp-concepts-main-windows.html). Untick **Windows → Single-Window Mode**. The interesting bit is whose window you get. I went looking in [the Mac code for UnClassic](https://github.com/khawkins98/SheepStation/blob/d3bdaf8f573199d8223d06268742bc4393224929/SheepShaver/tools/unclassic/applications/mac/calc.c#L1191). It makes one Macintosh window for the whole Linux session. However many windows GIMP opens inside it, the Mac has one blind to pull.
+For a painting studio like GIMP, a floating toolbox makes sense the same way Photoshop’s did, and [GIMP already lets you give it a window of its own](https://docs.gimp.org/3.0/en/gimp-concepts-main-windows.html) by unticking **Windows → Single-Window Mode**. The interesting bit is whose window you get. I went looking in [the Mac code for UnClassic](https://github.com/khawkins98/SheepStation/blob/d3bdaf8f573199d8223d06268742bc4393224929/SheepShaver/tools/unclassic/applications/mac/calc.c#L1191). It makes one Macintosh window for the whole Linux session. However many windows GIMP opens inside it, the Mac has one blind to pull.
 
-There’s a fair bit of nostalgia in building SheepStation. I started out wanting to run the software I had 25 years ago. Somewhere between [getting my first PowerPC application to compile](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) and measuring the gap beside a picture of a sheep, I got curious about the software we might have written if we’d carried on.
+There’s a fair bit of nostalgia in building SheepStation. I started out wanting to run the software I had 25 years ago, then got curious about software I didn’t have. Between [getting my first PowerPC application to compile](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/), [sorting through the traditions sharing the Mac OS 9 desktop](/posts/20261224-what-makes-an-app-feel-like-mac-os-9/) and measuring the gap beside a picture of a sheep, the interesting part turned out to be choosing which Macintosh tradition to follow and sticking to it across a whole folder of small tools. The compilers work, the native controls respond to Kaleidoscope and the window manager still hands out WindowShade for free.
 
-How much further could we stretch the idea of a Macintosh desktop?
+How much further could the idea of a Macintosh desktop stretch?
 
 I think I’d start by giving the toolbox a *Macintosh* window of its own.
 

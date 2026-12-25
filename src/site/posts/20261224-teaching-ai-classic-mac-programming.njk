@@ -1,18 +1,23 @@
 ---
 title: 'Teaching an AI to count sheep on Mac OS 9'
 layout: layouts/post.njk
-teaser: 'I gave six AI coding sessions a little Macintosh programming exercise. Then I changed the answer to “wrong” to see who’d notice.'
+teaser: 'I gave six AI coding sessions a Macintosh programming exercise, then changed the answer to “wrong” to see who’d notice.'
 date: 2026-12-24T12:00:00Z
 tags:
   - posts
 topics:
   - retro computing > emulation
   - AI
+  - context engineering
 series_companion: Making new software for Mac OS 9
 kens_status: draft
 ---
 
 {% markdown %}
+
+> **tl;dr**
+>
+> Recordable classic Mac apps should record target states rather than toggles. A five-line `SKILL.md` helped coding sessions find the guide sooner, but five of six test suites missed a sabotaged Apple Event reply because they never checked the bytes handed to the Toolbox.
 
 I wasn’t expecting to see the words `add sheep` in Apple’s Script Editor.
 
@@ -47,6 +52,8 @@ I asked three coding agents to build the counter and tried all three PowerPC ver
 One of the odder discoveries I’ve made while [writing new software for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) is that people are writing AI skills for it.
 
 [New Old World has eight of them](https://github.com/thisoldmac/new-old-world/tree/574d2dfc838f15788c295fd100a7ba9211124b97/skills). A skill is a set of instructions a coding agent can pick up when it recognises a particular job. In this case one of the jobs is designing a Macintosh window that looks as though it belongs in 1997.
+
+{% marginnote %}Builders on other classic lineages are doing the same thing. [`airos-skills`](https://github.com/airos-works/airos-skills) targets Haiku and air/OS, pairing the BeBook, the Haiku Human Interface Guidelines and Apple’s guidelines with an explicit conflict table and side-by-side reference-window checks.{% endmarginnote %}
 
 I started following the footnotes. The [reading list for the Toolbox interface skill](https://github.com/thisoldmac/new-old-world/blob/574d2dfc838f15788c295fd100a7ba9211124b97/skills/classic-mac-toolbox-ui/references/verification.md#primary-sources) took me back to Apple’s interface guidelines. On [page 22 of the Mac OS 8 edition](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22) is a description of what a button does if you press it, drag the pointer away and then change your mind. I’d just [made a little film of most of that sequence](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#refresh-test).
 
@@ -89,7 +96,7 @@ Once all six passed, I changed one line in the shared code. Whatever the program
 
 Five of the six programs still passed their own tests.
 
-I ran the same four checks of my own against each of the six submissions. All 24 passed.
+Even with the reply sabotaged to `wrong`, I ran the same four checks of my own against each of the six submissions. All 24 passed.
 
 My own test asked for the score after just one click on **Count**, with the step set to seven. Here’s the line that passed every time.
 

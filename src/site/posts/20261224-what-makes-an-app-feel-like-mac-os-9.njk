@@ -1,13 +1,13 @@
 ---
 title: 'Who owns the screen? Designing for Mac OS 9'
 layout: layouts/post.njk
-teaser: 'I hid the toolbar in Internet Explorer and got 36% more web page. I tried the same trick in AppleWorks and got a lovely view of the Finder.'
-
+teaser: 'Hide the toolbar in Internet Explorer and you get 36% more page; try it in AppleWorks and you get a lovely view of the Finder.'
 date: 2026-12-24T14:00:00Z
 tags:
   - posts
 topics:
   - retro computing > emulation
+  - UX design
 series: Making new software for Mac OS 9
 series_part: 2
 kens_status: draft
@@ -50,11 +50,11 @@ My favourite bit is that I could still get out of the page I was on without havi
 
 ## Who gets that bit of the screen?
 
-I got into this while [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) to run in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I thought I had a pretty good idea of what a Mac OS 9 application looked like. I’d spent quite a bit of time picking out shades of grey. Then I opened Internet Explorer. Microsoft had gone with turquoise.
+I got into this while [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) to run in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). I thought I had a pretty good idea of what a Mac OS 9 application looks like. I’d spent quite a bit of time picking out shades of grey. Then I opened Internet Explorer. Microsoft went with turquoise. And it wasn’t just Microsoft: Apple’s own Sherlock 2 wears metallic chrome, and players such as Panic’s Audion wear custom skins, right beside the grey Platinum Appearance control panel.
 
 On a classic Mac I can have a letter open, a box of drawing tools beside it and the Finder visible in the gaps. There’s no great big application window round the lot. A strip of buttons can sit straight on the desktop, with the Finder showing through beside it. So when I move the letter, which bits ought to come with it?
 
-I looked for the Mac OS 9.2.2 Human Interface Guidelines. [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sent me back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). I haven’t found a separate 9.2 edition, or anything to tell Microsoft where to put Back.
+I looked for the Mac OS 9.2.2 Human Interface Guidelines. [Apple’s index for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) sends me back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 book](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). I haven’t found a separate 9.2 edition. Those books cover how controls behave rather than one unified look for every application sharing the desktop. Neither one tells Microsoft where to put Back.
 
 So I read the reviews from the time and tried the software for myself, on Mac OS 9.2.2 in QEMU at 640 × 480. Where I’ve drawn a window in text instead of showing you the real one, I’ve taken a few liberties with the proportions.
 
@@ -62,7 +62,7 @@ So I read the reviews from the time and tried the software for myself, on Mac OS
 
 [Panic’s Transmit 1.6](https://download.panic.com/transmit/Transmit%201/) divides its window into “your stuff” and “their stuff”. That probably saves me a paragraph of explanation.
 
-At the bottom is a triangle labelled **Show More Information**. I was curious where Panic was going to find the room. I clicked it. Up came the transfer details, the two panes got shorter and the window stayed put. I’d got my answer before I’d even connected to an FTP server.
+At the bottom is a triangle labelled **Show More Information**. I was curious where Panic was going to find the room. I clicked it. Up came the transfer details, the two panes got shorter and the window stayed put. I’d got my answer before I’d even connected to an FTP server. The window reshapes itself and leaves the Finder alone.
 
 ## Apple fitted six panes into one window
 
@@ -81,7 +81,7 @@ The other tabs are Fonts, Desktop, Sound and Options. I’m unlikely to need the
 
 [Apple’s advice in 1997](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=110) is wonderfully practical. Do you know how many panes you’re going to have? Can you fit all their names in one row? A scrolling list or a pop-up menu gives you room to grow.
 
-Try doing the same thing with Internet Explorer. Give me a Web Page tab and a Favorites tab. Now I can’t look at a bookmark and the page I’m on at the same time. The strip down the side of IE does a different job.
+Try doing the same thing with Internet Explorer. Give me a Web Page tab and a Favorites tab. Now I can’t look at a bookmark and the page I’m on at the same time. The strip down the side of IE builds a self-contained workspace for two jobs side by side; Appearance is Apple’s quiet Platinum ideal, where one tidy panel takes turns.
 
 ## What stays on the page in ClarisWorks?
 
@@ -106,7 +106,7 @@ The letter and the spreadsheet are going to come out of the printer on the same 
 
 > As an experienced Mac user, I found this plethora of methods for creating documents initially confusing.
 
-David Pogue’s [review of ClarisWorks 4 in that October 1995 issue of *Macworld*](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=64) shows three small windows floating over the right of a letter. Library, Shortcuts and Stylesheet. The Library can hold a company logo. Click it and a copy goes into the document.
+David Pogue’s [review of ClarisWorks 4 in the October 1995 issue of *Macworld*](https://vintageapple.org/macworld/pdf/MacWorld_9510_October_1995.pdf#page=64) shows three small windows floating over the right of a letter. Library, Shortcuts and Stylesheet. The Library can hold a company logo. Click it and a copy goes into the document.
 
 I like the distinction. The logo on the letter goes off to the printer. The box of logos can stay beside me while I write the next letter.
 
@@ -146,7 +146,7 @@ Back in AppleWorks 6.2.3 I tried to get a couple more lines of a letter on scree
 
 I got a lovely view of the Finder.
 
-In Internet Explorer the toolbar had been inside the browser window. Here the button bar had been sitting on the desktop above the letter. I’d have to move or resize the window myself to get any more paper.
+In Internet Explorer the toolbar stayed inside a self-contained browser window. AppleWorks 6 bolted a floating palette onto a home-office document window, sitting on the desktop above the letter. Hide it and AppleWorks doesn’t give the pixels back; I’d have to move or resize the window myself to get any more paper.
 
 ## Adobe let me put Photoshop away
 
@@ -162,7 +162,7 @@ By the time [Adobe shipped Photoshop 7 in 2002](https://web.archive.org/web/2014
 
 {% markdown %}
 
-Here I was quite happy to have all these bits and pieces floating about. I could keep an eye on the whole drawing in Navigator while working on a small part of it. I could carry on painting with just the toolbox. And when I wanted to see the picture I could put the lot away. Shift-Tab for the first trick, Tab for the second.
+Photoshop treats the screen as a production workbench, so I was quite happy to have all these bits and pieces floating about. I could keep an eye on the whole drawing in Navigator while working on a small part of it. I could carry on painting with just the toolbox. And when I wanted to see the picture I could put the lot away. Shift-Tab for the first trick, Tab for the second.
 
 I could bring the lot back just as quickly. Then I came across [Apple’s example on page 113 of the 1992 guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=137). I spend five minutes getting my windows just so and accidentally choose **Tile**. Should I be able to undo that?
 
@@ -172,7 +172,7 @@ Apple was talking about Undo. I’ve taken a liberty with that advice in my own 
 
 ## When I need all four pictures
 
-Adobe’s ImageReady has almost the opposite problem. To choose a GIF for a web page I wanted to see several versions of my drawing at once. I drew a W and clicked **4-Up**. At the initial zoom I could see four copies of the tip of a W.
+In the same Adobe workbench, ImageReady has almost the opposite problem. To choose a GIF for a web page I wanted to see several versions of my drawing at once. I drew a W and clicked **4-Up**. At the initial zoom I could see four copies of the tip of a W.
 
 Two presses of Command-minus later I had this.
 
@@ -193,7 +193,7 @@ I think this is the best argument against putting everything on tabs. In Apple�
 
 ## Sometimes the window is already open
 
-[The 1999 *TidBITS* review of Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) describes a lovely way to preview a rebuilt directory. It appeared as a locked disk on the desktop. How do you show somebody the proposed contents of a disk? Give them a disk and let them open it in the Finder.
+[The 1999 *TidBITS* review of Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) describes a lovely way to preview a rebuilt directory. It appeared as a locked disk on the desktop. How do you show somebody the proposed contents of a disk? Give them a disk and let them open it in the Finder. It works *with* the Finder rather than building a second filing cabinet.
 
 Here’s a test. You’ve spent five minutes finding a folder in the Finder. You can see it on the desktop. How do you tell the Save dialog you mean *that* folder?
 
@@ -236,7 +236,7 @@ One thing I’d add involves the monitor I plug into my laptop. Unplug it and I�
 
 ## Which one would I build?
 
-I’ve got a list of files in my own disk utility, SheepDisk. If I put the file sizes in a small window you can move out of the way, what happens when you do?
+In SheepDisk, the full disk utility that followed Chapter 1’s ForkScope prototype in my SheepKit suite, I’ve got a list of files. If I put the file sizes in a small window you can move out of the way, what happens when you do?
 
 {% endmarkdown %}
 
@@ -255,6 +255,10 @@ My favourite bit of window design in all of this is still that folder sitting be
 
 How much of what I miss about the Macintosh came from somebody whose shareware I’d installed?
 
-In the next chapter I try [rolling up a Linux application on Mac OS 9](/posts/20261224-building-a-mac-os-9-design-system/#will-it-roll-up).
+Looking back across the Mac OS 9 desktop, there was never one look to copy. Apple’s own spatial Finder and quiet Platinum control panels sat beside metallic tools like Sherlock 2, turquoise browsers like Internet Explorer 5, compound-document suites like ClarisWorks, floating workbenches like Photoshop, skinned players like Audion and the small utilities stitching the Finder together.
+
+Each solved a different job. Try to blend all of them into one design language and you just end up with a muddle.
+
+In the next chapter I pick which of those traditions fits my own Utilities folder and turn it into [a design system for Mac OS 9](/posts/20261224-building-a-mac-os-9-design-system/).
 
 {% endmarkdown %}

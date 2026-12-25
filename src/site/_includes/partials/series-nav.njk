@@ -16,7 +16,7 @@
 {%- set candidates = collections.posts if previewSeries else collections.allContent -%}
 {%- set seriesName = series or series_companion -%}
 {%- for entry in candidates -%}
-  {%- if entry.data.series_overview == seriesName -%}
+  {%- if entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
   <p class="kh-meta" data-pagefind-ignore><a href="{{ entry.url | url }}">Series contents · {{ entry.data.title }}</a></p>
   {%- endif -%}
 {%- endfor -%}
