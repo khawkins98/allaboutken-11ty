@@ -30,7 +30,7 @@ I’m proposing a shared publishing brief for technical reports. **Explain the f
 > - An AI assistant that could see the pages answered from both. Given only the extracted text, it answered from one.
 > - The brief I’m proposing has four steps, and I’d like help testing it.
 
-<h2 id="anthropic">What share worked in teams of 100 or more?</h2>
+<h2 id="anthropic" tabindex="-1">What share worked in teams of 100 or more?<a href="#anthropic" class="kh-anchor" aria-label="Permalink to this heading">#</a></h2>
 
 Anthropic’s [*Evidence from scaling agents at Anthropic*](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=5) is a carefully made PDF. It uses a single column, clear headings and consistent captions, and I find it easy to follow. The file is tagged and even groups each of its 16 numbered figures with its caption.
 
@@ -47,7 +47,7 @@ The image’s alt text reads “Figure 3”. When I extracted the page text, I g
 
 Every figure has alt text, so a check that only looks for missing alt text has nothing to flag. Whether that text means anything is a judgement no validator can make.
 
-<h3 id="alt-text">Would better alt text fix it?</h3>
+<h3 id="alt-text" tabindex="-1">Would better alt text fix it?<a href="#alt-text" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 Only partly. A good description would summarize the pattern: the share of agents working alone fell from 53% in March to 8% in October, while the share in teams of 100 or more rose to 38%. That’s the story the authors chose to tell.
 
@@ -58,7 +58,7 @@ For a small graphic, alt text might convey every value. For a larger one, I’d 
 <details>
 <summary>Read the chart labels as a table or download the CSV</summary>
 <p>I transcribed the percentages printed in Figure 3. A dash means there’s no printed value for that category. I left those cells blank in the CSV.</p>
-<div role="region" aria-label="Monthly shares by team size" tabindex="0" style="overflow-x:auto;max-width:100%">
+<div class="kh-table-scroll kh-table-scroll--content" role="region" aria-label="Monthly shares by team size" tabindex="0">
 <table><caption>Share of working agents by team size, 2026</caption>
 <thead><tr><th scope="col">Month</th><th scope="col">1 agent</th><th scope="col">2–9 agents</th><th scope="col">10–99 agents</th><th scope="col">100+ agents</th></tr></thead>
 <tbody>
@@ -77,7 +77,7 @@ For a small graphic, alt text might convey every value. For a larger one, I’d 
 
 I’d keep the chart and its caption. I’d also publish the table used to draw it.
 
-<h3 id="anthropic-copilot">What did Copilot get from the same PDF?</h3>
+<h3 id="anthropic-copilot" tabindex="-1">What did Copilot get from the same PDF?<a href="#anthropic-copilot" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 I gave the whole PDF to GitHub Copilot three times and asked for the share in teams of 100 or more. It answered 38% every time, citing Figure 3. Given only the report’s extracted text, in a single run, it said it couldn’t establish the figure.
 
@@ -92,7 +92,7 @@ Reading the pages also costs more. Attaching the PDF added about 22,500 input to
 
 *How I checked.* I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash, with web access denied and a fresh session for each run. I attached the PDF in three sessions. In a fourth, I gave it the extracted text of the whole report, and it said it couldn’t establish the figure. Token counts are Copilot’s own, rounded to the nearest hundred, minus the 18,800 tokens an empty request used.
 
-<h2 id="worked-example">Can you tell which report is wrong?</h2>
+<h2 id="worked-example" tabindex="-1">Can you tell which report is wrong?<a href="#worked-example" class="kh-anchor" aria-label="Permalink to this heading">#</a></h2>
 
 I made a fictional four-page report and built it twice from one template. Brookfield District is invented, and so is every number. The two versions look the same. PDF/UA is the ISO standard for accessible PDFs, and both versions pass the automated PDF/UA-2 checks in veraPDF, an open-source validator, with no failures.
 
@@ -139,7 +139,7 @@ The differences only appear when you stop looking at the page.
 
 These come from the tags and from Poppler’s `pdftotext`, not from testing with screen reader users.
 
-<h3 id="brookfield-copilot">What did Copilot make of them?</h3>
+<h3 id="brookfield-copilot" tabindex="-1">What did Copilot make of them?<a href="#brookfield-copilot" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 I asked Copilot three questions about each version, fixed before I ran anything.
 
@@ -159,7 +159,7 @@ That barely matters for one question about one report. It adds up when someone a
 
 Reading values off a picture can also be less reliable. Here every value I asked for was printed on the page, and the ratings had a simple three-symbol legend. In the [ChartQA study](#research), from 2022, models answered 10 to 19 percentage points fewer questions correctly from tables extracted from charts than from the authors’ own tables.
 
-When a chart doesn’t print its values, even a good reading is an estimate. A table says 19.3%. A chart says somewhere between 15% and 20%, and two readers, or two runs, may not agree where. ChartQA allows for that by counting any numerical answer within 5% of the true value as correct. That’s generous for a benchmark and a problem for a briefing. Figure 1 in the Brookfield report doesn’t label July, so the chart alone gives you a dip somewhere in the low to mid 60s. Table 1 gives you 64%, and so does the invisible table over the chart.
+When a chart doesn’t print its values, even a good reading is an estimate. A table says 19.3%. A chart says somewhere between 15% and 20%, and two readers, or two runs, may not agree where. ChartQA allows for that by counting any numerical answer within 5% of the true value as correct. That’s generous for a benchmark and a problem for a briefing. Figure 1 in the Brookfield report doesn’t label July, so the chart alone gives you a dip somewhere in the low to mid 60s. Table 1 gives you 64%, and so does the invisible table over the chart. In the wrong version, Copilot got 64% from the picture of Table 1 on page 3.
 
 *How I checked.* I used the same Copilot CLI version, model and settings as for [Figure 3](#anthropic-copilot), with one question per session. Token counts subtract the 18,800 tokens an empty request used. The kit includes every answer, and the first build’s answers in a separate file.
 
@@ -199,7 +199,7 @@ I’d like readers with disabilities to help choose the questions we test next, 
 - [How do you add an invisible table?](#table-placement)
 - [How could we test a first example together?](#collaborate)
 
-<h3 id="two-reports">What would a publishing brief add to PDF/UA-2?</h3>
+<h3 id="two-reports" tabindex="-1">What would a publishing brief add to PDF/UA-2?<a href="#two-reports" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 It would give publishers a common way to identify a finding across editions, supply the data behind it and tell readers what changed after a correction.
 
@@ -225,7 +225,7 @@ Both publishers have made the assessment accessible. Only the second has made a 
 
 Even within a single edition, keeping the name beside “11.b” saves a reader a trip to the annex and the effort of remembering the code while turning pages. It’s a small layout decision that a team could make once for every report in a series.
 
-<h3 id="publication-brief">What would go in a publishing brief?</h3>
+<h3 id="publication-brief" tabindex="-1">What would go in a publishing brief?<a href="#publication-brief" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 One lesson I took from [working on UNDRR’s design system](/work/2026/impact-story-mangrove-figma/) was the value of agreeing on what a piece of content contains before deciding how it looks on different websites. I’d apply the same principle to reports. A chart page could keep its structure across organizations while each publisher chooses its own typography, colours and illustration style.
 
@@ -241,7 +241,7 @@ For a recurring chart, I’d put the following checks in the commission. The ana
 
 The first time a team sets this up in InDesign, someone has to map the analyst’s data to the layout and check what survives export. A reusable template spreads that work across chapters and editions. The editor still needs to check each proof.
 
-<h3 id="associated-data">Why include both an annex and an associated file?</h3>
+<h3 id="associated-data" tabindex="-1">Why include both an annex and an associated file?<a href="#associated-data" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 A reader checking July should be able to stay in the document. An analyst comparing several districts may want to import the whole series. An attachment alone requires a viewer that exposes it and software that can open it. A tagged annex alone leaves the analyst to reconstruct the dataset. A separate download also serves people whose PDF viewer hides attachments.
 
@@ -251,19 +251,19 @@ For [the Brookfield pair](#worked-example), I wrote one HTML template and render
 
 Both PDFs passed veraPDF 1.30.0’s automated PDF/UA-2 checks. The attached CSVs match the downloads byte for byte: [monthly values](/images/blog/warning-coverage/warning-coverage.csv), [channels](/images/blog/warning-coverage/channels.csv) and [neighbourhood ratings](/images/blog/warning-coverage/neighbourhoods.csv). I haven’t tested navigation with screen reader users, and none of the Copilot answers cited an attachment.
 
-<h3 id="acceptance">What would hold up publication?</h3>
+<h3 id="acceptance" tabindex="-1">What would hold up publication?<a href="#acceptance" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 For the [Goal 11 example in the annex](#sdg-annex), I’d give a reader the exported PDF and ask for the 2025 assessment of disaster risk management policies and its source. I’d ask a developer to retrieve the same information from the publication’s data file using target ID 11.b and the edition year.
 
 The editor checks both answers against the approved record. If the reader can find only the legend, or the data file returns last year’s rating, the page goes back for correction. If the analyst changes the rating during proofing, the editor repeats the check across the PDF, data file and any transcript. After publication, a correction notice should tell anyone who used the earlier version exactly which record changed.
 
-<h3 id="research">Does supplying the data improve AI answers?</h3>
+<h3 id="research" tabindex="-1">Does supplying the data improve AI answers?<a href="#research" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 In the [ChartQA study](https://aclanthology.org/2022.findings-acl.177.pdf#page=8), all four models answered more questions correctly with the authors’ reference tables than with tables extracted from charts. The gains ranged from 10.52 to 18.76 percentage points.
 
 <details>
 <summary>Compare the four models’ results</summary>
-<div role="region" aria-label="ChartQA accuracy results" tabindex="0" style="overflow-x:auto;max-width:100%">
+<div class="kh-table-scroll kh-table-scroll--content" role="region" aria-label="ChartQA accuracy results" tabindex="0">
 <table><caption>ChartQA test accuracy and percentage-point gains</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Extracted table</th><th scope="col">Reference table</th><th scope="col">Gain (pts)</th></tr></thead>
 <tbody><tr><th scope="row">TaPas</th><td>41.28%</td><td>51.80%</td><td>+10.52</td></tr>
@@ -278,7 +278,7 @@ In the [ChartQA study](https://aclanthology.org/2022.findings-acl.177.pdf#page=8
 
 In [Ho et al., <em>Format Matters</em>, table 2](https://arxiv.org/pdf/2511.10075#page=6), all 12 models scored higher on a scientific claim verification task when the researchers supplied the chart’s data table alongside the chart. Both studies supplied the inputs directly. Whether software will find a table inside a PDF is a separate question.
 
-<h3 id="precedents">Who is already working on this?</h3>
+<h3 id="precedents" tabindex="-1">Who is already working on this?<a href="#precedents" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 At UNDRR I work on getting reports to a wider audience and, through PreventionWeb, on helping editors use other organizations’ publications. A conversation with colleagues at the UN Office for the Coordination of Humanitarian Affairs (OCHA) brought those two jobs together for me.
 
@@ -290,7 +290,7 @@ Peter Wyatt makes a closely related argument for both [scholarly publishing](htt
 
 A colleague in the OCHA discussion suggested embedding a Markdown transcript of the report. The [AdaptivePDF prototype](https://github.com/iminoaru/adaptivepdf) lets an author review Markdown alongside the PDF and embed it in the file. That leaves an editorial question for the publisher. When a figure changes in the final proof, who verifies that the transcript changes with it?
 
-<h3 id="table-placement">How do you add an invisible table?</h3>
+<h3 id="table-placement" tabindex="-1">How do you add an invisible table?<a href="#table-placement" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 I first tried this in a <a href="/images/blog/warning-coverage/experimental-overlay.pdf" download="experimental-overlay.pdf">one-page Brookfield report</a> built in Word. I used the space the chart already occupies. The chart is a single image. There’s no separate text underneath for a parser to mix up with the table cells.
 
@@ -298,7 +298,7 @@ I first tried this in a <a href="/images/blog/warning-coverage/experimental-over
 
 1. **Build a real table.** I used a native Word table with a header row and one row per month. I left the table visible for editing, with no borders or shading, then exported a tagged PDF with LibreOffice’s PDF/UA option.
 2. **Place the table.** After export, I scaled and moved the table content into the chart rectangle and updated its recorded bounds. On a full page, plan for that overlap during production. Adding a normal table at the bottom in Word can push it onto another page.
-3. **Make only the table text invisible.** I used [PDF text rendering mode 3](https://stuff.mit.edu/afs/sipb/contrib/doc/specs/software/adobe/pdf/PDFReference.pdf#page=326), written as `3 Tr`. The text stays in the file but the viewer draws neither the fill nor the outline of its letters. This setting doesn’t hide cell backgrounds or borders. Never use it to redact information.
+3. **Make only the table text invisible.** I used [PDF text rendering mode 3](https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=254), written as `3 Tr`. The text stays in the file but the viewer draws neither the fill nor the outline of its letters. This setting doesn’t hide cell backgrounds or borders. Never use it to redact information.
 4. **Check the exported file.** Inspect the tags, column headers and reading order. Render the page, extract the text and compare every month with its percentage. Test navigation with screen reader users before adopting the technique.
 
 I moved the same table to four locations. All four pages rendered identically and passed veraPDF’s automated PDF/UA-1 checks. The table below counts how many of the 12 months stayed beside the correct percentage in extracted text.
@@ -321,17 +321,17 @@ A screen reader announces the alt text and then the table, so the alt text shoul
 
 <a href="/images/blog/warning-coverage/placement-kit.zip" download="placement-kit.zip">Download the placement experiment (ZIP)</a>. It includes the source files, four PDFs, extracted text, results and a script for the Word export. The [Brookfield kit](/images/blog/warning-coverage/brookfield-kit.zip) has the HTML version.
 
-<h3 id="collaborate">How could we test a first example together?</h3>
+<h3 id="collaborate" tabindex="-1">How could we test a first example together?<a href="#collaborate" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 The [Brookfield pair](#worked-example) gives us a starting point. I’d like to repeat the exercise with a real report and a question chosen by someone who needs to use it.
 
 - **Authors and designers** could contribute a public page and the data behind it, then document what it took to produce an accessible version.
 - **Readers**, including people who use assistive technology and people with cognitive or learning disabilities, could choose the questions before layout begins, try the proof and identify where they lost context.
-- **Developers** could run the same questions through their tools and show which fields survived extraction. [Adobe’s PDF Extract service](https://developer.adobe.com/document-services/docs/assets/268b4618cd5696a95ebf8cc01de5f310/Adobe_PDF_Extract_API_Technical_Brief.pdf) and [Google’s layout parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) are two examples worth testing.
+- **Developers** could run the same questions through their tools and show which fields survived extraction. [Adobe’s PDF Extract service](https://developer.adobe.com/document-services/docs/overview/pdf-extract-api/) and [Google’s layout parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) are two examples worth testing.
 
 If a reader needs the analyst’s spreadsheet to identify the year a trend reversed, I’d put the relevant data on the list of deliverables. The best time to find out what’s missing from a 200-page report is when you’ve laid out one page.
 
-<h2 id="sdg-annex">Annex: a UN report and an AI assistant</h2>
+<h2 id="sdg-annex" tabindex="-1">Annex: a UN report and an AI assistant<a href="#sdg-annex" class="kh-anchor" aria-label="Permalink to this heading">#</a></h2>
 
 I started this work with a UN report rather than Anthropic’s. It shows the same gap tripping up an AI assistant, but the evidence takes some unpicking.
 
@@ -368,7 +368,7 @@ The [report website](https://unstats.un.org/sdgs/report/2025/) lists a statistic
 <figcaption style="font:.93rem/1.45 Arial,sans-serif;color:#405b69;margin:.7rem 0">I’ve brought the rows and legend from <a href="https://unstats.un.org/sdgs/report/2025/The-Sustainable-Development-Goals-Report-2025.pdf#page=47">page 45 of the UN report</a> together here. Copilot received the full PDF.</figcaption>
 </figure>
 
-<h3 id="rating-table">Why dress up the data?</h3>
+<h3 id="rating-table" tabindex="-1">Why dress up the data?<a href="#rating-table" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 I’d keep the coloured symbols. They make the table easier to scan. The words beside them carry the rating.
 
@@ -382,7 +382,7 @@ I’d keep the coloured symbols. They make the table easier to scan. The words b
 
 In a [separate test](#copilot), Copilot couldn’t determine the rating from the extracted page text alone. When I added these two rows, it got the answer right.
 
-<h3 id="copilot">What exactly did Copilot get wrong?</h3>
+<h3 id="copilot" tabindex="-1">What exactly did Copilot get wrong?<a href="#copilot" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 These are publishing problems any organization can encounter, and one report can’t tell us how common they are. I use the printed page numbers throughout. Page 45 is page 47 in a PDF viewer that counts from the cover.
 
@@ -410,7 +410,7 @@ I added those two rows by hand. These few runs can’t establish why Copilot wen
 
 *How I checked the report.* I compared the rendered pages with the PDF structure and Acrobat’s numbered overlays. For the two Goal 11 ratings I used the default text output from Poppler’s `pdftotext` (26.07.0) and pypdf (7.4.2). I used GitHub Copilot CLI (1.0.130-1) with MAI Code 2 Flash. Each full-report session used the same PDF and the prompt quoted above. For the three page comparisons I used a 180 dpi image of printed page 45, its default `pdftotext` output and a copy of that output with the two rows appended. I ran each comparison once with web tools disabled.
 
-<h3 id="target-data">Could someone recover the rating without seeing the chart?</h3>
+<h3 id="target-data" tabindex="-1">Could someone recover the rating without seeing the chart?<a href="#target-data" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 Poppler’s `pdftotext` and pypdf both returned the words without the link between each target and its rating. The PDF tags the chart and its legend as one figure, with no alternative description or replacement text. I found no equivalent table in the 51 pages and no embedded files. Someone using a screen reader could miss the assessment entirely. I inspected the tags and extracted text but didn’t test a screen reader.
 
@@ -418,7 +418,7 @@ I transcribed the [two rows in the example](#rating-table) from the published ch
 
 <a download="sdg-2025-two-targets.csv" href="data:text/csv;base64,UmVwb3J0IHllYXIsUHJpbnRlZCBwYWdlLFRhcmdldCxQb2xpY3kgYXJlYSxBc3Nlc3NtZW50LFNvdXJjZQ0KMjAyNSw0NSwxMS5hLFVyYmFuIHBsYW5uaW5nIHBvbGljaWVzLE9uIHRyYWNrIG9yIHRhcmdldCBtZXQsaHR0cHM6Ly91bnN0YXRzLnVuLm9yZy9zZGdzL3JlcG9ydC8yMDI1L1RoZS1TdXN0YWluYWJsZS1EZXZlbG9wbWVudC1Hb2Fscy1SZXBvcnQtMjAyNS5wZGYjcGFnZT00Nw0KMjAyNSw0NSwxMS5iLERpc2FzdGVyIHJpc2sgbWFuYWdlbWVudCBwb2xpY2llcywiTWFyZ2luYWwgcHJvZ3Jlc3MsIGFuZCBzaWduaWZpY2FudCBhY2NlbGVyYXRpb24gbmVlZGVkIixodHRwczovL3Vuc3RhdHMudW4ub3JnL3NkZ3MvcmVwb3J0LzIwMjUvVGhlLVN1c3RhaW5hYmxlLURldmVsb3BtZW50LUdvYWxzLVJlcG9ydC0yMDI1LnBkZiNwYWdlPTQ3DQo=">Download my transcription of these two rows (CSV)</a>
 
-<h3 id="validation">Did the SDG report pass PDF/UA validation?</h3>
+<h3 id="validation" tabindex="-1">Did the SDG report pass PDF/UA validation?<a href="#validation" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 No. I ran [veraPDF](https://docs.verapdf.org/cli/validation/) 1.30.4 locally against the same file. The report is tagged and declares its language. It makes no claim to PDF/UA conformance. I selected both profiles explicitly.
 
@@ -437,7 +437,7 @@ I also found 149 elements with names such as `Heading_-_Primary` that the PDF ma
 
 [veraPDF checks the requirements it can verify automatically](https://docs.verapdf.org/validation/). A person still has to judge whether a description conveys the figure’s meaning and whether the reading order makes sense. These findings establish that the file fails both profiles. They don’t constitute a full manual audit.
 
-<h3 id="reading-order">Why can two tools read the same page in different orders?</h3>
+<h3 id="reading-order" tabindex="-1">Why can two tools read the same page in different orders?<a href="#reading-order" class="kh-anchor" aria-label="Permalink to this heading">#</a></h3>
 
 On printed page 4, Acrobat’s overlay numbers the main heading 1 and the next heading 2. The introduction directly below the first heading starts at 31, after the material under the second heading.
 
