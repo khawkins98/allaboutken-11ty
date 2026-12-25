@@ -47,7 +47,8 @@ def page_diff_ratio(a: Path, b: Path, page: int, dpi: int = 100, threshold: int 
                 d = ImageChops.difference(ia, ImageChops.offset(ib, dx, dy)).convert("L")
                 best = d if best is None else ImageChops.darker(best, d)
         diff = best.point(lambda v: 255 if v > threshold else 0)
-        return sum(1 for v in diff.getdata() if v) / (diff.width * diff.height)
+        pixels = diff.get_flattened_data() if hasattr(diff, "get_flattened_data") else diff.getdata()
+        return sum(1 for v in pixels if v) / (diff.width * diff.height)
 
 
 def write_evidence(built: dict[str, Path], outdir: Path) -> None:
