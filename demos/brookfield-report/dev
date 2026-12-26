@@ -1,0 +1,6 @@
+#!/bin/sh
+# WeasyPrint loads Pango and GLib with dlopen; on Apple Silicon Homebrew keeps
+# them in /opt/homebrew/lib, which dyld does not search by default.
+[ -d /opt/homebrew/lib ] && export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
+# Use "./dev python -m <module>": console-script launchers drop DYLD_* variables.
+exec uv run -q "$@"
