@@ -1,6 +1,6 @@
 # Publishing Workflow
 
-A clear, lightweight path from idea to published post. This document defines when each staff role is involved, who owns each stage, and the entry/exit criteria for handoffs. It complements the Editorial Handbook & Style Guide.
+A clear, lightweight path from idea to published post. This document defines when each staff role is involved, who owns each stage, and the entry/exit criteria for handoffs. It complements the [Editorial style guide](../src/site/style-guide/editorial.njk).
 
 ## Roles (from this repo)
 
@@ -30,7 +30,7 @@ Activities
 
 - ME creates/assigns the brief and target publication window
 - SEO optionally suggests search intent, internal links to target, and provisional slug
-- JEA adds a skeleton post file with front matter stub per the Handbook
+- JEA adds a skeleton post file with front matter stub per the [Editorial style guide](../src/site/style-guide/editorial.njk)
 
 ## Stage 1 — Drafting
 
@@ -42,14 +42,14 @@ Activities
 
 Activities
 
-- JEA applies Handbook structure: headings, bullets, fenced code, tl;dr when appropriate
+- JEA applies [Editorial style guide](../src/site/style-guide/editorial.njk) structure: headings, bullets, fenced code, tl;dr when appropriate
 - Author writes content; TR may flag technical gaps early
 - GW shapes outline, lede, section order, transitions; converts dense prose to scannable bullets/steps; preserves author voice
 - Hero image pipeline — see [Image Generation guide](IMAGE_GENERATION.md):
   - If you have a relevant photo or screenshot, use it directly; otherwise generate one at `/image-generator/`
   - Post-process the chosen image: crop to composition, adjust saturation/contrast if needed
   - Name the file descriptively when saving (e.g., `pagefind-paths-through-grass`) — a mismatch between filename and `image:` frontmatter produces broken images only visible in production
-  - Write real `image_meta.altext` and `image_meta.text` after reviewing the final image
+  - Write real `image_meta.altext`, `image_meta.text`, and `image_meta.credit` after reviewing the final image
 - ME verifies draft meets scope and is ready for technical review
 
 ## Stage 2 — Technical Review
@@ -100,7 +100,7 @@ Activities
 - Approvers: ME
 - Contributors: JEA, FF, GW
 - Entry criteria: Technical and factual edits applied; content structure mostly fixed
-- Exit criteria: Voice/tone aligned to Handbook; headings/title/teaser normalized; code fences and captions standardized; front matter clean
+- Exit criteria: Voice/tone aligned to the [Editorial style guide](../src/site/style-guide/editorial.njk); headings/title/teaser normalized; code fences and captions standardized; front matter clean
 
 Activities
 
@@ -145,10 +145,10 @@ Activities
 
 Final gate checklist (ME)
 
-- Front matter complete: `title`, `teaser`, `image`, `image_meta.text`, `image_meta.altext`, `date`, `layout`, optional `tags`/`topics`/`permalink`
+- Front matter complete: `title`, `teaser`, `image`, `image_meta.text`, `image_meta.altext`, `image_meta.credit`, `date`, `layout`, optional `tags`/`topics`/`permalink`
 - Links validated (internal/externals), canonical and sitemap updated
 - Accessibility verified; images have alt text and attribution
-- Style/formatting matches Handbook; no trailing whitespace; headings consistent
+- Style/formatting matches the [Editorial style guide](../src/site/style-guide/editorial.njk); no trailing whitespace; headings consistent
 - Technical and factual reviews approved; plagiarism check recorded
 - Build passes locally; search index generation and images processing OK
 
@@ -181,9 +181,8 @@ Final gate checklist (ME)
 - [ ] Stage 6 Accessibility Review — AR
 - [ ] Stage 7 SEO & Discoverability — SEO
 - [ ] Stage 8 Final Managing Editor Gate — ME
-- [ ] Stage 9 Publish & Post‑Publish QA — ME
 
 Notes
 
-- Follow the Editorial Handbook for voice/formatting specifics and code/templating tips
+- Follow the [Editorial style guide](../src/site/style-guide/editorial.njk) for voice/formatting specifics and code/templating tips
 - If a stage is intentionally skipped, note why in the PR before ME sign‑off

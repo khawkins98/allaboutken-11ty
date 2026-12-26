@@ -38,7 +38,7 @@ Global data files live in `src/site/_data/`. Eleventy exposes them as top-level 
 
 ```njk
 {# Page <title> #}
-{{ title or siteConfig.siteInformation.title }} | All about Ken Hawkins
+{{ seoTitle or title or siteConfig.siteInformation.title }} | All about Ken Hawkins
 
 {# Meta description fallback #}
 {{ (teaser or siteConfig.siteInformation.short_description) | striptags }}
@@ -49,15 +49,16 @@ Global data files live in `src/site/_data/`. Eleventy exposes them as top-level 
 {# OG site_name #}
 <meta property="og:site_name" content="All About Ken Hawkins" />
 
-{# Canonical URL prefix #}
-{{ siteConfig.siteInformation.url }}{{ page.url | url }}
+{# Canonical link & OG/Twitter URL prefix #}
+<link rel="canonical" href="https://www.allaboutken.com{{ page.url | url }}" />
+<meta property="og:url" content="{{ siteConfig.siteInformation.url }}{{ page.url | url }}" />
 ```
 
-`post.njk` uses it for Schema.org JSON-LD:
+`partials/article-schema.njk` (included by `post.njk`, `story.njk`, and `digesting.njk`) combines `siteConfig.siteInformation` with `authorProfile` for Schema.org `BlogPosting` JSON-LD:
 
 ```njk
-"author": { "@type": "Person", "name": {{ siteConfig.siteInformation.author | dump | safe }} },
-"publisher": { "@type": "Person", "name": {{ siteConfig.siteInformation.author | dump | safe }} }
+"author": {{ authorProfile | jsonScript | safe }},
+"publisher": {{ { "@type": "Person", "@id": authorProfile['@id'], "name": authorProfile.name } | jsonScript | safe }}
 ```
 
 ### When to edit
@@ -98,7 +99,7 @@ Array of project objects. Powers the `/garage/` page (`src/site/garage.njk`).
 | `name` | string | ✅ | Display name of the project, used as `<h2>` link text |
 | `path` | string | ✅ | Root-relative URL to the project's live page (e.g., `/PDF-A-go-go/`) |
 | `repo` | string | ✅ | Full URL of the GitHub (or other) source repository |
-| `post` | string | ✅ | Root-relative URL to the introductory blog post (e.g., `/posts/20250811-pdf-a-go-go/`) |
+| `post` | string | Optional | Root-relative URL to the introductory blog post (e.g., `/posts/20250811-pdf-a-go-go/`); `garage.njk` omits the "Read the post" link when absent |
 | `status` | string | ✅ | Short lifecycle label displayed as a `<span class="kh-label">` badge. Common values: `stable`, `active`, `experimental` |
 | `description` | string | ✅ | One- or two-sentence plain-text summary of the project |
 | `image` | string | Optional | Path to a representative image, using the same convention as post `image` frontmatter: write `/blog/filename.jpg` — the template prepends `/images/` |
@@ -124,7 +125,7 @@ Array of project objects. Powers the `/garage/` page (`src/site/garage.njk`).
   {% endif %}
   <p class="kh-summary__text">{{ project.description }}</p>
   <p class="kh-cluster">
-    <a href="{{ project.post }}">Read the post</a>
+    {% if project.post %}<a href="{{ project.post }}">Read the post</a>{% endif %}
     <a href="{{ project.repo }}">Source on GitHub</a>
   </p>
 </article>
@@ -151,3 +152,43 @@ There is no enforced vocabulary; use whatever label is accurate:
 | `active` | Under ongoing development |
 | `experimental` | Early-stage, may change significantly |
 | `archived` | No longer maintained but preserved for reference |
+
+---
+
+## `authorProfile.cjs`
+
+**Template variable:** `authorProfile`
+
+CommonJS data module deriving a single canonical Schema.org `Person` object from `siteConfig.json`:
+
+- `@type`: `'Person'`
+- `@id`: `https://www.allaboutken.com/cv/#ken-hawkins`
+- `name`: `siteInformation.author`
+- `url`: `https://www.allaboutken.com/cv/`
+- `sameAs`: GitHub, Mastodon, and LinkedIn profile URLs
+
+Consumed by:
+- `layouts/base.njk` (`/cv/` `ProfilePage` JSON-LD `mainEntity`)
+- `partials/article-schema.njk` (`BlogPosting` `author` and `publisher`)
+- `layouts/photo.njk` (`ImageObject` `creator` and `creditText` when `image_meta.credit == 'Own work.'`)
+
+---
+
+## `timelineGaps.json`
+
+**Template variable:** `timelineGaps`
+
+Maps single empty calendar years or `'first-last'` year ranges (e.g., `"2015-2016"`, `"2022-2024"`) to short first-person captions explaining quiet stretches in the publishing register. Passed to `collapseEmptyYears(timelineGaps)` whenever `partials/pulse-strip.njk` is rendered; removing a key falls back cleanly to a generic `"no entries"` label.
+
+---
+
+## Build-derived data files (gitignored)
+
+Generated automatically between `yarn eleventy:bootstrap` and the final `yarn eleventy` pass during `yarn build` (never committed to git):
+
+| File | Generator script | Template consumers |
+| --- | --- | --- |
+| `corpusStats.json` | `scripts/compute-corpus-stats.mjs` (`yarn corpus-stats`) | `stats.njk` (`corpusStats.allContent`) and `layouts/post.njk` (`corpusStats.postLengths` via `lengthFrame`) |
+| `related.json` | `scripts/compute-related.mjs` (`yarn related`) | `partials/entry-foot.njk` and `partials/related-semantic.njk` (`related[page.url]`) |
+| `semanticMap.json` | `scripts/compute-semantic-map.mjs` (`yarn semantic-map`) | `stats.njk` and `stats-map-variants.njk` (`semanticMap`, `semanticForce`, `semanticMatrix`, `semanticArc`) |
+| `storyLab.json` | `scripts/compute-story-lab.mjs` (`yarn story-lab`) | `stats-story-lab.njk` (`/stats/story-lab/`) |

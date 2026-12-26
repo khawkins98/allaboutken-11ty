@@ -110,7 +110,7 @@ A style review ripples beyond the style guide. Update each of these as needed:
 
 - `src/site/style-guide/editorial.njk` -- the canonical style guide. This always gets updated.
 - `docs/ROLE_*.md` -- if the changes affect a reviewer role's scope (e.g., the editorial style editor now enforces a new pattern).
-- `CLAUDE.md` and `AGENTS.md` -- if file references, section descriptions, or editorial system pointers have changed.
+- `CLAUDE.md` (`AGENTS.md` symlinks to it) -- if file references, section descriptions, or editorial system pointers have changed.
 - Consolidation -- if the review reveals redundant or outdated docs, delete them and update pointers rather than leaving dead references.
 
 Commit with a message that references this process. Note the date and samples used so the next review has a baseline.
@@ -125,7 +125,7 @@ Commit with a message that references this process. Note the date and samples us
 - [ ] Patterns compared against current style guide (gaps, misscoped, contradictions, situational)
 - [ ] New entries drafted at the right altitude (principle + example + boundary)
 - [ ] Validated by generating test output and flagging mismatches
-- [ ] Style guide updated, related docs checked (CLAUDE.md, AGENTS.md, role files), changes committed
+- [ ] Style guide updated, related docs checked (`CLAUDE.md` / `AGENTS.md` symlink, role files), changes committed
 - [ ] Process itself reviewed -- any steps need adjusting based on what this run revealed?
 
 ---

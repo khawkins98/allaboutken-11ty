@@ -6,7 +6,7 @@ This guide covers local setup for developing `allaboutken-11ty`.
 
 | Tool | Required version | Source of truth |
 | --- | --- | --- |
-| Node.js | `22` (recommended) | `.nvmrc`, CI workflow (`actions/setup-node@v6`) |
+| Node.js | `22` (recommended) | `.nvmrc`, CI workflow (`actions/setup-node@v7`) |
 | Yarn | Yarn 1.x (`1.22.22` pinned via `packageManager`) | `package.json` |
 | Git | Current stable | Local workflow + hooks |
 

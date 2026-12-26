@@ -45,7 +45,7 @@ Open [localhost:8080](http://localhost:8080/). The first build creates semantic-
 ```
 src/site/         Templates, posts, data, includes
 src/components/   Sass entry point and component styles
-scripts/          Build-time tooling (embeddings, image generation)
+scripts/          Build-time tooling (embeddings, derived data, lint checks)
 config/eleventy/  Concern-specific Eleventy registration modules
 docs/             Editorial handbook, publishing workflow, reviewer roles
 eleventy.js       Eleventy assembly, shared filters, server and directory config

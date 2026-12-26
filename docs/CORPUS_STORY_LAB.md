@@ -98,50 +98,33 @@ resemble the lens and allow new writing to enter on a later build. The editorial
 name and annotation still say *how* the idea changed. A score is evidence of
 textual proximity, not development, influence or causality.
 
-### 3. From argument to evidence
+### 3. When subjects entered the archive
 
-Two chronological lanes: writing and work. Connections join articles to impact
-stories. The story is not that the model independently found a connection;
-these are often two deliberate accounts of the same project. The interesting
-difference is genre: one makes an argument and the other supplies outcomes.
+A stack of vertically offset topic sparklines, ordered by each recurring
+primary topic's first appearance. Each line is a trailing six-month publication
+count. The line is normalized to that topic's own peak so a two-entry subject
+can still reveal whether its appearances were adjacent or years apart; the
+actual entry total is printed at the right to prevent that normalization from
+being mistaken for volume. Topics with only one entry are omitted.
 
-### 4. Themes read against career chapters
+The chart asks about the shape of a subject's presence in the public archive:
+arrival, burst, persistence, silence and return. It cannot show how much work
+occurred outside the published corpus, and heights must never be compared
+between rows. Exact publication months are marked on each line so the smoothed
+six-month trace does not pretend there were posts in the intervening months.
 
-A topic-by-chapter matrix with two complementary measures. Fill strength is the
-raw post count on a shared square-root scale, so a larger count always looks
-stronger. The printed percentage is the topic's share of explicitly tagged
-entries in that chapter, retaining the relative prominence of a topic during a
-shorter or quieter career chapter.
+The layering adapts Kevin Marks's
+[The Joy of Sparks](https://kevinmarks.com/joyofsparks.html), which turned daily
+IRC activity into offset, filled sparklines. The lab borrows the small-multiple
+terrain grammar, not the original palette or dataset.
 
-This should never be described as employer/theme correlation. Career and time
-are confounded, and only a small minority of posts has explicit organization
-metadata.
-
-### 5. When themes became active
-
-A topic-by-year score. Each topic row uses its own peak, so this is for reading
-shape (burst, persistence, disappearance and return), not comparing magnitude
-between topics.
-
-### 6. Is this really a long-term network?
+### 4. Is this really a long-term network?
 
 A diagnostic scatterplot: elapsed years on x, semantic similarity on y. It
 makes the recency skew visible. The handful of marks at the right are stronger
 story candidates than the dense contemporary cluster at the left.
 
-### 7. The web behind the writing
-
-An outbound-host ranking and a URL-suffix-by-career matrix. Hosts are ranked by
-the number of distinct entries that mention them, with raw hyperlink counts
-shown alongside. This prevents one code-heavy post from overwhelming the view.
-The career matrix counts one appearance of a host per entry, then prints both
-the count and its share of that chapter's host mentions.
-
-This is a map of published references, not influence or trust. It includes
-citations, tools, source buttons and image credits. Suffix families such as
-`.com` and `.org` describe addresses, not institutional status.
-
-### 8. Passages the map averaged away
+### 5. Passages the map averaged away
 
 The corpus map already derives from the semantic-search index, but it averages
 all chunks into one vector per entry before finding neighbours. This view goes
@@ -154,7 +137,44 @@ remaining embedding still includes the entry title, so “passage-weighted echo�
 is more accurate than “sentence match.” Snippets are candidates for close
 reading, not evidence that one text caused or developed into another.
 
-### 9. Topic families and two kinds of connection
+### 6. Themes read against career chapters
+
+A topic-by-chapter matrix with two complementary measures. Fill strength is the
+raw post count on a shared square-root scale, so a larger count always looks
+stronger. The printed percentage is the topic's share of explicitly tagged
+entries in that chapter, retaining the relative prominence of a topic during a
+shorter or quieter career chapter.
+
+This should never be described as employer/theme correlation. Career and time
+are confounded, and only a small minority of posts has explicit organization
+metadata.
+
+### 7. From argument to evidence
+
+Two chronological lanes: writing and work. Connections join articles to impact
+stories. The story is not that the model independently found a connection;
+these are often two deliberate accounts of the same project. The interesting
+difference is genre: one makes an argument and the other supplies outcomes.
+
+### 8. When themes became active
+
+A topic-by-year score. Each topic row uses its own peak, so this is for reading
+shape (burst, persistence, disappearance and return), not comparing magnitude
+between topics.
+
+### 9. The web behind the writing
+
+An outbound-host ranking and a URL-suffix-by-career matrix. Hosts are ranked by
+the number of distinct entries that mention them, with raw hyperlink counts
+shown alongside. This prevents one code-heavy post from overwhelming the view.
+The career matrix counts one appearance of a host per entry, then prints both
+the count and its share of that chapter's host mentions.
+
+This is a map of published references, not influence or trust. It includes
+citations, tools, source buttons and image credits. Suffix families such as
+`.com` and `.org` describe addresses, not institutional status.
+
+### 10. Topic families and two kinds of connection
 
 Two radial diagrams share topic-family angles and a common radial scale. Angle
 is one of eleven editorially assigned topic families. Radius is panel-specific
@@ -189,26 +209,6 @@ The layout adapts the coordinate grammar from Brian Moore's
 distance from centre plus position around the circle. It does not borrow the
 genealogical claim. These are topic bundles and connection counts, not ancestors
 and descendants.
-
-### 10. When subjects entered the archive
-
-A stack of vertically offset topic sparklines, ordered by each recurring
-primary topic's first appearance. Each line is a trailing six-month publication
-count. The line is normalized to that topic's own peak so a two-entry subject
-can still reveal whether its appearances were adjacent or years apart; the
-actual entry total is printed at the right to prevent that normalization from
-being mistaken for volume. Topics with only one entry are omitted.
-
-The chart asks about the shape of a subject's presence in the public archive:
-arrival, burst, persistence, silence and return. It cannot show how much work
-occurred outside the published corpus, and heights must never be compared
-between rows. Exact publication months are marked on each line so the smoothed
-six-month trace does not pretend there were posts in the intervening months.
-
-The layering adapts Kevin Marks's
-[The Joy of Sparks](https://kevinmarks.com/joyofsparks.html), which turned daily
-IRC activity into offset, filled sparklines. The lab borrows the small-multiple
-terrain grammar, not the original palette or dataset.
 
 ## Other concepts worth trying later
 
@@ -278,8 +278,8 @@ deliberately and echoes that were not directly linked.
 
 The generated `semanticMap.json` previously marked 33 entries as `unfiled` even
 though all 100 current source entries have topics. Legacy `.html` URLs and
-custom `/work/` permalinks did not match source filenames. The uncommitted lab
-changes repair the join by stripping `.html` and falling back to title. This
+custom `/work/` permalinks did not match source filenames. `compute-semantic-map.mjs`
+repairs the join by stripping `.html` and falling back to title. This
 also makes the existing topic matrix and topic-ordered arc materially more
 truthful.
 
@@ -338,7 +338,7 @@ note.
 yarn build
 ```
 
-Then open `/stats/story-lab/`. The page is `noindex` and excluded from
-collections. The build uses a bootstrap Eleventy pass to create embedding input,
+Then open `/stats/story-lab/`. The page is `noindex` (excluded from search,
+embeddings and the sitemap while still receiving a social card). The build uses a bootstrap Eleventy pass to create embedding input,
 regenerates `related.json`, `semanticMap.json` and `storyLab.json`, then renders
 the final site. Those three ignored files are build artifacts, not source.

@@ -137,7 +137,7 @@ credit: "Own work."
 ```
 
 ### The CSS toggle
-All custom styles are scoped under `body:has(#kh-css-toggle:checked)` (see `index.scss:12`). This is intentional -- it enables a CSS-free viewing mode. New styles must go inside this scope or they won't apply.
+All custom styles are scoped under `body:has(#kh-css-toggle:checked)` (see `index.scss:29`). This is intentional -- it enables a CSS-free viewing mode. New styles must go inside this scope or they won't apply.
 
 ### The typo in `vf-componenet-rollup`
 The directory `src/components/vf-componenet-rollup/` is a legacy name. The typo is intentional and kept for path stability. Don't rename it.
@@ -276,7 +276,7 @@ list item as an **object**, not a string, so a colon would silently produce a
 mixed-type list. Quoting works but fails the day someone forgets.
 
 Also: `tags:` decides collection membership (`posts`, `note`, `digesting`,
-`impact-stories`); `topics:` is subject matter only. Editing `tags` restructures
+`impact-stories`, `photos`); `topics:` is subject matter only. Editing `tags` restructures
 the site.
 
 ### Series are frontmatter keys, not topics

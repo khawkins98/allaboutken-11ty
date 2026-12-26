@@ -11,14 +11,15 @@ available to templates.
 | Source | Responsibility |
 | --- | --- |
 | `eleventy.js` | Assembly, server options, common filters and return config |
+| `config/eleventy/escape.js` | Shared `esc` and `plural` helpers for raw HTML/SVG shortcodes |
 | `config/eleventy/images.js` | Image plugin and transform |
 | `config/eleventy/timeline.js` | Timeline, archive grouping and neighbourhood filters |
 | `config/eleventy/topic-visuals.js` | Topic helpers and sparkline shortcodes |
-| `config/eleventy/semantic-visuals.js` | Semantic SVG shortcodes |
+| `config/eleventy/semantic-visuals.js` | `sortByScore` filter and semantic SVG shortcodes |
 | `config/eleventy/stats.js` | Timeline sizing, series and length filters |
-| `config/eleventy/markdown.js` | Markdown library and markdown-backed shortcodes |
-| `config/eleventy/assets-and-search.js` | Passthrough rules, watching and Pagefind |
-| `config/eleventy/collections.js` | Collections |
+| `config/eleventy/markdown.js` | Markdown library, responsive table wrapper and markdown-backed shortcodes |
+| `config/eleventy/assets-and-search.js` | Passthrough rules, watching and Pagefind (`isBootstrap`-guarded) |
+| `config/eleventy/collections.js` | Publication-gating filters and collections |
 
 ---
 
@@ -108,6 +109,16 @@ Returns a formatted date string in UTC. Default output: `25 Feb 2026`. Impact st
 
 ---
 
+### `jsonScript`
+
+```njk
+{{ dataObj | jsonScript | safe }}
+```
+
+Serialises a value with `JSON.stringify` and escapes `<` as `\u003c` so inline JSON-LD `<script type="application/ld+json">` blocks cannot be closed prematurely by content.
+
+---
+
 ### `limitItems`
 
 ```njk
@@ -120,6 +131,16 @@ Returns a formatted date string in UTC. Default output: `25 Feb 2026`. Impact st
 | `n` | number | Positive: first N items. Negative: last N items. |
 
 Returns a slice of the array. Passes through non-arrays unchanged.
+
+---
+
+### `withoutTag`
+
+```njk
+{{ collections.allContent | withoutTag('photos') }}
+```
+
+Drops every collection item carrying the specified `tag`. Used on the homepage so "Ideas in circulation" leads with written entries while keeping photographs in `allContent` itself.
 
 ---
 
@@ -185,11 +206,13 @@ Rewrites root-relative `href="/…"`, `src="/…"`, and `srcset` entries to abso
 ```
 
 Strips from HTML content:
+- HTML comments (`<!-- … -->`)
 - `<script>`, `<style>`, `<link>`, `<iframe>` blocks (and their content)
+- `<input>` form controls (from CSS-only interactive steppers and comparison sliders)
 - Inline `style="…"` attributes
 - Inline event handler attributes (`on*="…"`)
 
-Used in the RSS feed template to produce safe feed body HTML.
+Used in the Atom feed template to produce safe feed body HTML.
 
 ---
 
@@ -199,7 +222,7 @@ Used in the RSS feed template to produce safe feed body HTML.
 {{ content | wordCount }}
 ```
 
-Returns an integer word count computed from an HTML string. Strips `<script>`, `<style>`, `<iframe>`, `<noscript>` blocks and all remaining HTML tags before splitting on whitespace. Returns `0` on error or empty input. Displayed in the post byline as `N words`.
+Returns an integer word count computed from an HTML string. Strips HTML comments, `<svg>`, `<script>`, `<style>`, `<iframe>`, `<noscript>` blocks, all remaining HTML tags, and HTML entities before splitting on whitespace (kept in step with `renderedWordCount()` in `scripts/compute-corpus-stats.mjs`). Returns `0` on error or empty input. Displayed in the post byline as `N words`.
 
 ---
 
@@ -216,6 +239,18 @@ Returns an integer word count computed from an HTML string. Strips `<script>`, `
 | `locale` | string | `"en-US"` | BCP 47 locale for `toLocaleString` |
 
 Returns a locale-formatted number string (e.g., `1,234`). Passes non-finite values back as strings.
+
+---
+
+### `tocEntries`
+
+```njk
+{% set tocEntries = content | tocEntries %}
+```
+
+Extracts `{ id, text }` pairs from rendered `<h2 id="…">` headings (stripping the trailing `.kh-anchor` `#` link and tags) to build the article contents disclosure/rail when two or more sections exist.
+
+---
 
 ### `docRef`
 
@@ -235,6 +270,27 @@ Stable part number for an impact story, shared by the `/work` spec table and the
 
 ---
 
+### Publication, timeline, topic, stats & semantic filters (`config/eleventy/`)
+
+| Filter | Module | Purpose |
+| --- | --- | --- |
+| `published` | `collections.js` | Excludes items whose `kens_status` is `draft`, `final_draft`, or `deprecated` (used when piping Eleventy automatic collections such as `collections.digesting` or `collections.all`) |
+| `notDeprecated` | `collections.js` | Excludes only `kens_status: deprecated` items (used by in-series navigation so drafts remain previewable while retired entries are dropped) |
+| `groupByMonth` | `timeline.js` | Groups entries into `{ key: 'yyyy-LL', label, year, items }` buckets newest-first for `/archive/` |
+| `pulseMonths` | `timeline.js` | Builds monthly timeline slots (`months = 12` default; `0` spans from earliest entry to current UTC month) with area-scaled dot sizes |
+| `collapseEmptyYears` | `timeline.js` | Collapses runs of complete empty calendar years into single gap slots annotated from `_data/timelineGaps.json` |
+| `neighbourhood` | `timeline.js` | Returns the current entry plus up to `span` (default `3`) chronological neighbours on either side, oldest-first, for `partials/sequence-mark.njk` |
+| `topicParent` / `topicChild` | `topic-visuals.js` | Splits hierarchical `Parent > Child` topic strings into controlled parent and free-form child detail |
+| `topicParents` | `topic-visuals.js` | Deduplicated list of parent topic names in order |
+| `topicPageSlug` | `topic-visuals.js` | Returns the `/topics/<slug>/` slug when a parent topic has earned a page in `collections.topics`, or `''` otherwise |
+| `topicTally` | `topic-visuals.js` | Counts items in a collection sharing the same parent topic (case-insensitive) |
+| `sortByScore` | `semantic-visuals.js` | Returns a copy of semantic-map edges sorted descending by similarity score `s` |
+| `trackWidth` | `stats.js` | Computes explicit pixel width for `.kh-timeline__track` (`40px` normal slots, `96px` gap slots) so RTL scrolling works reliably across engines |
+| `seriesPosts` | `stats.js` | Filters and orders entries sharing a `series` name by `series_part` (then `date`) |
+| `lengthFrame` | `stats.js` | Computes `{ pct, median }` for a post's word count against `corpusStats.postLengths` |
+
+---
+
 ## Section 5 — Markdown
 
 ### Library: `markdown-it`
@@ -242,6 +298,7 @@ Stable part number for an impact story, shared by the `/work` spec table and the
 Configured with:
 - `html: true` — raw HTML blocks in `.md` files are passed through.
 - `linkify: true` — bare URLs are auto-linked.
+- **Responsive table wrapper** (`md.renderer.rules.table_open` / `table_close`) — wraps every rendered Markdown `<table>` in `<div class="kh-table-scroll kh-table-scroll--content">…</div>` so wide content tables scroll horizontally inside their container rather than overflowing the viewport.
 
 ### Plugin: `markdown-it-anchor`
 
@@ -288,20 +345,38 @@ Outputs a wrapper `<div class="kh-demo" data-pagefind-ignore>` so Pagefind never
 
 ---
 
-### `marginnote` / `pullquote` (paired)
+### `marginnote` / `pullquote` / `standout` (paired)
 
 ```njk
 {% marginnote %}A supporting citation with a [link](https://example.com).{% endmarginnote %}
 
-{% pullquote %}A short phrase lifted verbatim from the paragraph.{% endpullquote %}
+{% pullquote "Author, [source](https://example.com)" %}A short phrase lifted from the paragraph.{% endpullquote %}
+
+{% standout %}One sentence of the author's own, set large in place.{% endstandout %}
 ```
 
-Margin apparatus for posts. Both render their content as **inline markdown** (links, emphasis, code, `--` em dashes — no blank lines/paragraphs) inside an `<aside>`:
+Editorial apparatus for posts. All three render their content as **inline markdown** (links, emphasis, code, `--` em dashes — no blank lines/paragraphs):
 
-- `marginnote` → `<aside class="kh-marginnote">`. Supplementary citations and context. Indexed and read by assistive tech — real content is allowed here.
-- `pullquote` → `<aside class="kh-pullquote" aria-hidden="true" data-pagefind-ignore>`. Repeats a phrase from the surrounding body, so it is hidden from screen readers and search. Never put unique content in one.
+- `marginnote` → `<aside class="kh-marginnote">`. Supplementary citations and context. Indexed and read by assistive tech — real content is allowed here. On wide screens (`≥ 1300px`) **only `marginnote` floats into the right margin** beside the post body; below that (and in print) it returns to the flow.
+- `pullquote` → `<aside class="kh-pullquote" aria-hidden="true" data-pagefind-ignore>` (with optional second `source` argument rendered in `.kh-pullquote__source`, and `tabindex="-1"` stamped on inner links). Repeats a phrase from the surrounding body, stays in the main column at every width, and is hidden from screen readers and search. Never put unique content in one.
+- `standout` → `<p class="kh-standout">`. Sets a single sentence of the author's own large in place, once, remaining in the accessibility tree and search index.
 
-Place the shortcode immediately after the paragraph it supports, inside the `{% markdown %}` block. On wide screens (≥1300px) both float into the right gutter beside the post body; below that (and in print) they render in the flow as hairline blocks. Raw `<aside class="kh-marginnote">` HTML still works for older posts. See the [component reference](../src/site/style-guide/components.njk) for the visual spec.
+Raw `<aside class="kh-marginnote">` HTML still works for older posts. See the [component reference](../src/site/style-guide/components.njk) for the visual spec.
+
+---
+
+### SVG chart shortcodes (`topic-visuals.js`, `semantic-visuals.js`, `escape.js`)
+
+All build-time SVG shortcodes escape interpolated titles, URLs, and topic labels via `esc` (and format counts via `plural`) in `config/eleventy/escape.js`, because shortcode return strings bypass Nunjucks autoescaping:
+
+| Shortcode | Module | Purpose |
+| --- | --- | --- |
+| `topicSparkline` | `topic-visuals.js` | Per-year activity column sparkline scaled to a shared peak across all topics (`/directory/#subjects`) |
+| `monthSparkline` | `topic-visuals.js` | 12-month word-count sparkline scaled to that year's busiest month (`/stats/#by-year`) |
+| `semanticMap` | `semantic-visuals.js` | Static 2D MDS corpus projection SVG from `_data/semanticMap.json` (`/stats/#map`) |
+| `semanticForce` | `semantic-visuals.js` | Force-directed graph variant for `/stats/map-variants/` |
+| `semanticMatrix` | `semantic-visuals.js` | Topic-grouped adjacency matrix SVG for `/stats/map-variants/` |
+| `semanticArc` | `semantic-visuals.js` | Single-axis topic-ordered arc diagram SVG for `/stats/map-variants/` |
 
 ---
 
@@ -330,7 +405,7 @@ Used in `base.njk` to auto-generate `og:image` and `twitter:image` when no expli
 | `./src/site/**/*.js` | same relative path | All site JS files (scripts, service worker, semantic-search) |
 | `./src/components/ken-favicon/assets` | `assets/ken-favicon/assets/` | Favicon PNG/SVG/manifest files |
 | `./src/site/images` | `images/` | All post and page images (referenced as `/images/…` in templates) |
-| `./src/components/kh-font` | `assets/kh-font/` | IBM Plex Sans and Mono WOFF2 files |
+| `./src/components/kh-font` | `assets/kh-font/` | Self-hosted WOFF2 fonts (Science Gothic Cover, Anton, IBM Plex Sans, League Mono, plus retained Recursive and Datatype archives) |
 | `./src/site/**/*.html` | same relative path | Legacy Drupal redirect stubs |
 | `./src/site/**/*.txt` | same relative path | Downloadable text resources (starter kits, templates) |
 
@@ -343,12 +418,13 @@ Used in `base.njk` to auto-generate `og:image` and `twitter:image` when no expli
 ## Section 8 — Pagefind hook
 
 ```js
+if (isBootstrap) return;
 config.on('eleventy.after', () => { ... });
 ```
 
-Runs `pagefind --site build --exclude-selectors "pre, code"` after every Eleventy build:
+Skipped entirely during the disposable first pass of `yarn build` (`ELEVENTY_BOOTSTRAP=1`, `isBootstrap === true`). Otherwise runs `pagefind --site build --exclude-selectors "pre, code"` after every Eleventy build:
 
-- **Production** (`ELEVENTY_ENV != 'development'`): runs synchronously with `execSync`; build fails if Pagefind fails.
+- **Production** (`ELEVENTY_ENV != 'development'`): runs synchronously with `execSync` wrapped in `try/catch` (logs `Pagefind index build failed` on error without crashing the Eleventy build).
 - **Development**: runs asynchronously with `exec` so dev rebuilds are not blocked. A reference to the child process is kept so overlapping rebuilds kill the previous run before starting a new one.
 
 The `--exclude-selectors "pre, code"` flag prevents code blocks from polluting keyword search results.
@@ -357,13 +433,15 @@ The `--exclude-selectors "pre, code"` flag prevents code blocks from polluting k
 
 ## Section 9 — Collections
 
+Every custom collection registered in `config/eleventy/collections.js` filters out unpublished entries (`kens_status` in `['draft', 'final_draft', 'deprecated']`).
+
 ### `impactStories`
 
 ```js
 config.addCollection('impactStories', ...);
 ```
 
-All pages tagged `impact-stories`, sorted newest-first by `date`. Used to power the `/work/` listing.
+Published pages tagged `impact-stories`, sorted newest-first by `date`. Powers `/work/`.
 
 ---
 
@@ -373,17 +451,17 @@ All pages tagged `impact-stories`, sorted newest-first by `date`. Used to power 
 config.addCollection('blogPosts', ...);
 ```
 
-All pages tagged `posts` that are **not** tagged `case-studies` or `impact-stories`, sorted newest-first. Used to power the `/blog/` listing.
+Published pages tagged `posts` that are **not** tagged `case-studies` or `impact-stories`, sorted newest-first. Powers `/blog/`.
 
 ---
 
-### `allContent`
+### `photos`
 
 ```js
-config.addCollection('allContent', ...);
+config.addCollection('photos', ...);
 ```
 
-All pages tagged `posts` or `digesting`, sorted newest-first. Used for the combined content stream, and semantic search indexing.
+Published pages tagged `photos`, sorted newest-first. Powers `/photos/`.
 
 ---
 
@@ -393,7 +471,37 @@ All pages tagged `posts` or `digesting`, sorted newest-first. Used for the combi
 config.addCollection('feedEntries', ...);
 ```
 
-Published pages tagged `posts`, `photos` or `digesting`, sorted newest-first. The RSS feed (`feed.njk`) reads it and emits the 15 newest.
+Published pages tagged `posts`, `photos`, or `digesting`, sorted newest-first. The Atom feed (`feed.njk`) reads it and emits the 15 newest.
+
+---
+
+### `featured`
+
+```js
+config.addCollection('featured', ...);
+```
+
+Published pages with a numeric `featured` frontmatter key (`featured: 1`, `2`, …), sorted ascending by `featured`. Powers `partials/picked.njk` ("Start here").
+
+---
+
+### `topics`
+
+```js
+config.addCollection('topics', ...);
+```
+
+Groups published `posts`, `digesting`, and `photos` entries by parent topic (before `>`), keeping topics with at least 3 entries (`MIN = 3`). Each entry includes `{ topic, slug, count, firstYear, lastYear, perYear, peak, items }`, sorted by descending count then alphabetically. Powers `/topics/<slug>/` and `/directory/#subjects`.
+
+---
+
+### `allContent`
+
+```js
+config.addCollection('allContent', ...);
+```
+
+Published pages tagged `digesting`, `posts`, or `photos` (deduplicated), sorted newest-first. Powers `/all/`, `/archive/`, `/directory/`, the publishing pulse strip, and the chronological sequence rail.
 
 ---
 
@@ -408,9 +516,8 @@ return {
     includes: "_includes"
   },
   templateFormats: ["njk", "md", "css", "js"],
-  htmlTemplateEngine: ["njk", "md"],
-  markdownTemplateEngine: "njk",
-  passthroughFileCopy: true
+  htmlTemplateEngine: "njk",
+  markdownTemplateEngine: "njk"
 };
 ```
 
@@ -418,9 +525,8 @@ return {
 | --- | --- | --- |
 | `dir.input` | `src/site` | All template source files live here |
 | `dir.output` | `build` | Final HTML, images, CSS go here |
-| `dir.data` | `_data` | Global data files (`siteConfig.json`, `garage.json`) |
+| `dir.data` | `_data` | Global data files (`siteConfig.json`, `garage.json`, `authorProfile.cjs`, `timelineGaps.json`, plus build-derived JSON) |
 | `dir.includes` | `_includes` | Layouts and partials |
 | `templateFormats` | `njk, md, css, js` | Files with these extensions are processed |
-| `htmlTemplateEngine` | `[njk, md]` | HTML files use Nunjucks + Markdown |
-| `markdownTemplateEngine` | `njk` | `.md` files are processed as Nunjucks first, then Markdown |
-| `passthroughFileCopy` | `true` | Enables the passthrough copy rules above |
+| `htmlTemplateEngine` | `"njk"` | HTML files use Nunjucks |
+| `markdownTemplateEngine` | `"njk"` | `.md` files are processed as Nunjucks first, then Markdown |
