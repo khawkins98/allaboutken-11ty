@@ -300,6 +300,21 @@ body:has(#kh-css-toggle:checked) {
     z-index: 2;
   }
 
+  .kh-figure-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .kh-figure-grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .kh-figure-grid > figure {
+    margin: 0;
+    min-width: 0;
+  }
+
   @media (max-width: $kh-breakpoint--md-down) {
     .kh-grid__col-3 {
       grid-template-columns: 1fr;

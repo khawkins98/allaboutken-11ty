@@ -17,6 +17,8 @@ Every field that templates read from YAML frontmatter across post, page, and dig
 | [`topics`](#topics) | Optional | post, digesting | Subject taxonomy, controlled vocabulary (shown below the date) |
 | [`series`](#series) | Optional | post | Name of a multi-part series this post belongs to |
 | [`series_part`](#series_part) | Optional | post | This post's position in that series |
+| [`series_overview`](#series_overview) | Optional | post | Marks an overview page for the named series |
+| [`series_companion`](#series_companion) | Optional | post | Links a related entry back to the named series without a part number |
 | [`permalink`](#permalink) | Optional | all | Override the default output URL |
 | [`og_image`](#og_image) | Optional | base | Full-URL override for social card image |
 | [`og_image_alt`](#og_image_alt) | Optional | base | Description of a custom social image |
@@ -249,6 +251,29 @@ loses the sequence.
 An integer giving reading order within the series. Ties fall back to date.
 Reading order need not match publication order — an introduction published the
 same day as an origin story can still be part 1.
+
+---
+
+### `series_overview`
+
+```yaml
+series_overview: Making new software for Mac OS 9
+```
+
+Designates a landing or reading-guide post that introduces the named series
+without taking a chapter number. Both `series-nav.njk` and `series-foot.njk`
+link to it automatically (picking the first match in candidate order).
+
+---
+
+### `series_companion`
+
+```yaml
+series_companion: Making new software for Mac OS 9
+```
+
+Links a related side piece back to the named series's overview without giving
+it a chapter number or adding it to the ordered part list.
 
 ---
 

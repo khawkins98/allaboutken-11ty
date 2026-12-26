@@ -30,6 +30,7 @@ module.exports = function registerCollections(config) {
   // automatic tag collection cannot be filtered at registration. Templates that
   // consume it -- the feed, chiefly -- pipe through this instead.
   config.addFilter('published', (items) => published(items || []));
+  config.addFilter('notDeprecated', (items) => (items || []).filter((item) => item.data?.kens_status !== 'deprecated'));
 
   config.addCollection('impactStories', (collectionApi) => {
     try {

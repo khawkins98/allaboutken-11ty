@@ -39,16 +39,46 @@ function preserveNewlines(match) {
   return match.replace(/[^\n]/g, '');
 }
 
+function parseTags(raw) {
+  const tags = [];
+  const lines = raw.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(/^tags:\s*(.*)$/);
+    if (!match) continue;
+    const rest = match[1].trim();
+    if (rest.startsWith('[') && rest.endsWith(']')) {
+      rest
+        .slice(1, -1)
+        .split(',')
+        .map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
+        .filter(Boolean)
+        .forEach((t) => tags.push(t));
+    } else if (rest) {
+      tags.push(rest.replace(/^['"]|['"]$/g, ''));
+    } else {
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const item = lines[j].match(/^\s*-\s*(.+?)\s*$/);
+        if (!item) break;
+        tags.push(item[1].replace(/^['"]|['"]$/g, ''));
+      }
+    }
+    break;
+  }
+  return tags;
+}
+
 function parseFrontmatter(source) {
-  const fmMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  const normalized = source.replace(/^\uFEFF/, '');
+  const fmMatch = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!fmMatch) {
-    return { meta: {}, body: source, bodyOffsetLines: 0 };
+    return { meta: {}, body: normalized, bodyOffsetLines: 0 };
   }
   const raw = fmMatch[1];
-  const statusMatch = raw.match(/^kens_status:\s*([a-z_]+)/m);
+  const statusMatch = raw.match(/^kens_status:\s*['"]?([a-z_]+)['"]?\s*$/m);
   const layoutMatch = raw.match(/^layout:\s*(.+)$/m);
-  const isImpactStory = /^tags:\s*\r?\n(?:\s*-\s*[^\r\n]+\r?\n)*\s*-\s*impact-stories\b/m.test(raw);
-  const isDigesting = /^tags:\s*\r?\n(?:\s*-\s*[^\r\n]+\r?\n)*\s*-\s*digesting\b/m.test(raw);
+  const tags = parseTags(raw);
+  const isImpactStory = tags.includes('impact-stories');
+  const isDigesting = tags.includes('digesting');
   return {
     meta: {
       kensStatus: statusMatch ? statusMatch[1].trim() : null,
@@ -56,11 +86,13 @@ function parseFrontmatter(source) {
       isImpactStory,
       isDigesting,
     },
-    body: source.slice(fmMatch[0].length),
+    body: normalized.slice(fmMatch[0].length),
     bodyOffsetLines: fmMatch[0].split(/\r?\n/).length - 1,
   };
 }
 
+// Intentionally excludes interactive macro calls (`{{ ... }}`), `<figure>`, and
+// `<table>` blocks so essay length thresholds measure body prose only.
 function stripNonProse(body) {
   return body
     // Nunjucks comments
@@ -221,14 +253,33 @@ function analyzeFile(filePath) {
   // Staccato 1-sentence paragraph streaks (4+ consecutive)
   const streaks = [];
   let currentStreak = [];
-  let lineNum = 0;
-  const rawParagraphs = prose.split(/\n{2,}/);
-  for (const para of rawParagraphs) {
-    const paraStartLine = bodyOffsetLines + lineNum + 1;
-    const paraLines = para.split(/\r?\n/);
-    lineNum += paraLines.length + 1;
-    if (isProseParagraph(para) && countSentences(para) === 1) {
-      currentStreak.push({ line: paraStartLine, preview: para.trim().slice(0, 50) });
+  const paragraphs = [];
+  let blockStart = -1;
+  let blockLines = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (lines[i].trim() === '') {
+      if (blockLines.length > 0) {
+        paragraphs.push({
+          startLine: bodyOffsetLines + blockStart + 1,
+          text: blockLines.join('\n'),
+        });
+        blockStart = -1;
+        blockLines = [];
+      }
+    } else {
+      if (blockStart === -1) blockStart = i;
+      blockLines.push(lines[i]);
+    }
+  }
+  if (blockLines.length > 0) {
+    paragraphs.push({
+      startLine: bodyOffsetLines + blockStart + 1,
+      text: blockLines.join('\n'),
+    });
+  }
+  for (const para of paragraphs) {
+    if (isProseParagraph(para.text) && countSentences(para.text) === 1) {
+      currentStreak.push({ line: para.startLine, preview: para.text.trim().slice(0, 50) });
     } else {
       if (currentStreak.length >= 4) streaks.push([...currentStreak]);
       currentStreak = [];
@@ -258,6 +309,12 @@ function analyzeFile(filePath) {
 
 function main() {
   const args = process.argv.slice(2);
+  const knownFlags = new Set(['--strict', '--all']);
+  const unknownFlags = args.filter((a) => a.startsWith('--') && !knownFlags.has(a));
+  if (unknownFlags.length > 0) {
+    console.error(`Unknown option(s): ${unknownFlags.join(', ')}`);
+    process.exit(2);
+  }
   const strict = args.includes('--strict');
   const fileArgs = args.filter((a) => !a.startsWith('--'));
 

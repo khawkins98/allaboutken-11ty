@@ -13,13 +13,17 @@
    follow links to other drafts. #}
 {%- if series or series_companion -%}
 {%- set previewSeries = kens_status == "draft" or kens_status == "final_draft" -%}
-{%- set candidates = collections.posts if previewSeries else collections.allContent -%}
+{%- set candidates = (collections.posts | notDeprecated) if previewSeries else collections.allContent -%}
 {%- set seriesName = series or series_companion -%}
+{%- set overviewEntry = null -%}
 {%- for entry in candidates -%}
-  {%- if entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
-  <p class="kh-meta" data-pagefind-ignore><a href="{{ entry.url | url }}">Series contents · {{ entry.data.title }}</a></p>
+  {%- if not overviewEntry and entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
+    {%- set overviewEntry = entry -%}
   {%- endif -%}
 {%- endfor -%}
+{%- if overviewEntry %}
+  <p class="kh-meta" data-pagefind-ignore><a href="{{ overviewEntry.url | url }}">Series contents · {{ overviewEntry.data.title }}</a></p>
+{%- endif -%}
 {%- if series -%}
 {%- set parts = candidates | seriesPosts(series) -%}
 {%- if parts.length > 1 -%}

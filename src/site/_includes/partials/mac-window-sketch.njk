@@ -57,7 +57,11 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
       var interval = parseInt(fieldset.getAttribute('data-mac-autoplay'), 10) || 2400;
       var playing = !(reduced && reduced.matches);
       var inView = !('IntersectionObserver' in window);
+      var hovered = false;
       var timer = null;
+      var cssToggle = document.getElementById('kh-css-toggle');
+      var legend = fieldset.querySelector('legend');
+      var legendText = legend ? legend.textContent.replace(/\s+/g, ' ').trim() : '';
 
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -69,9 +73,14 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
       btn.appendChild(text);
       row.appendChild(btn);
 
+      function isCssOn() {
+        return !cssToggle || cssToggle.checked;
+      }
+
       function render() {
         icon.textContent = playing ? '❚❚' : '▶';
-        text.nodeValue = playing ? 'Pause' : 'Play';
+        text.nodeValue = playing ? ' Pause' : ' Play';
+        btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + (legendText ? ' ' + legendText : ''));
       }
 
       function advance() {
@@ -88,7 +97,9 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
 
       function sync() {
         stopTimer();
-        if (playing && inView && !document.hidden) {
+        var cssOn = isCssOn();
+        btn.hidden = !cssOn;
+        if (playing && inView && !document.hidden && !hovered && cssOn) {
           timer = setInterval(advance, interval);
         }
       }
@@ -105,6 +116,7 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
           pause();
         } else {
           playing = true;
+          hovered = false;
           render();
           advance();
           sync();
@@ -113,12 +125,24 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
 
       radios.forEach(function (r) {
         r.addEventListener('change', pause);
+        r.addEventListener('focus', pause);
       });
       row.querySelectorAll('label').forEach(function (label) {
         label.addEventListener('click', pause);
       });
+      fieldset.addEventListener('mouseenter', function () {
+        hovered = true;
+        sync();
+      });
+      fieldset.addEventListener('mouseleave', function () {
+        hovered = false;
+        sync();
+      });
 
       document.addEventListener('visibilitychange', sync);
+      if (cssToggle) {
+        cssToggle.addEventListener('change', sync);
+      }
 
       if (reduced && reduced.addEventListener) {
         reduced.addEventListener('change', function (e) {
@@ -129,7 +153,7 @@ body:has(#kh-css-toggle:checked) .mac-steps .mac-shot { display:block; width:100
       if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            inView = entry.isIntersecting;
+            inView = entry.isIntersecting && entry.intersectionRatio >= 0.35;
           });
           sync();
         }, { threshold: 0.35 });

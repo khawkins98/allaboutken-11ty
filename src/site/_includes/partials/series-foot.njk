@@ -4,11 +4,11 @@
    draft siblings while published entries only link to published entries. #}
 {%- if series or series_companion -%}
 {%- set previewSeries = kens_status == "draft" or kens_status == "final_draft" -%}
-{%- set candidates = collections.posts if previewSeries else collections.allContent -%}
+{%- set candidates = (collections.posts | notDeprecated) if previewSeries else collections.allContent -%}
 {%- set seriesName = series or series_companion -%}
 {%- set overviewEntry = null -%}
 {%- for entry in candidates -%}
-  {%- if entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
+  {%- if not overviewEntry and entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
     {%- set overviewEntry = entry -%}
   {%- endif -%}
 {%- endfor -%}
@@ -36,7 +36,7 @@
 {%- if prevPart or overviewEntry or nextPart -%}
 <nav class="kh-series-foot kh-u-do-not-print" aria-label="Continue the {{ seriesName }} series" data-pagefind-ignore>
   <div class="kh-series-foot__head">
-    <span class="kh-series-foot__part">{% if currentIndex %}Part {{ currentIndex }} of {{ totalParts }}{% else %}Series{% endif %}</span>
+    <span class="kh-series-foot__part">{% if currentIndex %}Part {{ currentIndex }}{% if not previewSeries %} of {{ totalParts }}{% endif %}{% else %}Series{% endif %}</span>
     <p class="kh-series-foot__series">{{ seriesName }}</p>
   </div>
   {%- if prevPart or nextPart %}

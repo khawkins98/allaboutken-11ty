@@ -73,8 +73,9 @@ Track readiness via the `kens_status` frontmatter field:
 - `draft`: initial draft, work in progress
 - `final_draft`: content complete, ready for editorial review
 - `ready_for_publication`: reviewed and approved per [`PUBLISHING_WORKFLOW.md`](docs/PUBLISHING_WORKFLOW.md)
+- `deprecated`: retired draft kept at its URL for reference
 
-`draft` and `final_draft` are enforced at build time, not just tracked: the page
+`draft`, `final_draft` and `deprecated` are enforced at build time, not just tracked: the page
 renders at its URL so you can share it for review, but it stays out of every
 listing, the sitemap, the feed, on-site search and the embedding corpus. From
 `ready_for_publication` onward the entry publishes normally, so that promotion is
