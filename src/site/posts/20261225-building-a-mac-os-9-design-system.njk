@@ -15,7 +15,7 @@ image: /blog/mac-os-9-sheepkit-suite.png
 image_meta:
   text: "Nine SheepStation-Apps utilities on Mac OS 9.2.2 sharing one SheepKit design language: SheepDisk, WaveDeck, SheepMonitor, CueSheet, SheepShell, SheepFetch, SheepCommander, PressCheck and ScriptDeck."
   credit: "Own work."
-  altext: "A 3 by 3 grid of nine real Mac OS 9.2.2 utility windows arranged over the periwinkle Happy Mac desktop wallpaper, all sharing Platinum chrome, 32-pixel app icons, dark navy instrument panels and status footers: SheepDisk, WaveDeck and SheepMonitor on the top row; CueSheet, SheepShell and SheepFetch in the middle row; SheepCommander, PressCheck and ScriptDeck on the bottom row."
+  altext: "A 3 by 3 grid of nine real Mac OS 9.2.2 utility windows arranged over the periwinkle Mac OS logo desktop pattern, sharing Platinum chrome, compact icon headers and native controls around varied task surfaces (a treemap, audio waveforms, light striped file and process tables, and a dark terminal console, with status footers on most apps): SheepDisk, WaveDeck and SheepMonitor on the top row; CueSheet, SheepShell and SheepFetch in the middle row; SheepCommander, PressCheck and ScriptDeck on the bottom row."
 ---
 
 {% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
@@ -53,7 +53,7 @@ Window behaviour turned out to matter just as much. In my first version of [**Sh
 
 After [comparing the competing traditions on the Mac OS 9 desktop](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/), I picked one instead of blending them all. I’m building small utilities, not Photoshop, Internet Explorer 5 or a brushed-metal stereo. The look is modelled on focused late-90s Platinum tools like Transmit, BBEdit (a classic Mac text editor), Default Folder and DiskWarrior: put the file or folder being worked on first, group the actions that change it beside it and leave the result visible. Mac OS 9’s Appearance Manager draws every familiar control so **Kaleidoscope** (the classic Mac theme switcher) keeps schemes like Onyx working. Custom drawing in **QuickDraw** (Mac OS 9’s 2D graphics layer) stays reserved for the bit that makes each tool worth opening: a disk map, a waveform or a comparison of two forks.
 
-Aside: I noticed that new work on building for BeOS and Haiku run into something similar: [Sente](https://getsente.io/) builds Haiku apps from shared components so “modern” describes what the apps do rather than how they look, and <a class="kh-u-text--nowrap" href="https://github.com/airos-works/airos-skills"><code>airos-skills</code></a> turns the BeBook and Haiku guidelines into instructions for coding agents. On Haiku, though, “native” points back to one tighter BeOS house style. Nearly two decades of Macintosh history left Mac OS 9 with competing styles, so asking for a native Mac OS 9 app isn’t specific enough; I have to say which part of that history I’m aiming at.
+Aside: I noticed that new work on building for BeOS and Haiku runs into something similar: [Sente](https://getsente.io/) builds Haiku apps from shared components so “modern” describes what the apps do rather than how they look, and <a class="kh-u-text--nowrap" href="https://github.com/airos-works/airos-skills"><code>airos-skills</code></a> turns the BeBook and Haiku guidelines into instructions for coding agents. On Haiku, though, “native” points back to one tighter BeOS house style. Nearly two decades of Macintosh history left Mac OS 9 with competing styles, so asking for a native Mac OS 9 app isn’t specific enough; I have to say which part of that history I’m aiming at.
 
 ## A field guide to Mac OS 9 window patterns
 
@@ -130,13 +130,13 @@ For SheepKit, the repertoire narrows quickly. Every utility centres on one self-
 
 Across tools like [**SheepDisk**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepDisk) (a disk analyser), [**SheepMonitor**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepMonitor) (a process viewer) and [**PressCheck**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/PressCheck) (a folder-comparison tool for print handoffs), SheepKit shares one vertical layout so titles don’t collide with buttons on a narrow window:
 
-- **Compact header (`familyHeading`):** single-line tools like SheepMonitor plot the 16 px icon at `(14, 15)` and set the title at `(38, 29)` in Geneva bold, stepping down from 16 to 14 to 12 pt with at least 6 px clear before the first button.
+- **Compact header (`familyHeading`):** single-line tools like SheepEdit (and compact utility views) plot the 16 px icon at `(14, 15)` and set the title at `(38, 29)` in Geneva bold, stepping down from 16 to 14 to 12 pt with at least 6 px clear before the first button.
 - **Task or mode header (`familyBar`):** tools that want a subtitle, like PressCheck and SheepDisk, plot the 32 px icon at `(9, 7)`, set the title at `(46, 20)` in Geneva bold (stepping 14 to 12 to 10 pt), add a 10 pt regular subtitle at `(46, 35)` and finish with a 2 px etched divider (`familyRule`) at `y = 44`. Both headers measure text in the window being drawn before clipping with `...` and reclaim the icon space if resource ID `128` (the conventional classic Mac app icon) isn’t bundled.
 - **Dense list body:** 14 px outer margins, 12 px inset to the first label, 21 px rows and 10 pt Geneva (bold for headings and folder names). Comparable numbers right-align with units in the header or beside the value.
 - **Result-first footer (`familyFooter`):** reserves the bottom 31 px behind an etched rule, draws a 10 × 10 bevelled status square on the left and clips the status message before any right-side buttons or counts.
 
 <figure class="kh-figure">
-  <a href="/images/blog/mac-os-9-sheepkit-anatomy.svg"><img eleventy:ignore class="kh-figure__image" src="/images/blog/mac-os-9-sheepkit-anatomy.svg" width="640" height="380" loading="lazy" alt="Architectural blueprint of a SheepKit utility window comparing the 16-pixel familyHeading and 32-pixel familyBar headers, above a primary window showing Appearance-managed chrome, a bevelled blue and green fork meter, alternating white and mist 21-pixel list rows with right-aligned numbers, and a 31-pixel familyFooter with a bevelled status square."></a>
+  <a href="/images/blog/mac-os-9-sheepkit-anatomy.svg"><img eleventy:ignore class="kh-figure__image" src="/images/blog/mac-os-9-sheepkit-anatomy.svg" width="640" height="386" loading="lazy" alt="Architectural blueprint of a SheepKit utility window comparing the 16-pixel familyHeading and 32-pixel familyBar headers, above a primary window showing Appearance-managed chrome, a bevelled blue and green fork meter, alternating white and mist 21-pixel list rows with right-aligned numbers, and a 31-pixel familyFooter with a bevelled status square."></a>
   <figcaption class="kh-figure__caption">SheepKit’s shared window skeleton from <a href="https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Family.h"><code>Family.h</code></a> and <a href="https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Platinum.h"><code>Platinum.h</code></a>: two header variants above a paired data surface and result-first footer. Open the diagram at full size to read the pixel callouts.</figcaption>
 </figure>
 
@@ -187,12 +187,12 @@ Inside custom QuickDraw panels (terminals, meters, file lists and wave displays)
 
 Two more utilities in the suite, [**SheepEdit**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepEdit) (a plain-text editor) and [**PressView**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/PressView) (a viewer for PressCheck folder-comparison reports), show how the same pieces adapt to different jobs:
 
-<div class="kh-bleed-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 20rem),1fr));gap:1rem">
-  <figure style="margin:0;min-width:0">
+<div class="kh-bleed-out kh-figure-grid">
+  <figure>
     <a href="https://media.allaboutken.com/n/sheepstation/apps/sheepedit-revealed.png"><img eleventy:ignore width="640" height="480" class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/sheepedit-revealed.png" alt="SheepEdit on Mac OS 9.2.2 with a 16-pixel icon heading, native Platinum buttons, MacRoman encoding in the status line, line numbers with a honey match marker on line 31, the word needle highlighted in the inactive document above a floating Find and Line window, and sage and rust status squares paired with No changes and 1 matching line." loading="lazy"></a>
     <figcaption class="kh-figure__caption">SheepEdit uses <code>familyHeading</code>, <code>MacRoman</code> (the classic Mac text encoding) in its summary line, and pairs <code>FamilySage</code> with <em>No changes</em> and <code>FamilyRust</code> with <em>1 matching line</em> (attention, not an error). Notice how <code>needle</code> stays highlighted even while Find &amp; Line is active in front. Own work.</figcaption>
   </figure>
-  <figure style="margin:0;min-width:0">
+  <figure>
     <a href="https://media.allaboutken.com/n/sheepstation/apps/pressview-open-error.png"><img eleventy:ignore width="640" height="480" class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/pressview-open-error.png" alt="PressView on Mac OS 9.2.2 with a 32-pixel icon heading, Browse, Favorites and Details tabs, West:Proof13.txt selected in a dense list, and a plain text footer reading Cannot read report. Still viewing printreport." loading="lazy"></a>
     <figcaption class="kh-figure__caption">PressView pairs tabs with a dense list and colon-delimited classic Mac paths (<code>West:Proof13.txt</code>). When opening a new file fails, the old report stays selected and readable while its plain text footer names what’s still on screen. Own work.</figcaption>
   </figure>
