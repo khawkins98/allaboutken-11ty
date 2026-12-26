@@ -20,7 +20,7 @@ Both Claude Code and GitHub Copilot CLI support skills (instruction files that l
 > - Write skills as `SKILL.md` files with `name` and `description` frontmatter; both tools require exactly this.
 > - The `description` field is the auto-detection trigger. Write it as a trigger condition: *"Use when the user asks to…"*
 > - Omit the `skills` field from `plugin.json` entirely: Claude Code will reject the file if it's present.
-> - Copilot CLI supports agents, hooks, and MCP server config; Claude Code does not yet. These are safe to add for Copilot users without affecting Claude Code.
+> - Both tools support custom agents, hooks, and MCP server config, with different file layouts: Copilot uses `agents/<name>.agent.md` and a root `hooks.json`, while Claude Code uses `agents/<name>.md` and `hooks/hooks.json`, and both share `.mcp.json`.
 > - If you just want a single skill without a plugin wrapper, you can drop the folder into `.github/skills/`, `.claude/skills/`, or `.agents/skills/` (project) or the equivalent under `~/` (personal) and Copilot CLI will find it without any manifest.
 
 The specifics below reflect the state of things as of April 2026. The [canonical references](#canonical-references) at the bottom are the authoritative source -- if anything here conflicts with official docs, trust them, though even those can lag behind actual behavior.
@@ -111,15 +111,15 @@ The `allowed-tools` field limits which tools the agent can invoke while the skil
 
 When in doubt, omit `shell` and `bash` from `allowed-tools`. The agent will still prompt for confirmation before running terminal commands.
 
-## Features specific to GitHub Copilot CLI
+## Where plugin layouts diverge
 
-These features are Copilot CLI-specific. They have no Claude Code equivalent, so you can safely add them for Copilot users without affecting Claude Code behavior:
+Both Claude Code and Copilot CLI support custom agents, lifecycle hooks, and MCP servers, so the differences are in file layout and naming rather than capability:
 
-| Feature | How it works |
-|---|---|
-| Custom agents | `<name>.agent.md` files in an `agents/` directory; the filename prefix becomes the agent ID (e.g. `reviewer.agent.md`) |
-| Hooks | `hooks.json`; event handlers that fire on lifecycle events like `PostToolUse` or `SessionStart` |
-| MCP server config | `.mcp.json`; connects the plugin to external APIs or databases via MCP |
+| Feature | GitHub Copilot CLI | Claude Code |
+|---|---|---|
+| Custom agents | `agents/<name>.agent.md` (filename prefix becomes the agent ID, e.g. `reviewer.agent.md`) | `agents/<name>.md` |
+| Hooks | `hooks.json` at the plugin root (events like `PostToolUse` or `SessionStart`) | `hooks/hooks.json` |
+| MCP server config | `.mcp.json` | `.mcp.json` (shared) |
 
 ## What `CLAUDE.md` does in each context
 

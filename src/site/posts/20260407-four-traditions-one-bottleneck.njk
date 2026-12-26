@@ -19,9 +19,7 @@ image_meta:
 kens_status: published
 ---
 
-{% markdown %}
-
-<!--
+{#
 == RESEARCH NOTES: external sources and connections ==
 
 1. Eric Evans, Explore DDD 2024 keynote (Denver, March 2024)
@@ -87,7 +85,9 @@ kens_status: published
    integration, ubiquitous language as semantic foundation.
    >> Angle: useful reference, but reads as a pattern catalogue without the
    cross-disciplinary lens.
--->
+#}
+
+{% markdown %}
 
 At a previous organisation, we syndicated content from Drupal across multiple downstream platforms through API feeds. Over the years, a recurring problem: a developer misspells a field name in the CMS, say `summray` instead of `summary`. A downstream JavaScript platform consumes that API and builds around the typo. Months later, someone fixes the typo in Drupal. Now the downstream platform breaks, because it was built against the misspelled field. So we add a translation layer to preserve the old typo alongside the fix. This happens again. And again. Each time, the downstream system absorbs more of the upstream system's historical mistakes, and the mapping between them gets more fragile.
 

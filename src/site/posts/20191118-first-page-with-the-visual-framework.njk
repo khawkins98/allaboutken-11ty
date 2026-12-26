@@ -5,7 +5,7 @@ teaser: "A quick start on how to work with <a href='https://visual-framework.git
 image: "/blog/visual-framework-code-example.jpg"
 image_meta:
   text: "It's not hard, it's just a matter of getting started."
-  altext: Tightly pairing Fractal and Eleventy can be done.
+  altext: "Close-up of a screen showing a Visual Framework HTML code example with vf-body and vf-grid classes."
 date: 2019-11-18
 url: /posts/20191118-first-page-with-the-visual-framework.html
 permalink: posts/20191118-first-page-with-the-visual-framework.html
@@ -66,12 +66,10 @@ Below is an example for a "large heading".
 <figure class="kh-bleed-out kh-figure">
 <div
   class="codepen"
-  data-prefill
   data-theme-id="dark"
   data-height="200"
   data-user="khawkins98"
   data-prefill='{"title":"Demo: kh-text","tags":[],"stylesheets":[],"scripts":[]}'
-  data-theme-id="1"
   data-default-tab="html,result"
 >
 <pre data-lang="html">
@@ -113,27 +111,26 @@ There are a few principles to understand when working with Visual Framework:
 
    - By default  [`vf-grid`](https://visual-framework.github.io/vf-core/components/detail/vf-grid.html) will try to put your content into columns, if you only want one column:
 
-    <pre data-lang="html"><code>&lt;div class="vf-grid">
-  &lt;div>All child content here&lt;/div>
-&lt;/div>
+     ```html
+     <div class="vf-grid">
+       <div>All child content here</div>
+     </div>
 
-&lt;div class="vf-grid">
-  &lt;div>This layout&lt;/div>
-  &lt;div>Makes two columns&lt;/div>
-&lt;/div>
-</code></pre>
+     <div class="vf-grid">
+       <div>This layout</div>
+       <div>Makes two columns</div>
+     </div>
+     ```
 
 {% endmarkdown %}
 
 <figure class="kh-bleed-out kh-figure">
 <div
   class="codepen"
-  data-prefill
   data-theme-id="dark"
   data-height="200"
   data-user="khawkins98"
   data-prefill='{"title":"Demo: vf-text","tags":[],"stylesheets":[],"scripts":[]}'
-  data-theme-id="1"
   data-default-tab="result"
 >
 <pre data-lang="html">&lt;div class="vf-grid">
@@ -159,12 +156,10 @@ There are a few principles to understand when working with Visual Framework:
 <figure class="kh-bleed-out vf-figure">
 <div
   class="codepen"
-  data-prefill
   data-theme-id="dark"
   data-height="200"
   data-user="khawkins98"
   data-prefill='{"title":"Demo: vf-text","tags":[],"stylesheets":[],"scripts":[]}'
-  data-theme-id="1"
   data-default-tab="result"
 >
 <pre data-lang="html">&lt;div class="vf-grid vf-grid__col-3">
@@ -181,27 +176,27 @@ There are a few principles to understand when working with Visual Framework:
 
 .vf-grid { margin-bottom: 1rem }</pre>
 </div>
-<figcaption>You can specify a set number of columns `vf-grid | vf-grid__col-3`.</figcaption>
+<figcaption>You can specify a set number of columns <code>vf-grid | vf-grid__col-3</code>.</figcaption>
 </figure>
 {% markdown %}
 
    - If you want to make a custom layout
-    <pre data-lang="html"><code>&lt;div class="vf-grid vf-grid__col-3">
-    &lt;div>I cover 1 of 3&lt;/div>
-    &lt;div class="vf-grid__col--span-2">I cover 2 of 3 columns&lt;/div>
-&lt;/div>
-</code></pre>
+
+     ```html
+     <div class="vf-grid vf-grid__col-3">
+       <div>I cover 1 of 3</div>
+       <div class="vf-grid__col--span-2">I cover 2 of 3 columns</div>
+     </div>
+     ```
 
 {% endmarkdown %}
 <figure class="kh-bleed-out kh-figure">
 <div
   class="codepen"
-  data-prefill
   data-theme-id="dark"
   data-height="200"
   data-user="khawkins98"
   data-prefill='{"title":"Demo: vf-text","tags":[],"stylesheets":[],"scripts":[]}'
-  data-theme-id="1"
   data-default-tab="result"
 >
 <pre data-lang="html">&lt;div class="vf-grid vf-grid__col-3">
@@ -218,7 +213,7 @@ There are a few principles to understand when working with Visual Framework:
 </figure>
 {% markdown %}
 
-  The grid layout often expects child elements. If something doesn't look write, you're probably missing a `<div></div>`.
+  The grid layout often expects child elements. If something doesn't look right, you're probably missing a `<div></div>`.
 
 2. **What dashes and underscores mean**
 
@@ -260,12 +255,10 @@ There are a few principles to understand when working with Visual Framework:
 <figure class="kh-bleed-out vf-figure">
 <div
   class="codepen"
-  data-prefill
   data-theme-id="dark"
   data-height="200"
   data-user="khawkins98"
   data-prefill='{"title":"Demo: vf-text","tags":[],"stylesheets":[],"scripts":[]}'
-  data-theme-id="1"
   data-default-tab="html,result"
 >
 <pre data-lang="html">
@@ -282,11 +275,13 @@ There are a few principles to understand when working with Visual Framework:
 
    For those situations, wrap the content in a [parent element with `.vf-content`](https://visual-framework.github.io/vf-core/components/detail/vf-content.html)
 
-    <pre data-lang="html"><code>&lt;section class="vf-content">
-    &lt;h1>My WYSIWYG-made text&lt;/h1>
-    &lt;p>I'm some user-made content with &lt;a href="#">a link&lt;/a> and I'm not using any element-level VF classes.&lt;/p>
-  &lt;/section>
-&lt;link rel="stylesheet" href="https://dev.assets.emblstatic.net/vf/v2.0.0-beta.6/css/styles.css"></code></pre>
+   ```html
+   <section class="vf-content">
+     <h1>My WYSIWYG-made text</h1>
+     <p>I'm some user-made content with <a href="#">a link</a> and I'm not using any element-level VF classes.</p>
+   </section>
+   <link rel="stylesheet" href="https://dev.assets.emblstatic.net/vf/v2.0.0-beta.6/css/styles.css">
+   ```
 
 {% endmarkdown %}
 <figure class="kh-bleed-out vf-figure">
@@ -296,7 +291,6 @@ There are a few principles to understand when working with Visual Framework:
   data-theme-id="dark"
   data-height="300"
   data-user="khawkins98"
-  data-theme-id="1"
   data-default-tab="html,result"
 >
 <pre data-lang="html">
@@ -327,7 +321,6 @@ A grab-bag of important things that you might not expect.
   data-theme-id="dark"
   data-height="250"
   data-user="khawkins98"
-  data-theme-id="1"
   data-default-tab="result"
 >
 <pre data-lang="html">
@@ -343,7 +336,7 @@ A grab-bag of important things that you might not expect.
 
 &lt;br/>
 
-&lt;div classs="vf-tabs">
+&lt;div class="vf-tabs">
   &lt;ul class="vf-tabs__list">
     &lt;li class="vf-tabs__item">
       &lt;a class="is-active vf-tabs__link" href="#">Active&lt;/a>
@@ -380,7 +373,7 @@ A grab-bag of important things that you might not expect.
 
    So in addition to reading guidance like this, you’ll want to consult the maintainer of your CSS and design systems about which versions of Visual Framework components they’re using and the best place for documentation on your systems.
 
-   If you’re lost, [you can always as the Slack group for help](https://join.slack.com/t/visual-framework/shared_invite/enQtNDAxNzY0NDg4NTY0LWFhMjEwNGY3ZTk3NWYxNWVjOWQ1ZWE4YjViZmY1YjBkMDQxMTNlNjQ0N2ZiMTQ1ZTZiMGM4NjU5Y2E0MjM3ZGQ).
+   If you’re lost, [you can always ask the Slack group for help](https://join.slack.com/t/visual-framework/shared_invite/enQtNDAxNzY0NDg4NTY0LWFhMjEwNGY3ZTk3NWYxNWVjOWQ1ZWE4YjViZmY1YjBkMDQxMTNlNjQ0N2ZiMTQ1ZTZiMGM4NjU5Y2E0MjM3ZGQ).
 
 4. **Atomic Design-like**
 

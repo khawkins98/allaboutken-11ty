@@ -31,7 +31,7 @@ This site has full-text search with no backend service. The index is generated a
 
 ## Why not stick with Lunr.js?
 
-I previously used Lunr.js, which had the right idea: build-time indexing, client-side querying, no external service. Lunr was modeled after [Apache Solr](https://solr.apache.org/) (same inverted-index approach, TF-IDF ranking) just small enough to run in the browser. But Lunr hasn't had a release since 2020.
+I previously used Lunr.js, which had the right idea: build-time indexing, client-side querying, no external service. Lunr was modeled after [Apache Solr](https://solr.apache.org/) (same inverted-index approach, TF-IDF ranking), just small enough to run in the browser. But Lunr hasn't had a release since 2020.
 
 Pagefind uses [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) for ranking, the same algorithm behind Elasticsearch and modern Lucene. It's an evolution of TF-IDF that handles term frequency saturation and document length normalization better. The search runs as a Rust binary compiled to WASM, so queries execute in the browser without a server round-trip. The [migration PR](https://github.com/khawkins98/allaboutken-11ty/pull/24) has the full diff.
 
@@ -115,6 +115,6 @@ The best search for a static site is still the idea Lunr had ten years ago: inde
 ## Related posts
 
 - [Semantic search on a static site, no API keys required](/posts/20260302-semantic-search-browser-embeddings/)
-- [A simpler, faster site: moving to pure Eleventy v3](/posts/20250831-site-overhaul-eleventy-v3)
+- [A simpler, faster site: moving to pure Eleventy v3](/posts/20250831-site-overhaul-eleventy-v3/)
 
 {% endmarkdown %}

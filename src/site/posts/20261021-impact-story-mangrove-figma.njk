@@ -2,7 +2,7 @@
 title: "One shared truth for Storybook and Figma"
 layout: layouts/story.njk
 teaser: "Brand rules and structured content empower live sites and designer Figma files."
-description: "How UNDRR's agreed content rules, brand settings and component catalogue let a plugin derive the Mangrove Figma library, so one change lands in code and design alike."
+og_description: "How UNDRR's agreed content rules, brand settings and component catalogue let a plugin derive the Mangrove Figma library, so one change lands in code and design alike."
 date: 2026-10-21
 tags:
   - posts
@@ -18,7 +18,7 @@ kens_status: ready_for_publication
 story_plate: body
 image: /blog/mangrove-figma-library-overview.png
 image_meta:
-  text: "The Mangrove Figma library in use: component task catalogue, living button variants, and token-bound text styles derived from Storybook, the structured content schemas and the design tokens. Own work."
+  text: "The Mangrove Figma library in use: component task catalogue, living button variants, and token-bound text styles derived from Storybook, the structured content schemas and the design tokens."
   credit: "Own work."
   altext: "Screenshot of the Mangrove Figma library showing the component catalogue organized by task (Actions, Forms and selection, Content and data, Navigation and disclosure) alongside component reference variants and design token text styles."
 ---
@@ -560,7 +560,7 @@ image_meta:
   <div class="kh-scrolly__panel" data-scrolly-panel="plate">
     <img class="kh-figure__image" src="/images{{ image | url }}" alt="{{ image_meta.altext }}" loading="lazy" decoding="async" sizes="(min-width: 81.25em) 1268px, 100vw">
   </div>
-  <figcaption class="kh-figure__caption">{{ image_meta.text | safe }}</figcaption>
+  <figcaption class="kh-figure__caption">{{ image_meta.text | emdash | safe }}{% if image_meta and image_meta.credit %} {{ image_meta.credit | safe }}{% endif %}</figcaption>
 </figure>
 <figure class="kh-bleed-out kh-story-flow" aria-labelledby="mg-flow-title" data-scrolly-stage="7">
   <p class="kh-story-flow__title" id="mg-flow-title">What one shared truth reaches</p>
