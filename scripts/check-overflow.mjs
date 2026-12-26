@@ -44,6 +44,7 @@ const PAGES = [
   '/style-guide/components/', '/design-lab/collage/',
   '/posts/20261115-a-cartridge-cover-for-the-homepage/',
   '/posts/20261019-johnny-castaway-browser/', '/work/2026/impact-story-mangrove-figma/',
+  '/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/',
 ];
 const TOLERANCE = 1; // sub-pixel rounding, not a layout fault
 const PORT = 8123;

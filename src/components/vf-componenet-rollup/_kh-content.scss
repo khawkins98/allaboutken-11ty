@@ -143,6 +143,15 @@
     display: table-caption;
   }
 
+  // Grid figures already have explicit column tracks and `min-width: 0`;
+  // keeping them as `display: block` prevents a `display: table` box from
+  // blowing out phone viewports if an external image fails to load.
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  .kh-figure-grid > figure:not([class*='kh-']),
+  .kh-figure-grid > figure:not([class*='kh-']) figcaption:not([class*='kh-']) {
+    display: block;
+  }
+
   figure:not([class*='kh-']) img:not([class*='kh-']) {
     display: block;
     height: auto;

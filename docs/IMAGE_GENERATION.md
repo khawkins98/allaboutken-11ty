@@ -1,6 +1,6 @@
 # Image generation
 
-Generate hero images for blog posts using Together AI's FLUX.2-dev model via the browser-based image generator at `/image-generator/`.
+Generate hero images for blog posts using Together AI's FLUX.2-dev model via the browser-based image generator at `/image-generator/`. Posts also use Gemini (Nano Banana) for the same Japanese blockprint style when generating hero art outside the browser tool.
 
 Style is Japanese blockprint -- high-contrast black ink woodcut on cream with sparse warm amber accent.
 
@@ -55,6 +55,15 @@ image_meta:
   text: "Glowing points in a dark field -- vectors finding each other by meaning, not by name."
   credit: "Image made with <a href='https://huggingface.co/black-forest-labs/FLUX.2-dev'>FLUX.2-dev</a>."
   altext: 'Woodcut-style print of glowing amber and white orbs scattered across a dark background with rough white hatching marks'
+```
+
+For hero art generated with Gemini (Nano Banana):
+
+```yaml
+image_meta:
+  text: "Nine knotted steps combed out into three clean lines."
+  credit: "Image generated with Gemini (Nano Banana)."
+  altext: "Woodcut-style print on cream paper showing a dense tangle of dark knotted black-ink ropes on the left untangling cleanly into three crisp parallel warm amber cords stretching to the right."
 ```
 
 ### Ken's own photo

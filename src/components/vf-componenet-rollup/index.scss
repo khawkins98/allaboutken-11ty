@@ -1149,8 +1149,8 @@ body:has(#kh-css-toggle:checked) {
   // The two `.kh-cluster > *` rules that used to live here are gone. They were
   // the pre-`gap` negative-margin gutter technique, and they had stopped
   // working long before they were removed: they depended on
-  // `--kh-cluster-margin`, which is defined only on `.kh-badges` -- not a
-  // cluster -- and nowhere else. With the variable undefined,
+  // `--kh-cluster-margin`, which had been defined only on `.kh-badges` -- not a
+  // cluster -- and has since been removed. With the variable undefined,
   // `calc(var(--kh-cluster-margin) / 2)` is invalid at computed-value time, so
   // both declarations resolved to `margin: 0 !important` on every child and
   // grandchild of every cluster.

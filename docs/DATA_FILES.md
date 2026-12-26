@@ -178,7 +178,7 @@ Consumed by:
 
 **Template variable:** `timelineGaps`
 
-Maps single empty calendar years or `'first-last'` year ranges (e.g., `"2015-2016"`, `"2022-2024"`) to short first-person captions explaining quiet stretches in the publishing register. Passed to `collapseEmptyYears(timelineGaps)` whenever `partials/pulse-strip.njk` is rendered; removing a key falls back cleanly to a generic `"no entries"` label.
+Maps single empty calendar years or `'first-last'` year ranges (e.g., `"2016"`, `"2022-2024"`) to short first-person captions explaining quiet stretches in the publishing register. Passed to `collapseEmptyYears(timelineGaps)` whenever `partials/pulse-strip.njk` is rendered; removing a key falls back cleanly to a generic `"no entries"` label.
 
 ---
 

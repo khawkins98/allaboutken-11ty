@@ -89,8 +89,8 @@ else. Keep it that way.
 It previously also carried the pre-`gap` negative-margin gutter on
 `.kh-cluster > *` and `.kh-cluster > * > *`, both `!important`, plus
 `display: flex` on every child. Those had been broken for a long time: they
-depended on `--kh-cluster-margin`, which is defined only on `.kh-badges` — not
-a cluster — so the `calc()` was invalid at computed-value time and both rules
+depended on `--kh-cluster-margin`, which had been defined only on `.kh-badges` — not
+a cluster — and has since been removed, so the `calc()` was invalid at computed-value time and both rules
 resolved to `margin: 0 !important` on every child *and grandchild*.
 
 Worth knowing because of how it presented: a perfectly valid rule of your own,
