@@ -9,7 +9,7 @@ permalink: sitemap.xml
       Listing a page in the sitemap while its own markup says noindex is a
       contradiction search engines are entitled to distrust. -#}
   {%- for page in collections.all %}
-  {%- if page.data.layout and not page.data.noindex and not (page.data.kens_status in ['draft', 'final_draft']) %}
+  {%- if page.data.layout and not page.data.noindex and not (page.data.kens_status in ['draft', 'final_draft', 'deprecated']) %}
   <url>
     <loc>{{ siteConfig.url }}{{ page.url }}</loc>
     {#- An entry's publication date is meaningful until its first revision.

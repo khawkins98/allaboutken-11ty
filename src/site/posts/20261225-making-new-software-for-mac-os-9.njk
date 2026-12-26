@@ -1,0 +1,34 @@
+---
+title: 'Making new software for Mac OS 9'
+layout: layouts/post.njk
+teaser: 'Building new apps for a PowerPC Mac turned out to be the easy part; deciding on the right feel was harder.'
+date: 2026-12-25T15:00:00Z
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - design systems
+series_overview: Making new software for Mac OS 9
+kens_status: published
+---
+
+{% markdown %}
+
+I’ve spent a lot of time recently getting my modern Mac to run software I used 25 years ago. Then I asked: can I make the software I *didn’t* have 25 years ago?
+
+I wanted to start with a utility to tell me what was taking up room on my hard disk. Could I write it on my current Mac, copy it over to Mac OS 9 and double-click it in the Finder? Would it feel like a “real” Mac OS 9 application? What does a “real” Mac OS 9 application even look like?
+
+I’m now several applications into [SheepStation-Apps](https://github.com/khawkins98/SheepStation-Apps), which grew out of what started as a short blog post.
+
+## The three chapters
+
+1. **[Compiling authentic PowerPC apps for Mac OS 9 on Apple silicon](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/)**<br>
+   I built the same small disk utility with three working toolchains: Retro68 (an open-source cross-compiler), CodeWarrior (the classic Mac IDE) and Code Beige (a modern visual UI editor), plus a quick test of macMAKE. Then I installed Kaleidoscope, a classic Mac theme switcher, to see which controls Mac OS 9 drew for me and which ones my own code had faked.
+
+2. **[Designing “correctly” for Mac OS 9](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/)**<br>
+   I compared Internet Explorer 5, Sherlock 2, Transmit 1.6, the Appearance control panel, AppleWorks 6, Photoshop 7, ImageReady 7, DiskWarrior, Default Folder and the Finder at 640 × 480 to see how Mac OS 9 apps used competing desktop styles rather than one unified look.
+
+3. **[Distilling a design system for an application suite on a 25-year-old operating system](/posts/20261225-building-a-mac-os-9-design-system/)**<br>
+   I turned Apple’s Platinum controls and small late-90s utilities into the SheepKit design language: theme-safe surfaces, shared headers and icons, a nine-entry [field guide to Mac OS 9 window patterns](/posts/20261225-building-a-mac-os-9-design-system/#a-field-guide-to-mac-os-9-window-patterns), [window persistence](/posts/20261225-building-a-mac-os-9-design-system/#remembering-open-intent-vs-window-position-in-sheepfetch) and the closed-palette test.
+
+{% endmarkdown %}

@@ -17,11 +17,12 @@ module.exports = function registerCollections(config) {
   // A draft you cannot open is a draft you cannot review, and `permalink: false`
   // would also break any link already shared.
   // The vocabulary comes from CONTRIBUTING.md: draft -> final_draft ->
-  // ready_for_publication -> published. Only the first two are withheld.
+  // ready_for_publication -> published (plus `deprecated` for retired drafts
+  // kept at their URL for reference). Those three are withheld.
   // `ready_for_publication` means reviewed and approved, so holding it back
   // would strand finished work behind a second, undocumented gate, and an
   // absent field means the post predates the workflow and is already live.
-  const UNPUBLISHED = new Set(['draft', 'final_draft']);
+  const UNPUBLISHED = new Set(['draft', 'final_draft', 'deprecated']);
   const isDraft = (item) => UNPUBLISHED.has(item.data?.kens_status);
   const published = (items) => items.filter((item) => !isDraft(item));
 
@@ -29,6 +30,7 @@ module.exports = function registerCollections(config) {
   // automatic tag collection cannot be filtered at registration. Templates that
   // consume it -- the feed, chiefly -- pipe through this instead.
   config.addFilter('published', (items) => published(items || []));
+  config.addFilter('notDeprecated', (items) => (items || []).filter((item) => item.data?.kens_status !== 'deprecated'));
 
   config.addCollection('impactStories', (collectionApi) => {
     try {

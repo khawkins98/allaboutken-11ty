@@ -17,6 +17,8 @@ Every field that templates read from YAML frontmatter across post, page, and dig
 | [`topics`](#topics) | Optional | post, digesting | Subject taxonomy, controlled vocabulary (shown below the date) |
 | [`series`](#series) | Optional | post | Name of a multi-part series this post belongs to |
 | [`series_part`](#series_part) | Optional | post | This post's position in that series |
+| [`series_overview`](#series_overview) | Optional | post | Marks an overview page for the named series |
+| [`series_companion`](#series_companion) | Optional | post | Links a related entry back to the named series without a part number |
 | [`permalink`](#permalink) | Optional | all | Override the default output URL |
 | [`og_image`](#og_image) | Optional | base | Full-URL override for social card image |
 | [`og_image_alt`](#og_image_alt) | Optional | base | Description of a custom social image |
@@ -29,7 +31,7 @@ Every field that templates read from YAML frontmatter across post, page, and dig
 | [`digest_link`](#digest_link) | Optional | digesting | URL for the "Learn more at the source" button |
 | [`href`](#href) | Optional | post | Wraps the hero image in a link |
 | [`org`](#org) | Optional | post | Organisation name for impact stories |
-| [`kens_status`](#kens_status) | Optional | — | Editorial workflow marker; `draft`/`final_draft` withhold the entry |
+| [`kens_status`](#kens_status) | Optional | — | Editorial workflow marker; `draft`/`final_draft`/`deprecated` withhold the entry |
 | [`oldurl`](#oldurl) | Optional | — | Legacy Drupal URL (used for passthrough redirects) |
 | [`bodyClass`](#bodyclass) | Optional | base | Extra CSS class on `<body>` |
 | [`templateEngineOverride`](#templateengineoverride) | Optional | layouts | Force a specific template engine for the file |
@@ -252,6 +254,29 @@ same day as an origin story can still be part 1.
 
 ---
 
+### `series_overview`
+
+```yaml
+series_overview: Making new software for Mac OS 9
+```
+
+Designates a landing or reading-guide post that introduces the named series
+without taking a chapter number. Both `series-nav.njk` and `series-foot.njk`
+link to it automatically (picking the first match in candidate order).
+
+---
+
+### `series_companion`
+
+```yaml
+series_companion: Making new software for Mac OS 9
+```
+
+Links a related side piece back to the named series's overview without giving
+it a chapter number or adding it to the ordered part list.
+
+---
+
 ### `permalink`
 
 ```yaml
@@ -389,8 +414,8 @@ kens_status: published
 ```
 
 - Editorial workflow marker, and a real gate on publication.
-- Vocabulary, in order: `draft` → `final_draft` → `ready_for_publication` → `published`. See [`CONTRIBUTING.md`](../CONTRIBUTING.md).
-- **`draft` and `final_draft` withhold the entry.** The page still renders at its
+- Vocabulary, in order: `draft` → `final_draft` → `ready_for_publication` → `published`, plus `deprecated` for retired drafts kept at their URL for reference. See [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+- **`draft`, `final_draft`, and `deprecated` withhold the entry.** The page still renders at its
   URL, so it can be opened and shared for review, but it is absent from every
   collection (blog index, `/all/`, topics, digesting, featured), from the
   sitemap and the RSS feed, and it carries `<meta name="robots" content="noindex,follow">`.

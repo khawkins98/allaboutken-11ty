@@ -69,6 +69,20 @@ To clarify boundaries — if output sounds like any of these, revise:
 - **Not soulless documentation** — not just "what" and "how" without "why." Not reference material without narrative or motivation.
 - **Not AI-boosterism** — avoid "AI-ready", "transformation", and vague readiness language. Use specific vocabulary: context engineering, comprehension debt, the four gears of AI-assisted development. Write about what actually changes and what doesn't — not about AI as an incoming wave to prepare for.
 
+### Avoiding the “clever LLM” voice
+
+When an AI helps draft a post, it often extrapolates British spelling into a coy, riddle-heavy essayist persona that doesn’t match how I actually write. Check drafts against two real baseline posts -- [A cartridge cover for the homepage](/posts/20261115-a-cartridge-cover-for-the-homepage/) and [Context was always the job](/posts/20260330-context-was-always-the-job/) -- and watch for these five habits:
+
+| Don’t (LLM habit) | Do (site voice) |
+| --- | --- |
+| **Mystery-box / pop-quiz openings:** “Here’s a test. You’ve spent five minutes finding a folder. How do you tell the Save dialog you mean *that* folder?” | **State the problem first:** “When you already have a folder open in the Finder, a standard Save dialog still makes you navigate to it again. Default Folder lets you click that open window directly.” |
+| **Faux-British archness:** “lovely”, “quite happy”, “rather ambitiously”, “awfully bare”, “fairly boring”, “put paid to”, “I still owe you half a pie” | **Plain British spelling, direct tone:** keep `colour`, `behaviour`, `learnt`; drop coy qualifiers and smug understatement. |
+| **Undefined tools dropped as punchlines:** naming DiskWarrior, Multiversal, or QuickDraw before saying what they do | **Half-sentence gloss on first use:** “QuickDraw (Mac OS 9’s 2D graphics layer)”, “Multiversal (Retro68’s open-source replacements for Apple’s headers)”. |
+| **Cryptic question headings on blog posts:** “Where did I leave Photos?”, “How about no Platinum at all?” | **Descriptive headings:** “Reusing the Finder instead of rebuilding it”, “Custom graphics in QuickDraw”. (Save question headings for impact stories.) |
+| **Lab-notebook play-by-play:** narrating every missed checkbox, repeated click, or unbuilt wish that doesn’t change the conclusion | **Cut to what mattered:** show the screenshot, state what broke, explain why, and drop detours that aren’t part of the lesson. |
+
+Run `yarn lint:prose <file>` on new drafts to catch word-count bloat, question density, em-dash drift, staccato one-sentence streaks, and faux-arch wording before editing by hand.
+
 ### Tone by content mode
 
 The core voice stays consistent, but tone shifts by purpose:
@@ -335,7 +349,7 @@ topics:              # controlled vocabulary — see docs/TOPIC_TAXONOMY.md
 series: Name         # optional: only for multi-part series
 series_part: 2
 via: 'https://example.com/source'  # optional: source attribution
-kens_status: draft  # draft | final_draft | ready_for_publication
+kens_status: draft  # draft | final_draft | ready_for_publication | deprecated
 ---
 ```
 
@@ -387,6 +401,7 @@ Track content readiness with the `kens_status` frontmatter field:
 - `draft` — initial draft, work in progress
 - `final_draft` — content complete, ready for final review
 - `ready_for_publication` — reviewed and approved, ready to publish
+- `deprecated` — retired draft withheld from collections, feed, sitemap and search; kept at its URL for reference only
 
 ### OpenGraph overrides
 
@@ -648,6 +663,7 @@ Before publishing any content, verify:
 - [ ] Markdown polished: correct heading levels, fenced code, consistent formatting
 - [ ] Length is within target for content type (blog 800 – 1,500; impact 600 – 1,200; digesting 200 – 500)
 - [ ] If over 2,000 words: is it earning that length, or should it split into parts?
+- [ ] `yarn lint:prose <file>` reviewed: plain headings (blog posts), tools glossed on first use, no mystery-box riddles or faux-British coyness
 - [ ] Claims are scoped, supported, and free of unsupported absolutes
 
 ### Impact story additions

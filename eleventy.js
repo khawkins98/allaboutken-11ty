@@ -132,6 +132,8 @@ module.exports = function(config) {
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<link[^>]*>/gi, '')
       .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+      // drop inert form inputs from CSS-only steppers and compare sliders
+      .replace(/<input\b[^>]*>/gi, '')
       // drop inline style attributes
       .replace(/\sstyle="[^"]*"/gi, '')
       // drop inline event handlers (on*)

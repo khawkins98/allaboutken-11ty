@@ -39,7 +39,7 @@ cartridgeTheme: page
         tag keeps unfinished writing out of the semantic corpus without a
         second list of paths to maintain. See collections.js for the matching
         collection filter. -#}
-    {%- set isUnpublished = kens_status in ['draft', 'final_draft'] %}
+    {%- set isUnpublished = kens_status in ['draft', 'final_draft', 'deprecated'] %}
     {% if noindex or isUnpublished %}<meta name="robots" content="noindex,follow" />{% endif %}
     {#- OpenGraph and Twitter meta tags with defaults and per-post overrides #}
     {#- Compute values once for reuse #}

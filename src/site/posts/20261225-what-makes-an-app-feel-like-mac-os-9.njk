@@ -1,0 +1,189 @@
+---
+title: 'Designing “correctly” for Mac OS 9'
+layout: layouts/post.njk
+teaser: 'Hide Internet Explorer’s toolbar and you gain 36% more page; hide AppleWorks’s and you just expose the Finder.'
+date: 2026-12-25T14:00:00Z
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - UX design
+series: Making new software for Mac OS 9
+series_part: 2
+kens_status: published
+image: /blog/mac-os-9-styles-collage.png
+image_meta:
+  text: "Five competing looks on the same Mac OS 9.2.2 desktop: Internet Explorer 5’s turquoise chrome, Sherlock 2’s brushed metal, AppleWorks 6’s detached toolbar, Photoshop 7’s floating palettes, and Apple’s own Platinum Appearance control panel at top centre."
+  credit: "Own work."
+  altext: "Composite collage of five real Mac OS 9.2.2 application views arranged over the periwinkle Mac OS logo desktop pattern, each with a high-contrast label pill (four dark navy, Appearance in blue): Internet Explorer 5 with turquoise chrome and vertical tabs (top left), Apple’s grey Platinum Appearance control panel with six tabs and theme previews (top centre), Sherlock 2 in brushed metal with glossy channel icons (top right), AppleWorks 6 with a detached floating button bar above a letter window (bottom left), and Adobe Photoshop 7 with its brush options bar, vertical toolbox, canvas window and stacked Navigator, Color and Layers palettes (bottom right)."
+---
+
+{% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
+{{ sketchStyles() }}
+
+{% markdown %}
+
+> **tl;dr**
+>
+> Classic Mac OS 9 had no single house style and no outer application window. Before adding a panel or toolbar to a Mac OS 9 app at 640 × 480, ask two questions: which window does this control belong to, and what gets the pixels back when you hide it?
+
+While [writing PowerPC applications](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) for [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/), I started paying attention to how classic Mac OS 9 apps fit onto a 640 × 480 screen.
+
+Hot take of my memory said there was one consistent house style: Apple’s grey Platinum controls. Instead, as I should have remembered, it was far more nuanced: Internet Explorer 5 wore turquoise chrome, Apple’s own Sherlock 2 wore metallic panels and music players like Panic’s Audion used custom skins.
+
+[Apple’s references for Mac OS 8 and 9](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/HumanInterfaceGuide/humaninterfaceguide.html) point back to the [1997 Mac OS 8 supplement](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf) and the [1992 Human Interface Guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf). Those books explain how individual controls behave, not where every app should place its toolbars and sidebars.
+
+To see how real applications of the day did things, I reflected on many classic apps on Mac OS 9.2.2 at 640 × 480.
+
+## Docking and folding toolbars: Internet Explorer 5
+
+In Internet Explorer 5 for Mac, a small triangle beside the Favorites tab collapses the top toolbars. When I measured a blank browser page at 640 × 480, folding them raised the readable height from 300 pixels to 408 -- 36% more room.
+
+Watch what happens to Back, Forward, Stop and Refresh, or step through **Full**, **Compact** and **Favorites** yourself.
+
+{% endmarkdown %}
+
+{{ sketch('ie', 'Internet Explorer 5 · same window', [
+  ["Internet Explorer 5 with rows of buttons, an address box and Favorites above the page. Three complete tips are visible.", "Full", "The navigation buttons sit above the page. Three tips fit.", "mac-os-9-ie5-toolbar-full.png"],
+  ["The same window with the toolbars gone. Back, Forward, Stop and Refresh are small icons down the left edge. All five tips are visible.", "Compact", "Four buttons move to the left. All five tips fit.", "mac-os-9-ie5-toolbar-compact.png"],
+  ["The Favorites list fills the left half of the window. The four small buttons sit between the list and the page, which wraps into a narrow column.", "Favorites", "The buttons move to the right edge of Favorites. The page gets narrower.", "mac-os-9-ie5-toolbar-favorites.png"]
+], true) }}
+
+{% markdown %}
+
+On a test page with five short tips, collapsing the toolbar moves the view from three complete tips to all five. The navigation buttons do not vanish; they slide into the vertical strip on the left. Open Favorites and those four buttons stay right beside the page so you can still navigate.
+
+As [Michael Tsai noted in April 2000](https://atpm.com/6.04/ie5.shtml), IE 5’s default toolbar buttons were taller than IE 4.5’s, so part of that reclaimed space had only just been taken away. Even so, the folding pattern works well: as [Jimmy Grewal’s history of IE 5](https://jimmy.grew.al/macie5-twentieth-anniversary/) explains, developer Maf Vosburgh credited the London studio Nykris with folding those controls into the tab strip.
+
+## Expanding details inside the window: Transmit 1.6
+
+[Panic’s Transmit 1.6](https://download.panic.com/transmit/Transmit%201/) is a two-pane FTP client: local files on the left (“your stuff”) and remote files on the right (“their stuff”). Clicking the **Show More Information** disclosure triangle at the bottom opens a transfer-status panel by shortening the two file panes inside the existing window. The outer frame stays put and never covers anything else on the desktop.
+
+{% endmarkdown %}
+
+{{ sketch('ftp', 'Transmit 1.6 · same window', [
+  ["Transmit 1.6 window on Mac OS 9.2.2 with Desktop files on the left under your stuff, a login form on the right under their stuff, an Idle progress bar, and a collapsed Show More Information triangle at the bottom.", "Less", "Both panes and the Idle progress bar sit above Show More Information.", "mac-os-9-transmit-less.png"],
+  ["The same Transmit 1.6 window with Hide More Information expanded. Both file panes are shorter and the Idle bar sits higher, revealing File, Transferred, Transfer Rate, Time Left, Username and Host Type below.", "More", "Both panes shorten to make room for transfer details. The outer window stays put.", "mac-os-9-transmit-more.png"]
+], true) }}
+
+{% markdown %}
+
+## Tabs vs. sidebars: the Appearance control panel
+
+Apple’s Appearance control panel packs six settings sections (Themes, Appearance, Fonts, Desktop, Sound and Options) into a single Platinum window using one row of tabs. Only one panel is visible at a time, while all six tab names stay in view so you never have to hunt for Sound or Fonts.
+
+{% endmarkdown %}
+
+{{ sketch('appearance', 'Appearance control panel · six tabs, one window', [
+  ["Mac OS 9.2.2 Appearance control panel with six tabs in one row: Themes, Appearance, Fonts, Desktop, Sound and Options. Themes is selected, showing Mac OS Default and Mono Blue previews and a Save Theme button.", "Themes", "Choose a complete theme. The other five tabs stay in view.", "mac-os-9-appearance-themes.png"],
+  ["The same Appearance control panel window with the Appearance tab selected, showing pop-up menus for Appearance set to Apple platinum, Highlight Color set to Purple and Variation set to Lavender.", "Appearance", "Pick individual look and highlight colours in the same space.", "mac-os-9-appearance-appearance.png"],
+  ["The same Appearance control panel window with the Fonts tab selected, showing Charcoal for Large System Font, Geneva for Small System Font and Views Font at size 10, and Smooth all fonts on screen checked for size 12 and greater.", "Fonts", "Switch font and smoothing settings without moving or resizing the window.", "mac-os-9-appearance-fonts.png"]
+], true) }}
+
+{% markdown %}
+
+[Apple’s 1997 guidelines](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=110) give practical criteria for tabs: use them when you know the total number of panes and every label fits on one row. Once the list grows, switch to a scrolling list or pop-up menu.
+
+IE 5 shows the limit of tabs. You could not put **Web Page** and **Favorites** on separate tabs if users need to read bookmarks alongside a page. Tabs work for mutually exclusive settings (like Appearance); a docked sidebar works when two things belong on screen together.
+
+## Floating toolbars vs. docked chrome: AppleWorks 6
+
+[Page 138 of the 1992 Human Interface Guidelines](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=162) advises developers to put controls inside the window frame rather than in floating palettes whenever they can.
+
+When Apple released AppleWorks 6 in 2000 (the successor to ClarisWorks and AppleWorks 5), it moved the formatting toolbar out of the document window into a separate floating window on the desktop. As [Michael Tsai summed it up in May 2000](https://www.atpm.com/6.05/aw6.shtml):
+
+> AppleWorks 6 uses a lot more pixels but lets you control exactly which pixels are wasted by moving floating windows around the screen.
+
+Hiding that button bar in AppleWorks 6.2.3 makes the problem obvious.
+
+{% endmarkdown %}
+
+{{ sketch('bars', 'AppleWorks 6 · a short letter', [
+  ["AppleWorks 6 with a strip of large formatting buttons in its own window above a letter.", "Bar visible", "The button bar sits above the letter.", "mac-os-9-appleworks-bar-visible.png"],
+  ["The button bar has gone. A Finder window and the desktop show in the gap above the letter, which is the same size and in the same place.", "Hide bar", "The document window stays put. Hiding the bar only exposes the desktop behind it.", "mac-os-9-appleworks-bar-hidden.png"]
+]) }}
+
+{% markdown %}
+
+Unlike IE 5, hiding AppleWorks’s toolbar does not give a single extra line to your letter. It just reveals the Finder desktop behind it until you manually move and resize the document window yourself.
+
+## Floating workbenches and layout memory: Photoshop 7
+
+Photoshop takes the opposite approach and uses floating palettes on purpose. In Photoshop 7.0.1 (released in 2002, though still running on Mac OS 9.2.2), you can keep **Navigator**, **Layers** and the toolbox arranged across the desktop while painting on the canvas, then hide palettes with **Shift-Tab** or hide everything with **Tab** to inspect the image.
+
+{% endmarkdown %}
+
+{{ sketch('ps', 'Photoshop 7.0.1 · one brushstroke', [
+  ["A black zigzag in a Photoshop document window, with the toolbox on the left, brush options along the top and three palettes on the right.", "Paint", "The stroke appears on the canvas and in two thumbnails.", "mac-os-9-photoshop-paint.png"],
+  ["The palettes on the right have gone and a Finder window shows in their place. The toolbox and brush options remain.", "Hide palettes", "The palettes disappear. Tools and brush options stay.", "mac-os-9-photoshop-tools.png"],
+  ["Only the document window and its zigzag remain, over the Finder and the desktop.", "Canvas only", "The toolbox goes too. The document stays put.", "mac-os-9-photoshop-canvas.png"]
+]) }}
+
+{% markdown %}
+
+Floating palettes make sense here because one set of tools serves many open canvases and users routinely rearrange them into a custom workspace. That effort creates a second requirement, echoing [Apple’s 1992 note on undoing window rearrangements (page 113)](https://vintageapple.org/inside_r/pdf/Human_Interface_Guidelines_1992.pdf#page=137):
+
+> Actions that take a lot of effort to recreate are probably those that a user would most expect to be able to undo.
+
+In my own Mac OS 9 apps, I apply that same respect to layout memory: once someone moves a floating window somewhere comfortable, the app should remember that spot on the next launch.
+
+## Side-by-side comparison: ImageReady 7
+
+ImageReady 7 (Adobe’s web-export and GIF-optimisation companion to Photoshop) solves a problem tabs cannot handle: comparing export quality across several settings at the same time. Its **4-Up** view places four copies of the same drawing inside one window while a single **Optimize** palette edits whichever preview is selected.
+
+{% endmarkdown %}
+
+{{ sketch('ir', 'ImageReady 7.0.1 · one drawing, four views', [
+  ["Four previews of a hand-drawn W. A border surrounds the lower left one, marked 5.516K. The Optimize palette shows 128 colours.", "Lower left", "The lower left preview is selected. Estimated download time, three seconds.", "mac-os-9-imageready-128.png"],
+  ["The same four previews. The border surrounds the upper right one, marked 7.391K. The Optimize palette shows 256 colours.", "Upper right", "The upper right preview is selected. Estimated download time, four seconds.", "mac-os-9-imageready-256.png"]
+]) }}
+
+{% markdown %}
+
+Clicking between previews updates the selection border and the **Colors** readout in the shared **Optimize** palette. When the user’s whole task is spotting subtle differences between versions, putting them behind tabs breaks the comparison; keeping them side by side requires one unambiguous indicator showing which view the shared controls will edit.
+
+## Reusing the Finder instead of rebuilding it: DiskWarrior and Default Folder
+
+Some of the best Mac OS 9 utilities avoided inventing a second file browser and instead worked with the Finder already open on screen.
+
+[Alsoft’s DiskWarrior](https://tidbits.com/1999/06/21/fighting-corruption-with-alsofts-diskwarrior/) repaired corrupted hard-drive directories. Before overwriting your drive, it let you inspect the repaired files by mounting the preview as a read-only disk on the desktop -- letting you browse the proposed result in the normal Finder rather than learning a custom tree view inside the app.
+
+[Default Folder 3.1.5](https://www.stclairsoft.com/DefaultFolderClassic/index.html) solved a related everyday frustration. When you already have a destination folder open in the Finder, a standard Mac Save dialog still forces you to navigate to that folder all over again. Default Folder extends the system dialog so you can click directly on any visible Finder window behind it to set the save destination.
+
+{% endmarkdown %}
+
+{{ sketch('folder', 'SimpleText with Default Folder 3.1.5', [
+  ["A Save dialog showing Applications (Mac OS 9) covers most of a Finder window called Photos. The file name is Sunset.", "Save", "The left edge of the Photos window peeks out from behind the dialog.", "mac-os-9-default-folder-save.png"],
+  ["The same dialog. The pointer is over the visible edge of Photos, with a tiny hand beside the arrow.", "Point", "A tiny hand appears beside the arrow when I point inside Photos.", "mac-os-9-default-folder-point.png"],
+  ["The Save dialog now shows the empty Photos folder. The file name is still Sunset.", "Click Photos", "The destination changes. The name stays put.", "mac-os-9-default-folder-click.png"],
+  ["The Photos window in the Finder with one document in it, called Sunset.", "After saving", "Back in the Finder, there’s Sunset in Photos.", "mac-os-9-default-folder-saved.png"]
+], true) }}
+
+{% markdown %}
+
+That interaction felt so native that I assumed Apple built it, though it actually came from a third-party developer, St. Clair Software (as [Jeff Carlson reviewed in *TidBITS* in April 1999](https://tidbits.com/1999/04/05/tools-we-use-default-folder/)). If the destination folder was buried behind other windows, you could hold the mouse button outside the dialog to pick from a menu of open folders, or use its [Recent menu](https://www.stclairsoft.com/DefaultFolderClassic/menus.html).
+
+This shortcut worked because classic Mac OS used what [John Siracusa calls the *spatial Finder*](https://arstechnica.com/gadgets/2003/04/finder/). Every folder opened in one remembered position and size, and double-clicking it again brought back that same window instead of opening a second copy. Because folders stayed where you left them, you could reliably spot the corner of a window peeking out behind a dialog.
+
+## Applying the test to my own disk utility
+
+In [**SheepDisk**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepDisk) (the full disk utility that followed Chapter 1’s ForkScope prototype), I had to choose where to show file sizes alongside a folder list. There are four common options:
+
+{% endmarkdown %}
+
+{{ sketch('choice', 'One folder · where would you put the sizes?', [
+  ["Diagram of a Folder window with Files and Details tabs. The Files tab lists Letter, selected Photo and Notes with no sizes shown. A note says to switch to the Details tab to see sizes.", "Tabs", "Users have to switch back and forth just to compare two files.", "mac-os-9-sizes-tabs.svg"],
+  ["Diagram of a Folder window split into two panes: a narrower Files list on the left showing Letter, selected Photo and Notes, and a Details pane on the right showing only Photo at 420 KB with data and resource fork bars.", "Side pane", "You can walk down the list, though file names have less horizontal room.", "mac-os-9-sizes-side-pane.svg"],
+  ["Diagram of a Folder window shifted left listing Letter, selected Photo and Notes, beside a separate floating Info inspector palette showing Photo at 420 KB with data and resource fork bars.", "Inspector", "Sizes stay visible beside the list, as long as there is room for a second window.", "mac-os-9-sizes-inspector.svg"],
+  ["Diagram of a Folder window with Files and a highlighted Size column showing all three file sizes in one column: Letter 12 KB, selected Photo 420 KB, and Notes 8 KB.", "List column", "All three sizes are visible at once for direct comparison.", "mac-os-9-sizes-list-column.svg"]
+]) }}
+
+{% markdown %}
+
+The fourth option wins: put the total size directly in a list column so files can be compared at a glance. SheepDisk still includes an optional floating Inspector for the deeper data-and-resource-fork breakdown, but closing it leaves the primary job completely intact.
+
+Looking across the Mac OS 9 desktop, there was never one look to copy. Apple’s spatial Finder and grey Platinum control panels sat beside metallic tools like Sherlock 2, turquoise browsers like Internet Explorer 5, compound-document suites like ClarisWorks, floating workbenches like Photoshop, skinned players like Audion and focused utilities like Default Folder. Each solved a different problem; blending them all into one design language just produces a muddle.
+
+In Chapter 3, I pick which of those traditions fits my own Utilities folder and turn it into [Distilling a design system for an application suite on a 25-year-old operating system](/posts/20261225-building-a-mac-os-9-design-system/).
+
+{% endmarkdown %}

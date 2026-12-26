@@ -281,12 +281,19 @@
     background-color: #d0d0ce;
   }
 
-  thead th {
+  table:not([class*='kh-']) th {
     color: #222;
     font-weight: 500;
     margin: var(--kh-stack-margin, 0) 0 0 0;
     padding: 8px 16px;
     text-align: left;
+    vertical-align: top;
+  }
+
+  table:not([class*='kh-']) th[data-align='right'],
+  table:not([class*='kh-']) td[data-align='right'] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
   }
 
   table:not([class*='kh-']) tr:nth-of-type(even) {

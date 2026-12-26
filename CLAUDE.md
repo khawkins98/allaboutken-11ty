@@ -10,6 +10,7 @@ yarn build        # Full build (bootstrap HTML → semantic data → final Eleve
 yarn lint:css     # Lint SCSS files
 yarn lint:links   # Validate internal links/anchors in build/ (run after a build)
 yarn lint:images  # Fail if any raster image skipped the transform (run after a build)
+yarn lint:prose   # Advisory LLM-voice / readability check on posts (pass files or --strict)
 ```
 
 ## Gotchas
@@ -207,8 +208,8 @@ Do not add a second list of paths to exclude. Set `noindex: true` and every
 index honours it.
 
 ### `kens_status: draft` withholds the entry; it used to be decorative
-`draft` and `final_draft` now gate publication. The page still renders at its
-URL -- a draft you cannot open is a draft you cannot review, and suppressing
+`draft`, `final_draft` and `deprecated` now gate publication. The page still renders at its
+URL -- a draft or retired piece you cannot open is one you cannot review, and suppressing
 the permalink would also break links already shared -- but it is absent from
 every collection, the sitemap, the feed, on-site search and the embeddings.
 `ready_for_publication` and later publish normally, as does an absent field
@@ -281,7 +282,9 @@ the site.
 ### Series are frontmatter keys, not topics
 Multi-part series use `series:` and `series_part:`, not a shared topic, because
 a series is ordered and exclusive. Renders as "Part 2 of 4" with all parts
-linked.
+linked. Optional `series_overview:` designates an introductory overview page,
+and `series_companion:` links a related entry back to the series without taking
+a chapter number.
 
 ## Project structure (brief)
 
