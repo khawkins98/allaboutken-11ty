@@ -24,7 +24,9 @@ layout: layouts/base.njk
           {#- alt="" because the thumbnail is decorative in this context: the
               link's own text (the title span below) names the photograph. The
               full scene description still lives on the entry page's image. -#}
-          <img class="kh-photo-grid__img" src="/images{{ photo.data.image | url }}"
+          {%- set photoHosted = photo.data.image.startsWith("https://media.allaboutken.com/") %}
+          {%- set photoSvg = photo.data.image.endsWith(".svg") %}
+          <img class="kh-photo-grid__img" {% if photoHosted %}eleventy:ignore src="{{ photo.data.image }}"{% elif photoSvg %}eleventy:ignore src="/images{{ photo.data.image | url }}"{% else %}src="/images{{ photo.data.image | url }}"{% endif %}
                alt="" loading="lazy" decoding="async">
           <span class="kh-photo-grid__title">{{ photo.data.title }}</span>
           <span class="kh-photo-grid__meta">

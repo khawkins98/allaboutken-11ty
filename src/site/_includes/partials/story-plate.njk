@@ -7,9 +7,12 @@
     way. -#}
 {% if image %}
 <figure class="kh-bleed-out kh-story__plate">
-  <img class="kh-figure__image" src="/images{{ image | url }}" alt="{{ image_meta.altext or image_meta.alt or '' }}" loading="lazy" decoding="async" sizes="(min-width: 81.25em) 1268px, 100vw">
+  {%- set hosted = image.startsWith("https://media.allaboutken.com/") %}
+  {%- set isSvg = image.endsWith(".svg") %}
+  <img class="kh-figure__image" {% if hosted %}eleventy:ignore src="{{ image }}"{% if image_meta and image_meta.width %} width="{{ image_meta.width }}"{% endif %}{% if image_meta and image_meta.height %} height="{{ image_meta.height }}"{% endif %}{% elif isSvg %}eleventy:ignore src="/images{{ image | url }}"{% else %}src="/images{{ image | url }}"{% endif %} alt="{{ image_meta.altext or image_meta.alt or '' }}" loading="lazy" decoding="async" sizes="(min-width: 81.25em) 1268px, 100vw">
+  {% if image_meta and image_meta.credit %}<small class="kh-figure__credit">{{ image_meta.credit | safe }}</small>{% endif %}
   {% if image_meta and image_meta.text %}
-  <figcaption class="kh-figure__caption">{{ image_meta.text | safe }}</figcaption>
+  <figcaption class="kh-figure__caption">{{ image_meta.text | emdash | safe }}</figcaption>
   {% endif %}
 </figure>
 {% endif %}

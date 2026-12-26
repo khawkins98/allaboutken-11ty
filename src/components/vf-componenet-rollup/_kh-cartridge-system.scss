@@ -48,6 +48,7 @@
 
     .kh-panel__cell { padding: 1.25rem; }
     .kh-panel__cell > a { font-weight: 600; }
+    .kh-panel__cell > .kh-meta { display: block; margin-top: 0.25rem; }
     .kh-panel__label {
       color: var(--kh-cart-blue);
       font-size: 0.75rem;
@@ -71,14 +72,14 @@
       padding: 3.25rem 1.25rem 1.25rem 2rem;
     }
     .kh-content pre code { background: transparent; }
-    .kh-content .kh-demo > pre {
+    .kh-content .kh-demo:not(.kh-demo--plain) > pre {
       background: transparent;
       border: 0;
       border-bottom: 1px solid var(--kh-rule);
       padding: 0 0 1.25rem;
     }
     .kh-content .kh-demo > pre::before { color: var(--kh-cart-blue); opacity: 1; }
-    .kh-content .kh-demo > .kh-demo__live { background: transparent; padding: 1.25rem 0 0; }
+    .kh-content .kh-demo:not(.kh-demo--plain) > .kh-demo__live { background: transparent; padding: 1.25rem 0 0; }
 
     // Native article disclosures share the action palette and panel frame.
     .kh-details,
@@ -214,18 +215,25 @@
       text-decoration: none;
     }
 
-    .kh-button:hover,
+    .kh-button:hover:not(:disabled),
     .kh-button:focus-visible {
       background: var(--kh-cart-ink);
       border-color: var(--kh-cart-ink);
       color: white;
     }
 
+    .kh-button:disabled {
+      background: var(--kh-cart-paper);
+      border-color: var(--kh-rule);
+      color: var(--kh-ink-muted);
+      cursor: not-allowed;
+    }
+
     // Feedback uses the shared button without its standalone outer spacing.
     .kh-feedback__action {
       margin: 0;
 
-      &:active { transform: scale(0.96); }
+      &:active:not(:disabled) { transform: scale(0.96); }
     }
 
     .kh-form__input,
@@ -238,6 +246,18 @@
       min-height: 48px;
       min-width: 0;
       padding: 0.65rem 0.8rem;
+
+      &:disabled {
+        background: var(--kh-cart-paper);
+        border-color: var(--kh-rule);
+        color: var(--kh-ink-muted);
+        cursor: not-allowed;
+      }
+
+      &[aria-invalid='true'] {
+        border-color: var(--kh-cart-red);
+        border-left-width: 6px;
+      }
     }
 
     .kh-form__input::placeholder { color: var(--kh-ink-muted); }
@@ -590,26 +610,24 @@
     }
   }
 
-  &.kh-cartridge--page,
-  &.kh-cartridge--profile,
-  &.kh-cartridge--note,
-  &.kh-cartridge--photo,
-  &.kh-cartridge--utility {
-    h1:not(.kh-cartridge-title, .kh-shard-heading) {
-      font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 0 0 1.5rem;
-      max-width: 24ch;
-      padding: 0;
-      text-wrap: balance;
+  @media screen {
+    &.kh-cartridge--note,
+    &.kh-cartridge--photo {
+      h1:not(.kh-cartridge-title, .kh-shard-heading) {
+        font-family: 'Anton', Impact, sans-serif;
+        font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 1.5rem;
+        max-width: 24ch;
+        padding: 0;
+        text-wrap: balance;
+      }
     }
-  }
 
-  &.kh-cartridge--utility h1:not(.kh-cartridge-title, .kh-shard-heading) { font-size: clamp(2rem, 4vw, 3rem); }
-  &.kh-cartridge--photo h1:not(.kh-cartridge-title, .kh-shard-heading) { font-size: clamp(2rem, 4vw, 3rem); }
+    &.kh-cartridge--photo h1:not(.kh-cartridge-title, .kh-shard-heading) { font-size: clamp(2rem, 4vw, 3rem); }
+  }
   &.kh-cartridge--note {
     .kh-note-reading { font-size: 1.125rem; margin: 0 auto 3rem; max-width: 62ch; min-width: 0; width: 100%; }
     .kh-note-reading > h1 { font-size: clamp(2rem, 4vw, 3rem); border-bottom: 4px solid var(--kh-cart-blue); padding-bottom: 1.25rem; }
@@ -635,6 +653,18 @@
   }
 
   @media print {
-    &.kh-cartridge { background: white; color: black; max-width: none; }
+    &.kh-cartridge {
+      background: white;
+      color: black;
+      max-width: none;
+
+      .kh-timeline-strip,
+      .kh-cartridge-contents:not([open]),
+      .kh-post-head::before,
+      .kh-cartridge-cover::before,
+      .kh-cartridge-cover::after {
+        display: none;
+      }
+    }
   }
 }

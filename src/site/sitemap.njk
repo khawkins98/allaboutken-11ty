@@ -22,7 +22,7 @@ permalink: sitemap.xml
     <lastmod>{{ lastmod | dateDisplay('yyyy-MM-dd') }}</lastmod>
     {%- endif %}
     <changefreq>{% if page.url == '/' %}weekly{% else %}monthly{% endif %}</changefreq>
-    <priority>{% if page.url == '/' %}1.0{% elif '/posts/' in page.url %}0.7{% else %}0.5{% endif %}</priority>
+    <priority>{% if page.url == '/' %}1.0{% elif page in collections.allContent %}0.7{% else %}0.5{% endif %}</priority>
   </url>
   {%- endif %}
   {%- endfor %}

@@ -21,8 +21,10 @@
       datasheet list can render its explicit em-dash placeholder. -#}
   <div class="kh-summary__media">
     {%- if (not isNote) and (not isDigesting) and post.data.image -%}
+      {%- set summaryHosted = post.data.image.startsWith("https://media.allaboutken.com/") -%}
+      {%- set summarySvg = post.data.image.endsWith(".svg") -%}
       <a href="{{ post.url }}" class="kh-summary__image">
-        <img width="300" class="kh-summary__image" {% if post.data.image.startsWith("https://media.allaboutken.com/") %}eleventy:ignore src="{{ post.data.image }}"{% else %}src="/images{{ post.data.image }}"{% endif %} alt="{{ post.data.title }}">
+        <img width="300" class="kh-summary__image" {% if summaryHosted %}eleventy:ignore src="{{ post.data.image }}"{% elif summarySvg %}eleventy:ignore src="/images{{ post.data.image | url }}"{% else %}src="/images{{ post.data.image | url }}"{% endif %} alt="{{ post.data.title }}">
       </a>
     {%- endif -%}
   </div>

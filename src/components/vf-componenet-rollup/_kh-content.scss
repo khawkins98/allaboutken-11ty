@@ -130,13 +130,15 @@
     max-width: 100%;
   }
 
-  figure:not([class*='kh-']):has(> img) {
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  figure:not([class*='kh-']):has(> img, > picture, > a > img, > a > picture) {
     display: table;
   }
 
   // Paired with the `:has(> img)` rule above: `table-caption` only means
   // anything inside a table box, so it is scoped the same way.
-  figure:not([class*='kh-']):has(> img) figcaption:not([class*='kh-']) {
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  figure:not([class*='kh-']):has(> img, > picture, > a > img, > a > picture) figcaption:not([class*='kh-']) {
     caption-side: bottom;
     display: table-caption;
   }
@@ -215,8 +217,6 @@
   }
 
   hr:not([class*='kh-']) {
-    --context-margin--inline: 1rem;
-
     background-color: var(--kh-rule);
     border: none;
     height: 1px;
@@ -404,9 +404,6 @@
       margin-bottom: 0.75rem;
       z-index: 1;
       position: relative;
-    }
-
-    @media screen and (min-width: $kh-breakpoint--xl) {
       background: none;
       border: 0;
       border-top: 1px solid var(--kh-rule--strong);

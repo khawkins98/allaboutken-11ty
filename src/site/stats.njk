@@ -102,7 +102,7 @@ permalink: /stats/
     search puts their text in a similar place; a line is drawn where a pair is
     genuinely close. Hover a point for its title, or click through.</p>
   </div>
-  <figure class="kh-map-figure">
+  <figure class="kh-map-figure" data-pagefind-ignore>
     <div class="kh-map-scroll">
       {% semanticMap semanticMap %}
     </div>
@@ -110,7 +110,7 @@ permalink: /stats/
       The axes mean nothing. Only relative distance does, and only roughly.
     </figcaption>
   </figure>
-  <details class="kh-map-details">
+  <details class="kh-map-details" data-pagefind-ignore>
     <summary>The strongest pairs, as text</summary>
     <ol class="kh-near">
       {%- for e in semanticMap.edges | sortByScore | limitItems(12) %}
