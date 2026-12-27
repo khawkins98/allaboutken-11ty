@@ -16,7 +16,7 @@
  * widths. The only real offender found was the inline search box overflowing
  * 320px by 5px, fixed by giving it the datasheet treatment.
  *
- * Usage: yarn lint:overflow  (expects a server on PORT serving build/)
+ * Usage: yarn lint:overflow  (starts a local server on PORT serving build/)
  * Skips with exit 0, loudly, when Chrome is not installed: this is a local
  * quality gate, not something that should fail a machine that lacks a browser.
  */
@@ -26,11 +26,11 @@ import { createServer } from 'http';
 import { readFile } from 'fs/promises';
 import { extname, join, normalize } from 'path';
 
-// Node's built-in WebSocket, unflagged from Node 22. Deliberately not the `ws`
-// package: that is only present here as a transitive dependency of
-// eleventy-dev-server, so importing it would work today and break silently the
-// day Eleventy changes its dependency tree. package.json still declares
-// `node >= 18`, which has no WebSocket, so this degrades rather than throws.
+// Node's built-in WebSocket, unflagged from Node 22 (package.json requires
+// `node >=22.15`). Deliberately not the `ws` package: that is only present
+// here as a transitive dependency of eleventy-dev-server, so importing it
+// would work today and break silently the day Eleventy changes its dependency
+// tree. Guarded anyway so an older global Node degrades rather than throws.
 const WebSocket = globalThis.WebSocket;
 if (!WebSocket) {
   console.log('⏭  check-overflow skipped: needs Node 22+ for the built-in WebSocket.');
@@ -44,6 +44,7 @@ const PAGES = [
   '/style-guide/components/', '/design-lab/collage/',
   '/posts/20261115-a-cartridge-cover-for-the-homepage/',
   '/posts/20261019-johnny-castaway-browser/', '/work/2026/impact-story-mangrove-figma/',
+  '/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/',
 ];
 const TOLERANCE = 1; // sub-pixel rounding, not a layout fault
 const PORT = 8123;
@@ -203,7 +204,7 @@ try {
   await send(ws, 'Page.enable');
 
   for (const width of WIDTHS) {
-    await send(ws, 'Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: true });
+    await send(ws, 'Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 1024 });
     for (const page of PAGES) {
       await send(ws, 'Page.navigate', { url: `http://127.0.0.1:${PORT}${page}` });
       await waitFor(ws, 'Page.loadEventFired');

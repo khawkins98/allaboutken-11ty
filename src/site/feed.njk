@@ -59,9 +59,11 @@ metadata:
     {%- set photoBody %}
       {%- if post.data.image and 'photos' in post.data.tags %}
       {%- set photoAlt = (post.data.image_meta.altext or post.data.image_meta.alt) if post.data.image_meta else '' %}
-      <p><img src="/images{{ post.data.image | url }}" alt="{{ photoAlt }}" /></p>
+      {%- set photoHosted = post.data.image.startsWith("https://media.allaboutken.com/") %}
+      {%- set photoSvg = post.data.image.endsWith(".svg") %}
+      <p><img {% if photoHosted %}eleventy:ignore src="{{ post.data.image }}"{% elif photoSvg %}eleventy:ignore src="/images{{ post.data.image | url }}"{% else %}src="/images{{ post.data.image | url }}"{% endif %} alt="{{ photoAlt }}" /></p>
       {%- if post.data.image_meta and post.data.image_meta.text %}
-      <p>{{ post.data.image_meta.text | safe }}</p>
+      <p>{{ post.data.image_meta.text | emdash | safe }}</p>
       {%- endif %}
       {%- endif %}
     {%- endset %}

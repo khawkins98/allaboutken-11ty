@@ -10,7 +10,7 @@ permalink: /style-guide/editorial/
 <article class="kh-grid-stylized kh-u-margin__top--1200">
   <div></div>
   <div class="kh-content">
-    <p class="kh-breadcrumb"><a href="/style-guide/components/">Component reference</a> ·  Editorial style guide</p>
+    <p class="kh-breadcrumb" data-pagefind-ignore><a href="/style-guide/">Style guide</a> / Editorial</p>
     <h1 class="kh-font-headline kh-text-heading--1">{{ title }}</h1>
     <p class="kh-text-body--3">A public reference for the voice, structure, and editorial standards used across this site. Useful for contributors, AI assistants, and future me.</p>
 
@@ -46,6 +46,9 @@ This site writes like a practitioner talking to other practitioners — friendly
 - **Authority through specificity** — demonstrate expertise by naming specific tools, code, and organizational dynamics, not by citing your title or years of experience. "You were always one bad PostScript ad placement away from a system lock" is more convincing than "In my twenty years of experience."
 - **Generous with links** — link to sources, related posts, and external references using descriptive anchor text. Never "click here."
 - **Lightly self-deprecating** — humor is welcome, but sparingly (0 – 1 per post). Never as a substitute for clarity.
+- **Partition responsibilities instead of crowning one winner** — clarify overlapping tools, roles, or disciplines by naming the single job or question each one owns. *"I use Retro68 for routine development, Code Beige for sketching layouts and CodeWarrior inside Mac OS 9 for debugging tricky crashes."* Not non-committal "it depends" relativism that avoids recommending a default path.
+- **Anchor new tools in older lineage** — trace contemporary AI, UX, or platform problems back to earlier computing, print, or cross-disciplinary precedents to separate what is new from what endures. *"Why a page, and not a better chat box? The argument is older than AI."* Not nostalgic trivia disconnected from a present design decision.
+- **State the seam in your own evidence** — disclose plainly where AI agents assisted, which benchmark variables weren't controlled, what a demo skips, or what remains untested. *"Because libraries and build settings differed across tools, read these as rough orientation rather than a strict benchmark."* Not academic hedging (*"It could be argued..."*) or self-undermining apologies.
 
 **Perspective and tense:**
 
@@ -106,7 +109,7 @@ Focused technical or observational writing. Tutorials, implementation guides, di
 - **Length:** 800 – 1,500 words. Deep dives (series posts, architecture walkthroughs) can run to 2,500, but past 2,000 words ask whether it should be split into parts. Length should serve the argument, not pad it.
 - **Title:** Concise, no trailing punctuation, sentence case
 - **Teaser:** One sentence, persuasive, 25 words or fewer
-- **Opening:** Crisp value statement — what the reader gets or why it matters
+- **Opening:** Ground the opening in the real friction, recurring colleague question, or hands-on build itch that provoked the post, landing the thesis, `tl;dr`, or `In this post` map within 1–3 short paragraphs. *"One side effect of building my own Mac OS 9 emulator is that I now have a very fast virtual Power Mac and an itch to write new software for it."* Not mystery-box riddles (*"Here's a test..."*) or meandering backstory.
 - **tl;dr block:** Add one near the top for posts over 700 words
 - **Structure:** H2/H3 sections, bullets and steps over dense paragraphs, code before explanation
 - **Closing:** Restate the main point, invite feedback, link to related content
@@ -243,6 +246,10 @@ Reserve em dashes for genuine rhetorical pivots, deliberate interruptions, or an
 - Generated images use a Japanese blockprint style: high-contrast woodcut on cream with sparse warm amber accent. Prompts should be abstract and evocative (a sailboat, paths through grass) rather than literal depictions of the topic
 - Generated images must not include people, text, brand logos, or screenshots of interfaces
 
+### Interactive evidence
+
+- **Let readers toggle the variable under discussion** — when comparing states, themes, or layouts, embed a slider, stepper, or live sketch whose caption names what changes, what stays put, and its no-JS/CSS-off fallback. *"Both panes shorten to make room for transfer details. The outer window stays put."* Not JS-only widgets that trap core claims without static fallbacks.
+
 ### Code blocks
 
 - Use fenced code blocks with language identifiers inside {%raw%}`{% markdown %}`{%endraw%} sections
@@ -338,7 +345,8 @@ layout: layouts/post.njk
 teaser: 'One-sentence persuasive summary (≤ 25 words).'
 image: '/blog/example.jpg'
 image_meta:
-  text: 'Attribution or context.'
+  text: 'Caption or location context.'
+  credit: 'Own work.'
   altext: 'Accurate alt text for screen readers.'
 date: YYYY-MM-DD
 tags:
@@ -372,7 +380,8 @@ permalink: /work/YYYY/impact-story-slug/
 image: '/blog/example.jpg'
 image_meta:
   altext: 'Descriptive alt text.'
-  text: 'Attribution or context.'
+  text: 'Caption or location context.'
+  credit: 'Own work.'
 kens_status: draft
 ---
 ```
@@ -438,7 +447,7 @@ See the [live note-box example](/style-guide/components/#note-boxes) in the comp
 `impact-stories`). `topics` is what the post is *about*. They are different
 things; do not put subject matter in `tags`.
 
-**Pick 2–5 topics from the controlled vocabulary**, most specific first. The 31
+**Pick 2–5 topics from the controlled vocabulary**, most specific first. The 32
 approved topics live in `docs/TOPIC_TAXONOMY.md`. Don't invent a new top-level
 topic on the fly: the taxonomy was consolidated from 158 ad-hoc terms because
 73% of them had exactly one post, which made the whole set unbrowsable.
@@ -627,6 +636,7 @@ Bad: "In this post I'm going to tell you about a lot of things. Let's get starte
 - Use descriptive link text explaining *why* the link is relevant
 - Add brief parenthetical context when helpful: "(similar caching approach)"
 - Prefer relative URLs for internal content
+- **Annotate trailing references and fold optional depth into disclosures** — add a one-clause synthesis or evidentiary caveat to `Further reading` / `References` links, and tuck secondary lineage or step-by-step code appendices into `<details class="kh-details">`. *"Small, author-judged benchmark; read it as directional support for structured prompts, not as evidence for corpus-derived guidance specifically."* Not bare URL dumps or hiding load-bearing arguments inside collapsed blocks.
 
 ---
 

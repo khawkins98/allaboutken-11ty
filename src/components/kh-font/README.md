@@ -21,6 +21,7 @@ Plex Sans uses static files; League Mono supplies variable weight and width:
 | `IBMPlexSans-SemiBold.woff2` | IBM Plex Sans | 600 | normal |
 | `league-mono/LeagueMono-VF.woff2` | League Mono | 100–800, width 50–200% | normal |
 | `Anton-Latin.woff2` | Anton | 400 | normal |
+| `science-gothic/ScienceGothic-Cover.woff2` | Science Gothic Cover | 750 | normal (width 60, slant −5) |
 
 For Plex Sans, `font-weight: 700` resolves to the loaded SemiBold 600 face.
 No semibold italic face is loaded for Sans. The shared

@@ -127,13 +127,30 @@ module.exports = function(config) {
       // drop HTML comments: authoring notes left in a post are not for
       // subscribers (template comments should use {# #}, but this is the net)
       .replace(/<!--[\s\S]*?-->/g, '')
-      // remove script/style/link/iframe blocks
+      // drop decorative clipped collage fragments before the primary image
+      .replace(/<div\s+class=["']kh-collage__fragments["'][^>]*>[\s\S]*?<\/div>\s*(?=<div\s+class=["']kh-collage__main["']>)/gi, '')
+      // remove script/style/link blocks
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<link[^>]*>/gi, '')
-      .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+      // replace video/external iframes with a clean link; drop demo frames that already carry an adjacent link
+      .replace(/<iframe\b([^>]*)>[\s\S]*?<\/iframe>/gi, (match, attrs) => {
+        if (/\bkh-demo-frame\b/i.test(attrs)) return '';
+        const srcMatch = attrs.match(/\bsrc=(?:"([^"]+)"|'([^']+)')/i);
+        const rawSrc = srcMatch ? (srcMatch[1] || srcMatch[2] || '').trim() : '';
+        if (!rawSrc) return '';
+        const yt = rawSrc.match(/^https?:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([a-zA-Z0-9_-]+)/i);
+        const href = (yt ? `https://www.youtube.com/watch?v=${yt[1]}` : rawSrc)
+          .replace(/&(?!amp;|lt;|gt;|quot;|#)/gi, '&amp;')
+          .replace(/"/g, '&quot;');
+        const label = yt ? 'Watch embedded video' : 'Open embedded content';
+        return `<p><a href="${href}">${label}</a></p>`;
+      })
+      .replace(/<(aside|div)\s+class=["'][^"']*\b(?:kh-video|embed-container)\b[^"']*["'][^>]*>\s*(?:(<p><a\b[\s\S]*?<\/a><\/p>)\s*)?<\/\1>/gi, '$2')
       // drop inert form inputs from CSS-only steppers and compare sliders
       .replace(/<input\b[^>]*>/gi, '')
+      // drop build-time eleventy:* directives (e.g. eleventy:ignore)
+      .replace(/\seleventy:[a-z-]+(?:=(?:"[^"]*"|'[^']*'))?/gi, '')
       // drop inline style attributes
       .replace(/\sstyle="[^"]*"/gi, '')
       // drop inline event handlers (on*)

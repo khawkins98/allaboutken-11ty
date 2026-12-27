@@ -11,7 +11,7 @@ topics:
   - content strategy
 image: /blog/palm_trees_holding_on.jpg
 image_meta:
-  alt: Silhouetted palm trees standing resilient against a blue sky with ocean behind, debris scattered at their base
+  altext: Silhouetted palm trees standing resilient against a blue sky with ocean behind, debris scattered at their base
   text: Palm trees holding on after a storm.
   credit: '<a href="https://www.flickr.com/photos/khawkins04/2087787321/">Own work</a>.'
 ---
@@ -100,6 +100,7 @@ public function exportExamples($content_type, $limit = 50) {
       ->condition('field_interestingness', ['high', 'featured'], 'IN')
       ->sort('created', 'DESC')
       ->range(0, $limit)
+      ->accessCheck(FALSE)
       ->execute();
 
     foreach ($nids as $nid) {
@@ -276,7 +277,7 @@ IMPORTANT:
 
 This gives you a solid start, but you'll want to feed in additional data and manually curate the agent's guidance.
 
-### Recommended: extract and feed in statistic patterns
+### Recommended: extract and feed in statistical patterns
 
 In my case I also ran a separate analysis on the statistics of the content that helped the LLM know how much to favor certain items.
 

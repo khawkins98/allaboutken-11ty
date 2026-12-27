@@ -1,11 +1,11 @@
 ---
 title: "Exposing HTML: The No-JS nudist CSS toggle"
 layout: layouts/post.njk
-teaser: "A tiny footer checkbox to turns your site styles off with no JavaScript required."
+teaser: "A tiny footer checkbox to turn your site styles off with no JavaScript required."
 image: "/blog/light-switch.jpg"
 image_meta:
   text: ""
-  credit: "Image by <a href='https://www.flickr.com/photos/colink/3960696677/in/photolist-72ZB8K-5UccW-5NgFoY-ub4YQ-ub4hN-ikLiq-88Nn2-cKCKEy-5GZon4-6Z2XLC-ub5Zd-3eQ7N-6CHFBn-68FBpu-xP2PM-6nJZ8K-2giZZr9-5bnoaR-93eFu8-6uqno9-7td71o-5UdcX-8H9zhB-2gj1spy-Jaia-o7N4ka-6Xhh8Q-zmnxCH-e1CWce-4DYi9K-2nG2LhC-5TwAt2-7Vjje-7Cq3yw-7QAzro-4nwhSA-6vy2FH-Yf9Z-6bYGvs-u6pvF-8YMzoj-9cD2bB-gVha9-6U8g6-2kKUwBL-ZVQvq-8aGhPL-kGUeL-7CPqjN-oBRSE'>Collin Knowels</a>"
+  credit: "Image by <a href='https://www.flickr.com/photos/colink/3960696677/in/photolist-72ZB8K-5UccW-5NgFoY-ub4YQ-ub4hN-ikLiq-88Nn2-cKCKEy-5GZon4-6Z2XLC-ub5Zd-3eQ7N-6CHFBn-68FBpu-xP2PM-6nJZ8K-2giZZr9-5bnoaR-93eFu8-6uqno9-7td71o-5UdcX-8H9zhB-2gj1spy-Jaia-o7N4ka-6Xhh8Q-zmnxCH-e1CWce-4DYi9K-2nG2LhC-5TwAt2-7Vjje-7Cq3yw-7QAzro-4nwhSA-6vy2FH-Yf9Z-6bYGvs-u6pvF-8YMzoj-9cD2bB-gVha9-6U8g6-2kKUwBL-ZVQvq-8aGhPL-kGUeL-7CPqjN-oBRSE'>Colin Knowles</a>"
   altext: "An image of light switches."
 date: 2025-09-06
 active_path: blog
@@ -24,7 +24,7 @@ It's refreshing to see your site with no CSS in play -- it peels back the facade
 
 And it's bonus points to add an easy tickbox to show it in action, doubly so if there's no need for JS.
 
-Fortunately it was easy to add a CSS only trick:
+Fortunately it was easy to add a CSS-only trick:
 
 ```css
 body:has(#kh-css-toggle:checked) {
@@ -34,7 +34,7 @@ body:has(#kh-css-toggle:checked) {
 }
 ```
 
-Now when `<input type="checkbox" id="kh-css-toggle"` isn't checked, the CSS is disabled.
+Now when `<input type="checkbox" id="kh-css-toggle">` isn't checked, the CSS is disabled.
 
 [Try it in the footer](#kh-css-toggle).
 
@@ -48,7 +48,7 @@ In the name of not confusing users, I also added a banner that will only be visi
 
 ```html
 <!-- Visible when CSS is off (hidden by CSS when on) -->
-<p class="kh-css-off-note">If you're reading this the site styles are currently disabled. Toggle the “CSS” checkbox in the footer to restore styling.<hr></p>
+<aside class="kh-css-off-note">If you're reading this the site styles are currently disabled. Toggle the “CSS” checkbox in the footer to restore styling.<hr></aside>
 ```
 
 Sadly I'm far too late and many months early for [CSS Naked Day](https://css-naked-day.org/) on April 9.

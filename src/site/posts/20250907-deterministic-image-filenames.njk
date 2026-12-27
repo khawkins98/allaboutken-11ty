@@ -23,7 +23,7 @@ My `/blog` page dropped from 1.8 MB of images to 241 KB.
 
 N-ice. 🍦
 
-BUT ... while the default behavior of generating hashed filenames is brilliant for automatic cache-busting, my personal preference is strongly for more for predictable, deterministic, token-based approach for debugging and managing CDN logs.
+BUT ... while the default behavior of generating hashed filenames is brilliant for automatic cache-busting, my personal preference is strongly for a more predictable, deterministic, token-based approach for debugging and managing CDN logs.
 
 That is:
 
@@ -80,7 +80,7 @@ module.exports = function(config) {
       return `${name}-${width}.${format}`;
     },
     htmlOptions: {
-      img: { decoding: "async", loading: "lazy", sizes: "100vw" }
+      imgAttributes: { decoding: "async", loading: "lazy", sizes: "100vw" }
     }
   });
 
@@ -98,16 +98,16 @@ After updating your configuration, make sure to use **root-relative paths** in y
 <img src="/images/blog/my-image.jpg" alt="A descriptive alt text" width="900">
 ```
 
-Now, when you build your site, the images in the `build/img/` directory will have predictable names like `my-image-900.webp` instead of random hashes like `PZQUJcboty-900.webp`.
+Now, when you build your site, the images in the `build/img/` directory will have predictable names like `blog-my-image-900.webp` instead of random hashes like `PZQUJcboty-900.webp`.
 
-As a further bonus, this makes device caching smarter and improve the human and machine readability of source code.
+As a further bonus, this makes device caching smarter and improves the human and machine readability of source code.
 
 ## Trade-offs and mitigations
 
 By switching to deterministic names, you gain readability but lose the automatic cache-busting and collision prevention that the default hashed filenames provide. Consider the following:
 
 * **Cache invalidation:** The primary drawback is that a browser or CDN cache won't know the image has changed if its filename remains the same. To solve this, you can rely on HTTP headers like `ETag` and `Cache-Control` for cache-busting.
-* **Filename cCollisions:** If you have two different images with the same filename in separate folders (e.g., `src/post1/hero.jpg` and `src/post2/hero.jpg`), they will both be processed as `hero-900.webp` and overwrite each other. To mitigate this, I incorporated part of the source directory path into your filename logic (e.g., `post1-hero-900.webp`).
+* **Filename collisions:** If you have two different images with the same filename in separate folders (e.g., `src/post1/hero.jpg` and `src/post2/hero.jpg`), they will both be processed as `hero-900.webp` and overwrite each other. To mitigate this, I incorporated part of the source directory path into the filename logic (e.g., `post1-hero-900.webp`).
 
 ### Would be nice: first‑class support
 

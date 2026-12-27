@@ -6,7 +6,7 @@ date: 2026-11-15
 permalink: /style-guide/components/
 ---
 <article class="kh-grid-stylized kh-style-guide"><div></div><div class="kh-content kh-content--wide">
-<p class="kh-breadcrumb"><a href="/style-guide/">Style guide</a> / Components</p>
+<p class="kh-breadcrumb" data-pagefind-ignore><a href="/style-guide/">Style guide</a> / Components</p>
 <h1>{{ title }}</h1>
 <p class="kh-intro__text">{{ teaser }}</p>
 <p>Use this reference to copy markup, compare component states and find the implementation source. The <a href="/style-guide/design/">design guide</a> explains visual decisions; the <a href="/style-guide/editorial/">editorial guide</a> owns voice and naming. Reuse a shared partial where one exists, and give copied controls page-unique IDs and radio names.</p>
@@ -25,18 +25,19 @@ The [design guide palette](/style-guide/design/#palette) records contrast and co
 <h2 id="typography">Typography</h2>
 <p class="kh-reference-display">Make it make sense.</p>
 {% markdown %}
-The homepage cover is trying Science Gothic; Anton 400 remains the display voice elsewhere. IBM Plex Sans 400/600 handles reading and interfaces; League Mono 400 at normal width handles code and metadata. Display typography preserves authored casing. The [design guide](/style-guide/design/#type) describes the hierarchy and [font assets](#font-variations) lists loaded faces.
+Science Gothic 750 sets the homepage cover, section/profile/utility mastheads and `.kh-shard-heading`; Anton 400 handles article titles, reading subheadings and section heads. IBM Plex Sans 400/600 handles reading and interfaces; League Mono 400 at normal width handles code and metadata. Display typography preserves authored casing. The [design guide](/style-guide/design/#type) describes the hierarchy and [font assets](#font-variations) lists loaded faces.
 
-Page-title typography is selected by the page family, not by adding a heavier font weight. Standard titles grow to 4.5rem; utility, note and photo titles are smaller. Long-form reading uses 18px and about 62ch, reducing to 17px on small screens.
+Page-title typography is selected by the page family, not by adding a heavier font weight. Standard section and profile masthead titles grow to 5.25rem (article titles to 4.75rem); utility, note and photo titles are smaller. Long-form reading uses 18px and about 62ch, reducing to 17px on small screens.
 {% endmarkdown %}
 <h3 id="heading-classes">Heading classes and document outline</h3>
 {% markdown %}
-`.kh-text-heading--1`, `--2` and `--3` are retained type utilities. They do not change a heading's semantic level. Use one page `h1`, then choose heading levels for the document outline. These examples use `h3` because they sit under this reference's Typography section; they demonstrate utility classes, not additional page titles.
+`.kh-text-heading--1`, `--2`, `--3` and `--4` are retained type utilities. They do not change a heading's semantic level. Use one page `h1`, then choose heading levels for the document outline. These examples use `h3` because they sit under this reference's Typography section; they demonstrate utility classes, not additional page titles.
 {% endmarkdown %}
 {% codeAndDemo 'html' %}
 <h3 class="kh-text-heading--1">A large utility heading</h3>
 <h3 class="kh-text-heading--2">A section-scale utility heading</h3>
 <h3 class="kh-text-heading--3">A smaller utility heading</h3>
+<h3 class="kh-text-heading--4">A compact utility heading</h3>
 {% endcodeAndDemo %}
 <h3 id="content-headings-unstyled-h-tags-inside-kh-content">Content headings</h3>
 {% codeAndDemo 'html' %}
@@ -407,7 +408,7 @@ For Nunjucks posts, import the shared macro **before** the Markdown block, then 
 
 Arguments are the image URL, meaningful alt text, plain-text caption, credit, optional tone (`yellow` or `red`), optional detail-image URL, and optional `parallax` boolean (default `false`). Pass `true` as the seventh argument to load the tiny shared module and enable `.kh-collage--parallax`. Omit the detail URL to crop decorative copies of the main image. Use `/images/blog/…` here: these are in-page URLs, not frontmatter paths. Caption and credit are escaped, so add related links beside the figure rather than passing HTML.
 
-The macro emits `.kh-collage__stage`, three `.kh-collage__fragment` elements and `.kh-collage__main`, followed by the caption. Decorative fragments have empty alt text, `aria-hidden`, `data-pagefind-ignore` and `hidden`; scoped CSS reveals them only in styled viewing. They disappear in CSS-off and print views. The complete image is never clipped; its caption stays upright. The image transform’s `<picture>` wrapper is supported. The optional parallax uses pointer position and CSS transforms, with no image rendering or framework at interaction time. It batches updates with `requestAnimationFrame`, resets on pointer exit, and stays static for touch/coarse pointers and reduced-motion preferences. The caption and hit areas never move.
+The macro emits `.kh-collage__stage` containing a `.kh-collage__fragments` wrapper (three `.kh-collage__fragment` elements) and `.kh-collage__main`, followed by the caption. `.kh-collage__fragments` carries `hidden`, `aria-hidden="true"` and `data-pagefind-ignore`, while each decorative fragment image has empty alt text; scoped CSS reveals `.kh-collage__fragments` only in styled viewing. They disappear in CSS-off and print views. The complete image is never clipped; its caption stays upright. The image transform’s `<picture>` wrapper is supported. The optional parallax uses pointer position and CSS transforms, with no image rendering or framework at interaction time. It batches updates with `requestAnimationFrame`, resets on pointer exit, and stays static for touch/coarse pointers and reduced-motion preferences. The caption and hit areas never move.
 
 For hand-authored HTML, the basic figure also works without extra image fragments:
 {% endmarkdown %}
@@ -571,27 +572,36 @@ Source of truth: `src/site/search.njk`, `_semantic-search.scss` and `_kh-cartrid
 <span id="semantic-search-interface" aria-hidden="true"></span>
 <h2 id="semantic-search">Semantic-search conversation</h2>
 {% codeAndDemo 'html' %}
-<div class="kh-ask" aria-label="Example conversation">
+<div class="kh-ask" role="region" aria-label="Example conversation">
   <div class="kh-ask__conversation">
-    <p class="kh-ask__message kh-ask__message--user">What has Ken written about design systems?</p>
-    <p class="kh-ask__message kh-ask__message--system">Example response: start with the work record and related writing.</p>
-    <p class="kh-ask__message kh-ask__message--status">Example loading state…</p>
+    <div class="kh-ask__message kh-ask__message--user">
+      <p>What has Ken written about design systems?</p>
+    </div>
+    <div class="kh-ask__message kh-ask__message--system">
+      <p>Here are 2 posts that might be relevant:</p>
+      <div class="kh-ask__results">
+        <div class="kh-ask__result">
+          <a href="/work/"><h3>Work and impact</h3></a>
+          <p>A real destination used as a harmless result example.</p>
+          <p class="kh-ask__result-meta">Nov 15, 2026 · 78% match</p>
+        </div>
+      </div>
+      <p class="kh-ask__fallback">Not what you were looking for? Switch to <a href="/search/">keyword search</a>.</p>
+    </div>
+    <div class="kh-ask__message kh-ask__message--status">
+      <p>Example loading state…</p>
+    </div>
   </div>
-  <ul class="kh-ask__results">
-    <li class="kh-ask__result"><a href="/work/">Work and impact</a>
-      <p>A real destination used as a harmless result example.</p>
-    </li>
-  </ul>
 </div>
 {% endcodeAndDemo %}
 {% markdown %}
 | Hook | Responsibility |
 | --- | --- |
-| `.kh-ask` | Conversation wrapper |
+| `.kh-ask` | Conversation wrapper; carries `role="region"` and an `aria-label` |
 | `.kh-ask__conversation` | Message list; production uses `role="log"`, `aria-live="polite"`, `aria-relevant="additions"` |
-| `.kh-ask__message--user` / `--system` | User and response treatments |
-| `.kh-ask__message--status` | Loading/status feedback |
-| `.kh-ask__results` / `__result` | Result list and individual entries |
+| `.kh-ask__message--user` / `--system` | User and response `<div>` bubbles |
+| `.kh-ask__message--status` | Loading/status feedback `<div>` |
+| `.kh-ask__results` / `__result` / `__result-meta` / `__fallback` | Result `<div>` list, card entries, match metadata and mode-switch prompt nested inside `.kh-ask__message--system` |
 
 This static sample does not create a live region or load the model. Production wiring uses `ask-form`, `ask-input` and `ask-conversation`; do not copy those IDs into a second controller instance. Retain loading, empty, failure and retry explanations; model downloading must not look like an unresponsive button.
 
@@ -624,7 +634,7 @@ These build-time marks carry text equivalents and links; they must remain meanin
 | Pattern | Implementation | Meaning and constraint |
 | --- | --- | --- |
 | Publishing timeline / pulse | `partials/pulse-strip.njk`; `pulseMonths` filter | Dated publishing activity, with links and collapsed empty periods; not a decorative progress bar |
-| Neighbour sequence | `partials/sequence-mark.njk`; `neighbourhood` filter | This entry and chronological neighbours; retained in the entry-foot assembly where selected by layout data |
+| Neighbour sequence | `partials/sequence-mark.njk`; `neighbourhood` filter | This entry and up to three chronological neighbours either side; rendered in `partials/entry-foot.njk` only when `page.url` is in `collections.allContent` with at least one neighbour (`seqNeighbours.length > 1`) |
 | Reading-length gauge | `partials/length-gauge.njk`; `lengthFrame` filter | Position among the comparison corpus; keep the word count, percentile and median explanation |
 | Topic tally | `topicTally` filter in the article layout | Number of entries sharing a topic; preserve the visible count |
 
@@ -636,7 +646,7 @@ Article metadata separates a yellow date stamp, the word count and a labelled le
 
 Where type is encoded as a mark, preserve shape, colour and the text equivalent together. Avoid inventing new abbreviations in a legend. SVGs may carry their own presentation colours; check the actual generated mark rather than assuming every SVG consumes a CSS token. The current article places its publishing timeline at the end, not in the opening masthead.
 
-Sources: `_kh-dataviz.scss`, `config/eleventy/` filters, `partials/entry-foot.njk` and the individual partials. Add `data-pagefind-ignore` to navigation that repeats other entries' titles. Authorship offers “Follow new posts” through RSS and Mastodon, separately from contact and CV links. The entry foot renders related posts only when neighbours exist. Its `kh-entry-foot--no-related` modifier lets authorship span the full row and removes the stacked gap when there is no preceding list; otherwise related posts and authorship share two columns on wide screens. The chronological sequence spans the row in both cases.
+Sources: `_kh-dataviz.scss`, `config/eleventy/` filters, `partials/entry-foot.njk` and the individual partials. Add `data-pagefind-ignore` to navigation that repeats other entries' titles. Authorship offers “Follow new posts” through RSS and Mastodon, separately from contact and CV links. The entry foot renders related posts only when neighbours exist. Its `kh-entry-foot--no-related` modifier lets authorship span the full row and removes the stacked gap when there is no preceding list; otherwise related posts and authorship share two columns on wide screens. The chronological sequence spans the row in both cases whenever `page.url` belongs to `collections.allContent` (`seqNeighbours.length > 1`); drafts and non-entry pages on `digesting.njk` (such as `/ai/` and `/colophon/`) omit it.
 {% endmarkdown %}
 
 <h2 id="layout">Layout primitives</h2>
@@ -769,8 +779,8 @@ Prefer a component's layout/gap before adding per-child offsets. The existing ut
 {% markdown %}
 | Face | Weight | Role |
 | --- | --- | --- |
-| Science Gothic Cover | 750 | Homepage trial; width 60, slant −5, contrast 0; fixed Latin instance, about 32 KB |
-| Anton | 400 | Other display headings, self-hosted Latin WOFF2, about 15 KB |
+| Science Gothic Cover | 750 | Homepage cover, section/profile/utility mastheads and shard headings; width 60, slant −5, contrast 0; fixed Latin instance, about 32 KB |
+| Anton | 400 | Article titles, reading subheadings and section heads; self-hosted Latin WOFF2, about 15 KB |
 | IBM Plex Sans | 400, 400 italic, 600 | Body and interface |
 | League Mono | 100–800; width 50–200% | Code and metadata use 400 at 100% width |
 

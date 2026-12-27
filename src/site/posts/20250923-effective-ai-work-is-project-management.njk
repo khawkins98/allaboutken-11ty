@@ -2,11 +2,11 @@
 title: "The power of the pause: How planning beats prompt tuning"
 layout: layouts/post.njk
 teaser: "Traditional project planning techniques help ensure maximal benefits from AI tools."
-image: "/blog/planning-the-print.jpg"
+image: /blog/plumb-line-beside-timber.jpg
 image_meta:
-  text: "Tweaking how dedicated the worker is won't help correct a bad design."
-  credit: "Image made with <a href='https://www.loras.dev/'>Loras.dev</a>."
-  altext: "Blockprint of a dim attic with loose metal type and ink for a letterpress shop."
+  text: "Letting the plumb line settle before making the cut — pause and measure twice rather than rushing the tool."
+  credit: "Image generated with Gemini (Nano Banana)."
+  altext: "Woodcut-style print on cream paper showing a rough-hewn upright black-ink timber beam beside a taut vertical cord suspending a pointed warm amber plumb bob."
 date: 2025-09-23
 tags:
   - posts
@@ -33,7 +33,7 @@ The path to dependable, compounding results runs through the same disciplines th
 
 ---
 
-_This post comes out of my own ongoing efforts to figure out how my team can effectively make use of LLMs and the potential it offers without getting bogged down in technical trends -- in both code and traditional office work like document preparation and research. With this piece I am forming my own thoughts, and perhaps help you understand how best to get result over noise. There's a spiritual connection here with my post from 10 days earlier: [Sacrificing knowledge in the name of data](/posts/20250912-knowledge-over-data/)_
+_This post comes out of my own ongoing efforts to figure out how my team can effectively make use of LLMs and the potential it offers without getting bogged down in technical trends -- in both code and traditional office work like document preparation and research. With this piece I am forming my own thoughts, and perhaps helping you understand how best to get results over noise. There's a spiritual connection here with my post from 10 days earlier: [Sacrificing knowledge in the name of data](/posts/20250912-knowledge-over-data/)._
 
 ---
 
@@ -45,7 +45,7 @@ Research about response quality and accuracy found that you can measurably impro
 - providing 1–2 compact exemplars, and
 - decomposing problems into ordered steps.
 
-Specifically, in the [ATLAS benchmark](https://arxiv.org/abs/2207.09830), principled prompts improved quality by ~57.7% and accuracy by ~36.4% on GPT‑4 (Bsharat, Myrzakhan, Shen et al., [“Principled Instructions Are All You Need](https://arxiv.org/abs/2312.16171”) ([arXiv:2312.16171v2](https://arxiv.org/pdf/2312.16171v2)).
+Specifically, in the [ATLAS benchmark](https://github.com/VILA-Lab/ATLAS), principled prompts improved quality by ~57.7% and accuracy by ~36.4% on GPT‑4 (Bsharat, Myrzakhan, Shen et al., [“Principled Instructions Are All You Need”](https://arxiv.org/abs/2312.16171), [arXiv:2312.16171v2](https://arxiv.org/pdf/2312.16171v2)).
 
 Those suggestions are tremendous -- they are also not technical "[prompt engineering](https://en.wikipedia.org/wiki/Prompt_engineering)" and are, well, [good project planning](https://techfarhub.usds.gov/resources/learning-center/field-guides/quick-and-dirty-agile-project-management/). Taking the time to ask the LLM to do specific tasks, with acceptance criteria and order to the work is exactly the sort of thing that makes project work done by humans successful too.
 
@@ -65,7 +65,7 @@ Consider: You ask the LLM to “polish this strategy doc.” The model obliges, 
 
 Code‑based editors are a superior way to work with LLMs — even for non‑code work.
 
-LLMs think in [Markdown text](https://www.markdownguide.org/getting-started/), and <a href="https://github.blog/developer-skills/programming-languages-and-frameworks/what-is-git-our-beginners-guide-to-version-control/">Git</a> provides <a href="https://arxiv.org/html/2508.00031v1">an excellent way</a> to track and branch text changes.</p>
+LLMs think in [Markdown text](https://www.markdownguide.org/getting-started/), and <a href="https://github.blog/developer-skills/programming-languages-and-frameworks/what-is-git-our-beginners-guide-to-version-control/">Git</a> provides <a href="https://arxiv.org/html/2508.00031v1">an excellent way</a> to track and branch text changes.
 
 A moderately complex task will benefit in allowing you to feed inputs (plans, CSVs, JSON) reliably and track outputs as Markdown under version control. Once the structure is set, move materials into Office‑style apps for polish. Microsoft Copilot partly closes this gap by letting you use Microsoft 365 documents and email as context. Something like <a href="https://www.cursor.com/">Cursor</a> and <a href="https://desktop.github.com/">GitHub Desktop</a> would be an excellent entry point.
 
@@ -93,12 +93,12 @@ Write PROJECT_BRIEF.md that includes:
 
 Suggested file: `docs/PROJECT_PLAN.md`
 
-The plan will enforce intent and stakes out boundaries: Who is this for? What decision will this drive? What must be preserved? What will be considered a success? When you convert a fuzzy request into a one‑paragraph brief with success criteria, you provide a target. Now the assistant can aim.
+The plan will enforce intent and stake out boundaries: Who is this for? What decision will this drive? What must be preserved? What will be considered a success? When you convert a fuzzy request into a one‑paragraph brief with success criteria, you provide a target. Now the assistant can aim.
 
 Here's a reusable scaffold I often use:
 
 ```markdown
-Draft a project plan to achieve based on PROJECT_BRIEF.md. Save the new plan as PROJECT_PLAN.md
+Draft a project plan based on PROJECT_BRIEF.md. Save the new plan as PROJECT_PLAN.md.
 ```
 
 ### Step 3: Digest context to files as working memory
@@ -106,7 +106,7 @@ Draft a project plan to achieve based on PROJECT_BRIEF.md. Save the new plan as 
 Complex work overwhelms a single thread. Decompose it. Hold the big picture — goal, scope, plan, and acceptance criteria — in a parent context. Spin up [child contexts](/posts/20250919-smart-ai-integration-context-first/) for narrow jobs with clear constraints: one to summarize research, one to draft, one to critique for clarity, one to check facts. Pass only what each subtask needs. Then reconcile the pieces back in the parent. This mirrors how teams succeed: contributors own parts; a lead integrates the whole.
 
 ```markdown
-Distill our current conversation into key points and save a PROJECT_CONVERSATION_TOPIC.md
+Distill our current conversation into key points and save as PROJECT_CONVERSATION_TOPIC.md
 ```
 
 ### Step 4: Branch conversation and use digested context
@@ -207,7 +207,7 @@ Ultimately what's important is to iterate on the approach and ensure we're cross
 
 ## See also: Complete framework for editorial AI
 
-The planning approach described here—PROJECT_BRIEF → PROJECT_PLAN → PATTERNS.md—is part of a larger framework for evidence-based editorial AI.
+The planning approach described here — PROJECT_BRIEF → PROJECT_PLAN → PATTERNS.md — is part of a larger framework for evidence-based editorial AI.
 
 For the complete picture showing how this fits with pattern extraction and scientific testing, see [From irresponsible AI to evidence-based editorial guidance](/posts/20260609-iterative-pattern-framework/).
 

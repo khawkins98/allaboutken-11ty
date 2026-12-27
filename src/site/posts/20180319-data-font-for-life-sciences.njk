@@ -4,7 +4,7 @@ layout: layouts/post.njk
 teaser: "Alphanumeric data works well for programmatic query, but less so for direct human consumption. What if a font was designed specifically with <a href='https://www.ebi.ac.uk/about/news/press-releases/life-science-data-global-responsibility-2017'>life sciences data</a> in mind?"
 image: "/blog/blog_font_for_data_image.png"
 image_meta:
-  text: 'GO:9X09234: enolpyruvyl-6-text-like-this-is-fit-to-drive-you-batty-3-cyclohexene. Sources: <a href="https://wwwdev.ebi.ac.uk/gxa/genes/ENSMUSG00000030507?bs=%7B%22mus%20musculus%22%3A%5B%22ORGANISM_PART%22%5D%7D&amp;ds=%7B%22kingdom%22%3A%5B%22animals%22%5D%7D#information">1</a> <a href="https://www.ebi.ac.uk/interpro/entry/IPR004433">2</a> <a href="https://www.ebi.ac.uk/QuickGO/annotations?goUsage=descendants&amp;goUsageRelationships=is_a,part_of,occurs_in&amp;goId=GO:0006915">3</a>'
+  text: 'GO:9X09234: enolpyruvyl-6-text-like-this-is-fit-to-drive-you-batty-3-cyclohexene. Sources: <a href="https://www.ebi.ac.uk/gxa/genes/ENSMUSG00000030507?bs=%7B%22mus%20musculus%22%3A%5B%22ORGANISM_PART%22%5D%7D&amp;ds=%7B%22kingdom%22%3A%5B%22animals%22%5D%7D#information">1</a> <a href="https://www.ebi.ac.uk/interpro/entry/IPR004433">2</a> <a href="https://www.ebi.ac.uk/QuickGO/annotations?goUsage=descendants&amp;goUsageRelationships=is_a,part_of,occurs_in&amp;goId=GO:0006915">3</a>'
   altext: Long text strings can often be hard to decipher.
 date: 2018-03-19
 url: /posts/20180319-data-font-for-life-sciences.html
@@ -18,7 +18,7 @@ topics:
 
 {% markdown %}
 
-As EMBL-EBI’s web design architect, I help foster community standards for how services enable user tasks with consistently and predictably.
+As EMBL-EBI’s web design architect, I help foster community standards for how services enable user tasks consistently and predictably.
 
 Within the standards is a mix: things found on most websites — menus, accordions, layout, messaging, branding — plus application interactivity and data visualisation standards. It’s a hugely broad undertaking with complex technical implications.
 
@@ -53,7 +53,7 @@ Take computer code: monospaced fonts are an [immense help](https://en.wikipedia.
 
 It’s much akin to how spreadsheets are good for lining up grids of numbers.
 
-Monospace fonts typically have sharp, angular edges. This helps prevents mixups of a lowercase `l` and a pipe `|` or a number one `1`. Likewise for an uppercase `O` and numeric zero `0`.
+Monospace fonts typically have sharp, angular edges. This helps prevent mixups of a lowercase `l` and a pipe `|` or a number one `1`. Likewise for an uppercase `O` and numeric zero `0`.
 
 You might call some of these monospace fonts “code” fonts.
 
@@ -63,7 +63,7 @@ Aside: There are also <a href="https://ia.net/topics/in-search-of-the-perfect-wr
 
 Further illustrating the potential of modern font usage across the desktop and web, the concept of ligatures has emerged for monospaced code fonts.
 
-Take the font [Fria Code](https://github.com/tonsky/FiraCode), it improves the readability of common code expressions and strings:
+Take the font [Fira Code](https://github.com/tonsky/FiraCode), it improves the readability of common code expressions and strings:
 - <span class="monospaced">!=&nbsp;&nbsp;</span> <span class="monospaced-ligatrues">-> !=</span>
 - <span class="monospaced">www&nbsp;</span> <span class="monospaced-ligatrues">-> www</span>
 - <span class="monospaced">***&nbsp;</span> <span class="monospaced-ligatrues">-> ***</span>
@@ -94,7 +94,7 @@ To venn:
 
 ## <a name="tools" href="#tools">11 Tools and approaches we could use</a>
 
-A non-exclusive list, but some good places to look along with a few illustrative examples. I'm not saying all of these are **good** ideas, but they're possibilities that address some issue and this is my my way of airing everything. Oh, these are **not** technical demonstrations, only illustrations.
+A non-exclusive list, but some good places to look along with a few illustrative examples. I'm not saying all of these are **good** ideas, but they're possibilities that address some issue and this is my way of airing everything. Oh, these are **not** technical demonstrations, only illustrations.
 
 ### <a name="1" href="#1">1. Monospace fonts</a>
 
@@ -142,7 +142,7 @@ Second line is [Retina MicroPlus](https://frerejones.com/families/retina) and sh
 
 <p>&nbsp;</p>
 
-### <a name="5" href="#55">5. Avoid descenders</a>
+### <a name="5" href="#5">5. Avoid descenders</a>
 
 We could avoid descenders for `j` and similar. This is a similar readability case as [lining vs old style figures](https://www.chronicle.com/blogs/linguafranca/2012/03/14/old-style-versus-lining-figures/).
 
@@ -189,7 +189,7 @@ Unfortunately there [still](https://www.bram.us/2012/04/13/css-nth-letter/) is n
 
 ### <a name="9" href="#9">9. Utilise CSS support for OpenType features</a>
 
-Is you font too tightly kerned for numbers? That letter "g" not working?
+Is your font too tightly kerned for numbers? That letter "g" not working?
 
 In addition to ligatures, contemporary CSS and browsers [support other advanced OpenType features](https://helpx.adobe.com/typekit/using/open-type-syntax.html) including [tabular figures (tnum)](https://helpx.adobe.com/typekit/using/open-type-syntax.html) and [Stylistic sets (ss##)](https://helpx.adobe.com/typekit/using/open-type-syntax.html#ss##).
 
@@ -223,15 +223,15 @@ Addressing these issues is on our backlog — if you’re also interested in the
 
 {% endmarkdown %}
 
-<link rel="stylesheet" href="https://cdn.rawgit.com/tonsky/FiraCode/1.205/distr/fira_code.css">
-<style type="text/css">
-.monospaced {
-  font-family: ibm-plex-code,Courier,monospace;
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css">
+<style>
+body:has(#kh-css-toggle:checked) .monospaced {
+  font-family: var(--kh-font-mono);
 }
-.monospaced-ligatrues {
-  font-family: "Fira Code",Courier,monospace;
+body:has(#kh-css-toggle:checked) .monospaced-ligatrues {
+  font-family: "Fira Code", Courier, monospace;
 }
-.monospaced-ligatrues.small {
+body:has(#kh-css-toggle:checked) .monospaced-ligatrues.small {
   font-size: .85rem;
 }
 </style>

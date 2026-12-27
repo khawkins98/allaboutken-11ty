@@ -41,7 +41,11 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy).then(() => trim(cache))));
+          event.waitUntil(
+            caches.open(CACHE).then((cache) =>
+              cache.delete(request).then(() => cache.put(request, copy)).then(() => trim(cache))
+            )
+          );
         }
         return response;
       })

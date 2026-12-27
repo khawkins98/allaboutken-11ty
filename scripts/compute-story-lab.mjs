@@ -36,7 +36,16 @@ const decode = (value = '') => String(value)
   .replace(/\s+/g, ' ')
   .trim();
 
-const unquote = (value = '') => String(value).trim().replace(/^(['"])(.*)\1$/, '$2');
+const unquote = (value = '') => {
+  const trimmed = String(value).trim();
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return trimmed.slice(1, -1).replace(/\\"/g, '"');
+  }
+  if (trimmed.length >= 2 && trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  return trimmed;
+};
 const titleKey = (value = '') => decode(unquote(value)).toLowerCase();
 const cleanSnippet = (value = '') => {
   let text = decode(value)
@@ -50,11 +59,36 @@ const cleanSnippet = (value = '') => {
   return text;
 };
 
-function blockList(frontmatter, key) {
-  const match = frontmatter.match(new RegExp(`^${key}:\\s*\\n((?:\\s+-\\s+.*\\n?)+)`, 'm'));
-  if (!match) return [];
-  return [...match[1].matchAll(/^\s+-\s+(.+)$/gm)].map((m) => unquote(m[1]));
+function parseFrontmatterList(raw, key) {
+  const items = [];
+  const lines = raw.split(/\r?\n/);
+  const re = new RegExp(`^${key}:\\s*(.*)$`);
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(re);
+    if (!match) continue;
+    const rest = match[1].trim();
+    if (rest.startsWith('[') && rest.endsWith(']')) {
+      rest
+        .slice(1, -1)
+        .split(',')
+        .map((s) => unquote(s))
+        .filter(Boolean)
+        .forEach((t) => items.push(t));
+    } else if (rest) {
+      items.push(unquote(rest));
+    } else {
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const item = lines[j].match(/^\s*-\s*(.+?)\s*$/);
+        if (!item) break;
+        items.push(unquote(item[1]));
+      }
+    }
+    break;
+  }
+  return items;
 }
+
+const parseTags = (raw) => parseFrontmatterList(raw, 'tags');
 
 const sourceByTitle = new Map();
 for (const file of readdirSync(POSTS).filter((name) => /\.(njk|md)$/.test(name))) {
@@ -63,8 +97,8 @@ for (const file of readdirSync(POSTS).filter((name) => /\.(njk|md)$/.test(name))
   const title = (frontmatter.match(/^title:\s*(.+)$/m) || [])[1] || '';
   const date = (frontmatter.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m) || [])[1]
     || `${file.slice(0, 4)}-01-01`;
-  const tags = blockList(frontmatter, 'tags');
-  const topics = blockList(frontmatter, 'topics');
+  const tags = parseTags(frontmatter);
+  const topics = parseFrontmatterList(frontmatter, 'topics');
   const series = unquote((frontmatter.match(/^series:\s*(.+)$/m) || [])[1] || '');
   // Mirrors khEntryType in config/eleventy/timeline.js -- the pulse strip and
   // this lab's views are two independent implementations of one
@@ -76,17 +110,6 @@ for (const file of readdirSync(POSTS).filter((name) => /\.(njk|md)$/.test(name))
   sourceByTitle.set(titleKey(title), { date, file, tags, topics, series, kind, source });
 }
 
-const careers = [
-  { key: 'drs', label: 'DRS', start: '2011-02-01', end: '2015-06-30' },
-  { key: 'ebi', label: 'EMBL-EBI', start: '2015-07-01', end: '2018-05-31' },
-  { key: 'embl', label: 'EMBL', start: '2018-06-01', end: '2021-12-31' },
-  { key: 'undrr', label: 'UNDRR', start: '2022-01-01', end: '2026-12-31' }
-];
-
-function careerFor(date) {
-  return careers.find((career) => date >= career.start && date <= career.end) || careers[0];
-}
-
 function fallbackDate(node) {
   const postDate = node.url.match(/\/posts\/(\d{4})(\d{2})(\d{2})-/);
   if (postDate) return `${postDate[1]}-${postDate[2]}-${postDate[3]}`;
@@ -96,6 +119,23 @@ function fallbackDate(node) {
 
 const map = JSON.parse(readFileSync(MAP, 'utf8'));
 const vectorCorpus = existsSync(VECTORS) ? JSON.parse(readFileSync(VECTORS, 'utf8')) : null;
+const latestCorpusDate = map.nodes
+  .map((node) => (sourceByTitle.get(titleKey(node.title)) || {}).date || fallbackDate(node))
+  .reduce((max, date) => (date > max ? date : max), '2026-01-01');
+const latestYear = Number(latestCorpusDate.slice(0, 4));
+
+const careers = [
+  { key: 'drs', label: 'DRS', start: '2011-02-01', end: '2015-06-30' },
+  { key: 'ebi', label: 'EMBL-EBI', start: '2015-07-01', end: '2018-05-31' },
+  { key: 'embl', label: 'EMBL', start: '2018-06-01', end: '2021-12-31' },
+  { key: 'undrr', label: 'UNDRR', start: '2022-01-01', end: `${latestYear}-12-31` }
+];
+
+function careerFor(date) {
+  return careers.find((career) => date >= career.start && date <= career.end)
+    || (date > careers.at(-1).start ? careers.at(-1) : careers[0]);
+}
+
 const nodes = map.nodes.map((node, index) => {
   const source = sourceByTitle.get(titleKey(node.title)) || {};
   const date = source.date || fallbackDate(node);
@@ -118,7 +158,7 @@ const nodes = map.nodes.map((node, index) => {
 });
 
 const minDate = Date.parse('2011-01-01T00:00:00Z');
-const maxDate = Date.parse('2027-01-01T00:00:00Z');
+const maxDate = Date.parse(`${latestYear + 1}-01-01T00:00:00Z`);
 const plotLeft = 72;
 const plotRight = 1128;
 const plotWidth = plotRight - plotLeft;
@@ -283,7 +323,8 @@ const topicCareer = topTopics.map((topic) => ({
   })
 }));
 
-const years = Array.from({ length: 14 }, (_, index) => 2013 + index);
+const startYear = 2013;
+const years = Array.from({ length: latestYear - startYear + 1 }, (_, index) => startYear + index);
 const peakByTopic = new Map(topTopics.map((topic) => [topic, Math.max(1, ...years.map((year) =>
   nodes.filter((node) => node.topic === topic && node.year === year).length
 ))]));
@@ -605,7 +646,7 @@ const radialLabelRadius = 350;
 const radialAnchorRadius = 78;
 const radialDegreeAxisAngle = -73;
 const radialMinYear = 2013;
-const radialMaxYear = 2026;
+const radialMaxYear = latestYear;
 const round1 = (value) => Math.round(value * 10) / 10;
 const polar = (angle, radius) => {
   const radians = angle * Math.PI / 180;
@@ -658,7 +699,6 @@ const radialNodeByIndex = new Map(radialNodes.map((node) => [node.index, node]))
 const radialGroupByKey = new Map(radialGroups.map((group) => [group.key, group]));
 const radialPairKey = (a, b) => [a, b].sort((x, y) => x - y).join('|');
 const authoredKeys = new Set(authoredPairs.keys());
-const semanticKeys = new Set(allEdges.map((edge) => radialPairKey(edge.a, edge.b)));
 
 // The production map averages each whole entry, then keeps three neighbours at
 // >= 0.60. This lab view instead counts matching passage pairs. Chunk zero is
@@ -860,7 +900,7 @@ const radial = {
 // normalized independently: the shape shows timing and recurrence, while the
 // directly printed total preserves the otherwise-lost magnitude.
 const sparksStartYear = 2013;
-const sparksEndYear = 2026;
+const sparksEndYear = latestYear;
 const sparksWindowMonths = 6;
 const sparksMonths = Array.from(
   { length: (sparksEndYear - sparksStartYear + 1) * 12 },

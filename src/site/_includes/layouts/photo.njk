@@ -29,9 +29,10 @@ templateEngineOverride: njk
     {#- The transform stamps the intrinsic width/height itself, so the
         browser reserves space without them being hardcoded here. A `width`
         attribute would also pin the transform to that single output width. -#}
-    <img itemprop="contentUrl" class="kh-photo__img" src="/images{{ image | url }}"
+    {%- set hosted = image.startsWith("https://media.allaboutken.com/") %}
+    {%- set isSvg = image.endsWith(".svg") %}
+    <img itemprop="contentUrl" class="kh-photo__img" {% if hosted %}eleventy:ignore src="{{ image }}"{% if image_meta and image_meta.width %} width="{{ image_meta.width }}"{% endif %}{% if image_meta and image_meta.height %} height="{{ image_meta.height }}"{% endif %}{% elif isSvg %}eleventy:ignore src="/images{{ image | url }}"{% else %}src="/images{{ image | url }}" eleventy:widths="600,900,1280,1600,2000"{% endif %}
          alt="{{ image_meta.altext or image_meta.alt or '' }}"
-         eleventy:widths="600,900,1280,1600,2000"
          sizes="(min-width: 81.25em) 1300px, 100vw"
          loading="eager" decoding="async" fetchpriority="high">
   </figure>
@@ -61,7 +62,7 @@ templateEngineOverride: njk
       {%- endif %}
     </p>
     {% if image_meta and image_meta.text %}
-    <p itemprop="caption">{{ image_meta.text | safe }}</p>
+    <p itemprop="caption">{{ image_meta.text | emdash | safe }}</p>
     {% endif %}
     <!-- kh-entry-content:start -->{{ content | safe }}<!-- kh-entry-content:end -->
     {#- Apparatus, not content: the credit and the exposure line would otherwise
@@ -78,7 +79,7 @@ templateEngineOverride: njk
       <a href="https://www.openstreetmap.org/?mlat={{ photo_meta.lat }}&amp;mlon={{ photo_meta.lon }}#map=17/{{ photo_meta.lat }}/{{ photo_meta.lon }}">{{ photo_meta.lat }}, {{ photo_meta.lon }}</a>
       {%- endif %}
     </p>
-    <p><a href="/photos/">More photos</a></p>
+    <p data-pagefind-ignore><a href="/photos/">More photos</a></p>
     {%- if comment != false %}
     {% include "partials/feedback.njk" %}
     {%- endif %}

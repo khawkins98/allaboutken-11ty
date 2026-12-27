@@ -129,9 +129,9 @@
                   <text x="14" y="132" font-family="'IBM Plex Sans', sans-serif" font-size="9" fill="#475569">Our World at Risk</text>
                   <rect x="14" y="150" width="132" height="1" fill="#E2D8C3"/>
                   <text x="14" y="172" font-family="'IBM Plex Sans', sans-serif" font-size="7.5" fill="#64748B">Bali GP2022 Fixture</text>
-                  <text x="14" y="186" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#64748B">cardGeometryChecks.js</text>
+                  <text x="14" y="186" font-family="'League Mono', monospace" font-size="7" fill="#64748B">cardGeometryChecks.js</text>
                   <rect x="14" y="208" width="50" height="14" rx="2" fill="#E2E8F0"/>
-                  <text x="39" y="218" font-family="'IBM Plex Mono', monospace" font-size="7" text-anchor="middle" fill="#334155">160 × 240</text>
+                  <text x="39" y="218" font-family="'League Mono', monospace" font-size="7" text-anchor="middle" fill="#334155">160 × 240</text>
                 </svg>
               </div>
 

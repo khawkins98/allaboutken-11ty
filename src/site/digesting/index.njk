@@ -14,6 +14,7 @@ layout: layouts/base.njk
     {% set searchId = "digesting-search" %}
     {% include "partials/search-box.njk" %}
   <h2 class="kh-u-sr-only">All notes</h2>
+  <div data-pagefind-ignore>
   {%- for post in collections.digesting | published | sort(true, true, attribute='date' ) -%}
   <article class="kh-summary kh-summary--news">
     <div class="kh-summary__date">{{ post.date | dateDisplay }}
@@ -24,5 +25,6 @@ layout: layouts/base.njk
     <p class="kh-content kh-summary__text">{{ post.data.teaser | emdash | safe }}</p>
   </article>
   {%- endfor -%}
+  </div>
   </section>
 </div>

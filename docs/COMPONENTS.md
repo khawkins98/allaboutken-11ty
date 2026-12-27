@@ -8,7 +8,7 @@ Custom styles and static UI assets live under `src/components/`.
 | --- | --- | --- |
 | `src/components/vf-componenet-rollup/` | Main Sass entry and style system | Compiled to `build/css/styles.css` by `yarn sass` / `yarn dev` |
 | `src/components/kh-ambience/` | Archived decorative ambient background SCSS | Retained with the lighting tutorial; excluded from the shared CSS bundle |
-| `src/components/kh-font/` | Self-hosted Anton, IBM Plex and archived font files | Copied to `build/assets/kh-font/` via passthrough |
+| `src/components/kh-font/` | Self-hosted IBM Plex Sans, League Mono, Anton, Science Gothic, and archived font files | Copied to `build/assets/kh-font/` via passthrough |
 | `src/components/ken-favicon/assets/` | Favicon/manifest assets | Copied to `build/assets/ken-favicon/assets/` via passthrough |
 
 > `vf-componenet-rollup` is intentionally misspelled for path stability. Do not rename it.
