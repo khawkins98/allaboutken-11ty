@@ -89,8 +89,8 @@ else. Keep it that way.
 It previously also carried the pre-`gap` negative-margin gutter on
 `.kh-cluster > *` and `.kh-cluster > * > *`, both `!important`, plus
 `display: flex` on every child. Those had been broken for a long time: they
-depended on `--kh-cluster-margin`, which is defined only on `.kh-badges` — not
-a cluster — so the `calc()` was invalid at computed-value time and both rules
+depended on `--kh-cluster-margin`, which had been defined only on `.kh-badges` — not
+a cluster — and has since been removed, so the `calc()` was invalid at computed-value time and both rules
 resolved to `margin: 0 !important` on every child *and grandchild*.
 
 Worth knowing because of how it presented: a perfectly valid rule of your own,
@@ -137,7 +137,7 @@ credit: "Own work."
 ```
 
 ### The CSS toggle
-All custom styles are scoped under `body:has(#kh-css-toggle:checked)` (see `index.scss:12`). This is intentional -- it enables a CSS-free viewing mode. New styles must go inside this scope or they won't apply.
+All custom styles are scoped under `body:has(#kh-css-toggle:checked)` (see `index.scss:29`). This is intentional -- it enables a CSS-free viewing mode. New styles must go inside this scope or they won't apply.
 
 ### The typo in `vf-componenet-rollup`
 The directory `src/components/vf-componenet-rollup/` is a legacy name. The typo is intentional and kept for path stability. Don't rename it.
@@ -276,7 +276,7 @@ list item as an **object**, not a string, so a colon would silently produce a
 mixed-type list. Quoting works but fails the day someone forgets.
 
 Also: `tags:` decides collection membership (`posts`, `note`, `digesting`,
-`impact-stories`); `topics:` is subject matter only. Editing `tags` restructures
+`impact-stories`, `photos`); `topics:` is subject matter only. Editing `tags` restructures
 the site.
 
 ### Series are frontmatter keys, not topics

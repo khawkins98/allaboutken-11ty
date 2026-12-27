@@ -53,7 +53,9 @@ noindex: true
 
         <p><small>This <a href="/posts/20260302-semantic-search-browser-embeddings/">searches by meaning</a>, not exact keywords; everything runs locally in your browser.</small></p>
 
-        <div class="kh-ask" aria-label="Semantic search conversation">
+        <h2 class="kh-u-sr-only">Semantic search results</h2>
+
+        <div class="kh-ask" role="region" aria-label="Semantic search conversation">
           <div class="kh-ask__conversation" id="ask-conversation" role="log" aria-live="polite" aria-relevant="additions">
           </div>
 
@@ -143,6 +145,7 @@ noindex: true
   const resultsEl = document.getElementById('search-results');
   let pagefind = null;
   let debounceTimer = null;
+  let searchSeq = 0;
 
   async function initPagefind() {
     if (!pagefind) {
@@ -153,6 +156,7 @@ noindex: true
   }
 
   async function doSearch(query) {
+    const seq = ++searchSeq;
     if (!query || !query.trim()) {
       resultsEl.innerHTML = '';
       return;
@@ -162,7 +166,9 @@ noindex: true
 
     try {
       const pf = await initPagefind();
+      if (seq !== searchSeq) return;
       const search = await pf.search(query);
+      if (seq !== searchSeq) return;
 
       // A relevance floor on the BEST score, not on each result.
       //
@@ -208,9 +214,11 @@ noindex: true
       moreEl.className = 'kh-button kh-button--sm kh-search-more';
 
       async function showNext() {
+        if (seq !== searchSeq) return;
         moreEl.disabled = true;
         const batch = all.slice(shown, shown + PAGE);
         const fragments = await Promise.all(batch.map(r => r.data()));
+        if (seq !== searchSeq) return;
         listEl.insertAdjacentHTML('beforeend', fragments.map(item => `
         <article class="kh-search-result">
           <a class="kh-search-result__link" href="${esc(item.url)}"><h3 class="kh-search-result__title">${esc(item.meta?.title || item.url)}</h3></a>
@@ -230,6 +238,7 @@ noindex: true
       resultsEl.replaceChildren(countEl, listEl, moreEl);
       await showNext();
     } catch (err) {
+      if (seq !== searchSeq) return;
       console.error('Search failed:', err);
       resultsEl.innerHTML = '<p>Search is temporarily unavailable. Try <a href="https://duckduckgo.com/?q=site%3Aallaboutken.com">searching on DuckDuckGo</a> instead.</p>';
     }

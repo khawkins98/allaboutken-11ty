@@ -9,10 +9,18 @@ export function initSemanticSearch({ esc, setMode }) {
   const askForm = document.getElementById('ask-form');
   const askInput = document.getElementById('ask-input');
   const conversation = document.getElementById('ask-conversation');
+  const submitBtn = askForm.querySelector('button[type="submit"]');
 
   let extractor = null;
   let vectorData = null;
   let isLoading = false;
+
+  conversation.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-set-mode]');
+    if (btn && typeof setMode === 'function') {
+      setMode(btn.dataset.setMode);
+    }
+  });
 
   function addMessage(type, html) {
     const msg = document.createElement('div');
@@ -40,9 +48,9 @@ export function initSemanticSearch({ esc, setMode }) {
     }
   }
 
-  function renderResults(results, query) {
+  function renderResults(results) {
     if (results.length === 0) {
-      return `<p>I couldn't find anything closely related to that. Try rephrasing, or switch to <a href="#" onclick="setMode('keyword'); return false;">keyword search</a>.</p>`;
+      return '<p>I couldn\'t find anything closely related to that. Try rephrasing, or switch to <button type="button" class="kh-link-button" data-set-mode="keyword">keyword search</button>.</p>';
     }
 
     let intro;
@@ -69,13 +77,13 @@ export function initSemanticSearch({ esc, setMode }) {
       </div>`;
     }).join('');
 
-    const fallback = `<p class="kh-ask__fallback">Not what you were looking for? Switch to <a href="#" onclick="setMode('keyword'); return false;">keyword search</a>.</p>`;
+    const fallback = '<p class="kh-ask__fallback">Not what you were looking for? Switch to <button type="button" class="kh-link-button" data-set-mode="keyword">keyword search</button>.</p>';
 
     return `${intro}<div class="kh-ask__results">${cards}</div>${fallback}`;
   }
 
   async function loadModel(statusMsg) {
-    statusMsg.innerHTML = '<p>Loading search model (one-time ~30 MB download)...</p><progress max="100" value="0"></progress>';
+    statusMsg.innerHTML = '<p>Loading search model (one-time ~23 MB download)...</p><progress max="100" value="0"></progress>';
     const progressBar = statusMsg.querySelector('progress');
 
     // Fetch vectors and import Transformers.js in parallel
@@ -100,6 +108,8 @@ export function initSemanticSearch({ esc, setMode }) {
   async function handleQuery(query) {
     if (!query.trim() || isLoading) return;
     isLoading = true;
+    if (submitBtn) submitBtn.disabled = true;
+    conversation.setAttribute('aria-busy', 'true');
 
     addMessage('user', `<p>${esc(query)}</p>`);
     askInput.value = '';
@@ -109,14 +119,17 @@ export function initSemanticSearch({ esc, setMode }) {
     url.searchParams.set('search_type', 'semantic');
     window.history.replaceState({}, '', url);
 
+    let statusMsg = null;
+    let thinkingMsg = null;
     try {
       if (!extractor) {
-        const statusMsg = addMessage('status', '<p>Preparing search...</p>');
+        statusMsg = addMessage('status', '<p>Preparing search...</p>');
         await loadModel(statusMsg);
         statusMsg.remove();
+        statusMsg = null;
       }
 
-      const thinkingMsg = addMessage('status', '<p>Searching...</p>');
+      thinkingMsg = addMessage('status', '<p>Searching...</p>');
 
       const output = await extractor(query, { pooling: 'mean', normalize: true });
       const queryVec = output.data; // Float32Array, no copy needed
@@ -140,13 +153,18 @@ export function initSemanticSearch({ esc, setMode }) {
         .map(d => ({ ...chunks[d.i], score: d.score }));
 
       thinkingMsg.remove();
-      addMessage('system', renderResults(results, query));
+      thinkingMsg = null;
+      addMessage('system', renderResults(results));
     } catch (err) {
+      if (statusMsg) statusMsg.remove();
+      if (thinkingMsg) thinkingMsg.remove();
       console.error('Semantic search error:', err);
-      addMessage('system', `<p>Something went wrong loading the search model. Switch to <a href="#" onclick="setMode('keyword'); return false;">keyword search</a> instead.</p>`);
+      addMessage('system', '<p>Something went wrong loading the search model. Switch to <button type="button" class="kh-link-button" data-set-mode="keyword">keyword search</button> instead.</p>');
+    } finally {
+      conversation.removeAttribute('aria-busy');
+      if (submitBtn) submitBtn.disabled = false;
+      isLoading = false;
     }
-
-    isLoading = false;
   }
 
   askForm.addEventListener('submit', (e) => {

@@ -1,6 +1,6 @@
 # Image generation
 
-Generate hero images for blog posts using Together AI's FLUX.2-dev model via the browser-based image generator at `/image-generator/`.
+Generate hero images for blog posts using Together AI's FLUX.2-dev model via the browser-based image generator at `/image-generator/`. Posts also use Gemini (Nano Banana) for the same Japanese blockprint style when generating hero art outside the browser tool.
 
 Style is Japanese blockprint -- high-contrast black ink woodcut on cream with sparse warm amber accent.
 
@@ -15,10 +15,10 @@ Style is Japanese blockprint -- high-contrast black ink woodcut on cream with sp
 2. Optionally add reference images to guide style, composition, or combine elements from multiple sources.
 3. Adjust guidance and steps if needed (defaults: guidance 1.5, steps 20)
 4. Click Generate -- three images render sequentially (~60--90s; first image at ~25s so you can start judging the prompt while the rest generate)
-5. Click an image to select it, then drag the corner handles to crop
+5. Click an image to select it, then drag the corner handles to crop and adjust Saturation, Contrast, Hue, Black point, or White point with the built-in sliders if needed
 6. Enter a descriptive filename (no `.jpg`), click Save -- the browser prompts you to save to `src/site/images/blog/`
 7. Copy the frontmatter snippet and paste it into your post
-8. Write real `altext` and `image_meta.text` after reviewing the actual image (the snippet marks both as `[DRAFT]`)
+8. Write real `altext` and `image_meta.text` after reviewing the actual image (the snippet marks both `text` and `altext` as `[DRAFT]`)
 
 The URL updates as you change options, so setups are bookmarkable. See the Tips & FAQ at the bottom of the page for cost, reference images, steps, and reproducibility.
 
@@ -44,11 +44,11 @@ For a post about governance transformation:
 
 ## Image credits
 
-Credits render as a `<figcaption>` beneath the hero image. `image_meta.text` is output with `| safe`, so inline HTML works.
+`image_meta.credit` renders as `<small class="kh-figure__credit">` and `image_meta.text` renders as `<figcaption class="kh-figure__caption">` beneath the hero image. Both are output with `| safe` (and `text` passes through `| emdash`), so inline HTML links work.
 
 ### AI-generated image
 
-Scene description (written after seeing the result, not the prompt verbatim) + period + FLUX.2-dev link:
+Scene description (written after seeing the result, not the prompt verbatim) in `text`, with the FLUX.2-dev attribution in `credit`:
 
 ```yaml
 image_meta:
@@ -57,31 +57,41 @@ image_meta:
   altext: 'Woodcut-style print of glowing amber and white orbs scattered across a dark background with rough white hatching marks'
 ```
 
-### Ken's own photo
-
-Description + "Own work.":
+For hero art generated with Gemini (Nano Banana):
 
 ```yaml
 image_meta:
-  text: "At Bangkok's OneSiam Skywalk — multiple pathways converging in a complex urban transit hub. Own work."
+  text: "Nine knotted steps combed out into three clean lines."
+  credit: "Image generated with Gemini (Nano Banana)."
+  altext: "Woodcut-style print on cream paper showing a dense tangle of dark knotted black-ink ropes on the left untangling cleanly into three crisp parallel warm amber cords stretching to the right."
+```
+
+### Ken's own photo
+
+Location/scene context in `text` and `"Own work."` in `credit`:
+
+```yaml
+image_meta:
+  text: "At Bangkok's OneSiam Skywalk — multiple pathways converging in a complex urban transit hub."
+  credit: "Own work."
   altext: "Escalators and elevated walkways at Bangkok's OneSiam Skywalk — multiple pathways converging in a complex urban transit hub"
 ```
 
 ### Screenshot or own creation
 
-Same as own photo. Description + "Own work."
+Same as own photo: scene/context description in `text` and `credit: "Own work."`.
 
 ### Writing credits
 
-Describe the image as rendered, not what the prompt asked for. `altext` describes what a viewer sees -- write both fields after looking at the actual image. The generator marks `altext` as `[DRAFT]` to remind you.
+Describe the image as rendered, not what the prompt asked for. `altext` describes what a viewer sees -- write both fields after looking at the actual image. The generator marks both `text` and `altext` with `[DRAFT — ...]` placeholders to remind you.
 
 The FLUX.2-dev attribution string is baked into the generator's `CONFIG` object (in `src/site/image-generator.njk`).
 
 ## Post-processing
 
-The Save dialog drops a JPEG into `src/site/images/blog/`. Before committing, you may want to:
+The Save dialog writes the cropped and level-adjusted JPEG into `src/site/images/blog/`:
 
-- **Crop** -- use the in-browser crop tool before saving; a tighter crop almost always looks better as a hero image.
-- **Saturation and contrast** -- if the result is too flat or too hot, nudge levels in Preview or any editor.
+- **Crop** -- use the in-browser crop handles before saving; a tighter crop almost always looks better as a hero image.
+- **Levels and colour** -- use the built-in Saturation, Contrast, Hue, Black point, and White point sliders right under the crop canvas if the generated print looks too flat or too hot (no external image editor required).
 
 Don't worry about resizing, format conversion, or compression. Eleventy's image plugin handles all of that at build time.

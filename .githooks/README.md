@@ -27,6 +27,17 @@ It skips machine-generated subjects (`Merge`, `Revert`, `fixup!`, `squash!`).
 
 If a message still does not match the required format after normalization, `commit-msg` blocks the commit.
 
+### commit-msg
+
+Validates the final commit subject after `prepare-commit-msg` normalization:
+
+- Allowed prefixes: `content`, `feature`, `fix`, `ci`, `chore` (optional scope supported)
+- Non-empty description required
+- First line ≤ 72 characters
+- No trailing period
+
+Run `yarn test` (`.githooks/test-commit-msg-hooks.sh`) to verify hook behavior.
+
 ### pre-push
 
 Reminds you about PR title format requirements before pushing. This helps catch issues early that would otherwise fail in the `pr-title-check` GitHub Actions workflow.
@@ -43,7 +54,7 @@ Reminds you about PR title format requirements before pushing. This helps catch 
 - ✓ `content: New blog post on editorial AI`
 - ✓ `feature: Add semantic search to posts`
 - ✓ `fix: Correct image paths in 2025 posts`
-- ✓ `chore(deps): Upgrade pagefind and regenerate vectors.`
+- ✓ `chore(deps): Upgrade pagefind and regenerate vectors`
 - ✗ `Editorial AI Framework: Three interconnected posts` ← fails check
 - ✗ `Add verify-contracts script and wire into CI` ← fails check
 

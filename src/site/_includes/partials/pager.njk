@@ -2,7 +2,7 @@
 {%- set pagerNewer = pagerNewer or "Newer" -%}
 {%- set pagerOlder = pagerOlder or "Older" -%}
 {% if pagination.hrefs.length > 1 %}
-<nav class="kh-pager" aria-label="{{ pagerLabel }}">
+<nav class="kh-pager" aria-label="{{ pagerLabel }}" data-pagefind-ignore>
   <ul class="kh-pager__list">
     {% if pagination.href.previous %}
       <li><a href="{{ pagination.href.previous }}" class="kh-pager__link">&larr; {{ pagerNewer }}</a></li>

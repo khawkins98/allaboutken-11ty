@@ -22,7 +22,9 @@ Page templates live in `src/site/`. Layouts and shared fragments are resolved fr
 `base.njk` supplies `cartridgeTheme: page`. `post.njk`, `digesting.njk`,
 `story.njk` and `photo.njk` override it to `article`, `note`, `story` and
 `photo`. The homepage, CV and utility pages select their variant in page
-frontmatter. The base supplies body classes, navigation and the Anton preload.
+frontmatter. The base supplies body classes, navigation, and preloads for IBM Plex Sans,
+League Mono, Anton, and (on `home`, `page`, `profile`, and `utility` pages)
+Science Gothic Cover.
 New entries normally need no theme frontmatter. Standalone social cards use
 same-origin fonts and the same palette on their fixed screenshot canvas.
 

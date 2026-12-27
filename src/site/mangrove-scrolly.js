@@ -792,7 +792,6 @@
     (inst.wTimers || []).forEach(clearTimeout);
     inst.wTimers = [];
     if (demo.dataset.demo === mode) return;
-    const was = demo.dataset.demo;
     demo.dataset.demo = mode;
     const live = mode && mode !== 'done';
     inst.dotLayer.classList.toggle('is-demo', !!live);

@@ -25,10 +25,10 @@ selected_work:
     <p class="kh-intro__text">
       I connect strategy, technical delivery and audience needs — leading platform change, improving editorial operations, and building standards that teams choose to use.
     </p>
-    <p class="">
+    <p>
       Want the broader picture? Read my <a href="/cv/">CV</a>, get in touch via
       <a rel="me" href="mailto:khawkins98@gmail.com">email</a> or <a href="https://www.linkedin.com/in/allaboutken">LinkedIn</a>,
-      <a href="/search/">search the site</a>, or browse the <a href="/blog">blog</a> to get more of a sense of me.
+      <a href="/search/">search the site</a>, or browse the <a href="/blog/">blog</a> to get more of a sense of me.
     </p>
   </section>
 </div>
@@ -40,7 +40,7 @@ selected_work:
   {% for project in collections.impactStories %}
   {% if project.url == selection.url %}
     <article class="kh-work-card"><a href="{{ project.url }}">
-      {% if selection.proof %}<div class="kh-work-card__proof"><strong>{{ selection.proof }}</strong><span>{{ selection.context }}</span></div>{% elif project.data.image %}<img class="kh-work-card__image" src="/images{{ project.data.image }}" alt="" width="600" sizes="(min-width: 846px) 30vw, 100vw" loading="lazy">{% endif %}
+      {% if selection.proof %}<div class="kh-work-card__proof"><strong>{{ selection.proof }}</strong><span>{{ selection.context }}</span></div>{% elif project.data.image %}{% set projHosted = project.data.image.startsWith("https://media.allaboutken.com/") %}{% set projSvg = project.data.image.endsWith(".svg") %}<img class="kh-work-card__image" {% if projHosted %}eleventy:ignore src="{{ project.data.image }}"{% elif projSvg %}eleventy:ignore src="/images{{ project.data.image | url }}"{% else %}src="/images{{ project.data.image | url }}"{% endif %} alt="" width="600" sizes="(min-width: 846px) 30vw, 100vw" loading="lazy">{% endif %}
       <div class="kh-work-card__body"><p class="kh-cartridge-kicker">{{ selection.angle }} / {{ project.data.org }}</p><h3>{{ project.data.title }} ↗</h3><p>{{ selection.summary }}</p></div>
     </a></article>
   {% endif %}
@@ -92,7 +92,7 @@ selected_work:
             <td data-label="Organization">{% if post.data.org %}{{ post.data.org }}{% else %}&mdash;{% endif %}</td>
             <td data-label="Topics">
               {% if post.data.topics -%}
-                {% for t in post.data.topics %}<span class="kh-label">{{ t }}</span>{% endfor %}
+                {% for t in post.data.topics | topicParents %}<span class="kh-label">{{ t }}</span>{% endfor %}
               {%- endif %}
             </td>
           </tr>

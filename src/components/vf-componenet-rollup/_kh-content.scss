@@ -130,15 +130,26 @@
     max-width: 100%;
   }
 
-  figure:not([class*='kh-']):has(> img) {
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  figure:not([class*='kh-']):has(> img, > picture, > a > img, > a > picture) {
     display: table;
   }
 
   // Paired with the `:has(> img)` rule above: `table-caption` only means
   // anything inside a table box, so it is scoped the same way.
-  figure:not([class*='kh-']):has(> img) figcaption:not([class*='kh-']) {
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  figure:not([class*='kh-']):has(> img, > picture, > a > img, > a > picture) figcaption:not([class*='kh-']) {
     caption-side: bottom;
     display: table-caption;
+  }
+
+  // Grid figures already have explicit column tracks and `min-width: 0`;
+  // keeping them as `display: block` prevents a `display: table` box from
+  // blowing out phone viewports if an external image fails to load.
+  /* stylelint-disable-next-line selector-max-compound-selectors */
+  .kh-figure-grid > figure:not([class*='kh-']),
+  .kh-figure-grid > figure:not([class*='kh-']) figcaption:not([class*='kh-']) {
+    display: block;
   }
 
   figure:not([class*='kh-']) img:not([class*='kh-']) {
@@ -215,8 +226,6 @@
   }
 
   hr:not([class*='kh-']) {
-    --context-margin--inline: 1rem;
-
     background-color: var(--kh-rule);
     border: none;
     height: 1px;
@@ -404,9 +413,6 @@
       margin-bottom: 0.75rem;
       z-index: 1;
       position: relative;
-    }
-
-    @media screen and (min-width: $kh-breakpoint--xl) {
       background: none;
       border: 0;
       border-top: 1px solid var(--kh-rule--strong);

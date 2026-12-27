@@ -38,7 +38,7 @@ eleventyExcludeFromCollections: true
       --mid: #5b5e5a;
       --border: #dcdcd8;
       --code-bg: #f4f4f2;
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --mono: 'League Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -63,7 +63,8 @@ eleventyExcludeFromCollections: true
     }
     .container { max-width: 1000px; margin: 0 auto; padding: 28px 24px; }
     .section { margin-bottom: 20px; }
-    label {
+    label,
+    .field-label {
       display: block;
       font-size: 0.75rem;
       font-weight: 700;
@@ -109,18 +110,6 @@ eleventyExcludeFromCollections: true
     .btn-secondary:hover { background: var(--code-bg); }
     .btn-sm { padding: 5px 12px; font-size: 0.8rem; }
 
-    .style-pill {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      color: var(--mid);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 6px;
-    }
     .tool-desc { font-size: 0.85rem; color: var(--mid); margin-bottom: 20px; }
     .tool-desc a { color: var(--amber); }
     .hint { font-size: 0.78rem; color: var(--mid); margin-top: 5px; }
@@ -184,7 +173,8 @@ eleventyExcludeFromCollections: true
 
     /* Seed row */
     .seed-header { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
-    .seed-header label { margin-bottom: 0; }
+    .seed-header label,
+    .seed-header .field-label { margin-bottom: 0; }
     .seed-row { display: flex; gap: 8px; }
     .seed-row input { flex: 1; min-width: 0; }
 
@@ -245,6 +235,7 @@ eleventyExcludeFromCollections: true
       border-top-color: var(--amber);
       animation: spin 0.7s linear infinite;
     }
+    .img-cell:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     .img-cell.is-selected { border-color: var(--amber); }
     .img-cell.is-selected::after {
       content: '✓';
@@ -359,7 +350,7 @@ eleventyExcludeFromCollections: true
     <span class="badge">Dev tool</span>
   </header>
 
-  <div class="container">
+  <main class="container">
 
     <p class="tool-desc">
       Generate blockprint-style hero images for blog posts via Together AI.
@@ -393,7 +384,7 @@ eleventyExcludeFromCollections: true
 
     <!-- Reference images (optional) -->
     <div class="section" id="ref-section">
-      <label>Reference images <span class="label-hint">(optional)</span></label>
+      <p class="field-label">Reference images <span class="label-hint">(optional)</span></p>
       <p class="hint">Guide the output with existing images — match a color palette, borrow a composition, or combine elements from multiple sources. No extra cost.</p>
       <div id="ref-list"></div>
       <button class="btn-secondary btn-sm" id="ref-add-btn" type="button">+ Add reference image</button>
@@ -405,7 +396,7 @@ eleventyExcludeFromCollections: true
     <!-- Options -->
     <div class="row section">
       <div style="flex: 0 0 auto;">
-        <label>Images</label>
+        <p class="field-label">Images</p>
         <div class="count-radio">
           <input type="radio" name="count" id="count-1" value="1"><label for="count-1">1</label>
           <input type="radio" name="count" id="count-3" value="3" checked><label for="count-3">3</label>
@@ -457,12 +448,12 @@ eleventyExcludeFromCollections: true
           </div>
         </div>
         <div class="section">
-          <label>Presets</label>
+          <p class="field-label">Presets</p>
           <div class="preset-row" id="dim-presets"></div>
         </div>
         <div class="section">
           <div class="seed-header">
-            <label>Seeds <span class="label-hint">(blank = random)</span></label>
+            <p class="field-label">Seeds <span class="label-hint">(blank = random)</span></p>
             <button class="btn-secondary btn-sm" id="randomize-seeds" type="button">Randomize</button>
           </div>
           <div id="seed-fields" class="seed-row"></div>
@@ -487,7 +478,7 @@ eleventyExcludeFromCollections: true
 
     <!-- Image results -->
     <div id="results" hidden class="section">
-      <label>Click an image to select it</label>
+      <p class="field-label">Click an image to select it</p>
       <div id="img-grid" class="img-grid"></div>
     </div>
 
@@ -496,7 +487,7 @@ eleventyExcludeFromCollections: true
     <!-- Crop + save -->
     <div id="edit-section" hidden>
       <div class="section">
-        <label>Crop — drag corners to resize</label>
+        <p class="field-label">Crop — drag corners to resize</p>
         <div class="crop-wrap">
           <canvas id="crop-canvas"></canvas>
         </div>
@@ -505,15 +496,15 @@ eleventyExcludeFromCollections: true
           <button class="btn-secondary btn-sm" id="reset-crop-btn">Reset crop</button>
         </div>
         <div class="adjust-row">
-          <label class="adjust-label">Sat <span id="sat-val" class="slider-val">100%</span></label>
+          <label class="adjust-label" for="saturation">Sat <span id="sat-val" class="slider-val">100%</span></label>
           <div class="slider-wrap"><input type="range" id="saturation" min="0" max="200" step="5" value="100"></div>
-          <label class="adjust-label">Con <span id="con-val" class="slider-val">100%</span></label>
+          <label class="adjust-label" for="contrast">Con <span id="con-val" class="slider-val">100%</span></label>
           <div class="slider-wrap"><input type="range" id="contrast" min="50" max="150" step="5" value="100"></div>
-          <label class="adjust-label">Hue <span id="hue-val" class="slider-val">0°</span></label>
+          <label class="adjust-label" for="hue">Hue <span id="hue-val" class="slider-val">0°</span></label>
           <div class="slider-wrap"><input type="range" id="hue" min="-180" max="180" step="5" value="0"></div>
-          <label class="adjust-label">Black pt <span id="bp-val" class="slider-val">0</span></label>
+          <label class="adjust-label" for="black-point">Black pt <span id="bp-val" class="slider-val">0</span></label>
           <div class="slider-wrap"><input type="range" id="black-point" min="0" max="127" step="1" value="0"></div>
-          <label class="adjust-label">White pt <span id="wp-val" class="slider-val">255</span></label>
+          <label class="adjust-label" for="white-point">White pt <span id="wp-val" class="slider-val">255</span></label>
           <div class="slider-wrap" style="grid-column: span 3"><input type="range" id="white-point" min="128" max="255" step="1" value="255"></div>
         </div>
         <div style="text-align:right; margin-top:4px;">
@@ -537,7 +528,7 @@ eleventyExcludeFromCollections: true
 
       <div id="snippet-area" hidden class="snippet-wrap">
         <div class="snippet-header">
-          <label style="margin:0">Frontmatter — update text/altext after seeing the saved image</label>
+          <p class="field-label" style="margin:0">Frontmatter — update text/altext after seeing the saved image</p>
           <button class="btn-secondary btn-sm" id="copy-btn">Copy</button>
         </div>
         <pre class="snippet" id="snippet"></pre>
@@ -548,7 +539,7 @@ eleventyExcludeFromCollections: true
 
     </div><!-- /tool-body -->
 
-  </div>
+  </main>
 
   <footer class="faq">
     <h2>Tips &amp; FAQ</h2>
@@ -734,6 +725,7 @@ function buildSeedFields(count, values) {
     const inp = document.createElement('input');
     inp.type = 'number'; inp.min = '0'; inp.max = '2147483647';
     inp.placeholder = 'random';
+    inp.setAttribute('aria-label', 'Seed for image ' + (i + 1));
     if (values && values[i]) inp.value = values[i];
     inp.addEventListener('input', syncUrl);
     seedFieldsEl.appendChild(inp);
@@ -796,6 +788,9 @@ function updateRefHint() {
   const count = refListEl.children.length;
   refHintEl.hidden = count === 0;
   refAddBtn.hidden = count >= 8;
+  Array.from(refListEl.querySelectorAll('input[type=text]')).forEach((el, idx) => {
+    el.setAttribute('aria-label', 'Reference image URL ' + (idx + 1));
+  });
 }
 
 function makeThumbPlaceholder(text) {
@@ -812,6 +807,7 @@ function addRefRow(value) {
   const input = document.createElement('input');
   input.type = 'text';
   input.placeholder = 'https://...';
+  input.setAttribute('aria-label', 'Reference image URL ' + (refListEl.children.length + 1));
   input.value = value || '';
 
   let preview = makeThumbPlaceholder();
@@ -937,7 +933,7 @@ genBtn.addEventListener('click', async () => {
   const count = parseInt(countEl.value, 10);
   genBtn.disabled = true;
   playCaching();
-  setStatus('Generating ' + count + ' image' + (count > 1 ? 's in parallel' : '') + '…');
+  setStatus('Generating ' + count + ' image' + (count > 1 ? 's' : '') + '…');
 
   editDivider.hidden = true;
   editSection.hidden = true;
@@ -1042,12 +1038,23 @@ genBtn.addEventListener('click', async () => {
       const result = await generateOne(seeds[i]);
       cells[i].className = 'img-cell';
       cells[i].innerHTML = '';
+      cells[i].setAttribute('role', 'button');
+      cells[i].setAttribute('tabindex', '0');
+      cells[i].setAttribute('aria-label', 'Select generated image ' + (i + 1));
+      cells[i].setAttribute('aria-pressed', 'false');
       const img = document.createElement('img');
       img.src = 'data:image/jpeg;base64,' + result.b64;
+      img.alt = 'Generated candidate ' + (i + 1);
       img.draggable = false;
       cells[i].appendChild(img);
       metas[i].textContent = 'seed: ' + (result.seed || seeds[i]);
       cells[i].addEventListener('click', () => selectImage(cells[i]));
+      cells[i].addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectImage(cells[i]);
+        }
+      });
       successCount++;
     } catch (err) {
       cells[i].className = 'img-cell is-error';
@@ -1073,8 +1080,12 @@ function suggestFilename() {
 }
 
 function selectImage(cell) {
-  cells.forEach(c => c.classList.remove('is-selected'));
+  cells.forEach(c => {
+    c.classList.remove('is-selected');
+    if (c.hasAttribute('role')) c.setAttribute('aria-pressed', 'false');
+  });
   cell.classList.add('is-selected');
+  if (cell.hasAttribute('role')) cell.setAttribute('aria-pressed', 'true');
 
   // Reuse the already-decoded <img> from the grid — no re-decode needed
   const img = cell.querySelector('img');

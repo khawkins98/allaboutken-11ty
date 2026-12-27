@@ -1,5 +1,6 @@
 const markdownIt = require('markdown-it');
 const markdownItAnchor = require('markdown-it-anchor');
+const { esc } = require('./escape');
 
 module.exports = function registerMarkdown(config) {
   // Configure Markdown-It with anchor IDs for headings and use it globally
@@ -118,16 +119,9 @@ module.exports = function registerMarkdown(config) {
   // {% endcodeAndDemo %}
   config.addPairedShortcode('codeAndDemo', (content, lang = 'html') => {
     const snippet = String(content || '');
-    const escapeHtml = (s) => (
-      String(s)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-    );
-    const escaped = escapeHtml(snippet);
     return [
       '<div class="kh-demo" data-pagefind-ignore>',
-      `<pre><code class="language-${lang}">${escaped}</code></pre>`,
+      `<pre><code class="language-${esc(lang)}">${esc(snippet)}</code></pre>`,
       '<div class="kh-demo__live">',
       snippet,
       '</div>',

@@ -1,7 +1,6 @@
 ---
 layout: layouts/base.njk
 cartridgeTheme: note
-pageClass: digesting
 templateEngineOverride: njk
 ---
 
@@ -21,7 +20,7 @@ templateEngineOverride: njk
     {#- Overridable, because this layout is not only used by digests. /ai/ is a
         slash page on the same layout and was telling readers its parent was
         Digesting, which it is not. -#}
-    <p class="kh-breadcrumb"><a href="{{ parentUrl | default('/digesting') }}">← {{ parentLabel | default('Digesting') }}</a></p>
+    <p class="kh-breadcrumb" data-pagefind-ignore><a href="{{ parentUrl | default('/digesting') }}">← {{ parentLabel | default('Digesting') }}</a></p>
     <h1 class="kh-font-headline kh-text-heading--1">{{title}}</h1>
     <p data-pagefind-ignore><time datetime="{{ date | dateDisplay('yyyy-MM-dd') }}" class="kh-summary__date">{{ date | dateDisplay }}</time>{#- Parents only, and linked. Printing the raw strings leaked the storage
     convention into the page: "content strategy > misinformation" was rendering
@@ -38,7 +37,7 @@ templateEngineOverride: njk
     <p class="kh-text-body--2"><a href="{{ digest_link }}" class="kh-button">Learn more at the source</a></p>
     {% endif %}
     {%- if not parentUrl %}
-    <p>
+    <p data-pagefind-ignore>
       <a href="/digesting">More things I've been digesting</a>
     </p>
     {%- endif %}
@@ -58,4 +57,6 @@ templateEngineOverride: njk
     no position in the register, no way onward. -#}
 {% include "partials/entry-foot.njk" %}
 
+{% if tags and 'digesting' in tags %}
 {% include "partials/pulse-strip.njk" %}
+{% endif %}

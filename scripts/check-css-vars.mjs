@@ -30,7 +30,8 @@ import { findHtmlFiles } from './lib/find-html-files.mjs';
 const CSS = 'build/css/styles.css';
 const BUILD = 'build';
 
-const css = readFileSync(CSS, 'utf-8');
+const rawCss = readFileSync(CSS, 'utf-8');
+const css = rawCss.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
 
 // Only fallback-less reads: `var(--x)` and not `var(--x, …)`.
 const read = new Set([...css.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]));

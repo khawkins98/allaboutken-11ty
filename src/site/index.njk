@@ -4,7 +4,6 @@ seoTitle: 'Ken Hawkins — Digital Platforms & Audience Engagement Lead'
 subtitle: 'Digital Platforms & Audience Engagement Lead'
 teaser: 'Platforms. Content. People. Connected by design. Ken Hawkins turns fragmented digital estates into services that help organizations reach, serve, and learn from their audiences.'
 date: 2018-08-22 12:24:50
-image: "/blog/drill-bits.jpg"
 lately: "Getting a ’90s screensaver to run in a browser"
 featured_work: /work/2026/impact-story-mangrove-figma/
 cartridgeTheme: home
@@ -29,7 +28,9 @@ layout: layouts/base.njk
     <p class="kh-cartridge-kicker">In practice / {{ story.data.org }}</p>
     <h2><a href="{{ story.url }}">{{ story.data.title }} <span aria-hidden="true">↗</span></a></h2>
     {%- if story.data.image %}
-    <a href="{{ story.url }}" tabindex="-1" aria-hidden="true"><img src="/images{{ story.data.image }}" width="320" sizes="(min-width: 846px) 230px, 75vw" alt="" loading="eager" decoding="async"></a>
+    {%- set storyHosted = story.data.image.startsWith("https://media.allaboutken.com/") %}
+    {%- set storySvg = story.data.image.endsWith(".svg") %}
+    <a href="{{ story.url }}" tabindex="-1" aria-hidden="true"><img {% if storyHosted %}eleventy:ignore src="{{ story.data.image }}"{% elif storySvg %}eleventy:ignore src="/images{{ story.data.image | url }}"{% else %}src="/images{{ story.data.image | url }}"{% endif %} width="320" sizes="(min-width: 846px) 230px, 75vw" alt="" loading="eager" decoding="async"></a>
     {%- endif %}
     <p>{{ story.data.teaser | emdash }}</p>
   </aside>
@@ -45,7 +46,7 @@ layout: layouts/base.njk
       <a href="/all/">All writing ↗</a>
     </nav>
   </div>
-  <div class="kh-datasheet-list">
+  <div class="kh-datasheet-list" data-pagefind-ignore>
   {# Photographs remain in /all/ and /photos/; the homepage leads with writing. #}
   {%- for post in collections.allContent | withoutTag('photos') | limitItems(6) %}
     {% include "partials/post-summary.njk" %}

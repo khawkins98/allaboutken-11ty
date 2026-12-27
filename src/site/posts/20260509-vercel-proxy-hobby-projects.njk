@@ -85,13 +85,13 @@ Two `redirects` entries fix it. Redirects run before filesystem matching:
 }
 ```
 
-Visiting `/PDF-A-go-go/` now redirects (302) to `/PDF-A-go-go/index.html`. No directory-index ambiguity; the rewrite fires and proxies to GitHub Pages. The browser ends up at `/PDF-A-go-go/index.html`, where relative asset paths like `./app.js` resolve correctly to `/PDF-A-go-go/app.js`.
+Visiting `/PDF-A-go-go/` now redirects (307) to `/PDF-A-go-go/index.html`. No directory-index ambiguity; the rewrite fires and proxies to GitHub Pages. The browser ends up at `/PDF-A-go-go/index.html`, where relative asset paths like `./app.js` resolve correctly to `/PDF-A-go-go/app.js`.
 
 ## Not burning the old address
 
 GitHub Pages keeps serving at `khawkins98.github.io/project-name/`. The Vercel setup is additive: the personal domain gains a route, the original URL stays live. Rolling back is two deleted lines in `vercel.json`.
 
-For now I've only moved two projects across -- PDF-A-go-go and pinment -- while I confirm that existing embed links aren't affected. The redirect from `khawkins98.github.io` to the proxied URL could in theory break things for anyone who has embedded the old URL directly. Once it's clear nothing is breaking, adding the rest is a few lines in `vercel.json`.
+For now I've only moved two projects across -- PDF-A-go-go and Pinment -- while I confirm that existing embed links aren't affected. The redirect from `khawkins98.github.io` to the proxied URL could in theory break things for anyone who has embedded the old URL directly. Once it's clear nothing is breaking, adding the rest is a few lines in `vercel.json`.
 
 But visitors arriving at the old URL should reach the canonical one. A small script at the top of each project's `<head>`:
 

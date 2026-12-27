@@ -107,21 +107,51 @@ function stripIgnoredRegions(html) {
   return out;
 }
 
+const NAMED_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  middot: '\u00b7',
+  mdash: '\u2014',
+  ndash: '\u2013',
+  hellip: '\u2026',
+  larr: '\u2190',
+  rarr: '\u2192',
+  lsquo: '\u2018',
+  rsquo: '\u2019',
+  ldquo: '\u201c',
+  rdquo: '\u201d',
+};
+
+function decodeEntities(str) {
+  return String(str).replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (match, dec, hex, named) => {
+    if (dec !== undefined) {
+      const cp = Number(dec);
+      return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : match;
+    }
+    if (hex !== undefined) {
+      const cp = parseInt(hex, 16);
+      return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : match;
+    }
+    const key = named.toLowerCase();
+    return Object.hasOwn(NAMED_ENTITIES, key) ? NAMED_ENTITIES[key] : match;
+  });
+}
+
 function stripTags(html) {
   return stripTagsInner(stripIgnoredRegions(html));
 }
 
 function stripTagsInner(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+  return decodeEntities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+  )
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -216,13 +246,13 @@ function extractContent(html) {
 
   // Extract title
   const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
-  let title = titleMatch ? titleMatch[1] : '';
+  let title = titleMatch ? decodeEntities(titleMatch[1]) : '';
   // Remove " | All about Ken Hawkins" suffix
-  title = title.replace(/\s*\|\s*All about Ken Hawkins$/i, '').trim();
+  title = title.replace(/\s*\|\s*All about Ken Hawkins$/i, '').replace(/\s+/g, ' ').trim();
 
   // Extract description
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
-  const description = descMatch ? descMatch[1] : '';
+  const description = descMatch ? decodeEntities(descMatch[1]).replace(/\s+/g, ' ').trim() : '';
 
   // Extract published date
   const dateMatch = html.match(/<meta\s+property="article:published_time"\s+content="([^"]*)"/i);

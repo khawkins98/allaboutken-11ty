@@ -6,7 +6,7 @@ image: "/blog/chocolate-component-wrappers.jpg"
 image_meta:
   text: 'Entering the React wrapper.'
   credit: '<a href="https://www.flickr.com/photos/honzasoukup/15910008548/">Honza Soukup</a> (CC).'
-  altext: "Chocolate sweet wrapper"
+  altext: "A young child on hands and knees crawling head-first into a large cardboard box half-wrapped in Santa Claus wrapping paper with green ribbon."
 date: 2020-12-12
 # url: /posts/20201105-using-lerna-with-fewer-tags-and-custom-release-notes.html
 active_path: blog
@@ -23,6 +23,7 @@ It's a JS-runtime and based off [jinja2](https://jinja.palletsprojects.com/en/2.
 
 Here’s a simplified `vf-button.njk` template:
 
+{% raw %}
 ```html
 <a
   href="{{ button_href }}"
@@ -32,6 +33,7 @@ Here’s a simplified `vf-button.njk` template:
 {{- text | safe -}}
 </a>
 ```
+{% endraw %}
 
 <br/>
 
@@ -42,28 +44,28 @@ But what to do when we want to use our nice Nunjucks template in React? It’s a
 ### Requirements
 
 - Use our `*.precompiled.js` templates so we don’t have to maintain a second set of templates for React. Or with minimal changes.
-- Compatible with a non-ejected [Create React App](https://create-react-app.dev/). CRA limits you by not allowing customisation to the webpack config and has some other restricitions for consistency.
+- Compatible with a non-ejected [Create React App](https://create-react-app.dev/). CRA limits you by not allowing customisation to the webpack config and has some other restrictions for consistency.
 - Minimal local project changes and code.
-- A “JS callback" to support client-side JS for basic UI elements like tabs. Much as you would for integrating jQuery.
+- A “JS callback” to support client-side JS for basic UI elements like tabs. Much as you would for integrating jQuery.
 - Conceivably reusable in Angular.
 - Bonus points for using [React memo components](https://reactjs.org/docs/react-api.html#reactmemo).
 
-### Step 1: Precompiling nunjukcs
+### Step 1: Precompiling Nunjucks
 
-While you don’t have to precompile your Nunjucks templates to use them in other systems, doing so will make them portable, faster and require a smaller JS runtime (8KB vs 20KB)
+While you don’t have to precompile your Nunjucks templates to use them in other systems, doing so will make them portable, faster and require a smaller JS runtime (8KB vs 20KB).
 
-This is is fairly standard business for Nunjucks and we’ve [already been doing it](https://github.com/visual-framework/vf-core/blob/develop/tools/vf-core/gulp-tasks/vf-templates-precompile.js#L53) as part of the Visual Framework npm distributable.
+This is fairly standard business for Nunjucks and we’ve [already been doing it](https://github.com/visual-framework/vf-core/blob/develop/tools/vf-core/gulp-tasks/vf-templates-precompile.js#L53) as part of the Visual Framework npm distributable.
 
 For more [you can follow the Nunjucks guide on precompiling](https://mozilla.github.io/nunjucks/api.html#precompiling).
 
 ### Step 2: Common assets
 
-To use our Nunjucks templates in react we’ll need two dependencies:
+To use our Nunjucks templates in React we’ll need two dependencies:
 
 - The [`nunjucks-slim.js`](https://mozilla.github.io/nunjucks/api.html#setup-2-always-precompile) runtime. It’s 8KB.
-- We'll need some extra help implement React's "fragments" to avoid extanious `div`s, so we've added [`react-dom-fragment`](https://www.npmjs.com/package/react-dom-fragment).
+- We'll need some extra help to implement React's "fragments" to avoid extraneous `div`s, so we've added [`react-dom-fragment`](https://www.npmjs.com/package/react-dom-fragment).
 
-To deliver and somre reusable central logic, we made a small npm package: [`vf-extensions-react`](https://github.com/visual-framework/vf-core/tree/develop/tools/vf-extensions-react/).
+To deliver these and some reusable central logic, we made a small npm package: [`vf-extensions-react`](https://github.com/visual-framework/vf-core/tree/develop/tools/vf-extensions-react/).
 
 ### Step 3: Template wrappers and callback
 
@@ -122,7 +124,7 @@ export { VfButton };
 </div>
 <br/>
 
-Most of this code is from a template and we only need:
+Most of this code is from a template and we only need to:
 
 1. pass any context properties (href, text, variant, etc)
 2. add any JS callbacks
@@ -160,10 +162,10 @@ import { VfButton } from "@visual-framework/vf-button/vf-button.react.js"
 ### Notes, caveats
 
 - [`nunjucks-loader`](https://github.com/at0g/nunjucks-loader): an interesting looking project that has some additional Nunjucks features. However it could require additional configuration to the `webpack.config.js`, which would make usage with Create React App very hard.
-    - Similarly we'er not using [Webpack to integrate our Nunjucks templates](https://www.npmjs.com/package/simple-nunjucks-loader)
+    - Similarly we're not using [Webpack to integrate our Nunjucks templates](https://www.npmjs.com/package/simple-nunjucks-loader)
 - User input: currently not supported. We plan to use [`dompurify`](https://github.com/cure53/DOMPurify).
-- Client-side JavaScript: we know that for things like tabs we won’t be doing JavaScript in the true React way, however we’re mainly interested in content templates (cards, buttons, intros, heroes and other containers/patterns). We accept that for any high-performance DOM-updating element it should be written as a “native" React component.
-- Realted discussion, projects in the Visual Framework:
+- Client-side JavaScript: we know that for things like tabs we won’t be doing JavaScript in the true React way, however we’re mainly interested in content templates (cards, buttons, intros, heroes and other containers/patterns). We accept that for any high-performance DOM-updating element it should be written as a “native” React component.
+- Related discussion, projects in the Visual Framework:
     - [vf-react](https://github.com/visual-framework/vf-react), [demo](https://visual-framework.github.io/vf-react/)
     - [vf-extensions-react/README.md](https://github.com/visual-framework/vf-core/blob/develop/tools/vf-extensions-react/README.md)
     - [Issue: a basic how-to on integrating VF JavaScript into React #1271](https://github.com/visual-framework/vf-core/issues/1271)

@@ -25,11 +25,13 @@ Last week I [replaced Lunr.js with Pagefind](/posts/20260228-replacing-lunr-with
 
 AI would find it better.
 
-I wanted to see how close I could get to natural-language search experience on a static site without any cloud infrastructure. No API keys, no SaaS, no server. Could the same embedding model run at build time and in the browser, and would the results actually be useful?
+I wanted to see how close I could get to a natural-language search experience on a static site without any cloud infrastructure. No API keys, no SaaS, no server. Could the same embedding model run at build time and in the browser, and would the results actually be useful?
 
 The answer is mostly: yes. Although the visitor's browser has to download ~30 MB on first use, the query runs entirely on device, and results are quite good.
 
-{% endmarkdown %}<a href="/search/?search_type=semantic" class="kh-button">Try the semantic search</a>{% markdown %}
+{% endmarkdown %}
+<p><a href="/search/?search_type=semantic" class="kh-button">Try the semantic search</a></p>
+{% markdown %}
 
 As I don't get much traffic, this is a bit silly. But it's the perfect thing for my website playground. Vector search on a personal blog is a toy. Vector search on a documentation site with hundreds of pages and users who don't know the right terminology is a different story.
 
@@ -163,7 +165,7 @@ Pagefind is better when you know the words. Semantic search is better when you k
 
 ## Tradeoffs
 
-**The 30 MB elephant.** The first query downloads the quantized model (~23 MB) plus the ONNX Runtime WASM engine (~4 MB), tokenizer, and Transformers.js library, about 30 MB total. The full-precision model is 90 MB; 8-bit quantization (`dtype: 'q8'`) gets it to 23 MB with no noticeable quality loss for sentence embeddings. Everything caches, so repeat visitors pay nothing, but the first query on a new device is a real wait. The progress bar helps set expectations. I looked at lighter alternatives (see the Model2Vec note in "What I'd change") but nothing I tested matched the result quality of running a real transformer; the 30 MB is the cost of results that actually work.
+**The 30 MB elephant.** The first query downloads the quantized model (~23 MB) plus the ONNX Runtime WASM engine (~4 MB), tokenizer, and Transformers.js library, about 30 MB total. The full-precision model is 90 MB; 8-bit quantization (`dtype: 'q8'`) gets it to 23 MB with no noticeable quality loss for sentence embeddings. Everything caches, so repeat visitors pay nothing, but the first query on a new device is a real wait. The progress bar helps set expectations. I looked at lighter alternatives (see the Model2Vec note in "What I'd explore") but nothing I tested matched the result quality of running a real transformer; the 30 MB is the cost of results that actually work.
 
 **Chunking bloats vectors.json.** Splitting posts into overlapping chunks means ~7x more embeddings than one-per-page. The vectors file grows from 727 KB to 2 MB raw (~600 KB gzipped). Build time increases proportionally. The payoff: results now show a relevant snippet from the best-matching chunk instead of the generic meta description, and content buried deep in a post actually surfaces.
 
@@ -189,7 +191,7 @@ Pagefind is better when you know the words. Semantic search is better when you k
 
 **~~Show snippets, not just teasers.~~** Done. The build script now splits each post into overlapping chunks and embeds them separately. Results show the best-matching chunk's snippet instead of the generic meta description. Storage grew from 727 KB to 2 MB for vectors.json (~600 KB gzipped), but the results are noticeably better: queries about topics mentioned only deep in a post now surface correctly.
 
-**Shrink the vectors.** Each embedding is 384 float32 values (1,536 bytes). [Binary quantization](https://huggingface.co/blog/embedding-quantization) thresholds each value to a single bit and uses Hamming distance instead of cosine similarity. That's a 32x size reduction: the vectors in vectors.json would go from ~700 KB to ~4 KB. Models trained with [Matryoshka representation learning](https://huggingface.co/blog/matryoshka) (like [mxbai-embed-xsmall-v1](https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1)) let you also truncate dimensions (384 down to 128 with ~85% quality retained). Combine both and each embedding becomes 16 bytes. For 88 documents this barely matters, but for thousands of chunks it would.
+**Shrink the vectors.** Each embedding is 384 float32 values (1,536 bytes). [Binary quantization](https://huggingface.co/blog/embedding-quantization) thresholds each value to a single bit and uses Hamming distance instead of cosine similarity. That's a 32x size reduction: raw vector data for 645 chunks would drop from ~968 KB (float32) to ~30 KB (or ~135 KB to ~4.2 KB for 88 whole-page vectors). Models trained with [Matryoshka representation learning](https://huggingface.co/blog/matryoshka) (like [mxbai-embed-xsmall-v1](https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1)) let you also truncate dimensions (384 down to 128 with ~85% quality retained). Combine both and each embedding becomes 16 bytes. For 88 documents this barely matters, but for thousands of chunks it would.
 
 **Eliminate the ONNX runtime with static embeddings.** [Model2Vec](https://github.com/MinishLab/model2vec) distills a transformer into a lookup table: tokenize, index into a matrix, average, normalize. No neural network inference, no WASM runtime. The browser download would drop from ~30 MB to ~4-15 MB and query-time inference would be instant. I tested the [potion](https://huggingface.co/minishlab) models (2M, 4M, and 8M parameters) against MiniLM-L6-v2 on my actual content, though, and the results were disappointing. For queries like "improving search on a static site," MiniLM correctly finds the two search-related posts. All three potion models miss both entirely. On "design systems," potion returns the 404 page, Privacy Policy, and Colophon: pages with short generic text that become false attractors after mean pooling. The Jaccard overlap between MiniLM's top results and potion-8M's was about 32% across my test queries. On [MTEB benchmarks](https://huggingface.co/blog/Pringled/model2vec), potion-base-8M scores ~89% of MiniLM's average, but that gap matters more on a small corpus where the margin between a good result and garbage is thin. If static embedding models keep improving -- and they are -- this could change fast.
 
