@@ -1,0 +1,178 @@
+---
+title: "A font with built-in syntax highlighting"
+layout: layouts/post.njk
+teaser: "Geist Mono Highlight lets an ordinary HTML textarea colour code as I type, without any JavaScript."
+date: 2026-12-27
+tags: posts
+topics:
+  - typography > OpenType
+  - CSS
+kens_status: draft
+---
+
+<style>
+  @font-face {
+    font-family: "Geist Mono Highlight";
+    src: url("/assets/kh-font/geist-mono-highlight/GeistMonoHighlight.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo {
+    min-inline-size: 0;
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 1px solid var(--kh-rule);
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo__modes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    border: 0;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo__modes legend {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    padding: 0;
+    text-wrap: balance;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo__modes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: .75rem;
+    resize: vertical;
+    white-space: pre;
+    overflow-x: auto;
+    background: white;
+    color: #171717;
+    border: 1px solid currentColor;
+    font: 1rem/1.6 "Geist Mono Highlight", monospace;
+    font-kerning: none;
+    font-palette: light;
+    font-variation-settings: "THME" 1;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo:has(#geist-dark:checked) textarea {
+    background: #111;
+    color: #ededed;
+    font-palette: dark;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo:has(#geist-weight:checked) textarea {
+    font-variation-settings: "THME" 0, "DPTH" 100;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo:has(#geist-plain:checked) textarea {
+    font-variation-settings: "THME" 0, "DPTH" 0;
+  }
+
+  body:has(#kh-css-toggle:checked) .geist-demo__note {
+    font-size: 0.875rem;
+    margin: 0.5rem 0 0;
+  }
+
+  body:has(#kh-css-toggle:checked) .kh-content .kh-post-body code.geist-zeros {
+    font-size: 1.5rem;
+    font-weight: 300;
+  }
+
+  body:has(#kh-css-toggle:checked) .kh-content .kh-post-body code.geist-zeros b {
+    font-weight: 800;
+  }
+</style>
+
+{% markdown %}
+The first two lines below both contain the number `42`. Putting quotes around the number auto updates without any JavaScript.
+{% endmarkdown %}
+
+<div class="geist-demo" id="geist-demo">
+  <fieldset class="geist-demo__modes">
+    <legend>Syntax highlighting</legend>
+    <label><input type="radio" name="geist" checked> Light</label>
+    <label><input type="radio" name="geist" id="geist-dark"> Dark</label>
+    <label><input type="radio" name="geist" id="geist-weight"> Weight only</label>
+    <label><input type="radio" name="geist" id="geist-plain"> Plain</label>
+  </fieldset>
+  <textarea aria-label="Edit the JavaScript, PHP and Nunjucks examples" rows="8" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">{% raw %}const answer = 42;
+// The answer is 42
+
+&lt;?php echo $user["name"]; ?&gt;
+
+{% for post in posts %}
+  {{ post.title | escape }}
+{% endfor %}{% endraw %}</textarea>
+  <p class="geist-demo__note">The mode switches and highlighting rely on CSS, OpenType colour fonts and variable axes; with CSS off or in an unsupported browser, the box falls back to plain monospaced text.</p>
+</div>
+
+{% markdown %}
+Switch to **Light** mode and it makes `42` blue on the first line and grey in the comment underneath. Put quotes around the first one and the font treats it as a bit of text. Now it's green.
+
+Ordinarily you'd need to pre-process and wrap a `<span>` around a bit of text. But that won't work inside a `<textarea>`, where you get a very visible `<span>`.
+
+[Geist Mono Highlight](https://geist-mono-highlight.vercel.app/) by Shu Ding is an enjoyable (abuse?) of a web font. You don't tell it that the first two lines are JavaScript, that there's a bit of PHP in the middle or that the last three lines are Nunjucks, the templating language I use to build this site.
+
+In [the example above](#geist-demo) it picks out `echo` in the PHP, though it also colours the `php` in the opening tag the same green as `"name"`. What amuses me is that it picks out `for` and leaves `endfor` alone. They're the two ends of the same loop.
+
+## Syntax highlighting in a textarea
+
+Shu has squeezed a version of [gpu-lexer](https://gpu-lexer.vercel.app/), a machine learning model that recognises patterns in code, into OpenType contextual substitution (`GSUB`) lookups inside the font. Colour comes from `COLR`/`CPAL` palettes selected with `font-palette`, and the theme and emphasis sit on custom variable font axes (`THME` and `DPTH`).
+
+Because this is a heuristic classifier running during font shaping rather than a real parser, it works line by line (multi-line comments and strings lose context across breaks), and even [where a line wraps](https://geist-mono-highlight.vercel.app/#limitations) can shift a guess. Large blocks of text also pay a shaping cost on the main thread. In browsers without OpenType colour-font support, or with CSS turned off, the text falls back cleanly to plain monospace.
+
+There's no JavaScript doing the highlighting. Even the switches above are HTML radio buttons and a bit of CSS. Feel free to paste in your own code. The box doesn't run it.
+
+The WOFF2 file from the [Geist Mono Highlight project site](https://geist-mono-highlight.vercel.app/) weighs in at 837 KiB. Geist Mono ships under SIL OFL 1.1 and `gpu-lexer` under MIT, so keep the upstream licences alongside the file if you host it yourself.
+
+To try it, put the WOFF2 file alongside your stylesheet.
+
+```css
+@font-face {
+  font-family: "Geist Mono Highlight";
+  src: url("./GeistMonoHighlight.woff2") format("woff2");
+  font-display: swap;
+}
+
+textarea {
+  font-family: "Geist Mono Highlight", monospace;
+  font-kerning: none;
+  font-variation-settings: "THME" 1;
+  font-palette: light;
+  background: white;
+  color: #171717;
+}
+```
+
+`font-kerning: none` keeps glyph spacing and the contextual substitution lookups consistent, and `"THME" 1` picks the first of six built-in colour themes. Each of the six themes comes with a light and a dark palette. Even with the light palette it matters which shade of white I use. The grey of the comment in [the JavaScript example](#geist-demo) (`#747474`) gives me a contrast ratio of 4.44:1 against the page (`#faf9f5`) and 4.67:1 against white. That's just enough of a difference to get over the [4.5:1 minimum for normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
+## A font for data, again
+
+My favourite setting does away with the colour altogether. [Switch from **Plain** to **Weight only**](#geist-demo) and watch `const` get heavier as the comment underneath gets lighter. That's `"THME" 0` to turn off the colour and `"DPTH" 100` to push the difference in weight as far as it'll go.
+
+Earlier this year I [wrote about Datatype](/posts/20260512-datatype-data-font-inside-out/). Give it `{b:30,70,50,90}` and it draws you a little bar chart. I have to put the `b` in there to tell Datatype what I want it to draw. What I like about Geist is that I can leave the text alone. Unlike Datatype, screen readers still read ordinary code instead of chart markup, though the highlighting itself stays visual only.
+
+Back in 2018, in a piece about [a web font for life sciences data](/posts/20180319-data-font-for-life-sciences.html), I illustrated the difficulty of counting consecutive zeros by pointing out the seven zeros in `20000001`.
+
+There are six.
+
+I'd still like a font that could put a bit more weight on every third zero for me. For now I've done it by hand with a couple of `<b>` tags.
+
+<code class="geist-zeros">200<b>0</b>00<b>0</b>1</code>
+
+An 837 KiB heuristic font won't replace a build-time highlighter, and it shouldn't. For plain inputs like `<textarea>` where markup isn't an option, though, it points in a surprisingly useful direction.
+
+<p><a href="https://geist-mono-highlight.vercel.app/" class="kh-button">Try all six themes on the project site &rarr;</a></p>
+{% endmarkdown %}

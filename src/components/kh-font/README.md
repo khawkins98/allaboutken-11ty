@@ -52,6 +52,13 @@ The original license, pinned release URL and SHA-256 hashes are
 recorded in [`league-mono/README.md`](league-mono/README.md). No font build
 dependency is added to the site.
 
+## Geist Mono Highlight
+
+The [standard WOFF2](https://geist-mono-highlight.vercel.app/GeistMonoHighlight.woff2)
+(857,216 bytes) is used only in `20261227-geist-mono-highlight.njk`. The
+post declares its own font face. Keep the upstream font and model licences
+with the file in `geist-mono-highlight/`.
+
 ## Retained but not loaded
 
 Archived faces without a global `@font-face` rule are

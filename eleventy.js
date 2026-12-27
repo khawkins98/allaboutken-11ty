@@ -147,6 +147,10 @@ module.exports = function(config) {
         return `<p><a href="${href}">${label}</a></p>`;
       })
       .replace(/<(aside|div)\s+class=["'][^"']*\b(?:kh-video|embed-container)\b[^"']*["'][^>]*>\s*(?:(<p><a\b[\s\S]*?<\/a><\/p>)\s*)?<\/\1>/gi, '$2')
+      // drop input-only fieldsets (e.g. CSS-only radio mode switches) so feed readers don't get orphaned labels
+      .replace(/<fieldset\b[^>]*>(?:(?!<\/fieldset>)[\s\S])*?<input\b[\s\S]*?<\/fieldset>/gi, '')
+      // convert textareas into plain code blocks so feed readers keep the sample instead of stripping the form control
+      .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/gi, '<pre><code>$1</code></pre>')
       // drop inert form inputs from CSS-only steppers and compare sliders
       .replace(/<input\b[^>]*>/gi, '')
       // drop build-time eleventy:* directives (e.g. eleventy:ignore)
