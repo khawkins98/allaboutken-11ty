@@ -6,24 +6,26 @@ This guide covers local setup for developing `allaboutken-11ty`.
 
 | Tool | Required version | Source of truth |
 | --- | --- | --- |
-| Node.js | `22` (recommended) | `.nvmrc`, CI workflow (`actions/setup-node@v7`) |
+| Node.js | `26.x` | `.nvmrc` and `package.json` |
 | Yarn | Yarn 1.x (`1.22.22` pinned via `packageManager`) | `package.json` |
 | Git | Current stable | Local workflow + hooks |
 
-`package.json` also declares `engines.node: >=22.15`, as required by the
-Eleventy 4 alpha. Local and CI are standardized on Node 22.
+Local development and GitHub Actions read the Node major from `.nvmrc`.
+Vercel uses `engines.node` in `package.json`. Update both together.
 
 ## Initial setup
 
 ```bash
+nvm install
 nvm use
-corepack enable
-yarn install
+# If Yarn is missing, install the version pinned in package.json.
+command -v yarn >/dev/null || npm install --global yarn@1.22.22
+yarn install --frozen-lockfile
 yarn build
 ```
 
 `yarn install` runs the `prepare` script and configures the hooks in `.githooks/`, including commit-subject normalization and validation.
-If your shell does not pick up the right Yarn automatically, `corepack` is the supported path here because `packageManager` pins Yarn 1.22.22.
+If you already use Corepack, run `corepack enable` instead of installing Yarn globally.
 
 The initial build generates semantic-search vectors and derived data. It can take several minutes and caches the model under `.cache/transformers`. Run it once before testing semantic search; the development server does not generate embeddings.
 
@@ -71,8 +73,8 @@ Suggested additions in your local editor:
 Ensure your shell has nvm loaded, then run:
 
 ```bash
-nvm install 22
-nvm use 22
+nvm install
+nvm use
 ```
 
 ### Styles look missing locally
