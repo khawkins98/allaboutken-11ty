@@ -10,6 +10,7 @@ on:
       "config/eleventy/**",
       "eleventy.js",
       "package.json",
+      ".nvmrc",
       "yarn.lock",
       ".github/workflows/**"
     ] # Trigger only when relevant files change
@@ -30,7 +31,7 @@ jobs:
       - name: Set up Node.js ☕
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
           cache: 'yarn'
       - name: Install dependencies 📦
         run: yarn install --frozen-lockfile
