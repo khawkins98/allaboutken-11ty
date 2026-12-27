@@ -107,6 +107,6 @@ The [font-directory README](../src/components/kh-font/README.md) records face so
 
 ## Notes
 
-- The `Recursive*.woff2` variable files are retained but unloaded (see `src/components/kh-font/README.md`). `Datatype.woff2` is still used by a blog post.
+- The `Recursive*.woff2` variable files are retained but unloaded (see `src/components/kh-font/README.md`). `Datatype.woff2` and `geist-mono-highlight/GeistMonoHighlight.woff2` are used by individual blog posts.
 - The retained Plex files are the *complete* faces, not the Latin-1 splits: the site uses em dashes, curly quotes, `&#8209;` and `↦`, which the splits do not cover.
 - Keep fonts self-hosted in `src/components/kh-font/`; do not rely on runtime CDN font URLs for primary rendering.
