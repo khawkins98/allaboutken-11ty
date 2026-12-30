@@ -9,7 +9,7 @@ permalink: sitemap.xml
       Listing a page in the sitemap while its own markup says noindex is a
       contradiction search engines are entitled to distrust. -#}
   {%- for page in collections.all %}
-  {%- if page.data.layout and not page.data.noindex and not (page.data.kens_status in ['draft', 'final_draft']) %}
+  {%- if page.data.layout and not page.data.noindex and not (page.data.kens_status in ['draft', 'final_draft', 'deprecated']) %}
   <url>
     <loc>{{ siteConfig.url }}{{ page.url }}</loc>
     {#- An entry's publication date is meaningful until its first revision.
@@ -22,7 +22,7 @@ permalink: sitemap.xml
     <lastmod>{{ lastmod | dateDisplay('yyyy-MM-dd') }}</lastmod>
     {%- endif %}
     <changefreq>{% if page.url == '/' %}weekly{% else %}monthly{% endif %}</changefreq>
-    <priority>{% if page.url == '/' %}1.0{% elif '/posts/' in page.url %}0.7{% else %}0.5{% endif %}</priority>
+    <priority>{% if page.url == '/' %}1.0{% elif page in collections.allContent %}0.7{% else %}0.5{% endif %}</priority>
   </url>
   {%- endif %}
   {%- endfor %}

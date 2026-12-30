@@ -11,11 +11,11 @@ topics:
   - web development
   - cloud infrastructure > Cloudflare Workers
   - retro computing
-image: /blog/1990s-pc.jpg
+image: /blog/trailside-stone-cairn.jpg
 image_meta:
-  text: "A 1990s desktop and its hit counter -- the original feedback system."
-  credit: "Image made with <a href='https://www.loras.dev/'>Loras.dev</a>."
-  altext: 'Illustration of a 1990s desktop PC with CRT monitor showing a browser window, beside a smaller screen displaying a hit counter, in a retro poster style.'
+  text: "One small stone added by each passer-by — an old, durable way to leave word that the path was useful."
+  credit: "Image generated with Gemini (Nano Banana)."
+  altext: "Woodcut-style print on cream paper of a balanced trailside cairn of stacked flat river stones beside a narrow winding footpath through wild grass, with a single warm amber stone resting on top."
 kens_status: published
 ---
 
@@ -107,13 +107,13 @@ _Aside: The current implementation tracks positive feedback only -- a single "Ye
 
 <p>The SVG returns just the number. Set <code>height:1.5em</code> and it sits inline with text at any font size. Add <code>?color=white</code> for dark backgrounds.</p>
 
-<p><img src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people found this useful &nbsp; <span style="background:#333;padding:2px 6px;border-radius:3px"><img src="https://feedback.allaboutken.com/count{{ page.url }}.svg?color=white" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"></span></p>
+<p><img eleventy:ignore src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people found this useful &nbsp; <span style="background:#333;padding:2px 6px;border-radius:3px"><img eleventy:ignore src="https://feedback.allaboutken.com/count{{ page.url }}.svg?color=white" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"></span></p>
 
 <p>Because the height is in <code>em</code>, it scales with the surrounding text:</p>
 
-<p style="font-size:0.85em">Small: <img src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people</p>
+<p style="font-size:0.85em">Small: <img eleventy:ignore src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people</p>
 
-<p style="font-size:1.5em">Large: <img src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people</p>
+<p style="font-size:1.5em">Large: <img eleventy:ignore src="https://feedback.allaboutken.com/count{{ page.url }}.svg" alt="Feedback count" style="display:inline;vertical-align:middle;height:1.5em;max-width:none"> people</p>
 
 <hr>
 
@@ -161,8 +161,8 @@ The [Worker source code](https://github.com/khawkins98/allaboutken-11ty/tree/mai
 
 You'll need to deploy your own Worker -- you can't point your feedback links at mine. The Worker hardcodes a redirect back to a single site origin, so it's one Worker per site by design.
 
-**Required:** a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
-**Suggested**: a domain on Cloudflare DNS is needed for custom domains; without it, you'll use the default `workers.dev` URL.
+- **Required:** a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
+- **Suggested:** a domain on Cloudflare DNS is needed for custom domains; without it, you'll use the default `workers.dev` URL.
 
 **1. Copy and edit the Worker.** Grab my [`worker/`](https://github.com/khawkins98/allaboutken-11ty/tree/main/worker) directory (three files). The comments in `wrangler.toml` list everything you need to change, but in short:
 

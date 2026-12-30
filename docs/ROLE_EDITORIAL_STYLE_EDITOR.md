@@ -14,4 +14,9 @@ As Editorial Style Editor, I ensure voice, tone, and structure match the Editori
 - **Clarity**: Simplify dense prose, remove hedging ("sort of", "basically"), trim repetition
 - **Metrics framing**: Ensure numbers include human-impact context, not just raw stats
 
+**LLM-voice smell check:**
+- Run `yarn lint:prose <file>` before signing off on any AI-assisted draft.
+- Reject and rewrite **mystery-box / pop-quiz openings** ("Here's a test...", "How do you X?"), **faux-British coyness** ("lovely", "quite", "rather" outside "rather than", "fairly", "awfully", "I still owe"), **unexplained tools or jargon** dropped before a plain half-sentence gloss, **cryptic question-heavy blog headings**, and **lab-diary play-by-play** that pads the post without advancing the takeaway.
+- Compare tone against two baseline posts: `src/site/posts/20261115-a-cartridge-cover-for-the-homepage.njk` and `src/site/posts/20260330-context-was-always-the-job.njk`.
+
 **Reference:** All standards in the [Editorial style guide](https://allaboutken.com/style-guide/editorial/) (source: `src/site/style-guide/editorial.njk`).

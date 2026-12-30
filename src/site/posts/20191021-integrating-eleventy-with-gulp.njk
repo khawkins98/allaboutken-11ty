@@ -64,7 +64,7 @@ fractalComponents = {
      }
      … and so on
 ```
-<br/>Also, Fractal enables component Nunjucks templates can be invoked like:
+<br/>Also, Fractal enables component Nunjucks templates to be invoked like:
 
 ```njk
 {% raw %}{% render '@myNavComponent', {passedParam: 'An Example'} %}{% endraw %}
@@ -78,7 +78,7 @@ So, that means we've got some in-memory data we'd really like for Eleventy to re
 
 ### This is important for local development
 
-In our use case we're editing files locally and want a Task A (Fractal) to be able to see changes, updates its data and feed it to Task B (Eleventy).
+In our use case we're editing files locally and want a Task A (Fractal) to be able to see changes, update its data and feed it to Task B (Eleventy).
 
 Eleventy's current design is a non-issue for our production builds. For production, Fractal generates the data and just hands it off to Eleventy. (That said: I could envision a scenario where part of the build process the Eleventy process might want to feed data to some Process C for dynamic rendering.)
 
@@ -88,7 +88,7 @@ Eleventy's current design is a non-issue for our production builds. For producti
 
 ## Designing our solution
 
-As previously mentioned, Eleventy has a very nice feature supporting [JavaScript data files](https://www.11ty.io/docs/data-js/). And as with most `watch` command's Eleventy's [watch](https://www.11ty.io/docs/usage/#re-run-eleventy-when-you-save) observes only file-system changes — that means we need our upstream task (gulp) to be able to trigger an Eleventy rebuild for local development.
+As previously mentioned, Eleventy has a very nice feature supporting [JavaScript data files](https://www.11ty.io/docs/data-js/). And as with most `watch` commands, Eleventy's [watch](https://www.11ty.io/docs/usage/#re-run-eleventy-when-you-save) observes only file-system changes — that means we need our upstream task (gulp) to be able to trigger an Eleventy rebuild for local development.
 
 So a conceptual example for our desired scenario looks like the below.
 
@@ -119,12 +119,12 @@ module.exports = {
 ```
 <br/>
 
-3. On a targeted change event, have Gulp invoke ask Eleventy to rebuilt.
+3. On a targeted change event, have Gulp ask Eleventy to rebuild.
 
 ```js
 // Watch something for changes
 gulp.task('watch', function() {
-  gulp.watch(['./src/**/*.{njk,html,js,md'], gulp.series('file-list', 'eleventy:reload'));
+  gulp.watch(['./src/**/*.{njk,html,js,md}'], gulp.series('file-list', 'eleventy:reload'));
 });
 
 // Or another scenario with an `.on` event triggering a refresh
@@ -132,7 +132,7 @@ let fractal = require(fractalConfig).initialize();
 fractal.components.on('updated', function() {
   elev.restart();
   elev.write();
-}
+});
 
 // Refresh eleventy
 gulp.task('eleventy:reload', function(done) {
@@ -154,7 +154,7 @@ Recap: we want to do some local development, let a parent process update a varia
 
 #### Aside
 
-## A child process won’t get us there <a name="child_process" />
+## A child process won’t get us there <a id="child_process"></a>
 ### Unless you like dumping memory to disk
 
 One method we initially considered for our need was to use Node’s [`child_process`](https://nodejs.org/api/child_process.html). This is quite clean and is used below by zellwk.com; from [`zellwk/zellwk.com/blob/master/gulp/eleventy.js`](https://github.com/zellwk/zellwk.com/blob/master/gulp/eleventy.js)

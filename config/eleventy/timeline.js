@@ -85,7 +85,6 @@ module.exports = function registerTimeline(config) {
           // January starts a new year band on the axis. The first slot also
           // gets a label so a cropped view is never missing its leading year.
           yearStart: m.month === 1,
-          counts: { article: 0, digesting: 0, impact: 0, photo: 0 },
           total: 0,
           url: null,
           size: 0
@@ -96,13 +95,11 @@ module.exports = function registerTimeline(config) {
         const key = DateTime.fromJSDate(item.date, { zone: 'utc' }).toFormat('yyyy-LL');
         const slot = byKey.get(key);
         if (!slot) return;
-        slot.counts[khEntryType(item)] += 1;
         slot.total += 1;
         // Newest entry of the month wins, so the dot links somewhere useful.
         if (!slot.newest || item.date > slot.newest) {
           slot.newest = item.date;
           slot.url = item.url;
-          slot.title = (item.data && item.data.title) || item.url;
         }
       });
       // Size by AREA, not by side length: a month with four entries should

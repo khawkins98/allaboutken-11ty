@@ -21,6 +21,7 @@ Plex Sans uses static files; League Mono supplies variable weight and width:
 | `IBMPlexSans-SemiBold.woff2` | IBM Plex Sans | 600 | normal |
 | `league-mono/LeagueMono-VF.woff2` | League Mono | 100–800, width 50–200% | normal |
 | `Anton-Latin.woff2` | Anton | 400 | normal |
+| `science-gothic/ScienceGothic-Cover.woff2` | Science Gothic Cover | 750 | normal (width 60, slant −5) |
 
 For Plex Sans, `font-weight: 700` resolves to the loaded SemiBold 600 face.
 No semibold italic face is loaded for Sans. The shared
@@ -50,6 +51,13 @@ explicitly requests weight 400 and width 100%.
 The original license, pinned release URL and SHA-256 hashes are
 recorded in [`league-mono/README.md`](league-mono/README.md). No font build
 dependency is added to the site.
+
+## Geist Mono Highlight
+
+The [standard WOFF2](https://geist-mono-highlight.vercel.app/GeistMonoHighlight.woff2)
+(857,216 bytes) is used only in `20261227-geist-mono-highlight.njk`. The
+post declares its own font face. Keep the upstream font and model licences
+with the file in `geist-mono-highlight/`.
 
 ## Retained but not loaded
 

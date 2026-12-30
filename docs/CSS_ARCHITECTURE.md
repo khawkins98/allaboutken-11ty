@@ -17,11 +17,18 @@ The entry point uses `@use` (not `@import`) to pull in partials:
 | Partial | Purpose |
 |---|---|
 | `normalize` | CSS normalisation reset |
-| `kh-content` | Main content and layout styles |
+| `kh-content` | Main content, reading measure, margin notes, figures and demo styles |
 | `settings` | Sass breakpoint variables |
-| `semantic-search` | Search UI styles |
+| `semantic-search` | Keyword and semantic search UI styles |
+| `kh-datasheet` | Datasheet register primitives, lists, panels, spec tables and entry foot |
+| `kh-dataviz` | Publishing pulse timeline, sequence rail, length gauge and corpus map styles |
+| `kh-scrolly` | Pinned-graphic scroll-driven region layout (`.kh-scrolly`) |
+| `kh-story` | Full-page story cover, body, colophon and `.kh-story-flow` rules |
+| `kh-story-lab` | Experimental chart and workbench styles for `/stats/story-lab/` |
+| `kh-photos` | Full-width photograph entry figure and `/photos/` grid styles |
 | `kh-cartridge` | Palette, shared shell, homepage cover and article composition |
 | `kh-cartridge-system` | Indexes, notes, photos, stories, controls and live reference |
+| `kh-collage` | Cut-paper editorial figure (`.kh-collage`) and pointer-parallax rules |
 
 ---
 
@@ -49,7 +56,7 @@ body:has(#kh-css-toggle:checked) {
 }
 ```
 
-A visually-hidden checkbox (`#kh-css-toggle`) in the page controls whether styles are applied. When unchecked, the page renders with only browser defaults, enabling a "CSS naked" / accessible view.
+A visible labeled checkbox control (`#kh-css-toggle`, "CSS — Turn the design off") in the site footer (`src/site/_includes/footer.njk`, checked by default) controls whether styles are applied. When unchecked, the page renders with browser defaults only (and reveals the `.kh-css-off-note` banner at the top of `base.njk`), enabling an inspectable CSS-free reading mode. Standalone documents without the global footer (`/social/*` cards and `/image-generator/`) include a `hidden` checked `#kh-css-toggle` input so they still activate the scope.
 
 **This means every new style rule must be written inside the `body:has(#kh-css-toggle:checked)` block.** Rules placed outside this scope will apply unconditionally and break the CSS-free mode.
 

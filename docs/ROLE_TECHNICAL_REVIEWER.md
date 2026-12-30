@@ -8,7 +8,7 @@ As Technical Reviewer, I ensure posts are technically correct and production-rea
 - **Build validation**: Posts compile without errors (`yarn build` passes)
 - **Link integrity**: Internal links resolve, external links work (especially code repos, docs, tools)
 - **Accessibility compliance**: Alt text present and descriptive, heading hierarchy correct (H2 → H3), ARIA labels where needed
-- **Image metadata**: All images have `image_meta.altext` and `image_meta.text` (caption/attribution)
+- **Image metadata**: All images have `image_meta.altext`, `image_meta.text`, and `image_meta.credit` (caption/attribution)
 - **Performance/security**: Flag problematic patterns (inline scripts without justification, unoptimized images, known vulnerabilities)
 
 **I propose fixes:**

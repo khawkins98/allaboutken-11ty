@@ -1,7 +1,6 @@
 ---
 layout: layouts/base.njk
 cartridgeTheme: article
-pageClass: posts
 templateEngineOverride: njk
 ---
 
@@ -92,13 +91,14 @@ templateEngineOverride: njk
     <figure class="kh-figure">
       {% if href %}<a href="{{ href }}">{% endif %}
       {%- set hosted = image.startsWith("https://media.allaboutken.com/") %}
-      <img class="kh-figure__image kh-figure__image--lead" {% if hosted %}eleventy:ignore src="{{ image }}" width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% else %}src="/images{{ image | url }}"{% endif %} alt="{{ image_meta.altext or image_meta.alt or '' }}" loading="eager" decoding="async" fetchpriority="high" sizes="(min-width: 81.25em) 1040px, (min-width: 846px) 75vw, 100vw">
+      {%- set isSvg = image.endsWith(".svg") %}
+      <img class="kh-figure__image kh-figure__image--lead" {% if hosted %}eleventy:ignore src="{{ image }}"{% if image_meta and image_meta.width %} width="{{ image_meta.width }}"{% endif %}{% if image_meta and image_meta.height %} height="{{ image_meta.height }}"{% endif %}{% elif isSvg %}eleventy:ignore src="/images{{ image | url }}"{% else %}src="/images{{ image | url }}"{% endif %} alt="{{ image_meta.altext or image_meta.alt or '' }}" loading="eager" decoding="async" fetchpriority="high" sizes="(min-width: 81.25em) 1040px, (min-width: 846px) 75vw, 100vw">
       {% if href %}</a>{% endif %}
       {% if image_meta and image_meta.credit %}
       <small class="kh-figure__credit">{{ image_meta.credit | safe }}</small>
       {% endif %}
       {% if image_meta and image_meta.text %}
-      <figcaption class="kh-figure__caption">{{ image_meta.text | safe }}</figcaption>
+      <figcaption class="kh-figure__caption">{{ image_meta.text | emdash | safe }}</figcaption>
       {% endif %}
     </figure>
     {% endif %}
@@ -112,6 +112,7 @@ templateEngineOverride: njk
       {% endif %}
       <!-- kh-entry-content:start -->{{ content | safe }}<!-- kh-entry-content:end -->
     </div>
+    {% include "partials/series-foot.njk" %}
     {#- Feedback belongs to the reading column: it asks about the sentence the
         reader just finished, before attention shifts to authorship or onward
         navigation in the full-width entry foot below. -#}

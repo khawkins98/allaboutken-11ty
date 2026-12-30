@@ -73,8 +73,10 @@ Track readiness via the `kens_status` frontmatter field:
 - `draft`: initial draft, work in progress
 - `final_draft`: content complete, ready for editorial review
 - `ready_for_publication`: reviewed and approved per [`PUBLISHING_WORKFLOW.md`](docs/PUBLISHING_WORKFLOW.md)
+- `published`: live published entry
+- `deprecated`: retired draft kept at its URL for reference
 
-`draft` and `final_draft` are enforced at build time, not just tracked: the page
+`draft`, `final_draft` and `deprecated` are enforced at build time, not just tracked: the page
 renders at its URL so you can share it for review, but it stays out of every
 listing, the sitemap, the feed, on-site search and the embedding corpus. From
 `ready_for_publication` onward the entry publishes normally, so that promotion is
@@ -97,7 +99,7 @@ Always merge through a PR, even for solo work. Don't push directly to `main`. Sq
 
 - [`CLAUDE.md`](CLAUDE.md): project-specific gotchas (image paths, embeddings, CSS toggle scoping, the intentional typo in `vf-componenet-rollup`)
 - [`docs/GIT_HOOKS.md`](docs/GIT_HOOKS.md): hook setup, commit/PR title rules, and troubleshooting
-- [`docs/FONTS.md`](docs/FONTS.md): Recursive asset placement and `@font-face`/passthrough wiring
+- [`docs/FONTS.md`](docs/FONTS.md): IBM Plex Sans, League Mono, Anton, and Science Gothic asset placement and `@font-face`/passthrough wiring
 - [`docs/PUBLISHING_WORKFLOW.md`](docs/PUBLISHING_WORKFLOW.md): editorial review stages and roles
 - [`src/site/style-guide/editorial.njk`](src/site/style-guide/editorial.njk): voice, tone, structure
 - [`docs/IMAGE_GENERATION.md`](docs/IMAGE_GENERATION.md): hero image pipeline

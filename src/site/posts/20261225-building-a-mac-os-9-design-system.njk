@@ -1,0 +1,271 @@
+---
+title: 'Distilling a design system for an application suite on a 25-year-old operating system'
+layout: layouts/post.njk
+teaser: 'Choosing one Mac OS 9 tradition for 15 utilities: native Platinum chrome, theme-safe data surfaces, shared icons and self-sufficient windows.'
+date: 2026-12-25T13:00:00Z
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - design systems
+series: Making new software for Mac OS 9
+series_part: 3
+kens_status: published
+image: /blog/mac-os-9-sheepkit-suite.png
+image_meta:
+  text: "Nine SheepStation-Apps utilities on Mac OS 9.2.2 sharing one SheepKit design language: SheepDisk, WaveDeck, SheepMonitor, CueSheet, SheepShell, SheepFetch, SheepCommander, PressCheck and ScriptDeck."
+  credit: "Own work."
+  altext: "A 3 by 3 grid of nine real Mac OS 9.2.2 utility windows arranged over the periwinkle Mac OS logo desktop pattern, sharing Platinum chrome, compact icon headers and native controls around varied task surfaces (a treemap, audio waveforms, light striped file and process tables, and a dark terminal console, with status footers on most apps): SheepDisk, WaveDeck and SheepMonitor on the top row; CueSheet, SheepShell and SheepFetch in the middle row; SheepCommander, PressCheck and ScriptDeck on the bottom row."
+---
+
+{% from "partials/mac-window-sketch.njk" import sketch, sketchStyles %}
+{{ sketchStyles() }}
+
+<style>
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns { max-width: 42rem; margin: 1.5rem auto; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern { border-top: 1px solid currentColor; margin: 0; padding: 0; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern:last-child { border-bottom: 1px solid currentColor; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary { display: grid; grid-template-columns: clamp(4rem,16vw,6rem) 1fr 1rem; align-items: center; gap: clamp(.5rem,2vw,1.15rem); padding: .8rem 0; cursor: pointer; list-style: none; line-height: 1.35; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary::-webkit-details-marker { display:none; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary::after { content: ""; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern[open] summary::after { transform: rotate(225deg); }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary:hover strong, body:has(#kh-css-toggle:checked) .mac-pattern[open] strong { text-decoration: underline; text-underline-offset: .15em; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern svg { width: 100%; height: auto; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern strong { display:block; margin-bottom:.2em; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern-body { padding: .45rem 0 1.25rem; }
+body:has(#kh-css-toggle:checked) #mac-guide.mac-patterns .mac-pattern-body p { margin: 0 0 .75rem; }
+body:has(#kh-css-toggle:checked) .mac-swatch-chip { display:inline-block; width:.85em; height:.85em; border:1px solid #232c40; border-radius:2px; vertical-align:-.12em; margin-right:.3em; }
+body:has(#kh-css-toggle:checked) .kh-content table ul.mac-swatch-list { list-style:none; margin:0; padding:0; }
+body:has(#kh-css-toggle:checked) .kh-content table ul.mac-swatch-list li { margin:0 0 .2rem; white-space:nowrap; }
+body:has(#kh-css-toggle:checked) .kh-content table ul.mac-swatch-list li:last-of-type { margin-bottom:0; }
+</style>
+
+{% markdown %}
+
+> **tl;dr**
+>
+> SheepKit models 15 Mac OS 9 utilities on late-Platinum tools: native Appearance controls for window chrome, paired colour tokens for custom data views, one shared icon and command grammar, and a simple rule that every main window still works with its floating palettes closed.
+
+When I started documenting [**SheepKit**](https://github.com/khawkins98/SheepStation-Apps/tree/main/kit/SheepKit) (the shared C UI toolkit behind the 15 utilities in [SheepStation-Apps](https://github.com/khawkins98/SheepStation-Apps), one more than the 14 I had in Chapter 1, built for my emulator [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/)), I expected a design system mostly made of pixel measurements: icon margins, Geneva font sizes and button spacing.
+
+Window behaviour turned out to matter just as much. In my first version of [**SheepFetch**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepFetch) (a download manager), an optional **Transfer Info** inspector opened straight over the download queue on a 640 × 480 screen, so you had to close or move it before you could read your downloads.
+
+After [comparing the competing traditions on the Mac OS 9 desktop](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/), I picked one instead of blending them all. I’m building small utilities, not Photoshop, Internet Explorer 5 or a brushed-metal stereo. The look is modelled on focused late-90s Platinum tools like Transmit, BBEdit (a classic Mac text editor), Default Folder and DiskWarrior: put the file or folder being worked on first, group the actions that change it beside it and leave the result visible. Mac OS 9’s Appearance Manager draws every familiar control so **Kaleidoscope** (the classic Mac theme switcher) keeps schemes like Onyx working. Custom drawing in **QuickDraw** (Mac OS 9’s 2D graphics layer) stays reserved for the bit that makes each tool worth opening: a disk map, a waveform or a comparison of two forks.
+
+Aside: I noticed that new work on building for BeOS and Haiku runs into something similar: [Sente](https://getsente.io/) builds Haiku apps from shared components so “modern” describes what the apps do rather than how they look, and <a class="kh-u-text--nowrap" href="https://github.com/airos-works/airos-skills"><code>airos-skills</code></a> turns the BeBook and Haiku guidelines into instructions for coding agents. On Haiku, though, “native” points back to one tighter BeOS house style. Nearly two decades of Macintosh history left Mac OS 9 with competing styles, so asking for a native Mac OS 9 app isn’t specific enough; I have to say which part of that history I’m aiming at.
+
+## A field guide to Mac OS 9 window patterns
+
+Before narrowing SheepKit down, I catalogued nine common window patterns across classic Mac software (the names below are mine, and several patterns predate Mac OS 9). The shaded area in each diagram marks the moving or separate part. Open any row to see where it works and its main tradeoff.
+
+{% endmarkdown %}
+
+{% macro pattern(id, name, question, blue, lines, app, href, note) %}
+<details class="mac-pattern" id="pattern-{{ id }}">
+  <summary>
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true" focusable="false">
+      <g stroke="#232c40" stroke-width="1.5" stroke-linejoin="round" fill="white">
+        <rect x="3" y="4" width="86" height="55" rx="1"/>
+        <path d="M3 13H89V4H3Z" fill="#d9dce2"/>
+        <path d="M7 7h3v3H7zM16 8.5h22m13 0h34" fill="none"/>
+        <path d="{{ blue }}" fill="#4a90e2"/>
+        <path d="{{ lines }}" fill="none"/>
+      </g>
+    </svg>
+    <span><strong>{{ name }}</strong> {{ question }}</span>
+  </summary>
+  <div class="mac-pattern-body">
+    <p><a href="{{ href }}">{{ app }}</a> {{ note }}</p>
+  </div>
+</details>
+{% endmacro %}
+
+<div class="mac-patterns" id="mac-guide">
+{{ pattern('tabs', 'Tabbed panes', 'Can users view these sections one at a time?',
+  'M9 29V19H29V29H83V53H9Z', 'M29 29V21H48V29M48 21H67V29M16 36h36M16 43h27M59 35h15v11H59z',
+  'Apple’s Appearance control panel', '/posts/20261225-what-makes-an-app-feel-like-mac-os-9/#tabs-vs-sidebars-the-appearance-control-panel',
+  'keeps all six settings tabs visible in one row so you can always see where Sound or Fonts live. Use tabs for mutually exclusive views; if users need to compare two panes at once, put them side by side instead.') }}
+{{ pattern('disclosure', 'Collapsible pane', 'Is this detail only needed occasionally?',
+  'M4 39H88V58H4Z', 'M46 14V34M10 20H39M10 25H30M52 20H82M52 25H74M10 43h6l-3 4zM21 45h23M10 52h24M52 52h25',
+  'Transmit 1.6', '/posts/20261225-what-makes-an-app-feel-like-mac-os-9/#expanding-details-inside-the-window-transmit-16',
+  'shortens both file panes inside the same window to reveal transfer details without growing onto the desktop. Reserve this for occasional details; if users watch the readout constantly, give it permanent room.') }}
+{{ pattern('split', 'Adjustable split', 'Does each pane need a different share depending on the data?',
+  'M3 33H89V39H3Z', 'M9 19h68M9 24h48M9 29h59M39 36h14M10 44h17v5h17v5h18',
+  'Sherlock 2', 'https://en.wikipedia.org/wiki/Sherlock_(software)',
+  'lets users drag a divider between search matches and a long folder path below them. Choose a sensible default split so the first result is readable without resizing.') }}
+{{ pattern('comparison', 'Side-by-side previews', 'Are users comparing versions of the same item?',
+  'M6 37H44V56H6Z', 'M46 14V59M3 35H89M12 30l8-10 8 9 7-6M55 30l8-10 8 9 7-6M12 52l8-10 8 9 7-6M55 52l8-10 8 9 7-6',
+  'ImageReady 7', '/posts/20261225-what-makes-an-app-feel-like-mac-os-9/#side-by-side-comparison-imageready-7',
+  'places four GIF export previews in one window so differences are visible at once. The tradeoff is smaller thumbnails; for pixel-level inspection, toggling between two full-size views works better.') }}
+{{ pattern('frame', 'Embedded frame', 'Do two data types belong on the same printed page?',
+  'M16 30H62V46H16Z', 'M10 18H73V55H10Z M16 22h48M16 26h34M16 35H62M16 40H62M39 30V46M51 30V46M16 50h23',
+  'ClarisWorks', 'https://www.landley.net/history/mirror/apple2/clarisworks.php.html',
+  'embeds a live spreadsheet inside a word-processing page so you can see how table changes affect pagination. Because typing does different things inside the frame, it swaps the top menu bar from text menus to spreadsheet menus.') }}
+{{ pattern('palette', 'Floating palette', 'Should the tools follow users across open documents?',
+  'M60 18H94V54H60Z', 'M60 25H94M65 21h3M65 31h22M65 37h22M65 43h22M65 49h22M10 21h39M10 27h30M10 34h45M10 40h29',
+  'BBEdit 6.5', 'https://macintoshgarden.org/apps/bbedit-65',
+  'floats its HTML Tools palette over open files so one tool window serves several documents. On a 640 × 480 screen an always-open palette quickly covers the work underneath, so keep it optional or move the controls inside the main window.') }}
+{{ pattern('mode', 'One window, several modes', 'Can the same form handle both viewing and searching?',
+  'M4 14H24V58H4Z', 'M8 20h12v10H8ZM8 36h11M8 43h8M8 49h12v5H8ZM32 22h12M48 19h32v7H48ZM32 34h12M48 31h32v7H48ZM32 46h12M48 43h32v7H48Z',
+  'FileMaker Pro 5.5', 'https://macintoshgarden.org/apps/filemaker-pro-55',
+  'reuses the same card layout for browsing records and searching them: switch to Find mode and fields become search inputs while the sidebar label switches from Records to Requests. Make the active mode unmistakable and provide a forgiving way to refine the last query.') }}
+{{ pattern('controller', 'Separate controller', 'Will users want playback controls after closing the main list?',
+  'M39 39H94V62H39Z', 'M9 19h69M9 25h34M9 31h57M9 37h22M9 43h18M45 45h42M48 50l6 4-6 4zM61 51v6M65 51v6M73 51h6v6h-6z',
+  'Panic’s Audion', 'https://panic.com/extras/audionstory/',
+  'pairs a compact floating player with a standard playlist window so playback controls can stay tucked in a corner. Custom skins can make controls harder to recognise, so keep primary actions predictable across themes.') }}
+{{ pattern('dock', 'Desktop dock', 'Does this launcher need to stay reachable across all apps?',
+  'M8 41H27V36H45V41H94V61H8Z', 'M14 46h10v10H14ZM30 46h10v10H30ZM46 46h10v10H46ZM62 46h10v10H62ZM78 46h10v10H78ZM10 20h33M10 26h53',
+  'DragThing 2.9', 'https://www.dragthing.com/english/download.html',
+  'places floating strips of app icons directly on the desktop for quick switching. Multiple docks compete for space quickly at 640 × 480 and can overlap each other, so keep desktop strips strictly optional.') }}
+</div>
+
+{% markdown %}
+
+Complex suites mix these patterns: ClarisWorks embeds a spreadsheet frame inside a letter and floats a styles palette beside it because the two jobs differ.
+
+For SheepKit, the repertoire narrows quickly. Every utility centres on one self-sufficient primary window (list columns, tabbed panes, collapsible panes or adjustable splits) with floating monitors and inspectors kept optional. Embedded compound frames, skinned appliances and desktop docks belong to other kinds of Mac software, while modes and side-by-side previews appear only where a task genuinely requires them.
+
+## Anatomy of a SheepKit window
+
+Across tools like [**SheepDisk**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepDisk) (a disk analyser), [**SheepMonitor**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepMonitor) (a process viewer) and [**PressCheck**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/PressCheck) (a folder-comparison tool for print handoffs), SheepKit shares one vertical layout so titles don’t collide with buttons on a narrow window:
+
+- **Compact header (`familyHeading`):** single-line tools like SheepEdit (and compact utility views) plot the 16 px icon at `(14, 15)` and set the title at `(38, 29)` in Geneva bold, stepping down from 16 to 14 to 12 pt with at least 6 px clear before the first button.
+- **Task or mode header (`familyBar`):** tools that want a subtitle, like PressCheck and SheepDisk, plot the 32 px icon at `(9, 7)`, set the title at `(46, 20)` in Geneva bold (stepping 14 to 12 to 10 pt), add a 10 pt regular subtitle at `(46, 35)` and finish with a 2 px etched divider (`familyRule`) at `y = 44`. Both headers measure text in the window being drawn before clipping with `...` and reclaim the icon space if resource ID `128` (the conventional classic Mac app icon) isn’t bundled.
+- **Dense list body:** 14 px outer margins, 12 px inset to the first label, 21 px rows and 10 pt Geneva (bold for headings and folder names). Comparable numbers right-align with units in the header or beside the value.
+- **Result-first footer (`familyFooter`):** reserves the bottom 31 px behind an etched rule, draws a 10 × 10 bevelled status square on the left and clips the status message before any right-side buttons or counts.
+
+<figure class="kh-figure">
+  <a href="/images/blog/mac-os-9-sheepkit-anatomy.svg"><img eleventy:ignore class="kh-figure__image" src="/images/blog/mac-os-9-sheepkit-anatomy.svg" width="640" height="386" loading="lazy" alt="Architectural blueprint of a SheepKit utility window comparing the 16-pixel familyHeading and 32-pixel familyBar headers, above a primary window showing Appearance-managed chrome, a bevelled blue and green fork meter, alternating white and mist 21-pixel list rows with right-aligned numbers, and a 31-pixel familyFooter with a bevelled status square."></a>
+  <figcaption class="kh-figure__caption">SheepKit’s shared window skeleton from <a href="https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Family.h"><code>Family.h</code></a> and <a href="https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Platinum.h"><code>Platinum.h</code></a>: two header variants above a paired data surface and result-first footer. Open the diagram at full size to read the pixel callouts.</figcaption>
+</figure>
+
+The `paintForks` helper from [SheepKit’s component docs](https://github.com/khawkins98/SheepStation-Apps/blob/main/docs/design-components.md) builds a fork-size readout in about a dozen lines (`180` is the x-position where buttons start on the right; classic Mac files keep structured assets in the **resource fork** alongside the main **data fork**):
+
+```c
+#include "Family.h"
+
+static void paintForks(short w, short h, unsigned long data, unsigned long resource)
+{
+    boxFill(0, 0, w, h, LabSurface());
+    familyBar(w, 180, "File Info", "Logical bytes");
+    meter(14, 58, w - 28, 14, data, resource);
+    familyKey(14, 96, sea, "Data");
+    number(w / 2 - 14, 96, data);
+    familyKey(w / 2, 96, grape, "Resource");
+    number(w - 14, 96, resource);
+    familyFooter(w, h, "Last completed scan", FamilySky);
+}
+```
+
+**SheepDisk** shows an earlier take on that layout inside Mac OS 9.2.2: it already uses the 32 px icon header, native Platinum buttons and right-aligned fork column, though it predates `familyFooter`’s status square and colours the resource fork orange rather than the teal-green `grape` token used by `meter()`.
+
+<figure class="kh-figure">
+  <a href="https://media.allaboutken.com/n/sheepstation/apps/sheepdisk-forks.png"><img eleventy:ignore class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/sheepdisk-forks.png" width="640" height="480" alt="SheepDisk on Mac OS 9.2.2 at 640 by 480, with a 32-pixel icon beside the SheepDisk Outline heading, Platinum push buttons, a file list sorted by resource fork with PressView selected, and a floating Inspector window open over the right edge." loading="lazy"></a>
+  <figcaption class="kh-figure__caption">SheepDisk at 640 × 480 with its optional floating Inspector open on the right. Close the Inspector and the list still shows each file’s share. Own work.</figcaption>
+</figure>
+
+## Splitting Appearance chrome from custom data surfaces
+
+In [Chapter 1](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#testing-theme-support-with-kaleidoscope), switching Kaleidoscope to the dark **Onyx** theme exposed a seam: native buttons turned dark while hard-coded custom lists stayed bright.
+
+SheepKit keeps those two layers apart: window chrome follows the system theme, while custom data views own paired foreground and background colours. On every repaint, [`LabSurface()`](https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/LabKit.c) and `LabText()` run together for the surrounding window so a hard-coded dark label never disappears on Onyx. Selected list rows call [`labSelection(0)`](https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Selection.h) and `labSelection(1)` together so the user’s highlight colour and a contrasting text colour apply across every cell, including warnings.
+
+Inside custom QuickDraw panels (terminals, meters, file lists and wave displays), `Platinum.h` defines the base palette and drawing helpers (`paper`, `ink`, `muted`, `sea`, `grape`), while `Family.h` adds the named `Family*` surface and status tokens:
+
+<div role="region" aria-label="SheepKit colour tokens" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Surface or role</th><th scope="col">Tokens</th><th scope="col">How it is used</th></tr></thead>
+<tbody>
+<tr><th scope="row">Light list / data</th><td><ul class="mac-swatch-list"><li><span class="mac-swatch-chip" style="background:#FFFFFF" aria-hidden="true"></span><code>paper</code> <code>#FFFFFF</code></li><li><span class="mac-swatch-chip" style="background:#EAF0F2" aria-hidden="true"></span><code>FamilyMist</code> <code>#EAF0F2</code></li><li><span class="mac-swatch-chip" style="background:#172139" aria-hidden="true"></span><code>ink</code> <code>#172139</code></li><li><span class="mac-swatch-chip" style="background:#434956" aria-hidden="true"></span><code>muted</code> <code>#434956</code></li></ul></td><td>Alternating rows with dark ink and muted secondary labels.</td></tr>
+<tr><th scope="row">Dark instrument</th><td><ul class="mac-swatch-list"><li><span class="mac-swatch-chip" style="background:#203042" aria-hidden="true"></span><code>FamilyNight</code> <code>#203042</code></li><li><span class="mac-swatch-chip" style="background:#374B5C" aria-hidden="true"></span><code>FamilyGrid</code> <code>#374B5C</code></li><li><span class="mac-swatch-chip" style="background:#FFFFFF" aria-hidden="true"></span><code>paper</code> <code>#FFFFFF</code></li><li><span class="mac-swatch-chip" style="background:#ADDBC8" aria-hidden="true"></span><code>FamilyMint</code> <code>#ADDBC8</code></li><li><span class="mac-swatch-chip" style="background:#F5C587" aria-hidden="true"></span><code>FamilyHoney</code> <code>#F5C587</code></li><li><span class="mac-swatch-chip" style="background:#96BFD8" aria-hidden="true"></span><code>FamilyBlue</code> <code>#96BFD8</code></li></ul></td><td>Dark terminals and displays with white text and labelled accents (for example, Mint and Honey on left/right channels).</td></tr>
+<tr><th scope="row">Two-part meter</th><td><ul class="mac-swatch-list"><li><span class="mac-swatch-chip" style="background:#3066AA" aria-hidden="true"></span><code>sea</code> <code>#3066AA</code></li><li><span class="mac-swatch-chip" style="background:#248869" aria-hidden="true"></span><code>grape</code> <code>#248869</code></li></ul></td><td>Bevelled split bars comparing data vs. resource forks or completed vs. remaining bytes (<code>grape</code> is teal-green in <code>Platinum.h</code> despite the name).</td></tr>
+<tr><th scope="row">Footer signals</th><td><ul class="mac-swatch-list"><li><span class="mac-swatch-chip" style="background:#476988" aria-hidden="true"></span><code>FamilySky</code> <code>#476988</code></li><li><span class="mac-swatch-chip" style="background:#457568" aria-hidden="true"></span><code>FamilySage</code> <code>#457568</code></li><li><span class="mac-swatch-chip" style="background:#A8583C" aria-hidden="true"></span><code>FamilyRust</code> <code>#A8583C</code></li></ul></td><td>Neutral/active, verified and attention/problem markers in the 10 × 10 footer square. Always paired with explicit words or symbols, never hue alone.</td></tr>
+</tbody>
+</table>
+</div>
+
+Two more utilities in the suite, [**SheepEdit**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepEdit) (a plain-text editor) and [**PressView**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/PressView) (a viewer for PressCheck folder-comparison reports), show how the same pieces adapt to different jobs:
+
+<div class="kh-bleed-out kh-figure-grid">
+  <figure>
+    <a href="https://media.allaboutken.com/n/sheepstation/apps/sheepedit-revealed.png"><img eleventy:ignore width="640" height="480" class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/sheepedit-revealed.png" alt="SheepEdit on Mac OS 9.2.2 with a 16-pixel icon heading, native Platinum buttons, MacRoman encoding in the status line, line numbers with a honey match marker on line 31, the word needle highlighted in the inactive document above a floating Find and Line window, and sage and rust status squares paired with No changes and 1 matching line." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">SheepEdit uses <code>familyHeading</code>, <code>MacRoman</code> (the classic Mac text encoding) in its summary line, and pairs <code>FamilySage</code> with <em>No changes</em> and <code>FamilyRust</code> with <em>1 matching line</em> (attention, not an error). Notice how <code>needle</code> stays highlighted even while Find &amp; Line is active in front. Own work.</figcaption>
+  </figure>
+  <figure>
+    <a href="https://media.allaboutken.com/n/sheepstation/apps/pressview-open-error.png"><img eleventy:ignore width="640" height="480" class="kh-figure__image" src="https://media.allaboutken.com/n/sheepstation/apps/pressview-open-error.png" alt="PressView on Mac OS 9.2.2 with a 32-pixel icon heading, Browse, Favorites and Details tabs, West:Proof13.txt selected in a dense list, and a plain text footer reading Cannot read report. Still viewing printreport." loading="lazy"></a>
+    <figcaption class="kh-figure__caption">PressView pairs tabs with a dense list and colon-delimited classic Mac paths (<code>West:Proof13.txt</code>). When opening a new file fails, the old report stays selected and readable while its plain text footer names what’s still on screen. Own work.</figcaption>
+  </figure>
+</div>
+
+I still have two small fixes left here: wrapping custom QuickDraw lists in sunken Appearance Manager **well-frames** so Onyx borders them cleanly, and letting document editors like SheepEdit skip the utility heading strip to gain extra lines at 640 × 480.
+
+## One icon family and command grammar across 15 utilities
+
+The suite also tries to stay recognisable outside its windows, starting on the Finder desktop:
+
+- **One hardware silhouette:** all 15 application icons share a 1 px graphite outline, blue-grey case, dark-blue inset and upper-left highlight, saving bright colour for one identifying cue per tool (a treemap drive for SheepDisk, a CRT pulse for SheepMonitor, an arrow landing in a tray for SheepFetch, paired panes for [**SheepCommander**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/SheepCommander), a two-pane file manager, and a colour strip with a check or eye for PressCheck and PressView).
+- **Safe document cues:** documents use a folded corner, and scripts use `{}` braces to signal review before running. Double-clicking a script opens it in [**ScriptDeck**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/ScriptDeck) (my AppleScript runner) and doesn’t execute it by surprise.
+- **Hand-drawn small sizes:** 32 × 32 and 16 × 16 icons are drawn separately rather than scaled down, across 8-bit colour, 4-bit colour and 1-bit monochrome with masks, checked on light and dark desktops in black and white. (The source artwork and contact sheets live in [`docs/artwork.md`](https://github.com/khawkins98/SheepStation-Apps/blob/main/docs/artwork.md) inside `SheepStation-Apps`.)
+
+Inside menus and toolbars, verbs stay consistent: **Sort** orders rows, **Save** writes a document, **Export** writes a separate report file, and an ellipsis (`…`) marks any command that asks for more input. Shortcuts stay predictable too: `Command-O` opens or picks, `Command-S` saves a document or exports a report (depending on the window), `Command-E` reveals in the Finder, `Command-R` refreshes or runs, and `Esc` or `Command-period` cancels.
+
+Every window also separates three states, just like **SheepEdit** above: **Activation** (which window is in front, here `Find & Line`), **Focus** (where typing goes) and **Selection** (what commands act on, with `needle` still highlighted in the document behind).
+
+## Remembering open intent vs. window position in SheepFetch
+
+SheepFetch displays a queue of downloads. If you want detail on a file, you can open a separate **Transfer Info** window (or a transfer-rate graph window). On a large monitor they sit side by side cleanly; at 640 × 480, **Transfer Info** crowds the queue.
+
+Step through **Before**, **Fresh start**, **Command-J**, **Relaunch** and **Hide and relaunch** to see the fix.
+
+{% endmarkdown %}
+
+{{ sketch('fetch', 'SheepFetch · 640 × 480', [
+  ["Diagram of SheepFetch on a 640 by 480 Mac OS 9 desktop. A floating Transfer Info window overlaps the right third of the SheepFetch queue, covering the Bytes and Status columns and the queue instructions.", "Before", "The old version opens Transfer Info over the instructions and the right of the queue.", "mac-os-9-sheepfetch-crowded.svg"],
+  ["Diagram of SheepFetch on a 640 by 480 Mac OS 9 desktop with no floating window open. The File name, Bytes and Status columns and the full queue instructions are visible.", "Fresh start", "With fresh preferences, the revised version gives the full queue room.", "mac-os-9-sheepfetch-clear.svg"],
+  ["Diagram of SheepFetch on a 640 by 480 Mac OS 9 desktop with the Window menu highlighted and a Command-J badge above the floating Transfer Info palette, which overlaps the right third of the queue.", "Command-J", "Opening Transfer Info manually via the Window menu places it over part of the queue again.", "mac-os-9-sheepfetch-cmdj.svg"],
+  ["Diagram of SheepFetch on a 640 by 480 Mac OS 9 desktop. Transfer Info opens again overlapping the right third of the queue, matching the Before layout.", "Relaunch", "After quitting and reopening, SheepFetch remembers the user wanted Transfer Info open.", "mac-os-9-sheepfetch-crowded.svg"],
+  ["Diagram of SheepFetch on a 640 by 480 Mac OS 9 desktop with no floating window open. The full queue width and instructions remain visible.", "Hide and relaunch", "Closing Transfer Info before quitting keeps it closed on the next launch.", "mac-os-9-sheepfetch-clear.svg"]
+]) }}
+
+{% markdown %}
+
+**Before** and **Relaunch** look identical on purpose: the difference is user intent. On first launch, SheepFetch only opens **Transfer Info** automatically when the screen can fit both windows without overlap (from [`Views.h`](https://github.com/khawkins98/SheepStation-Apps/blob/main/apps/SheepFetch/Views.h)):
+
+```c
+int side = s.right >= W + ViewWidth + 32;
+```
+
+Here `s.right` is the right edge of the usable screen, `W` is the queue width, `ViewWidth` is the inspector width and `32` leaves a gap between them. If they don’t fit, **Transfer Info** stays tucked in the Window menu until requested (the prompt in the diagrams refers to **Sheep Depot**, the companion software disc).
+
+That bug turned into two rules for SheepKit. Window persistence tracks open intent separately from last position, forgetting stale coordinates if screen size shrinks (until multi-monitor profiles exist). And a helper stays local in one app until a second app needs the same behaviour: the fit check knows SheepFetch’s column width and stays in SheepFetch, while open-intent persistence and off-screen reset live in SheepKit.
+
+## Detached window roles and the closed-palette test
+
+Once an app opens a floating window, SheepKit gives it one of three explicit roles so you know what it tracks:
+
+- **Inspector (follows selection):** updates as you move down the list. In **SheepDisk** and **PressCheck**, clicking another file immediately updates its fork breakdown.
+- **Monitor (follows the running job):** stays locked to the active operation. In [**CueSheet**](https://github.com/khawkins98/SheepStation-Apps/tree/main/apps/CueSheet) (a live audio-cue player), clicking ahead to edit `Crossfade` leaves the Stage Monitor on `Bell`, which is still playing. **SheepFetch**’s **Rate Meter** works the same way across transfer attempts.
+- **Reference palette (owns its own selection):** holds a second source beside your document. In **ScriptDeck**, copying a dictionary verb acts on the reference palette while **Run** runs the script.
+
+All three share SheepKit’s code to open, position and remember visibility, while the binding rule stays inside each app.
+
+In the end, one test decides whether any of these windows belongs on the screen: **close every floating window. Can you still finish the job you opened the app for?** In SheepFetch, that means picking a file, downloading it and seeing whether it arrived; the rate graph can stay optional.
+
+Compiling PowerPC code and wiring up native Platinum controls got me a working app, not a suite that feels related. Picking one Mac OS 9 tradition and keeping every primary window self-sufficient at 640 × 480 mattered far more than any single pixel measurement.
+
+## Where this goes next
+
+I’m continuing to develop SheepStation while looking for ways to push the boundaries of Mac OS 9. Most of what comes next falls into three threads:
+
+- **Improving what Mac OS 9 can do:** pushing the emulator itself in [SheepStation on GitHub](https://github.com/khawkins98/SheepStation) to add capabilities the original system never had.
+- **Applying modern software ideas to Mac OS 9:** expanding [SheepStation-Apps on GitHub](https://github.com/khawkins98/SheepStation-Apps) to see which modern app patterns translate well to a classic Platinum desktop.
+- **Finding better ways to work with AI agents:** turning these guidelines and trade-offs into better working instructions so coding agents stay faithful to a 25-year-old OS. There’ll probably be a fourth entry in this series to cover that side of the work.
+
+### References
+
+- [SheepStation-Apps on GitHub](https://github.com/khawkins98/SheepStation-Apps): full C source for SheepKit and all 15 utilities (including [`Family.h`](https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Family.h), [`Platinum.h`](https://github.com/khawkins98/SheepStation-Apps/blob/main/kit/SheepKit/Platinum.h) and [`docs/artwork.md`](https://github.com/khawkins98/SheepStation-Apps/blob/main/docs/artwork.md)).
+- [Chapter 1: native control notes](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#getting-platinum-right): creating and tracking Platinum buttons in C.
+- [Apple’s theme-aware checklist](https://leopard-adc.pepas.com/documentation/macos8/HumanInterfaceToolbox/AppManager/ProgWithAppearanceMgr/Appearance.10.html) and [Avi Rappoport’s *MacTech* guide to the Appearance Manager](http://preserve.mactech.com/articles/mactech/Vol.14/14.01/Appearance-savvyApps/index.html).
+
+{% endmarkdown %}

@@ -1,0 +1,67 @@
+{# Bottom-of-post series callout — "Part X of Y", Previous / Next, and overview.
+
+   Mirrors series-nav.njk's candidate rules so draft previews can follow
+   draft siblings while published entries only link to published entries. #}
+{%- if series or series_companion -%}
+{%- set previewSeries = kens_status == "draft" or kens_status == "final_draft" -%}
+{%- set candidates = (collections.posts | notDeprecated) if previewSeries else collections.allContent -%}
+{%- set seriesName = series or series_companion -%}
+{%- set overviewEntry = null -%}
+{%- for entry in candidates -%}
+  {%- if not overviewEntry and entry.data.series_overview and (entry.data.series_overview | lower) == (seriesName | lower) -%}
+    {%- set overviewEntry = entry -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set currentIndex = null -%}
+{%- set totalParts = 0 -%}
+{%- set prevPart = null -%}
+{%- set nextPart = null -%}
+{%- if series -%}
+  {%- set parts = candidates | seriesPosts(series) -%}
+  {%- if parts.length > 1 -%}
+    {%- set totalParts = parts.length -%}
+    {%- for p in parts -%}
+      {%- if p.url == page.url -%}
+        {%- set currentIndex = loop.index -%}
+        {%- if not loop.first -%}
+          {%- set prevPart = parts[loop.index0 - 1] -%}
+        {%- endif -%}
+        {%- if not loop.last -%}
+          {%- set nextPart = parts[loop.index0 + 1] -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if prevPart or overviewEntry or nextPart -%}
+<nav class="kh-series-foot kh-u-do-not-print" aria-label="Continue the {{ seriesName }} series" data-pagefind-ignore>
+  <div class="kh-series-foot__head">
+    <span class="kh-series-foot__part">{% if currentIndex %}Part {{ currentIndex }}{% if not previewSeries %} of {{ totalParts }}{% endif %}{% else %}Series{% endif %}</span>
+    <p class="kh-series-foot__series">{{ seriesName }}</p>
+  </div>
+  {%- if prevPart or nextPart %}
+  <ul class="kh-series-foot__list">
+    {%- if prevPart %}
+    <li class="kh-series-foot__item kh-series-foot__item--prev">
+      <a class="kh-series-foot__link" href="{{ prevPart.url | url }}">
+        <span class="kh-series-foot__dir">← Previous · Part {{ currentIndex - 1 }}</span>
+        <span class="kh-series-foot__title">{{ prevPart.data.title }}</span>
+      </a>
+    </li>
+    {%- endif %}
+    {%- if nextPart %}
+    <li class="kh-series-foot__item kh-series-foot__item--next">
+      <a class="kh-series-foot__link" href="{{ nextPart.url | url }}">
+        <span class="kh-series-foot__dir">Next · Part {{ currentIndex + 1 }} →</span>
+        <span class="kh-series-foot__title">{{ nextPart.data.title }}</span>
+      </a>
+    </li>
+    {%- endif %}
+  </ul>
+  {%- endif %}
+  {%- if overviewEntry %}
+  <p class="kh-series-foot__all">Series overview: <a class="kh-series-foot__overview" href="{{ overviewEntry.url | url }}">{{ overviewEntry.data.title }} →</a></p>
+  {%- endif %}
+</nav>
+{%- endif -%}
+{%- endif -%}

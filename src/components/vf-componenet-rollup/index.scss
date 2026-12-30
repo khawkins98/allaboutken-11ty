@@ -70,7 +70,7 @@ body:has(#kh-css-toggle:checked) {
   // Derived from --kh-color--sun below rather than picked, so the metric tiles
   // stay in the palette if the sun tone is ever re-keyed. Same fix as above:
   // read once, defined nowhere, so the tiles had no fill at all.
-  --kh-color--yellow--lightest: rgb(244 158 23 / 15%);
+  --kh-color--yellow--lightest: color-mix(in srgb, var(--kh-color--sun) 18%, transparent);
   // The accent. Re-keyed back to the brand orange (#f49e17) from the sunlight
   // yellow (#ffd21e) it briefly became: on a near-white ground the yellow
   // carried the whole page into butter, which is not the register this site
@@ -97,7 +97,6 @@ body:has(#kh-css-toggle:checked) {
   --kh-color--sun: #f49e17;
   --kh-color--sun--deep: #8a4b06;
   --kh-color--yellow--dark: #d97706;
-  --kh-color--orange: var(--kh-color--sun); // alias; the value is orange again
   --kh-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   --kh-font-mono: 'League Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --kh-body-width: 81.25em;
@@ -206,20 +205,16 @@ body:has(#kh-css-toggle:checked) {
     width: 1em;
   }
 
-  /* Headline and code font helpers. Plex has no variable axes, so these
-     select a declared weight rather than dialling one in. */
+  /* Headline font helper. Plex has no variable axes, so this selects a
+     declared weight rather than dialling one in. */
   .kh-font-headline {
     font-family: var(--kh-font-sans);
     font-weight: 600;
     letter-spacing: -0.015em;
   }
 
-  .kh-font-code {
-    font-family: var(--kh-font-mono);
-  }
-
-  .kh-content a:focus,
-  [class*='kh-']:focus {
+  .kh-content a:focus-visible,
+  [class*='kh-']:focus-visible {
     outline: 1px dashed rgb(0 0 0 / 60%);
     outline-offset: 4px;
   }
@@ -300,6 +295,21 @@ body:has(#kh-css-toggle:checked) {
     z-index: 2;
   }
 
+  .kh-figure-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .kh-figure-grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .kh-figure-grid > figure {
+    margin: 0;
+    min-width: 0;
+  }
+
   @media (max-width: $kh-breakpoint--md-down) {
     .kh-grid__col-3 {
       grid-template-columns: 1fr;
@@ -377,7 +387,7 @@ body:has(#kh-css-toggle:checked) {
     }
 
     .kh-grid-stylized .kh-grid {
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
     }
   }
 
@@ -399,7 +409,7 @@ body:has(#kh-css-toggle:checked) {
 
   @media (max-width: $kh-breakpoint--md-down) {
     .kh-grid-stylized > *:not(:first-child) {
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
     }
   }
 
@@ -723,7 +733,7 @@ body:has(#kh-css-toggle:checked) {
   }
 
   .kh-summary--highlight {
-    background: rgba(244, 158, 23, 0.1);
+    background: var(--kh-color--yellow--lightest);
     padding: 1rem;
     border-radius: 0;
   }
@@ -770,18 +780,18 @@ body:has(#kh-css-toggle:checked) {
     .kh-summary__date {
       --kh-text-margin--bottom: 0px;
 
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
       grid-row: 1;
     }
 
     .kh-summary__text {
       align-items: center;
       display: block;
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
     }
 
     .kh-summary__title {
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
     }
   }
 
@@ -960,19 +970,6 @@ body:has(#kh-css-toggle:checked) {
     display: none;
   }
 
-  /* stylelint-disable-next-line media-feature-name-no-unknown */
-  @media screen and (-ms-high-contrast: active) and (min-width: $kh-breakpoint--lg), screen and (-ms-high-contrast: none) and (min-width: $kh-breakpoint--lg) {
-    .kh-footer {
-      left: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
-      min-width: 100vw;
-      position: relative;
-      right: 50%;
-      width: 100vw;
-    }
-  }
-
   .kh-text-body--1 {
     font-size: 32px;
     font-weight: 500;
@@ -1046,10 +1043,6 @@ body:has(#kh-css-toggle:checked) {
     }
   }
 
-  .kh-post-title.kh-u-fullbleed::before {
-    --context-margin--inline: 31rem;
-  }
-
   .kh-u-fullbleed {
     background-position: center center;
     background-repeat: no-repeat;
@@ -1063,7 +1056,7 @@ body:has(#kh-css-toggle:checked) {
       background-repeat: inherit;
       background-size: cover;
       content: '';
-      grid-column: 1/-1;
+      grid-column: 1 / -1;
       height: 100%;
       margin-left: calc(50% - (50vw - (var(--context-margin--inline, 0px) / 2)));
       position: absolute;
@@ -1071,10 +1064,6 @@ body:has(#kh-css-toggle:checked) {
       width: calc(100vw - (var(--context-margin--inline, 0px) * 1));
       z-index: -1;
     }
-  }
-
-  .kh-u-background-color--yellow--dark {
-    background-color: var(--kh-color--yellow--dark);
   }
 
   .kh-u-margin__bottom--200 {
@@ -1115,6 +1104,10 @@ body:has(#kh-css-toggle:checked) {
     transform: translateY(-120%);
     transition: transform .2s ease;
     z-index: 1000;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
   .kh-skip-link:focus, .kh-skip-link:focus-visible {
     transform: translateY(0);
@@ -1137,14 +1130,13 @@ body:has(#kh-css-toggle:checked) {
     --box-background-color: var(--kh-box-theme-color--background, var(--kh-theme-color--background, #fafafa));
     --kh-box-padding: var(--kh-box-padding--override, 1rem);
 
-    background-color: #fafafa;
     background-color: var(--box-background-color);
     box-sizing: border-box;
     border-bottom: 1px solid var(--kh-rule--strong);
     display: block;
     padding: var(--kh-box-padding);
     width: 100%;
-    color: #1e1e1e;
+    color: var(--box-text-color);
     font-weight: 500;
     line-height: 1.71;
     margin: var(--kh-stack-margin, 0) 0 var(--kh-text-margin--bottom, 16px) 0;
@@ -1157,8 +1149,8 @@ body:has(#kh-css-toggle:checked) {
   // The two `.kh-cluster > *` rules that used to live here are gone. They were
   // the pre-`gap` negative-margin gutter technique, and they had stopped
   // working long before they were removed: they depended on
-  // `--kh-cluster-margin`, which is defined only on `.kh-badges` -- not a
-  // cluster -- and nowhere else. With the variable undefined,
+  // `--kh-cluster-margin`, which had been defined only on `.kh-badges` -- not a
+  // cluster -- and has since been removed. With the variable undefined,
   // `calc(var(--kh-cluster-margin) / 2)` is invalid at computed-value time, so
   // both declarations resolved to `margin: 0 !important` on every child and
   // grandchild of every cluster.
@@ -1225,7 +1217,6 @@ body:has(#kh-css-toggle:checked) {
 
   // Classic 88×31 badges: pixelated rendering + dark-mode aware SVG theme
   .kh-badges {
-    --kh-cluster-margin: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -1450,6 +1441,14 @@ body:has(#kh-css-toggle:checked) {
     &:hover {
       transform: translateY(-2px);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
   }
 
   .kh-metric__number {
@@ -1583,6 +1582,23 @@ body:has(#kh-css-toggle:checked) {
     }
   }
 
+  @keyframes kh-banner-fade-out {
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kh-feedback-thanks:target {
+      animation: kh-banner-fade-out 0.25s 15s linear forwards;
+    }
+
+    .kh-feedback-thanks:target::after {
+      animation: none;
+    }
+  }
+
   // Inline thanks-link inside the feedback toast — small follow-up CTA
   .kh-feedback-thanks__link {
     margin-left: 0.5rem;
@@ -1650,13 +1666,21 @@ body:has(#kh-css-toggle:checked) {
     font-weight: 700;
     font-size: 0.875rem;
     line-height: 1;
-    transition: all linear 125ms;
+    transition: background-color linear 125ms, color linear 125ms, transform linear 125ms;
     margin-bottom: 1rem;
 
-    &:hover {
+    &:hover:not(.kh-pager__link--current) {
       background-color: var(--kh-color--blue);
       color: #fff;
       transform: translate(2px, 2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: background-color linear 125ms, color linear 125ms;
+
+      &:hover:not(.kh-pager__link--current) {
+        transform: none;
+      }
     }
   }
 
@@ -1720,6 +1744,7 @@ body:has(#kh-css-toggle:checked) {
   .kh-compare {
     --kh-compare-split: 50%;
     display: grid;
+    grid-template-rows: auto 1fr;
     position: relative;
   }
 
@@ -1728,7 +1753,7 @@ body:has(#kh-css-toggle:checked) {
      figure survives whether or not the transform ran. */
   .kh-compare > picture,
   .kh-compare > .kh-compare__img {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
   }
 
   .kh-compare__img {
@@ -1745,12 +1770,29 @@ body:has(#kh-css-toggle:checked) {
 
   .kh-compare__handle {
     background: var(--kh-color--sun);
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     justify-self: start;
     margin-left: calc(var(--kh-compare-split) - 1px);
     pointer-events: none;
+    position: relative;
     width: 2px;
     z-index: 2;
+  }
+
+  .kh-compare__handle::after {
+    background: var(--kh-color--sun);
+    border: 1px solid #111;
+    color: #111;
+    content: '↔';
+    font-family: var(--kh-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    left: 50%;
+    line-height: 1;
+    padding: 0.25rem 0.35rem;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .kh-compare__label {
@@ -1762,7 +1804,7 @@ body:has(#kh-css-toggle:checked) {
     font-size: 11px;
     grid-area: 1 / 1;
     letter-spacing: 0.04em;
-    margin: 0.75rem;
+    margin: 0 0 0.4rem;
     padding: 0.15rem 0.4rem;
     pointer-events: none;
     z-index: 2;
@@ -1782,7 +1824,7 @@ body:has(#kh-css-toggle:checked) {
     appearance: none;
     background: transparent;
     cursor: col-resize;
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     height: 100%;
     margin: 0;
     opacity: 0;

@@ -1,6 +1,6 @@
 # Role Template (for Editorial Roles)
 
-Use this template when creating new editorial roles. Keep roles focused, avoid boilerplate, and reference the Editorial Handbook for standards.
+Use this template when creating new editorial roles. Keep roles focused, avoid boilerplate, and reference the [Editorial style guide](../src/site/style-guide/editorial.njk) for standards.
 
 ```md
 # [Role Name]

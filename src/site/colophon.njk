@@ -26,13 +26,13 @@ This site is built and published with a small, readable stack and a bias for fle
 - **Static site generator**: [Eleventy (11ty) v4](https://www.11ty.dev/)
 - **Language & tooling**: Node.js (Yarn scripts), Nunjucks templates, Markdown via Markdown‑It with `markdown-it-anchor`
 - **Styles**: Sass compiled to a single CSS file; custom utility classes; normalize; Science Gothic and Anton for display, IBM Plex Sans for reading and interfaces, and League Mono for code and metadata
-  - Previously used the EMBL Visual Framework (VF) and Gulp; the [migration to a simpler Eleventy v3 stack is documented here](/posts/20250831-site-overhaul-eleventy-v3).
+  - Previously used the EMBL Visual Framework (VF) and Gulp; the [migration to a simpler Eleventy v3 stack is documented here](/posts/20250831-site-overhaul-eleventy-v3/).
 - **Search**: Two modes on the [search page](/search/):
   - [Pagefind](https://pagefind.app/) — static keyword search, indexes built HTML at deploy time, serves chunked index fragments on demand. Source: [search page template](https://github.com/khawkins98/allaboutken-11ty/blob/main/src/site/search.njk)
   - Semantic search — build-time vector embeddings (MiniLM-L6-v2 via [Transformers.js](https://huggingface.co/docs/transformers.js)) + in-browser cosine similarity. Same model runs both sides; no API keys, no server. [Read the post](/posts/20260302-semantic-search-browser-embeddings/)
 - **Hosting**: Vercel (auto‑deploys from GitHub, automatic HTTPS, CDN)
 - **Domain**: Cloudflare (DNS, security, performance)
-- **Fonts**: Science Gothic, Anton, IBM Plex Sans and League Mono, all self-hosted. Science Gothic uses a small fixed instance; League Mono is variable. The site [previously used Recursive](/posts/20250904-switching-to-recursive).
+- **Fonts**: Science Gothic, Anton, IBM Plex Sans and League Mono, all self-hosted. Science Gothic uses a small fixed instance; League Mono is variable. The site [previously used Recursive](/posts/20250904-switching-to-recursive/).
 
 ## Visual design
 
@@ -41,7 +41,7 @@ The current palette and typography take their starting point from Japanese Mega 
 ## Build & source
 
 - **Source code**: [`github.com/khawkins98/allaboutken-11ty`](https://github.com/khawkins98/allaboutken-11ty/)
-- **Images**: [Eleventy Image plugin](https://www.11ty.dev/docs/plugins/image) ([Sharp](https://sharp.pixelplumbing.com/) under the hood) configured to [generate deterministic, token‑based filenames](/posts/20250907-deterministic-image-filenames)
+- **Images**: [Eleventy Image plugin](https://www.11ty.dev/docs/plugins/image) ([Sharp](https://sharp.pixelplumbing.com/) under the hood) configured to [generate deterministic, token‑based filenames](/posts/20250907-deterministic-image-filenames/)
 - **Social sharing images**: Auto‑generated OpenGraph/Twitter cards using [Eleventy's Screenshot Service](https://www.11ty.dev/docs/services/opengraph/) — dynamically captures styled HTML pages as 1200×630px images
 - **Build command**: `yarn build` → compiles Sass, runs the two-pass Eleventy build, processes images, derives corpus data and builds the search indexes
 
@@ -81,8 +81,8 @@ it *argues*. Two entries taking opposite positions on the same subject will
 look very close together, because they are, semantically. It is a reading aid,
 not an endorsement that one follows from the other.
 
-Neighbours are computed after each build and committed as data, so a brand new
-entry has no neighbours until the next build. Code:
+Neighbours are computed between the bootstrap and final Eleventy passes during
+`yarn build`, so a brand new entry receives neighbours on its first full build. Code:
 [`scripts/compute-related.mjs`](https://github.com/khawkins98/allaboutken-11ty/blob/main/scripts/compute-related.mjs).
 
 ## Privacy

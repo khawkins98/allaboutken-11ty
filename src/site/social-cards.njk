@@ -1,14 +1,4 @@
 ---
-pagination:
-  data: collections.all
-  size: 1
-  alias: cardPage
 layout: layouts/social-card.njk
-permalink: "social{{ cardPage.url }}"
 eleventyExcludeFromCollections: true
-eleventyComputed:
-  # `safe` because the card layout escapes these; without it they are escaped twice.
-  title: "{{ cardPage.data.title | safe }}"
-  teaser: "{{ cardPage.data.teaser | safe }}"
-  image: "{{ cardPage.data.image }}"
 ---

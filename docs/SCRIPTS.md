@@ -6,13 +6,26 @@ Source of truth for local commands and script behavior in this repository.
 
 | Command | Purpose | Typical use |
 | --- | --- | --- |
-| `yarn dev` | Run local development server | Day-to-day authoring and preview |
-| `yarn build` | Run full production build | Pre-push validation and CI parity |
-| `yarn embeddings` | Regenerate semantic-search vectors | After content/model changes that affect embeddings |
-| `yarn corpus-stats` | Derive corpus statistics from bootstrap HTML | After the bootstrap Eleventy pass; normally run by `yarn build` |
-| `yarn lint:css` | Lint SCSS/CSS files | Before committing style changes |
-| `yarn lint:links` | Validate internal links in `build/` | After a build, to catch broken internal links/anchors |
-| `yarn test` | Test commit-message normalization and validation | After changing files in `.githooks/` |
+| `yarn dev` (`yarn start`) | Run local development server | Day-to-day authoring and preview |
+| `yarn build` | Run full two-pass production build | Pre-push validation and CI parity |
+| `yarn clean` | Remove `build/` | Fresh compile state |
+| `yarn sass` | Compile Sass rollup to `build/css/styles.css` | Stylesheet-only verification |
+| `yarn eleventy:bootstrap` | First Eleventy pass (`ELEVENTY_BOOTSTRAP=1`, skips Pagefind) | Input HTML for derived corpus/semantic scripts |
+| `yarn eleventy` | Final production Eleventy pass (runs Pagefind) | After derived data exists |
+| `yarn corpus-stats` | Derive `src/site/_data/corpusStats.json` from bootstrap HTML | Part of `yarn build` |
+| `yarn embeddings` | Generate `build/semantic-search/vectors.json` | Part of `yarn build` |
+| `yarn related` | Derive `src/site/_data/related.json` from embeddings | Part of `yarn build` |
+| `yarn semantic-map` | Derive `src/site/_data/semanticMap.json` projections | Part of `yarn build` |
+| `yarn story-lab` | Derive `src/site/_data/storyLab.json` views | Part of `yarn build` |
+| `yarn lint:css` / `yarn lint:css:fix` | Lint (or auto-fix) SCSS/CSS files | Before committing style changes |
+| `yarn lint:css-vars` | Verify custom-property reads in `build/css/styles.css` | Runs automatically at the end of `yarn build` |
+| `yarn lint:links` | Validate internal links and `#fragment` anchors in `build/` | Blocking CI gate after `yarn build` |
+| `yarn lint:images` | Fail if any raster `<img>` in `build/` skipped the image transform | Blocking CI gate after `yarn build` |
+| `yarn lint:overflow` | Check rendered pages for horizontal overflow and clipped 200% cover text | Layout regression checks |
+| `yarn lint:prose` | Advisory LLM-voice and readability check on post files | Editorial review (`yarn lint:prose <file>` or `--strict`) |
+| `yarn test` | Test commit-message normalization and validation hooks | Required CI step; run after `.githooks/` changes |
+| `yarn prepare` | Configure `core.hooksPath` to `.githooks` | Automatic on `yarn install` |
+| `yarn update-components` | Interactive dependency upgrade (`yarn upgrade-interactive --latest`) | Periodic dependency maintenance |
 
 ## Script details
 
@@ -23,122 +36,125 @@ Source of truth for local commands and script behavior in this repository.
 
 ### `yarn sass`
 
-- Compiles `src/components/vf-componenet-rollup/index.scss` to `build/css/styles.css`.
-- Uses `--no-source-map`.
+- Compiles `src/components/vf-componenet-rollup/index.scss` to `build/css/styles.css` (`--load-path src/components --no-source-map`).
 - Run directly when you only need stylesheet compilation without a full site build.
+
+### `yarn eleventy:bootstrap`
+
+- Runs `ELEVENTY_ENV=production ELEVENTY_BOOTSTRAP=1 eleventy --config=eleventy.js`.
+- Produces the bootstrap HTML in `build/` consumed by `corpus-stats`, `embeddings`, and `story-lab`, while skipping the Pagefind `eleventy.after` hook.
 
 ### `yarn eleventy`
 
 - Runs `ELEVENTY_ENV=production eleventy --config=eleventy.js`.
-- Produces static site output in `build/`.
-- Uses production mode behavior (different from `yarn dev`).
+- Produces final static site output in `build/` (consuming the derived JSON in `src/site/_data/`) and builds the Pagefind keyword index.
 
-### `yarn lint:css`
+### `yarn lint:css` & `yarn lint:css:fix`
 
-- Runs stylelint on all `src/**/*.scss` and `src/**/*.css`.
-- Non-mutating check for CSS/SCSS quality.
+- Runs Stylelint on `src/**/*.scss` and `src/**/*.css` (with `--fix` on `lint:css:fix`).
 
-### `yarn lint:css:fix`
+### `yarn lint:css-vars`
 
-- Same scope as `yarn lint:css`, but with `--fix` for auto-fixable issues.
+- Runs `node scripts/check-css-vars.mjs`.
+- Scans compiled `build/css/styles.css` for unresolved `var(--kh-*)` reads that lack both a declaration and a fallback. Included at the end of `yarn build`.
 
 ### `yarn lint:links`
 
 - Runs `node scripts/check-links.mjs`.
-- Walks the `build/` output and verifies every **internal** link resolves to a real file (handling pretty URLs → `index.html`), and checks `#fragment` links against the target page's `id`/`name` attributes.
-- External links (`http(s)://`, protocol-relative, `mailto:`, `tel:`, `data:`) are skipped on purpose — they are non-deterministic in CI.
-- Vercel-proxied hobby-project prefixes (read from `vercel.json` rewrites, e.g. `/PDF-A-go-go/`, `/pinment/`) are skipped too — they resolve in production via proxy but are absent from the local build. `<script>`/`<style>` bodies are stripped before scanning so JS template strings aren't treated as links.
-- Requires a build first (run `yarn eleventy` or `yarn build`). Exits non-zero if any internal link is broken.
-- Runs in CI after the build (currently non-blocking; see `.github/workflows/build-and-deploy.yml`).
+- Walks `build/` and verifies every **internal** link resolves to a real file (handling pretty URLs → `index.html`) and checks `#fragment` links against target `id`/`name` attributes. Also catches broken `/.11ty/image/?src=…` dev-endpoint leaks.
+- External links (`http(s)://`, protocol-relative, `mailto:`, `tel:`, `data:`) and Vercel-proxied hobby-project prefixes (read from `vercel.json` rewrites, e.g. `/PDF-A-go-go/`, `/pinment/`) are skipped on purpose. `<script>`/`<style>` bodies are stripped before scanning.
+- **Blocking hard gate in CI** (`.github/workflows/build-and-deploy.yml`) — exits non-zero if any internal link or anchor is broken.
+
+### `yarn lint:images`
+
+- Runs `node scripts/check-images.mjs`.
+- Fails if any raster image (`.jpg`, `.jpeg`, `.png`, `.webp`) in `build/` still points at `/images/…` instead of transformed `/img/…` output (unless explicitly opted out with `eleventy:ignore` in source).
+- **Blocking hard gate in CI** alongside `yarn lint:links`.
+
+### `yarn lint:overflow`
+
+- Runs `node scripts/check-overflow.mjs`.
+- Checks built pages across mobile and desktop viewports (including 200% text scaling on cover headings) to detect horizontal scrollbar regressions or clipped text.
+
+### `yarn lint:prose`
+
+- Runs `node scripts/check-prose.mjs`.
+- Advisory prose and LLM-voice checker for posts (flags mystery-box openings, cryptic question headings on blog posts, faux-British coyness, em-dash density, word-count bloat, and staccato one-sentence streaks). Pass specific file paths or `--strict`.
+
+### `yarn corpus-stats`
+
+- Runs `node scripts/compute-corpus-stats.mjs` after `yarn eleventy:bootstrap`.
+- Reads rendered entry bodies between layout markers in `build/` and writes gitignored `src/site/_data/corpusStats.json` (excluding draft and `noindex` pages).
 
 ### `yarn embeddings`
 
 - Runs `node scripts/generate-embeddings.mjs`.
-- Reads generated HTML in `build/`, extracts searchable content, and writes `build/semantic-search/vectors.json`.
-- Intended to run after Eleventy has produced the site output.
-- Caches the downloaded MiniLM model under `.cache/transformers` (set via `env.cacheDir`). CI restores this directory between runs so the model is not re-downloaded from HuggingFace every build.
+- Extracts `data-pagefind-body` text from `build/` (stripping `data-pagefind-ignore` via a balanced-tag scan), chunks passages, embeds with `Xenova/all-MiniLM-L6-v2` (`dtype: 'q8'`), and writes `build/semantic-search/vectors.json`.
+- Caches downloaded model files in `.cache/transformers` (`env.cacheDir`), which CI caches across runs.
 
-### `yarn corpus-stats`
+### `yarn related`
 
-- Runs `scripts/compute-corpus-stats.mjs` after the bootstrap Eleventy pass.
-- Reads the rendered entry bodies marked by the entry layouts and writes
-  `src/site/_data/corpusStats.json` for the final Eleventy pass.
-- Reproduces the former `templateContent` word-count behavior without reading
-  collection content during Nunjucks rendering.
-- Excludes draft/noindex entries and keeps separate summaries for all content
-  and blog posts.
-- The output is ignored derived data. Run `yarn build` once before `yarn dev`
-  after a fresh checkout if the statistics panels are needed in local preview.
+- Runs `node scripts/compute-related.mjs`.
+- Averages each entry's chunk vectors from `build/semantic-search/vectors.json`, computes pairwise cosine similarity, and writes the top neighbours (`>= 0.55`, max 3) to gitignored `src/site/_data/related.json`.
+
+### `yarn semantic-map`
+
+- Runs `node scripts/compute-semantic-map.mjs`.
+- Projects entry vectors via classical MDS (plus force-directed and topic-ordered layouts for `/stats/map-variants/`) and writes gitignored `src/site/_data/semanticMap.json`.
+
+### `yarn story-lab`
+
+- Runs `node scripts/compute-story-lab.mjs`.
+- Combines post frontmatter, `semanticMap.json`, passage vectors in `build/semantic-search/vectors.json`, and rendered article links in `build/` to write gitignored `src/site/_data/storyLab.json` for `/stats/story-lab/`.
 
 ### `yarn build`
 
-- Runs a bootstrap Eleventy pass, generates corpus statistics, embeddings and
-  the derived related, semantic-map and Story Lab data, then runs a final
-  Eleventy pass.
-- This is the production build path used for full validation.
-- Expected outputs include:
-  - compiled CSS in `build/css/`
-  - site HTML/assets in `build/`
+- Runs `yarn clean && yarn sass && yarn eleventy:bootstrap && yarn corpus-stats && yarn embeddings && yarn related && yarn semantic-map && yarn story-lab && yarn eleventy && yarn lint:css-vars`.
+- Expected outputs:
+  - compiled CSS in `build/css/styles.css`
+  - final HTML, transformed `/img/`, and Pagefind index in `build/`
   - semantic search vectors in `build/semantic-search/vectors.json`
-  - ignored derived data in
-    `src/site/_data/{corpusStats,related,semanticMap,storyLab}.json`
+  - gitignored derived data in `src/site/_data/{corpusStats,related,semanticMap,storyLab}.json`
 
-### `yarn dev`
+### `yarn dev` & `yarn start`
 
-- Runs Sass in watch mode and Eleventy with `--serve` concurrently.
-- Uses `ELEVENTY_ENV=development`.
-- Optimized for local iteration.
-- Does **not** run `yarn embeddings` as part of the dev command.
-
-### `yarn start`
-
-- Alias for `yarn dev`.
+- Runs Sass `--watch --poll` and `ELEVENTY_ENV=development eleventy --serve` concurrently (`yarn start` aliases `yarn dev`).
+- Does **not** run `yarn embeddings` or derived semantic scripts; run `yarn build` once after a fresh clone so `vectors.json` and `_data/*.json` exist locally.
 
 ### `yarn test`
 
-- Runs `.githooks/test-commit-msg-hooks.sh`.
-- Checks normalization without corrupting literal escape sequences, preservation of the commit body, and rejection of unknown prefixes and empty descriptions.
-- Runs as a required CI step.
+- Runs `bash .githooks/test-commit-msg-hooks.sh`.
+- Verifies commit-message normalization, escape preservation, body preservation, and rejection of invalid prefixes/subjects. Runs as a required CI step.
 
 ### `yarn prepare`
 
-- Sets Git hooks path: `git config core.hooksPath .githooks`.
-- Normally runs as part of dependency installation lifecycle.
-- Enables local commit-message normalization and enforcement via `.githooks/prepare-commit-msg` and `.githooks/commit-msg`.
+- Runs `git config core.hooksPath .githooks` automatically on `yarn install`.
+
+### `yarn update-components`
+
+- Runs `yarn upgrade-interactive --latest`.
 
 ## Lifecycle and automation notes
-
-### Install lifecycle (`prepare`)
-
-- `yarn install` runs `yarn prepare` automatically.
-- This repository uses that hook to point Git at `.githooks/`, so local commits are validated before they are created.
 
 ### Commit message hooks
 
 - `.githooks/prepare-commit-msg` normalizes common prefix, spacing, and trailing-period issues.
-- Enforces `<prefix>: <description>` on the commit subject.
-- Allowed prefixes: `content`, `feature`, `fix`, `ci`, `chore`.
-- Enforces subject length <= 72 characters and disallows a trailing period.
-- Skips merge/revert/fixup/squash commit subjects.
-- CI checks PR titles in `.github/workflows/pr-title-check.yml` for the same prefix/pattern (`<prefix>: <description>`, optional scope allowed), but does not enforce commit-subject length/punctuation rules.
+- `.githooks/commit-msg` enforces `<prefix>: <description>` (`content`, `feature`, `fix`, `ci`, `chore`), subject length `<= 72` characters, and no trailing period (skipping merge/revert/fixup/squash commits).
+- CI checks PR titles in `.github/workflows/pr-title-check.yml` for the same prefix pattern.
 
-### `yarn update-components`
+## Scripts directory inventory
 
-- Runs `yarn upgrade-interactive --latest` for dependency update workflow.
-
-## Scripts directory status
-
-### `scripts/generate-embeddings.mjs`
-
-- Active build script used by `yarn embeddings` and `yarn build`.
-
-### `scripts/check-links.mjs`
-
-- Active script used by `yarn lint:links`.
-- Dependency-free internal-link and anchor validator for the `build/` output.
-
-### `scripts/process-images.js`
-
-- Planned helper script only; currently a documented placeholder.
-- It is **not** invoked by `yarn dev`, `yarn build`, or any npm/yarn script in `package.json`.
-- Eleventy image transforms are still handled at build time via the existing Eleventy image pipeline.
+| File | Role |
+| --- | --- |
+| `scripts/lib/find-html-files.mjs` | Shared recursive `.html` walker used across build and verification scripts |
+| `scripts/compute-corpus-stats.mjs` | Generates `src/site/_data/corpusStats.json` (`yarn corpus-stats`) |
+| `scripts/generate-embeddings.mjs` | Generates `build/semantic-search/vectors.json` (`yarn embeddings`) |
+| `scripts/compute-related.mjs` | Generates `src/site/_data/related.json` (`yarn related`) |
+| `scripts/compute-semantic-map.mjs` | Generates `src/site/_data/semanticMap.json` (`yarn semantic-map`) |
+| `scripts/compute-story-lab.mjs` | Generates `src/site/_data/storyLab.json` (`yarn story-lab`) |
+| `scripts/check-links.mjs` | Internal link and `#fragment` validator (`yarn lint:links`, CI gate) |
+| `scripts/check-images.mjs` | Untransformed raster image detector (`yarn lint:images`, CI gate) |
+| `scripts/check-css-vars.mjs` | Unresolved `--kh-*` CSS variable checker (`yarn lint:css-vars`, in `yarn build`) |
+| `scripts/check-overflow.mjs` | Viewport and 200%-text overflow regression checker (`yarn lint:overflow`) |
+| `scripts/check-prose.mjs` | Advisory LLM-voice and readability checker (`yarn lint:prose`) |
+| `scripts/prepare-science-gothic.py` | Font subsetting/instancing helper producing `src/components/kh-font/science-gothic/ScienceGothic-Cover.woff2` |

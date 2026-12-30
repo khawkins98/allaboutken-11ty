@@ -5,7 +5,7 @@
 @mixin kh-story-lab() {
   .kh-story-lab {
     --kh-lab-ink: var(--kh-color--grey--darkest);
-    --kh-lab-link: var(--kh-color--sun--deep);
+    --kh-lab-link: #8a4b06;
     --kh-lab-context: color-mix(in srgb, var(--kh-color--blue) 8%, transparent);
   }
 
@@ -387,7 +387,7 @@
 
   .kh-lab-heatmap td,
   .kh-lab-pulses td {
-    background: color-mix(in srgb, var(--kh-color--blue) var(--kh-strength), transparent);
+    background: color-mix(in srgb, var(--kh-color--blue) calc(var(--kh-strength) * 0.21), transparent);
   }
 
   .kh-lab-heatmap td {
@@ -500,7 +500,7 @@
   }
 
   .kh-lab-suffix td {
-    background: color-mix(in srgb, var(--kh-color--blue) var(--kh-strength), transparent);
+    background: color-mix(in srgb, var(--kh-color--blue) calc(var(--kh-strength) * 0.21), transparent);
     min-width: 7rem;
 
     span,
@@ -1088,7 +1088,7 @@
     }
   }
 
-  @media (max-width: $kh-breakpoint--sm) {
+  @media (max-width: $kh-breakpoint--sm-down) {
     .kh-return {
       grid-template-columns: 1fr;
 

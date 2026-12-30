@@ -1,0 +1,119 @@
+---
+title: 'Keeping AI-written apps faithful to a classic OS'
+layout: layouts/post.njk
+teaser: 'Notes on how small suites for Haiku and Mac OS 9 keep AI-assisted apps coherent across a whole desktop.'
+date: 2026-12-25
+tags:
+  - posts
+topics:
+  - design systems
+  - context engineering
+  - retro computing > emulation
+kens_status: draft
+---
+{# Working draft & notes deferred from PR #200. Keep kens_status: draft when publishing the Mac OS 9 series. #}
+
+{% markdown %}
+
+> **Working draft**
+>
+> These are deferred notes comparing how small Haiku and Mac OS 9 suites keep AI-assisted applications coherent. Proposed `SheepKit` additions below are backlog ideas, not shipped code.
+
+I went into an [r/haikuOS discussion](https://www.reddit.com/r/haikuOS/s/kMeTicpzEg) curious about how other people keep AI-written software from drifting away from a classic desktop. I left realising three separate projects had landed on roughly the same four-layer governance stack.
+
+- **[Sente](https://getsente.io/)** (by Roman Zaiev, `rzaiev`): 11 native applications for Haiku (with air/OS ARM64 builds alongside), built on [`guitype`](https://github.com/sente-os/guitype), an OCaml reactive GUI library over native Haiku controls. Its tagline is *“Modern. Coherent. Haiku.”* Its `PRODUCT.md` draws the boundary sharply: *“‘Modern’ in the line is what the apps do, never their look, which is Haiku’s own.”*
+- **[`airos-skills`](https://github.com/airos-works/airos-skills)** (by `jmgasper`, creator of air/OS, an AI-assisted ARM64 fork of Haiku): three modular agent skills (`airos-native-ui`, `airos-mobile-ui` and `airos-icons`) over the raw C++ Be API.
+- **SheepKit** (my toolkit behind the Utilities folder in [Making new software for Mac OS 9](/posts/20261225-making-new-software-for-mac-os-9/)): thin C over the classic Mac Toolbox, informed by Apple’s 1992 and 1997 guidelines, [New Old World](https://github.com/thisoldmac/new-old-world) and the late-90s Mac apps running in SheepStation.
+
+The interesting difference sits underneath the tools. Haiku inherits a single, tighter BeOS house style. Nearly two decades of Macintosh history (1984 to 2001) left Mac OS 9 with several competing spirits sharing one screen, as I found in [Designing “correctly” for Mac OS 9](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/). Choosing “native” on Haiku narrows the design space immediately. On Mac OS 9, I first have to decide *which* Macintosh tradition I am channelling.
+
+## The four-layer comparison
+
+Across Sente, `airos-skills` and SheepKit, keeping AI-assisted applications honest breaks into four layers.
+
+<div role="region" aria-label="Governance stack comparison across Sente, airos-skills and SheepKit" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Layer</th><th scope="col">Sente (<code>guitype</code> / <code>ditty</code>)</th><th scope="col">air/OS (<code>airos-skills</code>)</th><th scope="col">SheepKit (current &amp; deferred)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Primitives &amp; exception boundary</th><td>OCaml reactive library over native Haiku controls; promotion rule in <code>guitype/AGENTS.md</code>; <code>Skin_window</code> isolated in <code>ditty</code> while small player and auxiliary windows stay strictly on Haiku Human Interface Guidelines (HIG).</td><td>Compiled C++ Be API skeleton (<code>DocumentWindow.cpp</code>) so agents start from a working native shell.</td><td>Thin C helpers over Mac Toolbox &amp; Appearance Manager; promotion rule from <code>SheepFetch</code> (<code>SheepStation-Apps/AGENTS.md</code> already notes: “Keep changes local until two callers need a shared API”). Deferred: formal exception boundary separating themed gadgets from utility chrome.</td></tr>
+<tr><th scope="row">2. Reference exemplars &amp; conflict table</th><td>Shared “design vault” recording house choices across the 11 apps.</td><td>Combines BeBook, Haiku HIG (2006) and Apple’s current HIG where Haiku is silent or dated, with a “When Haiku and Apple disagree” table and a reference-window map (<code>ActivityMonitor</code>, <code>Appearance</code>, <code>Tracker</code>, <code>StyledEdit</code>, <code>Terminal</code>, <code>HaikuDepot</code>).</td><td>Existing: 1992 HIG, 1997 Mac OS 8 supplement, nine-pattern field guide, New Old World links, plus <code>SheepStation-Apps</code> docs (<code>mac-os-9-design.md</code>, <code>application-design.md</code>, <code>design-studies.md</code>). Deferred: named Mac OS 9 reference-window map and “When Mac OS 9 traditions disagree” precedence table.</td></tr>
+<tr><th scope="row">3. Fast deterministic host gates</th><td><code>test_screens.mlx</code> (views run as text with injected stand-ins) and <code>litany</code> static linter.</td><td><code>airicon.py</code> icon pipeline with multi-scale preview sheets plus pixel-grid, contrast and look-alike checks.</td><td>Existing: host-side <code>AEPutParamPtr</code> reply checks and launch build markers (from an earlier deprecated draft on recordable Apple Event tests). Deferred: <code>sheep-lint</code>, pure-C 640 × 480 layout doubles and <code>sheepicon.py</code> 16 × 16 1-bit B&amp;W contact sheets.</td></tr>
+<tr><th scope="row">4. Live-VM verification &amp; suite retrofits</th><td>Suite-wide rework when a better balance is found across apps.</td><td>10-scenario live-VM checklist using <code>hey</code>, <code>ui_tree</code> and side-by-side live screenshots (“cross-compiling cleanly proves little: the layout traps only show live”).</td><td>Existing: SheepStation remote driving, recordable Apple Events and Platinum/Onyx/BeBox swaps. Deferred: debug <code>'dump'</code> Apple Event and systematic suite-wide retrofits.</td></tr>
+</tbody>
+</table>
+</div>
+
+Two details from the Haiku side are worth unpacking in full.
+
+First is the **promotion rule** in `guitype/AGENTS.md`: a measurement or design stays in its app until several apps share it, at which point it becomes one component with app-specific facts passed in as arguments. That mirrors the rule I backed into with `SheepFetch` in [Distilling a design system for an application suite on a 25-year-old operating system](/posts/20261225-building-a-mac-os-9-design-system/) (and already noted in `SheepStation-Apps/AGENTS.md`: “Keep changes local until two callers need a shared API”), while `CueSheet` and `SheepDisk` showed why target binding stays in app code.
+
+Second is **`ditty`’s exception boundary** in [`ditty/AGENTS.md`](https://github.com/sente-os/ditty). The main player uses a `Skin_window` for Winamp 2 skins, giving people the playful appliance look they expect. The small player, skin picker and station windows stay strictly on the Haiku HIG via `guitype`. That cleanly separates novelty from furniture instead of letting skinning bleed across the whole application.
+
+## Working draft: SheepKit v2 one-page charter
+
+When I revisit `SheepKit` itself, this is the one-page charter extending `docs/mac-os-9-design.md`, `docs/application-design.md` and `docs/design-studies.md` that I want to turn into documentation and checks.
+
+### House lineage
+
+- **Grammar:** Apple’s Platinum Appearance Manager controls and Navigation Services, so Kaleidoscope schemes such as Onyx and BeBox keep working.
+- **Judgement:** small late-90s Mac utilities and shareware (Transmit, BBEdit, Default Folder and DiskWarrior) that stay compact, cooperate with the Finder and pass the Closed-Palette Test.
+
+### Reference Mac OS 9 window map
+
+| Role | Reference window to inspect side by side | What to match |
+| --- | --- | --- |
+| Compact settings / tabbed panel | Appearance control panel | Single window, all tab labels visible in one row, zero floating clutter. |
+| Dual-pane utility | Transmit 1.6 | Clear split, collapsible detail pane that borrows height without growing onto the desktop. |
+| Search &amp; results | Sherlock 2 results (ignoring its metallic chrome) | Adjustable split divider and clear path readout. |
+| Spatial filing &amp; open folders | Classic Finder + Default Folder 3.1.5 | One window per folder, cooperative open/save handoffs. |
+| Floating tool or optional inspector | BBEdit 6.5 (`HTML Tools`) | Float when tools serve multiple open documents or stay strictly optional; bind target explicitly. |
+
+**Anti-models (leave to other traditions):**
+
+- **AppleWorks 6 button bars:** floating toolbars bolted onto a home-office document window that fail to give the screen space back when hidden.
+- **DragThing-style competing docks:** extra always-on-top launch strips fighting the Finder at 640 × 480.
+- **Sherlock 2 brushed metal / Audion skins:** chrome copied for nostalgia outside an explicit Exception Boundary.
+
+### When Mac OS 9 traditions disagree
+
+| Question | Default choice for SheepKit | Why |
+| --- | --- | --- |
+| Appearance chrome vs. custom drawing | Appearance Manager / Toolbox controls | Themeability (Onyx, BeBox) and HIG drag-off behaviour come free. |
+| Floating palette vs. inside-window pane | Inside the primary window (columns, tabs, split, disclosure) | Must pass the Closed-Palette Test at 640 × 480. |
+| Spatial memory vs. single-screen fit | Forget stale coordinates; preserve open-intent | Keeps windows reachable when resolution drops (until multi-monitor profiles exist). |
+| Utility header banner vs. document height | Keep sheep header on utility dashboards; skip on document windows | Document editors such as `SheepEdit` need the vertical pixels at 640 × 480. |
+| Toggle button vs. explicit state verb (Apple Events) | Explicit setting verbs (`choose fives`, `pause sampling`) | Replaying a recorded script twice produces the same state rather than flipping it back. |
+
+### Exception boundary
+
+If an app ever warrants a skinned or appliance-style main window (a future audio player or visual gadget), isolate the custom chrome strictly inside that single primary window, following `ditty`’s split. Inspectors, pickers, preferences, status windows and dialogs stay on standard Appearance Manager controls.
+
+### Promotion rule
+
+A layout measurement, interaction rule or helper stays inside its application until a second application needs the same manners. Only then does it graduate into `SheepKit`, with app-specific facts (list widths, columns, target-binding policy) passed as arguments.
+
+## Deferred C engineering backlog
+
+None of the items below is implemented yet. Each came out of comparing SheepKit against Sente and `airos-skills`.
+
+- **Window roles for the sheep banner:** formalise utility-dashboard headers (16 px / 32 px icon strip) versus document windows (`SheepEdit`) that omit the banner to save vertical space.
+- **Appearance-framed custom data wells:** wrap custom QuickDraw lists and charts cleanly inside Appearance Manager frames so Kaleidoscope’s Onyx stops leaving unframed bright rectangles behind (the seam visible back in [Chapter 1](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/)).
+- **Multi-monitor screen-arrangement memory:** key saved window coordinates off `GDHandle` and `GetGrayRgn()` bounds so unplugging a second display brings windows onto the laptop screen, and plugging it back in returns them home.
+- **`sheep-lint` static checker:** flag hard-coded Platinum RGB fills, manual push-button rectangles, missing `TrackControl` drag-off handling and unframed custom controls (inspired by Sente’s `litany`).
+- **Pure-C 640 × 480 layout doubles:** host-runnable layout tests exercising `W + ViewWidth + 32` budgets, split persistence and clipping without booting an emulator (inspired by `test_screens.mlx`).
+- **`sheepicon.py` icon pipeline:** generate multi-scale contact sheets including 16 × 16 1-bit black-and-white Finder list previews to check silhouette distinctness and contrast (inspired by `airicon.py`).
+- **Debug `'dump'` Apple Event:** expose live window bounds, visible/hidden flags, active target document and control rectangles inside SheepStation for automated verification alongside screenshots (a Mac OS 9 counterpart to Haiku’s `hey` and `ui_tree`).
+- **Suite-wide AppleScript and Finder handoffs:** audit every utility for explicit state verbs, `AEPutParamPtr` wire-level reply tests and clean cooperation with open Finder folders.
+
+## Source links to keep handy
+
+- [r/haikuOS discussion (`khawkins98`, `jmgasper`, `rzaiev`)](https://www.reddit.com/r/haikuOS/s/kMeTicpzEg)
+- [Sente](https://getsente.io/), [`sente-os/guitype`](https://github.com/sente-os/guitype) and [`sente-os/ditty`](https://github.com/sente-os/ditty)
+- [`airos-works/airos-skills`](https://github.com/airos-works/airos-skills)
+- [`thisoldmac/new-old-world`](https://github.com/thisoldmac/new-old-world)
+- Series overview: [Making new software for Mac OS 9](/posts/20261225-making-new-software-for-mac-os-9/)
+- Chapter 1: [Compiling authentic PowerPC apps for Mac OS 9 on Apple silicon](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/)
+- Chapter 2: [Designing “correctly” for Mac OS 9](/posts/20261225-what-makes-an-app-feel-like-mac-os-9/)
+- Chapter 3: [Distilling a design system for an application suite on a 25-year-old operating system](/posts/20261225-building-a-mac-os-9-design-system/)
+
+{% endmarkdown %}

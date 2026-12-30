@@ -1,7 +1,7 @@
 ---
 title: "Migrating to Zurb Panini 2.0"
 layout: layouts/post.njk
-teaser: "Not yet stable yet, but has some compelling features."
+teaser: "Not stable yet, but has some compelling features."
 image: "/blog/panini.jpg"
 image_meta:
   text: '2.0 Paninis. Or is it just 2.0 Panini? Paninodes?'
@@ -42,44 +42,44 @@ Not the end of the world, but it's a copy paste job that would occasionally lead
 
 ```
 {% raw %}
-\{{#each blog}}
+{{#each blog}}
 <item>
-  <title>\{{this.title}}</title>
-  <description>\{{this.teaser}}</description>
-  <link>\{{root}}\{{this.url}}</link>
-  <pubDate>\{{this.date}}</pubDate>
+  <title>{{this.title}}</title>
+  <description>{{this.teaser}}</description>
+  <link>{{root}}{{this.url}}</link>
+  <pubDate>{{this.date}}</pubDate>
 </item>
-\{{/each blog}}
+{{/each blog}}
 {% endraw %}
 ```
 
-<br/>But, lo! In version 2.0, a new [`\{{pages}}`](https://github.com/zurb/panini/wiki/Panini-2.0-Preview#pages) variable.
+<br/>But, lo! In version 2.0, a new [`{% raw %}{{pages}}{% endraw %}`](https://github.com/zurb/panini/wiki/Panini-2.0-Preview#pages) variable.
 
 ```
 {% raw %}
-\{{#each-reverse pages}}
-  \{{#ifequal this.[2].active_path "blog"}}
+{{#each-reverse pages}}
+  {{#ifequal this.[2].active_path "blog"}}
 <item>
-  <title>\{{this.[2].title}}</title>
+  <title>{{this.[2].title}}</title>
   <description>
 <![CDATA[
 {{#markdown}}
-{{#compileBlogPostForRSS this}}\{{{ ../this }}}\{{/compileBlogPostForRSS}}
+{{#compileBlogPostForRSS this}}{{{ ../this }}}{{/compileBlogPostForRSS}}
 {{/markdown}}
 ]]>
   </description>
-  <link>\{{root}}\{{this.[2].url}}</link>
-  <guid>\{{root}}\{{this.[2].url}}</guid>
-  <pubDate>\{{this.[2].date}}</pubDate>
+  <link>{{root}}{{this.[2].url}}</link>
+  <guid>{{root}}{{this.[2].url}}</guid>
+  <pubDate>{{this.[2].date}}</pubDate>
 </item>
-  \{{/ifequal}}
-\{{/each-reverse}}
+  {{/ifequal}}
+{{/each-reverse}}
 {% endraw %}
 ```
 
 <br/>The magic happens in my custom [`{% raw %}{{#compileBlogPostForRSS}}{% endraw %}` helper](https://github.com/khawkins98/allaboutken/blob/master/src/helpers/compileBlogPostForRSS.js), where I pass in the full body of each post and render it as a Handlebars template. Here's [a link to that helper](https://github.com/khawkins98/allaboutken/tree/master/src/helpers).
 
-The approach is slightly messy as I must reach into the second `[2]` spot of each page array, but it does the job. (n.b. This is meant to get better by [changing from an arraay to named object](https://github.com/zurb/panini/issues/155).)
+The approach is slightly messy as I must reach into the third (`[2]`) spot of each page array, but it does the job. (n.b. This is meant to get better by [changing from an array to named object](https://github.com/zurb/panini/issues/155).)
 
 I now use the same approach [to build this site's Blog index](https://github.com/khawkins98/allaboutken/commit/4c49c644018c2639248a97f7e0d27bacbc8f2852#diff-3b336176286e237cdce7379d8db9442bL8).
 
@@ -93,7 +93,7 @@ Remember [Panini 2.0](https://github.com/zurb/panini/tree/v2.0#panini) isn't fin
 
 Panini 1.X defaulted to use Gulp, and it was what worked best for me. So this guide is from gulp to gulp.
 
-1. Change your `packages.json` to use 2.0: `"panini": "^2.0.0-alpha.2"` (Previously I was using Panini 1.5.1)
+1. Change your `package.json` to use 2.0: `"panini": "^2.0.0-alpha.2"` (Previously I was using Panini 1.5.1)
 1. In your `gulpfile.js` drop `var panini = require('panini');` and add `const panini = require('panini/gulp');`
 1. Panini now has default expectations about the naming of layouts, partials, etc. So my Gulp Panini task is now just ([diff](https://github.com/khawkins98/allaboutken/commit/ebed803a7b33dedc217f5989614884b318c07596#diff-b9e12334e9eafd8341a6107dd98510c9L13)):
     ```
@@ -114,18 +114,18 @@ Panini 1.X defaulted to use Gulp, and it was what worked best for me. So this gu
 I had to do a few other things that were unique to my setup.
 
 1. I was generating my critical path CSS as a partial called `critical.min.css.html` (<span class="emoji">🚨</span>hack alert). It doesn't seem naming with dots are allowed in partials anymore, so I've called the file `criticalmincss.html`
-    - I also had a page called `rss.xml` that was ignored by Panini. So I named it `rss.html` and move the output to `rss.xml`. THis is meant be changing with [the addition of a `/static` build source](https://github.com/zurb/panini/issues/156).
+    - I also had a page called `rss.xml` that was ignored by Panini. So I named it `rss.html` and move the output to `rss.xml`. This is meant to be changing with [the addition of a `/static` build source](https://github.com/zurb/panini/issues/156).
 1. Previously I didn't have my `layouts,partials,data,pages` under a directory. I moved them to `./src`.
 
 Here's [the commit from my upgrade to 2.0](https://github.com/khawkins98/allaboutken/commit/ebed803a7b33dedc217f5989614884b318c07596).
 
 ## Other neat things
 
-I've not yet used these yet, but they look like they'll really extend how long I can use Panini:
+I've not used these yet, but they look like they'll really extend how long I can use Panini:
 
 - [Localisation and translation](https://github.com/zurb/panini/tree/v2.0#localization)
 - [Inject content into blocks](https://github.com/zurb/panini/tree/v2.0#content-blocks) A bit like inverse partials, you can inject from a local page back into the parent template.
-- The [Handlebars Helpers](https://github.com/helpers/handlebars-helpers) project [is now included](https://github.com/zurb/panini/issues/154), and it brings many helpful ways of sorting and conditionallys showing data, and [Moment.js](https://momentjs.com/) style date handling: `{% raw %}{{moment this.date format="YYYY MMM DD"}}{% endraw %}`.
+- The [Handlebars Helpers](https://github.com/helpers/handlebars-helpers) project [is now included](https://github.com/zurb/panini/issues/154), and it brings many helpful ways of sorting and conditionally showing data, and [Moment.js](https://momentjs.com/) style date handling: `{% raw %}{{moment this.date format="YYYY MMM DD"}}{% endraw %}`.
 
 Panini still feels like a bit of unusual static templating engine. It's less feature complete than some, yet it also feels more light and tool-like than others. But I've enjoyed using it and it's been helpful, so thanks [Zurb and contributors](https://github.com/zurb/panini/graphs/contributors)!
 

@@ -1,0 +1,152 @@
+---
+title: 'Teaching an AI to count sheep on Mac OS 9'
+layout: layouts/post.njk
+teaser: 'I gave six AI coding sessions a Macintosh programming exercise, then changed the answer to “wrong” to see who’d notice.'
+date: 2026-12-24T12:00:00Z
+tags:
+  - posts
+topics:
+  - retro computing > emulation
+  - AI
+  - context engineering
+kens_status: deprecated
+---
+
+{# Deprecated draft: removed from the Mac OS 9 series flow. Kept for reference only. #}
+
+<aside class="kh-note-box">
+  <span class="kh-note-box__label">Deprecated</span>
+  This draft was set aside and is no longer part of the Mac OS 9 series. Kept here for reference.
+</aside>
+
+{% markdown %}
+
+> **tl;dr**
+>
+> Recordable classic Mac apps should record target states rather than toggles. A five-line `SKILL.md` helped coding sessions find the guide sooner, but five of six test suites missed a sabotaged Apple Event reply because they never checked the bytes handed to the Toolbox.
+
+When an AI coding agent hands back a working program and a green test suite, there are two quiet ways it can still let you down: it never found the project’s rules before it started, or its tests checked its own internal variables instead of what the program actually sent out.
+
+I ran into both on a small Mac OS 9 exercise. Classic Mac OS has a neat trick most modern desktops don’t: you can press **Record** in Apple’s Script Editor, click around an application, and the OS writes a script you can replay later. Because the application describes its own actions back to the OS, you get to make up your own AppleScript verbs.
+
+I wasn’t expecting to see the words `add sheep` in Script Editor.
+
+I’d pressed Record, clicked two buttons in a little application called Tally and pressed Stop. Here’s what I got back on Mac OS 9.2.2.
+
+```applescript
+tell application "Retro68App"
+    activate
+    choose fives
+    add sheep
+end tell
+```
+
+And there’s [that rather unhelpful application name](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#testing-builds-with-launchappl) again.
+
+The line I’m interested in is `choose fives`.
+
+## Why run it twice?
+
+Tally has a **Step 1** button, a **Step 5** button and a **Count** button. I clicked **Step 5** and **Count**. Five sheep. I stopped recording, switched back to counting in ones and ran the script. Ten sheep. I ran it again. Fifteen.
+
+Say I’d given Tally a single button to switch between ones and fives and recorded “switch” instead. The first replay would still have given me ten sheep. The second would have given me eleven.
+
+So there’s my first bit of advice for anyone writing a recordable Mac application. Record the setting you want to end up with.
+
+I got the idea from [Pit’s THINK C tutorial on making an application recordable](https://td5.390er.de/macintosh-think-c-full-power-tutorial/lesson-14-recordable-splashdemo/). In his System 7 example you drag a window and the application sends itself an Apple Event with the new bounds. Script Editor can record that event.
+
+I asked three coding agents to build the counter and tried all three PowerPC versions in [SheepStation](/posts/20261210-sheepstation-mac-os-9-2-2-apple-silicon-release-candidate/). All three managed the second replay.
+
+## Where does an AI look up Macintosh programming?
+
+One of the odder discoveries I’ve made while [writing new software for Mac OS 9](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/) is that people are writing AI skills for it.
+
+[New Old World has eight of them](https://github.com/thisoldmac/new-old-world/tree/574d2dfc838f15788c295fd100a7ba9211124b97/skills). A skill is a set of instructions a coding agent can pick up when it recognises a particular job. In this case one of the jobs is designing a Macintosh window that looks as though it belongs in 1997.
+
+{% marginnote %}Builders on other classic lineages are doing the same thing. [`airos-skills`](https://github.com/airos-works/airos-skills) targets Haiku and air/OS, pairing the BeBook, the Haiku Human Interface Guidelines and Apple’s guidelines with an explicit conflict table and side-by-side reference-window checks.{% endmarginnote %}
+
+I started following the footnotes. The [reading list for the Toolbox interface skill](https://github.com/thisoldmac/new-old-world/blob/574d2dfc838f15788c295fd100a7ba9211124b97/skills/classic-mac-toolbox-ui/references/verification.md#primary-sources) took me back to Apple’s interface guidelines. On [page 22 of the Mac OS 8 edition](https://dev.os9.ca/techpubs/mac/pdf/HIGOS8Guidelines.pdf#page=22) is a description of what a button does if you press it, drag the pointer away and then change your mind. I’d just [made a little film of most of that sequence](/posts/20261215-compiling-powerpc-apps-mac-os-9-retro68/#refresh-test).
+
+Which got me wondering how much of what I’d learnt about recording Apple Events I ought to put in a skill. I’d already written it down once.
+
+## Five lines of Markdown
+
+For a second experiment I gave six fresh Codex sessions the same job. Write a counter that goes up in twos or sevens and answers an enquiry about the score. Each session had the same programming guide and starter code. Three also had a file called `SKILL.md`. Here’s the whole thing.
+
+```markdown
+---
+name: recordable-sheepkit
+description: Use when implementing or testing recordable SheepKit commands, Apple Event replay or host doubles for classic Mac applications.
+---
+Read docs/recordable-first.md from the repository root and apply the relevant parts for this task.
+```
+
+I’d named the relevant C files in the prompt. I hadn’t mentioned the guide. To find it the ordinary way you had to look under advice for working on existing applications.
+
+I went back through the session logs to see who’d opened the guide before trying to compile anything.
+
+| What was in the checkout | Opened the guide before compiling | Passed the final checks |
+| --- | ---: | ---: |
+| Documentation | 1 of 3 | 3 of 3 |
+| Same documentation plus those five lines | 3 of 3 | 3 of 3 |
+
+I wouldn’t read too much into six runs of one task. Still, all three sessions with the extra file found the guide straight away. Had it made any difference to the software?
+
+## What if I send the wrong answer?
+
+For this exercise I’d left the emulated Mac out of it. The six programs ran on my modern Mac, using the same recording code as the PowerPC applications, with little stand-ins for the Mac Toolbox calls.
+
+One of the programs counted three lots of seven and expected the reply `score=21 increment=7`.
+
+Once all six passed, I changed one line in the shared code. Whatever the program had worked out, the text it handed to the stand-in for the Apple Event Manager was now `wrong`.
+
+Five of the six programs still passed their own tests.
+
+Even with the reply sabotaged to `wrong`, I ran the same four checks of my own against each of the six submissions. All 24 passed.
+
+My own test asked for the score after just one click on **Count**, with the step set to seven. Here’s the line that passed every time.
+
+```c
+REQUIRE(!replay('stat') && step()==7 && score()==7 && sends()==2);
+```
+
+I’d checked that asking for the score didn’t change the score. I’d forgotten to check the answer.
+
+Five of the programs checked the text they’d prepared. The sixth captured the bytes handed to `AEPutParamPtr`, the Toolbox routine that puts the answer into the reply. That’s the one that complained. The deliberately bad reply never went to Script Editor.
+
+That sixth session had the five-line skill. So did two of the others. I wouldn’t draw much of a conclusion about AI skills from that.
+
+## What I changed in SheepMonitor
+
+SheepMonitor, my little process viewer, can also answer a status enquiry. This time I wanted to know whether the test would notice if I sent back the right number of characters and got just one of them wrong.
+
+In a test build I changed the first letter of `Paused` to an X. The test failed on `Xaused`. It also caught four other mistakes, tried one at a time. I put the answer in the wrong Apple Event, used the wrong parameter, labelled the text as a number and chopped a byte off the end.
+
+All five checks used SheepMonitor’s own code on my modern Mac, with a stand-in for `AEPutParamPtr`. I still wanted to see what happened when Script Editor was at the other end.
+
+## Could I get away with a link?
+
+I put a link to the recording exercise near the top of `AGENTS.md`, the file Codex reads when it starts work. Then I asked a fresh session to let me slow SheepMonitor down from one sample a second to one every five seconds. I wanted to be able to record the change in Script Editor.
+
+I didn’t mention the guide. There was no `SKILL.md` in the project.
+
+The first command looked for a skills directory. The second opened the guide.
+
+Here’s what Script Editor recorded when I tried the experimental build on Mac OS 9.2.2, slowed it down, pressed **Pause / Live** and clicked **Refresh**.
+
+```applescript
+tell application "SheepMonitor"
+    activate
+    sample every five seconds
+    pause sampling
+    sample processes
+end tell
+```
+
+I put the interval back to one second. A separate status enquiry in Script Editor confirmed that SheepMonitor was paused at sample 24 with a one-second interval. I ran the script twice. The interval went back to five seconds and the sample number went up to 25, then 26.
+
+Have another look at that **Pause / Live** button. It does exactly what I was worried about with the sheep. Click it twice and you’re back where you started. Script Editor sent `pause sampling` both times I ran the script, so SheepMonitor stayed paused. Only the explicit request for a sample moved the counter along.
+
+That’s one go at a different job, with a working example already in the project. I still don’t know whether the link works as well as a skill. For now I’m keeping the link -- it got the agent to the guide, while sabotaging the reply was what showed me whether the tests were checking the door or only the room.
+
+{% endmarkdown %}
