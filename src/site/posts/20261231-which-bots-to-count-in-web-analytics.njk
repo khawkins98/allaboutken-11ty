@@ -1,0 +1,143 @@
+---
+title: "If I send a bot to your website, does it count as a customer?"
+seoTitle: "Which bots should count in a year-end web analytics report"
+layout: layouts/post.njk
+teaser: "The same Google Analytics filter for suspected bot traffic would have caught 8,903 page views on 16 December and 12 the next day."
+date: 2026-12-31
+tags:
+  - posts
+topics:
+  - analytics
+  - AI > agents
+  - content strategy
+kens_status: published
+image: /blog/reading-the-tea-leaves.jpg
+image_meta:
+  text: "My annual attempt at reading the data tea leaves."
+  credit: "Image generated with OpenAI's image generator."
+  altext: "Woodcut of a teacup seen from above, with a few curled black leaves in the last of the amber tea and a long shadow across a wooden table."
+---
+
+{% markdown %}
+
+Back in April I wrote about [a tool I built to let an AI agent query Google Analytics](/work/2026/impact-story-undrr-analytics-overlay-mcp/). It can pull together the figures for the annual report. I even called a function `annual_report_extract`.
+
+Well, it's 31 December and I'm using AI to help me work out how many of this year's visitors were also AI.
+
+I can get the figures out a lot quicker now. It's writing the sentence that goes with them that's taking me ages.
+
+> **tl;dr** Today I look up the tea shop's opening hours. Tomorrow my AI agent looks them up for me. I'd like to count both visits to the website and be able to tell them apart. Or, as we'd say at work, *disaggregate* the data.
+
+## More than last year
+
+I've never had a very good answer for how many people should look at a page of reference material for it to be a success. More than last year?
+
+That's a bit trite. [In January I wrote](/posts/20260115-how-to-measure-impact-when-analytics-lie/#detecting-right-audience) that I'd take 100 visits from decision-makers over 10,000 from random visitors. I still would.
+
+But say 10,000 people looked at one of our definitions last year and five of them downloaded the PDF. This year five people looked at it and all five downloaded the PDF.
+
+If I count a download as a conversion, I've managed to get my conversion rate up from 0.05% to 100%. I'd still like to know where the other 9,995 people went.
+
+We did, after all, put the definition on a public website so anybody could look it up. What else was I expecting them to do?
+
+Last December I wrote about [how much easier this is if you're selling T-shirts](/posts/20251203-measuring-success-beyond-page-view/). In my case [it was tea, in Stuttgart](/posts/20140407-ux-success-double-conversion.html). After we redid the homepage the conversion rate doubled and the average value of an order stayed much the same.
+
+We also made it easier to find the shop's opening hours. You spend five seconds on the homepage, see they're open, close the browser and go into town to buy your tea. In Google Analytics, with no other interaction, [that counts as an evil bounce](https://support.google.com/analytics/answer/12195621).
+
+But what if just coming and looking is enough?
+
+## Thousands of identical screens
+
+I spent part of December wondering why I kept seeing Macs with 375 × 812 screens in Google Analytics.
+
+Here are two days' worth of page views on a site I look after. The only filter I applied was a screen resolution of 375 × 812. Google Analytics labelled every visit as direct and every visitor as new.
+
+| Reported system | 16 Dec | 17 Dec |
+|---|---:|---:|
+| iOS or Android | 8,903 | 12 |
+| Mac | 6,326 | 11,302 |
+| Windows | 6,335 | 11,404 |
+| Linux | 3,147 | 5,795 |
+| **Total page views** | **24,711** | **28,513** |
+
+Of those page views, a filter for iOS or Android would have caught 8,903 on the 16th. The next day it would have caught 12. I don't know how many of those visits were bots, let alone AI agents.
+
+Over on [Reddit's Google Analytics group](https://www.reddit.com/r/GoogleAnalytics/comments/1wtx5uw/figured_out_the_china_spam_hitting_ga4_since_may/) somebody has isolated a lot of suspect traffic on square 1600 × 1600 screens. One of the replies reports much the same problem at 1920 × 1080. I'd be reluctant to exclude everybody with a full HD monitor.
+
+{% marginnote %}[Google Analytics 4 already filters known bots](https://support.google.com/analytics/answer/18765056). You can try your own exclusions in a report before committing to a filter that permanently drops matching events.{% endmarginnote %}
+
+I could play whack-a-mole with screen sizes. Or I could improve my engagement rate instantly by filtering out short visits with no other interaction. There goes my customer on the way to the tea shop.
+
+One thing I could look up was *which pages* those 375 × 812 screens were turning up on.
+
+From 17 to 28 December, nine out of ten of those views on one site were of the homepage. On another, I matched the URLs to more than 11,000 publication records. Over 4,800 predated 2020.
+
+Now I'm interested.
+
+In the course of complaining about bots I went and employed a couple. I asked Gemini to dig around Reddit and some blogs, then gave the conversation to Codex to check the sources and help draft this post.
+
+If you sell advertising on your site, I doubt you're delighted that my bot read your page. If you run a public information service and I got the answer I needed, I'd say that's a job well done.
+
+## Back to the server logs
+
+A scraper can run the JavaScript that records a page view. An assistant can fetch the whole page on somebody's behalf without running a line of it.
+
+So the wheel has turned again. I'm back looking for bots in the web server logs, only now I'd be disappointed if some of them weren't there.
+
+{% marginnote %}[Cloudflare puts bots at 60% of requests for HTML on its network in 2026](https://blog.cloudflare.com/radar-2026-year-in-review/). That includes all sorts of automation and tells me very little about what proportion of my Google Analytics sessions to throw out.{% endmarginnote %}
+
+[Jakub Sawa tried a neat experiment this month](https://jsseo.dev/findings/oai-searchbot-runs-javascript/). He put two bits of JavaScript on a page that OpenAI's search crawler visits. Sawa counted 83 requests for the page. Both scripts ran once a day for nine days.
+
+Then he asked ChatGPT to quote the page. It quoted the version *before* the scripts changed the text. There wasn't a single request for the page in his logs around the time he asked.
+
+Even if I could tidy up all of that, I'd still have a problem. I use [the network a visitor comes from](/posts/20260115-how-to-measure-impact-when-analytics-lie/#network-type-detection) to get some idea of whether our material reaches government ministries, universities and the like.
+
+Say I'm at work in a ministry and I ask an AI assistant to look up a definition. When the assistant's servers fetch the page, it's their network that shows up. Even with perfect bot detection I'd lose the one bit of information I went to all that trouble to collect.
+
+If I've gone to the trouble of publishing a definition so people can look it up, I want that bot to be able to get it. It's one of my customers.
+
+How many bots should read a page for it to be a success?
+
+More than last year?
+
+Say you need titles and dates for 11,000 publications. If your bot can fetch one CSV file instead of 11,000 pages, I'd be delighted to lose 10,999 requests.
+
+## A row in somebody else's spreadsheet
+
+[Position Digital suggests treating a fetch on someone's behalf a bit like an impression](https://www.position.digital/blog/ai-traffic-statistics/). I can see the appeal. But I asked for a dig around Reddit. I'd be surprised if everything that turned up made it into the answer.
+
+I prefer [the distinction COUNTER makes for scholarly publishers](https://www.countermetrics.org/code-of-practice/best-practice/bp-ai/). Their guidelines separate the passages an AI retrieves from the ones it uses in the answer. From my end I can see a request for a document. I'd need help from whoever runs the AI service to see which bits they used.
+
+Rereading last December's post, I think I gave our "Copy citation" button on PreventionWeb's Hazard Information Profiles too much credit. I can tell you how many clicks we recorded. To say somebody cited us I'd have to go and find the citation.
+
+While working on this post I found an example of somebody going a step further. Open the [flood codes in the Risk Data Library Standard](https://docs.riskdatalibrary.org/en/stable/reference/codelists/#process-type-flood) and expand *Codes*. The first row matches their `fluvial_flood` to `MH0604`, the identifier for [our river flooding profile](https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0604).
+
+I have no idea whether the people who put that together visited the web page, used a PDF or asked an AI. But I can write the sentence.
+
+> The Risk Data Library Standard uses our hazard codes to help people match up flood data from different sources.
+
+If their link checker comes back every Monday, I'd want every request in the logs. I'd still only have one row in my spreadsheet.
+
+## A note to myself for January
+
+I liked [how the Wikimedia Foundation handled its year-on-year comparison in November](https://diff.wikimedia.org/2026/11/19/the-new-era-of-wikimedia-traffic-thinking-beyond-pageviews/). They're confident human page views are down. They've also improved their bot detection and, for privacy reasons, don't keep the detailed logs long enough to apply the same rules to last year's traffic. So they declined to say by what percentage.
+
+For 2027 I want to run the figures with and without the traffic I suspect is automated. If applying the same filter to both years turns an increase into a decrease, that goes in the report.
+
+Which leaves me with another sentence I might have to write.
+
+*We recorded more page views this year. Once we excluded suspected automated traffic from both years, we recorded fewer. I can't tell you whether more people used the site.*
+
+I suspect that's going to be an uncomfortable sentence to put in an annual report.
+
+I'd keep a separate count of requests from the bots I can identify, including which pages they ask for. Where I can, I'd [separate an assistant looking something up for a person from a crawler building a search index](https://developers.openai.com/api/docs/bots).
+
+The bit I'd like to get better at is collecting examples like that row in the spreadsheet as we come across them during the year. A link and a sentence about what somebody did with the material would do.
+
+If you're doing similar reporting, [I'd love to hear what you're collecting](/#hello).
+
+Of course, if I get to the end of December 2027 with twice as many examples, it may just mean I've got twice as good at looking for them. I could live with that.
+
+Happy New Year.
+
+{% endmarkdown %}
