@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social card: {{ ((cardPage.data.title or '') ~ '') | striptags }}</title>
+<title>Social card: {{ ((cardPage.data.title or '') ~ '') | striptags | emdash }}</title>
 <meta name="robots" content="noindex">
 <style>
 @font-face { font-family: 'Anton'; src: url('/assets/kh-font/Anton-Latin.woff2') format('woff2'); font-weight: 400; font-display: block; }
@@ -26,6 +26,6 @@ body:has(#kh-css-toggle:checked) {
 <input type="checkbox" id="kh-css-toggle" checked hidden aria-hidden="true">
 <div class="card">
   <div class="strap strap--top"><span class="strap__mark">AllAboutKen.com</span><span>{{ siteConfig.siteInformation.author }}</span></div>
-  <div class="card-body"><h1 class="title">{{ ((cardPage.data.title or '') ~ '') | striptags }}</h1><p class="description">{{ ((cardPage.data.teaser or siteConfig.siteInformation.short_description or '') ~ '') | striptags }}</p></div>
+  <div class="card-body"><h1 class="title">{{ ((cardPage.data.title or '') ~ '') | striptags | emdash }}</h1><p class="description">{{ ((cardPage.data.teaser or siteConfig.siteInformation.short_description or '') ~ '') | striptags | emdash }}</p></div>
   <div class="strap strap--bottom"><span>{% if cardPage.date and cardPage.data.tags and ('posts' in cardPage.data.tags or 'digesting' in cardPage.data.tags or 'photos' in cardPage.data.tags) %}{{ cardPage.date | dateDisplay }}{% endif %}</span><span>Digital platforms &amp; audience engagement</span></div>
 </div></body></html>
